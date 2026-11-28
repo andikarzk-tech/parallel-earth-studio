@@ -19,7 +19,8 @@ TG = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 YT_ID = os.environ.get('YT_CLIENT_ID', '').strip()
 YT_SECRET = os.environ.get('YT_CLIENT_SECRET', '').strip()
 YT_REFRESH = os.environ.get('GP_YT_REFRESH_TOKEN', '').strip()
-YT_ON = bool(YT_ID and YT_SECRET and YT_REFRESH) and MODE != 'preview'
+PREVIEW = MODE.startswith('preview')   # preview | preview-brief | preview-lesson | preview-mindset
+YT_ON = bool(YT_ID and YT_SECRET and YT_REFRESH) and not PREVIEW
 SLOTS = {'brief': '14:00', 'lesson': '20:00', 'mindset': '02:00', 'lesson2': '08:00'}   # WIB = 07:00, 13:00, 19:00, 01:00 UTC
 PROMPT = open(os.path.join(ROOT, 'prompt.txt'), encoding='utf-8').read()
 
@@ -229,7 +230,9 @@ def tg_video(cid, path, cfg, yt):
 def plan():
     weekend = NOW.weekday() >= 5
     order = ['lesson', 'mindset', 'lesson2'] if weekend else ['brief', 'lesson', 'mindset']
-    return order[:N] if MODE != 'preview' else order[:1]
+    if PREVIEW:
+        return [MODE.split('-', 1)[1]] if '-' in MODE else order[:1]
+    return order[:N]
 
 
 def main():
@@ -264,9 +267,9 @@ def main():
             if yt and yt[0]:
                 keep['yt_id'] = yt[0]
             json.dump(keep, open(os.path.join(CONF_DIR, f'{NOW:%Y-%m-%d}_{i:02d}.json'), 'w'), ensure_ascii=False, indent=1)
-            if fmt != 'brief' and MODE != 'preview':
+            if fmt != 'brief' and not PREVIEW:
                 mark(cfg['topic'])
-            if MODE == 'preview':
+            if PREVIEW:
                 os.makedirs(os.path.join(CONF_DIR, 'preview'), exist_ok=True)
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
                                 '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', os.path.join(CONF_DIR, 'preview', 'latest.mp4')], check=True)
