@@ -99,7 +99,7 @@ def validate(cfg):
 
 
 def gemini(models, user):
-    for rnd in range(3):
+    for rnd in range(2):
         if rnd:
             log(f'Gemini busy, waiting {90 * rnd} s'); time.sleep(90 * rnd)
         for model in models:
@@ -119,7 +119,36 @@ def gemini(models, user):
                     log(f'{model} timed out'); break
                 except Exception as e:
                     log(f'{model} attempt {attempt + 1} failed: {str(e)[:160]}'); time.sleep(8)
-    raise RuntimeError('Gemini unavailable')
+    cfg = cloudflare_llm(user)
+    if cfg:
+        return cfg
+    raise RuntimeError('Gemini and Cloudflare AI unavailable')
+
+
+def cloudflare_llm(user):
+    """Fallback writer when Gemini is overloaded: Cloudflare Workers AI (free daily quota)."""
+    acc, tok = os.environ.get('CF_ACCOUNT_ID', '').strip(), os.environ.get('CF_API_TOKEN', '').strip()
+    if not (acc and tok):
+        return None
+    for model in ('@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'):
+        for attempt in range(2):
+            try:
+                r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}', timeout=180,
+                                  headers={'Authorization': f'Bearer {tok}'},
+                                  json={'messages': [{'role': 'system', 'content': 'You return only valid JSON, no prose.'},
+                                                     {'role': 'user', 'content': user}], 'max_tokens': 3000, 'temperature': 0.8})
+                res = (r.json().get('result') or {}).get('response')
+                if isinstance(res, dict):
+                    cfg = res
+                else:
+                    txt = str(res or '')
+                    cfg = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+                validate(cfg)
+                log(f'cloudflare {model} wrote the script')
+                return cfg
+            except Exception as e:
+                log(f'cloudflare {model} attempt {attempt + 1} failed: {str(e)[:160]}'); time.sleep(5)
+    return None
 
 
 EDITOR = ('You are a strict editor and fact-checker for a gold trading education Short. Fix anything that contradicts the METHOD, '
