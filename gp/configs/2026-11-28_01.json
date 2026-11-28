@@ -1,51 +1,111 @@
 {
- "title": "Mastering Break of Structure (BOS) on Gold",
- "topic": "Break of Structure (BOS)",
- "yt_title": "What is Break of Structure (BOS) in Gold Trading? #shorts",
- "description": "Learn how to spot a valid Break of Structure on XAUUSD without getting caught in false breakouts. Master market structure basics step by step.",
- "hashtags": "#goldtrading #xauusd #forexeducation #smartmoneyconcepts #breakofstructure #daytrading #tradingtips #goldenpips",
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-11-28",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold (XAUUSD) Daily Brief Nov 28 | BULLISH | Golden Pips Gate Check #shorts",
+ "description": "Gold closed at 3,639.60 (+2.94%). Bias: bullish. Previous day high 3,683.50, low 3,549.90, 5-day range 3,425.20 - 3,691.00.\nAnalysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-11-27. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "WHY TRADERS",
-    "*MISREAD BOS?*"
+    "GOLD",
+    "*DAILY BRIEF*"
    ],
-   "say": "Most gold traders see a quick price break and jump in immediately, only to get trapped by a false breakout.",
-   "tag": "SMC LESSON"
+   "big": "$3,639.60",
+   "sub": "+2.94% LAST SESSION",
+   "say": "Here is what gold is doing on Saturday, November 28. Last close: 3,640 dollars, up 2.94 percent."
   },
   {
    "type": "chart",
-   "pattern": "bos",
-   "direction": "bull",
+   "real": "h1",
    "head": [
-    "UNDERSTANDING",
-    "*BULLISH BOS*"
+    "H4 BIAS:",
+    "*BULLISH*"
    ],
-   "say": "A valid bullish break of structure follows a clear sequence. Gold forms a swing high, pulls back to create a higher low, and then a candle body closes cleanly above the previous high. This marks your BOS line as structure continues up."
+   "say": "The H4 SuperTrend is bullish, and the H1 agrees. The last H1 break of structure closed up through 3,672. The nearest bullish fair value gap sits between 3,618 and 3,652, and it is fresh."
   },
   {
-   "type": "points",
+   "type": "gates",
    "head": [
-    "KEY RULES FOR",
-    "*TRUE BOS*"
+    "GOLDEN PIPS",
+    "*GATE CHECK*"
    ],
-   "points": [
-    "Body close required",
-    "Wick-only is a sweep",
-    "Confirm higher low"
+   "gates": [
+    [
+     [
+      "H4 SUPERTREND BULL",
+      true
+     ],
+     [
+      "H1 SUPERTREND AGREES",
+      true
+     ],
+     [
+      "H1 BOS CLOSED UP",
+      true
+     ]
+    ],
+    [
+     [
+      "FRESH/PARTIAL FVG WITH BIAS",
+      true
+     ],
+     [
+      "INSIDE FIB 0.236-0.786",
+      true
+     ]
+    ],
+    [
+     [
+      "NO HIGH-IMPACT NEWS NEXT 12H",
+      true
+     ]
+    ]
    ],
-   "say": "To avoid fakeouts on XAUUSD, remember two rules. First, demand a full candle body close above structure, not just a wick. Second, ensure a clear higher low formed prior to the break."
+   "verdict": "ZONE READY - WAIT FOR 2 M15 FVGs",
+   "say": "Gates one and two pass. The method still waits for at least two M15 fair value gaps inside the zone before any limit order. This is a method check, not a trade signal."
   },
   {
-   "type": "stat",
+   "type": "levels",
    "head": [
-    "MATHEMATICS OF",
-    "*RECOVERY*"
+    "KEY LEVELS",
+    "*TODAY*"
    ],
-   "big": "+100%",
-   "label": "REGAIN A 50% LOSS",
-   "say": "Never rush setups to recover losses. If your trading account drops by fifty percent, you need a one hundred percent gain just to break even."
+   "say": "Key levels: previous day high 3,684, previous day low 3,550. The five day range is 3,425 to 3,691, and gold moves about 123 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,639.60",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,683.50",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,549.90",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,691.00",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,425.20",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "123.36",
+     4294296898
+    ]
+   ]
   },
   {
    "type": "cta",
@@ -53,11 +113,7 @@
     "FOLLOW FOR",
     "*DAILY GOLD*"
    ],
-   "say": "Master market structure step by step with Golden Pips. Follow for daily gold trading concepts. This is educational content, not financial advice."
+   "say": "Not financial advice. Follow Golden Pips and learn the method one day at a time."
   }
- ],
- "format": "lesson",
- "voice": "am_michael",
- "speed": 1.05,
- "yt_id": "tR9Eo1mx9wQ"
+ ]
 }
