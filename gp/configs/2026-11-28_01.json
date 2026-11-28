@@ -1,111 +1,66 @@
 {
- "format": "brief",
- "title": "Gold Daily Brief 2026-11-28",
- "voice": "am_michael",
- "speed": 1.05,
- "yt_title": "Gold (XAUUSD) Daily Brief Nov 28 | BULLISH | Golden Pips Gate Check #shorts",
- "description": "Gold closed at 3,639.60 (+2.94%). Bias: bullish. Previous day high 3,683.50, low 3,549.90, 5-day range 3,425.20 - 3,691.00.\nAnalysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-11-27. News: ForexFactory calendar (UTC).",
- "hashtags": "#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading",
+ "title": "The Golden Pips Method: 3 Binary Gates",
+ "topic": "The Golden Pips Method: 3 gates before every gold trade",
+ "yt_title": "Stop Guessing Gold: The 3-Gate Smart Money System #shorts",
+ "description": "Master the Golden Pips Method for gold trading. Learn how three binary gates eliminate emotional trading decisions on XAUUSD.",
+ "hashtags": "#goldtrading #xauusd #smartmoney #daytrading #tradingeducation #goldenpips #priceaction",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "GOLD",
-    "*DAILY BRIEF*"
+    "STOP GUESSING",
+    "*GOLD TRADES*"
    ],
-   "big": "$3,639.60",
-   "sub": "+2.94% LAST SESSION",
-   "say": "Here is what gold is doing on Saturday, November 28. Last close: 3,640 dollars, up 2.94 percent."
+   "say": "Most traders fail because they trade on emotion. The Golden Pips Method replaces guessing with three strict binary gates.",
+   "tag": "SMC LESSON"
   },
   {
    "type": "chart",
-   "real": "h1",
+   "pattern": "trend",
+   "direction": "bull",
    "head": [
-    "H4 BIAS:",
-    "*BULLISH*"
+    "GATE 1:",
+    "*BIAS ALIGNMENT*"
    ],
-   "say": "The H4 SuperTrend is bullish, and the H1 agrees. The last H1 break of structure closed up through 3,672. The nearest bullish fair value gap sits between 3,618 and 3,652, and it is fresh."
+   "say": "Gate one is Bias. H4 and H1 SuperTrends must agree, and H1 must confirm structure with a candle close."
   },
   {
-   "type": "gates",
+   "type": "points",
    "head": [
-    "GOLDEN PIPS",
-    "*GATE CHECK*"
+    "3 BINARY",
+    "*GATES*"
    ],
-   "gates": [
-    [
-     [
-      "H4 SUPERTREND BULL",
-      true
-     ],
-     [
-      "H1 SUPERTREND AGREES",
-      true
-     ],
-     [
-      "H1 BOS CLOSED UP",
-      true
-     ]
-    ],
-    [
-     [
-      "FRESH/PARTIAL FVG WITH BIAS",
-      true
-     ],
-     [
-      "INSIDE FIB 0.236-0.786",
-      true
-     ]
-    ],
-    [
-     [
-      "NO HIGH-IMPACT NEWS NEXT 12H",
-      true
-     ]
-    ]
+   "points": [
+    "H4 and H1 trend alignment",
+    "Fresh FVG in discount zone",
+    "No news within 60 minutes"
    ],
-   "verdict": "ZONE READY - WAIT FOR 2 M15 FVGs",
-   "say": "Gates one and two pass. The method still waits for at least two M15 fair value gaps inside the zone before any limit order. This is a method check, not a trade signal."
+   "say": "Every setup requires three YES answers: macro bias alignment, a fresh zone, and clear execution rules."
   },
   {
-   "type": "levels",
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
    "head": [
-    "KEY LEVELS",
-    "*TODAY*"
+    "GATE 2:",
+    "*ENTRY ZONE*"
    ],
-   "say": "Key levels: previous day high 3,684, previous day low 3,550. The five day range is 3,425 to 3,691, and gold moves about 123 dollars on an average day.",
-   "rows": [
-    [
-     "LAST CLOSE",
-     "3,639.60",
-     4294309626
-    ],
-    [
-     "PREV DAY HIGH",
-     "3,683.50",
-     4293870660
-    ],
-    [
-     "PREV DAY LOW",
-     "3,549.90",
-     4280468830
-    ],
-    [
-     "5-DAY HIGH",
-     "3,691.00",
-     4293870660
-    ],
-    [
-     "5-DAY LOW",
-     "3,425.20",
-     4280468830
-    ],
-    [
-     "AVG DAILY RANGE",
-     "123.36",
-     4294296898
-    ]
-   ]
+   "say": "Gate two is the Zone. Inside the Fib discount, wait for two M15 Fair Value Gaps before setting a limit order."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "GATE 3:",
+    "*RISK RULES*"
+   ],
+   "big": "2",
+   "label": "max daily losses allowed",
+   "say": "Gate three is Execution. Check for news, and if you take two losses in a day, turn off the computer."
+  },
+  {
+   "type": "quote",
+   "quote": "Rules exist to be followed, not worked around. Zero exceptions.",
+   "say": "Zero exceptions allowed. Rules exist to be followed, not worked around. One NO means you step away."
   },
   {
    "type": "cta",
@@ -113,7 +68,10 @@
     "FOLLOW FOR",
     "*DAILY GOLD*"
    ],
-   "say": "Not financial advice. Follow Golden Pips and learn the method one day at a time."
+   "say": "Subscribe to Golden Pips for rules-based gold trading education."
   }
- ]
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05
 }
