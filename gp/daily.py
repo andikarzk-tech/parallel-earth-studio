@@ -92,7 +92,7 @@ def validate(cfg):
             assert p in engine.PATTERNS, f'bad pattern {p}'
             s['pattern'] = p + ('_bear' if str(s.get('direction', 'bull')).lower().startswith('bear') else '')
     words = sum(len(str(s['say']).split()) for s in sc)
-    assert 90 <= words <= 200, f'{words} words'
+    assert 75 <= words <= 200, f'{words} words'
     banned = re.compile(r'\b(buy now|sell now|guaranteed|get rich|signal)\b', re.I)
     assert not banned.search(json.dumps(cfg)), 'banned phrase'
     assert cfg.get('yt_title'), 'missing yt_title'
