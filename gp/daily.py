@@ -24,20 +24,24 @@ YT_ON = bool(YT_ID and YT_SECRET and YT_REFRESH) and not PREVIEW
 SLOTS = {'brief': '14:00', 'lesson': '20:00', 'mindset': '02:00', 'lesson2': '08:00'}   # WIB = 07:00, 13:00, 19:00, 01:00 UTC
 PROMPT = open(os.path.join(ROOT, 'prompt.txt'), encoding='utf-8').read()
 
-LESSONS = [('Break of Structure (BOS)', 'bos'), ('Change of Character (CHoCH)', 'choch'), ('Fair Value Gap (FVG)', 'fvg'),
-           ('Order Blocks', 'ob'), ('Liquidity Sweeps', 'sweep'), ('Equal highs and equal lows as liquidity', 'sweep'),
-           ('Mitigation: why price returns to an order block', 'ob'), ('Displacement and imbalance', 'fvg'),
-           ('Market structure: higher highs and higher lows', 'trend'), ('A bearish break of structure', 'bos'),
-           ('Premium vs discount: where to buy and sell in a range', 'trend'), ('Risk to reward ratio', 'trend'),
-           ('Position sizing for gold', 'trend'), ('Where to place your stop loss', 'ob'), ('Gold during the London and New York sessions', 'trend'),
-           ('Multiple timeframe analysis', 'choch'), ('Inducement: the trap before the real move', 'sweep'), ('Why most breakouts fail', 'sweep'),
-           ('Trading the retest of a fair value gap', 'fvg'), ('A bearish change of character', 'choch'), ('Bearish order blocks', 'ob'),
-           ('Buy-side liquidity above equal highs', 'sweep')]
-MINDSET = ['revenge trading', 'overtrading', 'cutting losses fast', 'the 1% risk rule', 'drawdown math', 'waiting for your setup',
-           'keeping a trading journal', 'fear of missing out', 'detaching from the money', 'consistency beats home runs',
-           'following your trading plan', 'when to stop trading for the day', 'confidence after a losing streak', 'process over outcome',
-           'the danger of moving your stop loss', 'why a 50% win rate can still be profitable', 'boredom and impulsive trades',
-           'trading less to earn more']
+LESSONS = [('The Golden Pips Method: 3 gates before every gold trade', 'trend'),
+           ('Gate 1: why the H4 bias comes first', 'bos'), ('A BOS only counts when a candle CLOSES beyond the level', 'bos'),
+           ('Fresh, partial or mitigated: the binary FVG rule', 'fvg'), ('The multiple-FVG entry trigger: why 2 gaps beat 1', 'fvg'),
+           ('Stop loss at the swing-low origin of the gap', 'ob'), ('The discount-zone problem: when M15 is still red', 'fvg'),
+           ('Fibonacci 0.236 to 0.786: where valid zones live', 'trend'), ('Gradual vs impulsive corrections into a zone', 'fvg'),
+           ('Change of character (CHoCH) and the trend shift', 'choch'), ('Order blocks inside the H1 and H4 zone', 'ob'),
+           ('Liquidity sweeps before the real move', 'sweep'), ('Triple SuperTrend: M15, H1 and H4 alignment', 'trend'),
+           ('Why the method uses only limit orders', 'fvg'), ('TP1 at the swing high, TP2 at the 1.618 extension', 'bos'),
+           ('Break-even at 60 percent: protecting a winning trade', 'trend'), ('When to invalidate a trade: H4 flip or H1 CHoCH', 'choch'),
+           ('Rejection at an H1 zone: dropping to M5 for precision', 'fvg'), ('Minimum risk-reward 1 to 1.5, checked before entry', 'trend'),
+           ('A bearish setup is the mirror image', 'bos'), ('Buy-side liquidity above equal highs', 'sweep'),
+           ('Stochastic oversold plus fresh FVG: confluence, not a trigger', 'fvg')]
+MINDSET = ['the Zero Exception Policy: no "almost valid" trades', 'two losses and the computer goes off', 'trading only when your mental state is 7 out of 10 or higher',
+           'the 5-minute post-trade review', 'the pre-session checklist', 'why one NO means no trade', 'the monthly drawdown limit',
+           'testing a rule change for a full month before trusting it', 'news is gate three: waiting 30 to 90 minutes after releases',
+           'revenge trading', 'fear of missing out', 'boredom trades', 'cutting losses fast', 'process over outcome',
+           'why a 50 percent win rate can still be profitable', 'never moving your stop loss further away', 'drawdown math', 'trading less to earn more']
+METHOD = open(os.path.join(ROOT, 'method.md'), encoding='utf-8').read()
 
 
 def log(*a):
@@ -118,6 +122,12 @@ def gemini(models, user):
     raise RuntimeError('Gemini unavailable')
 
 
+EDITOR = ('You are a strict editor and fact-checker for a gold trading education Short. Fix anything that contradicts the METHOD, '
+          'any trading claim that is wrong, any buy/sell instruction for the live market, any profit promise, any statistic that is not pure math. '
+          'Make the hook sharper and every line easier to follow. Keep the exact same JSON schema, scene types, scene order, patterns and 110-170 '
+          'spoken words. Return only the full JSON.')
+
+
 def script(models, fmt):
     if fmt == 'lesson':
         topic, pat = next_item(LESSONS, key=lambda x: x[0])
@@ -128,7 +138,16 @@ def script(models, fmt):
     else:
         name = next_item(MINDSET)
         task = (f'FORMAT: TRADER MINDSET about "{name}". No chart scenes. Suggested flow: hook, quote, stat (simple math), points, cta.')
-    cfg = gemini(models, PROMPT + '\n\n' + task + '\nReturn only the JSON.')
+    base = (PROMPT + '\n\nCHANNEL METHOD (teach from this, it is GoldenPipsID\'s own framework; call it "the Golden Pips Method"; '
+            'never contradict it, never add rules that are not in it):\n' + METHOD + '\n\n' + task + '\nReturn only the JSON.')
+    cfg = gemini(models, base)
+    try:   # second pass: strict editor against the method and the policy rules
+        better = gemini(models[:3], EDITOR + '\n\nMETHOD:\n' + METHOD + '\n\nSCRIPT:\n' + json.dumps(cfg, ensure_ascii=False))
+        if len(better.get('scenes', [])) == len(cfg['scenes']):
+            cfg = better
+            log('editor pass accepted')
+    except Exception as e:
+        log('editor pass skipped:', str(e)[:120])
     cfg['format'] = fmt
     cfg['topic'] = name
     cfg.setdefault('title', name)
@@ -163,7 +182,8 @@ def yt_upload(path, cfg, slot):
     title = str(cfg.get('yt_title') or cfg.get('title')).strip()
     if '#shorts' not in title.lower() and len(title) < 90:
         title += ' #shorts'
-    desc = (f"{cfg.get('description', '')}\n\nGolden Pips - gold (XAUUSD) trading education: smart money concepts, daily gold brief and trader mindset.\n"
+    desc = (f"{cfg.get('description', '')}\n\nGolden Pips - gold (XAUUSD) trading education built on the Golden Pips Method by GoldenPipsID: "
+            "3 gates, multiple-FVG entries, swing-origin stops. Scripts are AI-assisted and checked against the method; narration is an AI voice.\n"
             "Educational content only. Not financial advice. Trading involves risk.\n\n" + str(cfg.get('hashtags', '')))
     tags = list(dict.fromkeys([w.lstrip('#') for w in re.split(r'[\s,]+', str(cfg.get('hashtags', ''))) if w.strip('#')] +
                               ['xauusd', 'gold trading', 'smart money concepts', 'Golden Pips']))[:15]

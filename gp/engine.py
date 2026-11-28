@@ -574,8 +574,56 @@ def sc_cta(cv, t, D, sc):
     text(cv, 'Educational content. Not financial advice.', 540, 1420, 32, MUTED, ease((t - 1.2) / 0.4), 'SemiBold')
 
 
+def sc_gates(cv, t, D, sc):
+    """Golden Pips 3-gate check: items tick in one by one, then the verdict."""
+    backdrop(cv, t)
+    headline(cv, sc.get('head') or ['GOLDEN PIPS', '*GATE CHECK*'], t, 380, 92)
+    names = ['GATE 1 - BIAS', 'GATE 2 - ZONE', 'GATE 3 - EXECUTION']
+    gates = sc.get('gates') or []
+    y = 520
+    step = max(0.35, (D * 0.7) / max(1, sum(len(g) for g in gates) + len(gates)))
+    k_t = 0.4
+    for gi, items in enumerate(gates[:3]):
+        hgt = 96 + 70 * len(items)
+        k = ease((t - k_t) / 0.3)
+        ok = all(v for _, v in items)
+        if k > 0:
+            rrect(cv, 70, y, 1010, y + hgt, 26, paint(BG2, 0.92 * k))
+            rrect(cv, 70, y, 1010, y + hgt, 26, paint(BULL if ok else BEAR, 0.6 * k, stroke=3))
+            text(cv, names[gi], 110, y + 62, 40, GOLD, k, 'Black', 'left', 2)
+        k_t += step
+        for j, (lab, val) in enumerate(items):
+            kk = ease_back(clamp((t - k_t) / 0.3))
+            if kk > 0:
+                yy = y + 120 + j * 70
+                col = BULL if val else BEAR
+                cv.drawCircle(130, yy - 14, 22 * kk, paint(col, 1))
+                if val:
+                    p = S['skia'].Path(); p.moveTo(119, yy - 14); p.lineTo(127, yy - 5); p.lineTo(142, yy - 24)
+                    cv.drawPath(p, paint(WHITE, kk, stroke=5))
+                else:
+                    cv.drawLine(121, yy - 23, 139, yy - 5, paint(WHITE, kk, stroke=5)); cv.drawLine(139, yy - 23, 121, yy - 5, paint(WHITE, kk, stroke=5))
+                text(cv, lab, 172, yy, 38, WHITE, kk, 'Bold', 'left')
+            k_t += step
+        kc = ease_back(clamp((t - k_t) / 0.3))
+        if kc > 0:
+            lab = 'PASS' if ok else 'FAIL'
+            rrect(cv, 850, y + 24, 990, y + 76, 24, paint(BULL if ok else BEAR, kc))
+            text(cv, lab, 920, y + 62, 34, WHITE, kc, 'Black')
+        y += hgt + 24
+    v = str(sc.get('verdict', '') or '')
+    kv = ease_back(clamp((t - k_t - 0.2) / 0.4))
+    if v and kv > 0:
+        cv.save(); cv.translate(540, y + 70); cv.scale(kv, kv)
+        size = fit_size([v], 900, 50)
+        w = measure(v, size) + 70
+        rrect(cv, -w / 2, -52, w / 2, 40, 46, paint(GOLD, 1))
+        text(cv, v, 0, size * 0.35 - 6, size, BG, 1, 'Black')
+        cv.restore()
+
+
 SCENES = {'hook': sc_hook, 'chart': sc_chart, 'points': sc_points, 'stat': sc_stat, 'quote': sc_quote,
-          'levels': sc_levels, 'news': sc_news, 'cta': sc_cta}
+          'levels': sc_levels, 'news': sc_news, 'cta': sc_cta, 'gates': sc_gates}
 
 
 # ------------------------------------------------------------ captions, transitions
@@ -737,8 +785,11 @@ def prep(cfg):
     if not data:
         return
     real, rows = brief_scenes(data)
+    st = data.get('st')
     for sc in cfg['scenes']:
-        if sc.get('type') == 'chart' and sc.get('real'):
+        if sc.get('type') == 'chart' and sc.get('real') == 'h1' and st:
+            sc['_real'] = (st['h1'], [tuple(a) for a in st['ann']], 30, [(st['st'], GOLD, 'SUPERTREND')], [])
+        elif sc.get('type') == 'chart' and sc.get('real'):
             sc['_real'] = real
         if sc.get('type') == 'levels' and not sc.get('rows'):
             sc['rows'] = rows
