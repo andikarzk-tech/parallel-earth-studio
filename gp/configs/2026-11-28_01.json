@@ -1,0 +1,87 @@
+{
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-11-28",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold (XAUUSD) Daily Brief Nov 28 | BEARISH | Key Levels #shorts",
+ "description": "XAUUSD closed at 3,639.60 (+2.94%). Daily trend: bearish. Key levels: previous day high 3,683.50, previous day low 3,549.90, 5-day range 3,425.20 - 3,691.00.\nData: Gold futures GC=F (Yahoo), session 2026-11-27. News: ForexFactory calendar (times UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #forex #smartmoneyconcepts #trading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "GOLD",
+    "*DAILY BRIEF*"
+   ],
+   "big": "$3,639.60",
+   "sub": "+2.94% LAST SESSION",
+   "say": "Gold daily brief for Saturday, November 28. Gold closed the last session at 3,640 dollars, up 2.94 percent."
+  },
+  {
+   "type": "chart",
+   "real": true,
+   "head": [
+    "DAILY TREND:",
+    "*BEARISH*"
+   ],
+   "say": "On the daily chart, price is below the 20 EMA and below the 50 EMA. That keeps the bigger picture bearish while price stays below these averages."
+  },
+  {
+   "type": "levels",
+   "head": [
+    "KEY LEVELS",
+    "*TODAY*"
+   ],
+   "say": "Key levels: the previous day high at 3,684 and the previous day low at 3,550. The five day range runs from 3,425 to 3,691, and gold moves about 123 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,639.60",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,683.50",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,549.90",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,691.00",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,425.20",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "123.36",
+     4294296898
+    ]
+   ]
+  },
+  {
+   "type": "news",
+   "head": [
+    "NEWS TO",
+    "*WATCH*"
+   ],
+   "say": "No high-impact US news on the calendar in the next day, so watch the London and New York session opens instead.",
+   "events": []
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "This is education, not financial advice. Follow Golden Pips for your gold brief every trading day."
+  }
+ ]
+}
