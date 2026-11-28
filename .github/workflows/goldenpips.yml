@@ -55,6 +55,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           GP_YT_REFRESH_TOKEN: ${{ secrets.GP_YT_REFRESH_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GP_VIDEOS: ${{ github.event.inputs.videos || '3' }}
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           GP_MODEL_DIR: ${{ github.workspace }}/models
