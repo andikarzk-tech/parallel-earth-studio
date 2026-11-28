@@ -194,7 +194,7 @@ def pick_genes(state, rnd=random):
 
 
 def log(*a):
-    print(*a, flush=True)
+    print(*[re.sub(r'key=[^&\s]+', 'key=***', str(x)) for x in a], flush=True)
 
 
 def done_topics():
@@ -221,7 +221,7 @@ def set_next(topic, category=None):
 
 
 def pick_model():
-    r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'key': KEY, 'pageSize': 200}, timeout=30)
+    r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'pageSize': 200}, headers={'x-goog-api-key': KEY}, timeout=30)
     r.raise_for_status()
     names = [m['name'] for m in r.json().get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
     bad = ('image', 'tts', 'audio', 'live', 'embedding', 'vision', 'learnlm', 'gemma', 'robotics', 'computer')
@@ -291,7 +291,7 @@ def try_models(models, user):
     for model in models:
         for attempt in range(2):
             try:
-                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', params={'key': KEY}, timeout=150,
+                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', headers={'x-goog-api-key': KEY}, timeout=150,
                                   json={'contents': [{'role': 'user', 'parts': [{'text': user}]}],
                                         'generationConfig': {'temperature': 1.0, 'responseMimeType': 'application/json'}})
                 if r.status_code == 429:
