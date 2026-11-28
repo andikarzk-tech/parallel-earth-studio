@@ -382,7 +382,9 @@ def draw_chart(cv, t, D, candles, ann, n_ctx, box=(70, 640, 1010, 1380), lines=N
             y0, y1 = Y(a[2]), Y(a[1])
             cv.drawRect(skia.Rect(x0, y0, x0 + (x1 - x0) * k, y1), paint(a[6], 0.22 * k))
             cv.drawRect(skia.Rect(x0, y0, x0 + (x1 - x0) * k, y1), paint(a[6], 0.85 * k, stroke=3))
-            text(cv, a[5], x0 + 12, y0 - 14, 30, a[6], k, 'Black', 'left', outline=True)
+            lw_ = measure(a[5], 30, 'Black')
+            lx = min(x0 + 12, r - lw_ - 8)
+            text(cv, a[5], lx, y0 - 14 if y0 - 50 > tp else y1 + 40, 30, a[6], k, 'Black', 'left', outline=True)
     # candles
     for i in range(min(n, nv + 1)):
         o, h_, lw, c = candles[i]
@@ -405,7 +407,8 @@ def draw_chart(cv, t, D, candles, ann, n_ctx, box=(70, 640, 1010, 1380), lines=N
             k = ease((vis - a[6]) / 1.0)
             y = Y(a[1]); x0 = X(a[2]); x1 = X(min(a[3], n - 1))
             cv.drawLine(x0, y, x0 + (x1 - x0) * k, y, paint(a[5], 1, stroke=5))
-            text(cv, a[4], (x0 + x1) / 2, y - 16, 34, a[5], k, 'Black', outline=True)
+            lw_ = measure(a[4], 34, 'Black')
+            text(cv, a[4], min(max((x0 + x1) / 2, l + lw_ / 2 + 8), r - lw_ / 2 - 8), y - 16, 34, a[5], k, 'Black', outline=True)
         elif a[0] == 'swing' and nv >= a[4]:
             k = ease_back(clamp((vis - a[4]) / 0.8))
             y = Y(a[2]); x = X(a[1])
