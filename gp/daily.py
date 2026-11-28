@@ -41,7 +41,7 @@ MINDSET = ['revenge trading', 'overtrading', 'cutting losses fast', 'the 1% risk
 
 
 def log(*a):
-    print(*a, flush=True)
+    print(*[re.sub(r'key=[^&\s]+', 'key=***', str(x)) for x in a], flush=True)
 
 
 def done():
@@ -64,7 +64,7 @@ def next_item(pool, key=lambda x: x):
 
 # ---------------- Gemini ----------------
 def pick_models():
-    r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'key': KEY, 'pageSize': 200}, timeout=30)
+    r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'pageSize': 200}, headers={'x-goog-api-key': KEY}, timeout=30)
     r.raise_for_status()
     names = [m['name'] for m in r.json().get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
     bad = ('image', 'tts', 'audio', 'live', 'embedding', 'vision', 'learnlm', 'gemma', 'robotics', 'computer')
@@ -101,7 +101,7 @@ def gemini(models, user):
         for model in models:
             for attempt in range(2):
                 try:
-                    r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', params={'key': KEY}, timeout=150,
+                    r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', headers={'x-goog-api-key': KEY}, timeout=150,
                                       json={'contents': [{'role': 'user', 'parts': [{'text': user}]}],
                                             'generationConfig': {'temperature': 0.9, 'responseMimeType': 'application/json'}})
                     if r.status_code == 429:
