@@ -2900,5 +2900,10 @@
  },
  "min_seconds": 66,
  "yt_id": "uwiVPl2uj-E",
- "publish_at": "2026-11-28T19:00"
+ "publish_at": "2026-11-28T19:00",
+ "stats": {
+  "views": 19,
+  "published": "2026-11-28T12:00:36",
+  "checked": "2026-11-29T01:57"
+ }
 }

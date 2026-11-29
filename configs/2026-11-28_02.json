@@ -2855,5 +2855,10 @@
  },
  "min_seconds": 66,
  "yt_id": "ciV907CXEKM",
- "publish_at": "2026-11-29T07:00"
+ "publish_at": "2026-11-29T07:00",
+ "stats": {
+  "views": 6,
+  "published": "2026-11-29T00:00:22",
+  "checked": "2026-11-29T01:57"
+ }
 }

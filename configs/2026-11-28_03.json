@@ -2591,5 +2591,10 @@
  },
  "min_seconds": 66,
  "yt_id": "OUaOO23Xt04",
- "publish_at": "2026-11-28T23:00"
+ "publish_at": "2026-11-28T23:00",
+ "stats": {
+  "views": 78,
+  "published": "2026-11-28T16:00:37",
+  "checked": "2026-11-29T01:57"
+ }
 }
