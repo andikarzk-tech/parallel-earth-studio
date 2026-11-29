@@ -1,0 +1,78 @@
+{
+ "title": "The Golden Pips Method: 3 Gates Before Every Gold Trade",
+ "topic": "The Golden Pips Method: 3 gates before every gold trade",
+ "yt_title": "Master the 3-Gate Rule Before Trading Gold #shorts",
+ "description": "Learn how the Golden Pips Method uses three binary gates to filter gold trades cleanly. Never force an entry without total alignment.",
+ "hashtags": "#xauusd #goldtrading #smartmoneyconcepts #priceaction #tradingeducation #forextrading #daytrading #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WHY DO MOST",
+    "*GOLD TRADERS*",
+    "FAIL?"
+   ],
+   "say": "Most gold traders blow accounts because they trade on impulse instead of a strict checklist.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "GATE 1:",
+    "*HIGHER TIMEFRAME*",
+    "ALIGNMENT"
+   ],
+   "say": "The Golden Pips Method forces every setup through three binary gates. Gate one is higher timeframe bias: H4 SuperTrend alignment and a confirmed H1 break of structure by candle close."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE THREE",
+    "*BINARY GATES*",
+    "SYSTEM"
+   ],
+   "points": [
+    "Gate 1: H4 SuperTrend & H1 BOS close",
+    "Gate 2: Fresh FVG zone & 2 M15 FVGs",
+    "Gate 3: News, headlines & mental check"
+   ],
+   "say": "Gate two demands a fresh fair value gap inside the Fib retracement with at least two M15 FVGs. Gate three verifies no high-impact news, no active headlines, and a solid mental state."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "ONE SINGLE NO",
+    "*MEANS NO TRADE*",
+    "RULE"
+   ],
+   "big": "0",
+   "label": "Exceptions allowed per trade",
+   "say": "If a single gate returns a NO, you take zero trades. Zero exceptions allowed. One NO equals no trade, protecting your capital from emotional gambling."
+  },
+  {
+   "type": "quote",
+   "head": [
+    "DISCIPLINE OVER",
+    "*EMOTION*",
+    "ALWAYS"
+   ],
+   "quote": "Consistency in trading comes from consistency in execution, not from chasing quick profits.",
+   "say": "Consistency in trading comes from consistency in execution, never from chasing quick profits."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*",
+    "EDUCATION"
+   ],
+   "say": "Follow Golden Pips to master rule-based gold trading. Educational content only, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Zf521LYIric"
+}

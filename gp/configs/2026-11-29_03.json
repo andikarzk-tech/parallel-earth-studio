@@ -1,0 +1,62 @@
+{
+ "title": "Why H4 Bias Comes First in Gold Trading",
+ "topic": "Gate 1: why the H4 bias comes first",
+ "yt_title": "Why Your Gold Setups Fail Without H4 Bias #shorts",
+ "description": "Learn why Gate 1 of the Golden Pips Method requires H4 trend alignment before taking any trade on XAUUSD. Master higher timeframe structure to avoid bad entries.",
+ "hashtags": "#xauusd #goldtrading #smartmoneyconcepts #forextrading #tradingeducation #priceaction #forex",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WHY YOU LOSE",
+    "*GOLD TRADES*"
+   ],
+   "say": "Ever get stopped out on a clean M15 gold setup? You probably ignored H4 bias.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "H4 BULLISH",
+    "*BOS LEVEL*"
+   ],
+   "say": "In the Golden Pips Method, H4 dictates main direction. If H4 is bearish, no buys are allowed. First, price breaks the previous high with a candle close, confirming a valid Break of Structure—not just a wick sweep."
+  },
+  {
+   "type": "points",
+   "head": [
+    "GATE 1",
+    "*BIAS RULES*"
+   ],
+   "points": [
+    "H4 SuperTrend must align",
+    "H1 BOS confirmed by close",
+    "D1 not against trade"
+   ],
+   "say": "Gate 1 is simple: YES or NO. H4 SuperTrend must align with your trade direction, H1 SuperTrend must agree, and H1 Break of Structure requires a full candle close beyond the level."
+  },
+  {
+   "type": "quote",
+   "head": [
+    "THE GOLDEN",
+    "*RULE*"
+   ],
+   "quote": "If H4 is bearish, taking buys is an automatic fail. Zero exceptions.",
+   "say": "In the Golden Pips Method: one NO at Gate 1 means zero trade. Never trade against higher timeframe direction."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Master the 3-gate rule-based system with Golden Pips ID. Follow for mechanical gold trading breakdowns. Educational purposes only."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "wCTSwMg3wLI"
+}
