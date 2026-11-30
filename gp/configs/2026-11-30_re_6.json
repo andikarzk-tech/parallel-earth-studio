@@ -1,0 +1,69 @@
+{
+ "title": "Mastering Break of Structure on Gold",
+ "topic": "Break of Structure",
+ "yt_title": "How to Identify a Valid Break of Structure in Gold #shorts",
+ "description": "Learn how to spot a valid Break of Structure (BOS) when trading gold using the Golden Pips Method. Avoid false breakouts by waiting for candle body confirmations.",
+ "hashtags": "#xauusd #goldtrading #smartmoneyconcepts #priceaction #forexeducation #tradingstrategy #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "TRADING GOLD?",
+    "*STOP THIS BOS*",
+    "MISTAKE"
+   ],
+   "say": "Most gold traders get trapped by false breakouts because they don't know what a real Break of Structure looks like.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "WHAT IS A REAL",
+    "*BOS IN GOLD?*"
+   ],
+   "say": "Price creates a swing high, retraces to a higher low, and then a candle closes above the high to draw the BOS line."
+  },
+  {
+   "type": "points",
+   "head": [
+    "GOLDEN PIPS",
+    "*BOS RULES*"
+   ],
+   "points": [
+    "Candle body must close",
+    "Wicks are just sweeps",
+    "Use H1 for structure"
+   ],
+   "say": "In the Golden Pips Method, a wick above a level is just a liquidity sweep. You need an H1 candle body close to confirm structure."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "CONFIRMATION IS",
+    "*EVERYTHING*"
+   ],
+   "big": "100%",
+   "label": "Candle close requirement",
+   "say": "Waiting for the full candle close eliminates fakeouts. If the body doesn't close past the swing, Gate 1 fails and there is no trade."
+  },
+  {
+   "type": "quote",
+   "quote": "A wick tests a level, but only a candle body close confirms real institutional control.",
+   "say": "Remember: a wick tests a level, but only a candle body close confirms real institutional control."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Follow Golden Pips for systematic XAUUSD strategy lessons. Educational content only, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "ovC_hRjXtpA"
+}
