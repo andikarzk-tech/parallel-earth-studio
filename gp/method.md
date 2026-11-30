@@ -1,4 +1,4 @@
-# THE GOLDEN PIPS METHOD (by GoldenPipsID / Andika) - source of truth for every script
+# THE GOLDEN PIPS METHOD (by GoldenPipsID) - source of truth for every script
 A rule-based smart-money approach to trading gold (XAUUSD). Every trade must pass 3 binary gates. YES or NO only - one NO = no trade. Zero exceptions.
 
 ## Timeframes

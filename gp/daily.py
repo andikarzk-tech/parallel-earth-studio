@@ -197,6 +197,28 @@ def yt_token():
     return r.json()['access_token']
 
 
+GP_HANDLE = os.environ.get('GP_CHANNEL_HANDLE', '@goldenpipsid').lower()
+_CHANNEL_OK = {}
+
+
+def check_channel(tok):
+    """Refuse to upload unless the token belongs to the Golden Pips channel (protects Parallel Earth)."""
+    if 'ok' in _CHANNEL_OK:
+        return
+    r = requests.get('https://www.googleapis.com/youtube/v3/channels', params={'part': 'snippet', 'mine': 'true'},
+                     headers={'Authorization': f'Bearer {tok}'}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f'WRONG_CHANNEL_CHECK: cannot read the token channel ({r.status_code}). Re-authorize with scopes '
+                           'youtube.upload + youtube.readonly and pick Golden Pips.')
+    items = r.json().get('items') or []
+    sn = items[0]['snippet'] if items else {}
+    handle, title = str(sn.get('customUrl', '')).lower(), str(sn.get('title', ''))
+    if handle != GP_HANDLE and title.strip().lower() != 'golden pips':
+        raise RuntimeError(f'WRONG_CHANNEL: token belongs to "{title}" ({handle}), not Golden Pips. Upload blocked.')
+    _CHANNEL_OK['ok'] = True
+    log(f'channel check ok: {title} {handle}')
+
+
 def publish_time(slot):
     h, m = (int(x) for x in slot.split(':'))
     now_wib = NOW + datetime.timedelta(hours=7)
@@ -225,6 +247,7 @@ def yt_upload(path, cfg, slot):
     for attempt in range(3):
         try:
             tok = yt_token()
+            check_channel(tok)
             r = requests.post('https://www.googleapis.com/upload/youtube/v3/videos', timeout=60,
                               params={'uploadType': 'resumable', 'part': 'snippet,status', 'notifySubscribers': 'true'},
                               headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json; charset=UTF-8',
@@ -242,7 +265,7 @@ def yt_upload(path, cfg, slot):
         except Exception as e:
             last = e
             log('youtube upload attempt', attempt + 1, 'failed:', e)
-            if any(x in str(e) for x in ('invalid_grant', 'quotaExceeded', 'uploadLimitExceeded')):
+            if any(x in str(e) for x in ('invalid_grant', 'quotaExceeded', 'uploadLimitExceeded', 'WRONG_CHANNEL')):
                 break
             time.sleep(20 * (attempt + 1))
     raise RuntimeError(str(last)[:300])
