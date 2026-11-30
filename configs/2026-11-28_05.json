@@ -2723,5 +2723,10 @@
  },
  "min_seconds": 66,
  "yt_id": "4Nld_eCqAPU",
- "publish_at": "2026-11-29T11:00"
+ "publish_at": "2026-11-29T11:00",
+ "stats": {
+  "views": 25,
+  "published": "2026-11-29T04:00:00",
+  "checked": "2026-11-30T02:36"
+ }
 }
