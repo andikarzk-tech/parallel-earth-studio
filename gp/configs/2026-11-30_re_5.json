@@ -1,0 +1,63 @@
+{
+ "title": "Mastering Break of Structure",
+ "topic": "Break of Structure",
+ "yt_title": "Stop Trading Fake Breakouts on Gold #shorts",
+ "description": "Learn how to correctly identify a Break of Structure on XAUUSD using the Golden Pips Method. Education only, not financial advice.",
+ "hashtags": "#goldtrading #xauusd #smartmoney #tradingeducation #forextrading #daytrading #gold",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "STOP TRADING",
+    "*WICK BREAKS*"
+   ],
+   "say": "Most gold traders get trapped by wicks and call it a breakout. If a candle wick spikes above a key level without closing, that is not a break of structure—it is a liquidity sweep waiting to reverse on you.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "CONFIRMING",
+    "*H1 BOS*"
+   ],
+   "say": "In the Golden Pips Method, structure is mapped on the H1 timeframe. For a valid bullish break of structure, price must push past the prior swing high, and the candle body must close fully above that level."
+  },
+  {
+   "type": "points",
+   "head": [
+    "GATE ONE",
+    "*STRUCTURE RULES*"
+   ],
+   "points": [
+    "H1 candle close beyond level",
+    "Wicks are sweeps not breaks",
+    "H4 SuperTrend must agree"
+   ],
+   "say": "Never treat a wick as confirmation. Gate One demands an H1 candle close to validate structure, while your higher timeframe H4 SuperTrend confirms the directional bias. If either condition fails, you do not take the trade."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "ZERO",
+    "*EXCEPTIONS*"
+   ],
+   "big": "0",
+   "label": "Exceptions allowed on wick breaks",
+   "say": "We follow a strict zero-exception policy. If the candle only wicks through, the gate answers no. One no means zero trade, keeping your capital protected."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RULES*"
+   ],
+   "say": "Follow Golden Pips for disciplined, rule-based gold trading education. For educational purposes only, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "WbQP_JucW-k"
+}
