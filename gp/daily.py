@@ -13,7 +13,7 @@ DONE_FILE = os.path.join(ROOT, 'topics_done.txt')
 CHAT_FILE = os.path.join(os.path.dirname(ROOT), 'telegram_chat_id.txt')
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 MODE = (os.environ.get('MODE') or 'auto').lower()
-N = int(os.environ.get('GP_VIDEOS', '3') or 3)
+N = int(os.environ.get('GP_VIDEOS', '3')) if os.environ.get('GP_VIDEOS', '3').strip().isdigit() else 3
 KEY = os.environ.get('GEMINI_API_KEY', '').strip()
 TG = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 YT_ID = os.environ.get('YT_CLIENT_ID', '').strip()
@@ -157,9 +157,11 @@ EDITOR = ('You are a strict editor and fact-checker for a gold trading education
           'spoken words. Return only the full JSON.')
 
 
-def script(models, fmt):
+def script(models, fmt, force=None):
     if fmt == 'lesson':
         topic, pat = next_item(LESSONS, key=lambda x: x[0])
+        if force:
+            topic, pat = next(((t, p) for t, p in LESSONS if force.lower() in t.lower()), (force, 'bos'))
         task = (f'FORMAT: SMC LESSON about "{topic}". Use at least one chart scene with pattern "{pat}" '
                 f'(direction bull unless the topic says bearish). Suggested flow: hook, chart, points (how to use it), '
                 f'chart or stat (common mistake / second example), cta.')
@@ -309,6 +311,32 @@ def plan():
 
 def main():
     cid = chat_id()
+    if MODE == 'reupload':   # GP_VIDEOS = "2026-11-29_01@20:00,new:Break of Structure@11:00" (slot = WIB time)
+        models = None
+        for item in [x.strip() for x in os.environ.get('GP_VIDEOS', '').split(',') if x.strip()]:
+            name, slot = (item.split('@') + ['20:00'])[:2]
+            try:
+                if name.startswith('new:'):
+                    models = models or pick_models()
+                    cfg = script(models, 'lesson', force=name[4:])
+                    key = f'{NOW:%Y-%m-%d}_re_{len(os.listdir(CONF_DIR))}'
+                else:
+                    key = name
+                    cfg = json.load(open(os.path.join(CONF_DIR, name + '.json'), encoding='utf-8'))
+                    cfg['yt_id_wrong_channel'] = cfg.pop('yt_id', None)
+                path = engine.build(cfg, OUT, workers=2, log=log)
+                vid, when = yt_upload(path, cfg, slot)
+                tg_video(cid, path, cfg, (vid, when))
+                keep = {k: v for k, v in cfg.items() if k != 'data'}
+                keep['scenes'] = [{k: v for k, v in sc.items() if not k.startswith('_')} for sc in cfg['scenes']]
+                keep['yt_id'] = vid
+                json.dump(keep, open(os.path.join(CONF_DIR, key + '.json'), 'w'), ensure_ascii=False, indent=1)
+            except Exception as e:
+                traceback.print_exc()
+                if TG and cid:
+                    requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', timeout=60,
+                                  data={'chat_id': cid, 'text': f'⚠️ Golden Pips reupload {name} gagal: {str(e)[:300]}'})
+        return
     if MODE == 'check':   # verify which channel the YouTube token belongs to, no video
         try:
             check_channel(yt_token())
