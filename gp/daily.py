@@ -137,7 +137,10 @@ def cloudflare_llm(user):
                                   headers={'Authorization': f'Bearer {tok}'},
                                   json={'messages': [{'role': 'system', 'content': 'You return only valid JSON, no prose.'},
                                                      {'role': 'user', 'content': user}], 'max_tokens': 3000, 'temperature': 0.8})
-                res = (r.json().get('result') or {}).get('response')
+                body = r.json()
+                res = (body.get('result') or {}).get('response')
+                if res is None:
+                    raise RuntimeError(f'{r.status_code} ' + json.dumps(body.get('errors') or body)[:200])
                 if isinstance(res, dict):
                     cfg = res
                 else:
