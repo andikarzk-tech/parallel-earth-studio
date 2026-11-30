@@ -309,6 +309,16 @@ def plan():
 
 def main():
     cid = chat_id()
+    if MODE == 'check':   # verify which channel the YouTube token belongs to, no video
+        try:
+            check_channel(yt_token())
+            msg = '✅ Golden Pips: kunci YouTube benar (channel Golden Pips).'
+        except Exception as e:
+            msg = f'⛔ Golden Pips: {str(e)[:300]}'
+        log(msg)
+        if TG and cid:
+            requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', timeout=60, data={'chat_id': cid, 'text': msg})
+        return
     log(f'Golden Pips | mode {MODE} | {NOW:%Y-%m-%d %H:%M} UTC | youtube {"on" if YT_ON else "off"} | plan {plan()}')
     models = None
     made = 0
