@@ -2,7 +2,7 @@ name: Parallel Earth Daily
 
 on:
   schedule:
-    - cron: '0 21 * * *'   # 04:00 WIB setiap hari
+    - cron: '23 18 * * *'  # 01:23 WIB (menit ganjil, lebih jarang ditunda GitHub)
   workflow_dispatch:
     inputs:
       videos:
