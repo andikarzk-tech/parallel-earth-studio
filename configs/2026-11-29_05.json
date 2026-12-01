@@ -3243,5 +3243,10 @@
  },
  "min_seconds": 66,
  "yt_id": "bcXikbudV7g",
- "publish_at": "2026-11-30T11:00"
+ "publish_at": "2026-11-30T11:00",
+ "stats": {
+  "views": 47,
+  "published": "2026-11-30T04:00:22",
+  "checked": "2026-12-01T06:07"
+ }
 }

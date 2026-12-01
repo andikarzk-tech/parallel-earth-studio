@@ -2571,5 +2571,10 @@
  },
  "min_seconds": 66,
  "yt_id": "AxBXqJPjvz8",
- "publish_at": "2026-12-01T07:00"
+ "publish_at": "2026-12-01T07:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-01T00:00:26",
+  "checked": "2026-12-01T06:07"
+ }
 }
