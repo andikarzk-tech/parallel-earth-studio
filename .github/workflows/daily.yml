@@ -2,7 +2,11 @@ name: Parallel Earth Daily
 
 on:
   schedule:
-    - cron: '23 18 * * *'  # 01:23 WIB (menit ganjil, lebih jarang ditunda GitHub)
+    # Jadwal GitHub kadang terlewat, jadi ada 3 percobaan. Run yang datang
+    # setelah stok hari itu sudah dibuat otomatis dilewati (lihat "Make videos").
+    - cron: '23 18 * * *'  # 01:23 WIB
+    - cron: '47 19 * * *'  # 02:47 WIB (cadangan)
+    - cron: '17 21 * * *'  # 04:17 WIB (cadangan)
   workflow_dispatch:
     inputs:
       videos:
@@ -14,6 +18,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: parallel-earth-daily
+  cancel-in-progress: false
 
 jobs:
   make:
@@ -59,7 +67,13 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           PE_MODEL_DIR: ${{ github.workspace }}/models
           PE_FONT_DIR: ${{ github.workspace }}/fonts
-        run: python daily.py
+        run: |
+          TODAY=$(TZ=Asia/Jakarta date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
+            echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."
+            exit 0
+          fi
+          python daily.py
 
       - name: Remember topics
         if: always()
