@@ -3307,5 +3307,10 @@
  },
  "min_seconds": 66,
  "yt_id": "JV6CrRiaPOo",
- "publish_at": "2026-12-01T19:00"
+ "publish_at": "2026-12-01T19:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-01T12:00:25",
+  "checked": "2026-12-02T15:30"
+ }
 }
