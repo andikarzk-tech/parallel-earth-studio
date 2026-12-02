@@ -1,0 +1,62 @@
+{
+ "title": "Why Gold Candle Closes Matter for BOS",
+ "topic": "A BOS only counts when a candle CLOSES beyond the level",
+ "yt_title": "Why Most Gold Traders Misread BOS #shorts",
+ "description": "Learn why a valid Break of Structure on gold requires a full H1 candle close. Avoid liquidity traps with the Golden Pips Method.",
+ "hashtags": "#xauusd #goldtrading #smc #breakofstructure #forexeducation #tradingrules #goldenpips",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "DID GOLD REALLY",
+    "*BREAK STRUCTURE?*"
+   ],
+   "say": "Did gold actually break structure, or did you just buy the top of a liquidity trap?",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "CONFIRMING A",
+    "*TRUE H1 BOS*"
+   ],
+   "say": "In the Golden Pips Method, structure is non-negotiable. Price pushes up, pulls back, and challenges the previous high. A valid break of structure requires an H1 candle close completely beyond that level, never just a wick."
+  },
+  {
+   "type": "points",
+   "head": [
+    "GATE 1 BIAS",
+    "*STRUCTURE RULES*"
+   ],
+   "points": [
+    "H1 candle close required",
+    "Wicks are liquidity sweeps",
+    "No close means no trade"
+   ],
+   "say": "Under Gate One, if a candle pierces the high with only a wick, smart money is simply grabbing liquidity. Without a confirmed body close on the H1 timeframe, the break is invalid. One no equals no trade."
+  },
+  {
+   "type": "quote",
+   "head": [
+    "THE GOLDEN RULE",
+    "*BODIES VS WICKS*"
+   ],
+   "quote": "Wicks tell you where price was rejected; bodies show who is in control.",
+   "say": "Lock this rule into your trading plan: wicks tell you where price was rejected, but candle bodies show who is truly in control."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "TRADE GOLD WITH",
+    "*ZERO EXCEPTIONS*"
+   ],
+   "say": "Stop guessing breaks. Trade gold with rules, not emotions. Follow Golden Pips for disciplined smart-money execution. Educational purposes only."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "5rWKV6rn9-4"
+}
