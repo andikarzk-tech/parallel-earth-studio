@@ -2,7 +2,11 @@ name: Golden Pips Daily
 
 on:
   schedule:
-    - cron: '30 5 * * *'   # 05:30 UTC = 12:30 WIB, after the daily gold candle closed
+    # Jadwal GitHub kadang terlewat, jadi ada 3 percobaan. Run yang datang
+    # setelah stok hari itu sudah dibuat otomatis dilewati (lihat "Make videos").
+    - cron: '30 5 * * *'   # 12:30 WIB, setelah candle harian emas close
+    - cron: '47 6 * * *'   # 13:47 WIB (cadangan)
+    - cron: '53 7 * * *'   # 14:53 WIB (cadangan)
   workflow_dispatch:
     inputs:
       videos:
@@ -61,7 +65,13 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           GP_MODEL_DIR: ${{ github.workspace }}/models
           GP_FONT_DIR: ${{ github.workspace }}/fonts
-        run: python daily.py
+        run: |
+          TODAY=$(TZ=Asia/Jakarta date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
+            echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."
+            exit 0
+          fi
+          python daily.py
 
       - name: Remember topics
         if: always()
