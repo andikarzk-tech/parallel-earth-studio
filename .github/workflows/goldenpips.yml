@@ -66,6 +66,8 @@ jobs:
           GP_MODEL_DIR: ${{ github.workspace }}/models
           GP_FONT_DIR: ${{ github.workspace }}/fonts
         run: |
+          # Run yang antre memakai commit lama; ambil versi terbaru dulu.
+          git fetch -q origin main && git reset -q --hard origin/main
           TODAY=$(TZ=Asia/Jakarta date +%F)
           if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
             echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."

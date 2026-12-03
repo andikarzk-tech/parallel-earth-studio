@@ -68,6 +68,9 @@ jobs:
           PE_MODEL_DIR: ${{ github.workspace }}/models
           PE_FONT_DIR: ${{ github.workspace }}/fonts
         run: |
+          # Run yang antre memakai commit lama; ambil versi terbaru dulu supaya
+          # daftar topik dan stok hari ini terbaca dengan benar.
+          git fetch -q origin main && git reset -q --hard origin/main
           TODAY=$(TZ=Asia/Jakarta date +%F)
           if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
             echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."
@@ -82,7 +85,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           for f in topics_done.txt telegram_chat_id.txt compiled.txt configs; do [ -e "$f" ] && git add "$f"; done
           git commit -m "update topics" || echo "nothing to commit"
-          git push || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
 
       - uses: actions/upload-artifact@v4
         if: always()
