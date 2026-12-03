@@ -3281,5 +3281,10 @@
  },
  "min_seconds": 66,
  "yt_id": "ivB13-5O450",
- "publish_at": "2026-12-03T15:00"
+ "publish_at": "2026-12-03T15:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-03T08:00:06",
+  "checked": "2026-12-03T20:07"
+ }
 }

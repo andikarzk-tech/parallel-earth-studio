@@ -2814,5 +2814,10 @@
  },
  "min_seconds": 66,
  "yt_id": "lMD-XcaZfbc",
- "publish_at": "2026-12-03T07:00"
+ "publish_at": "2026-12-03T07:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-03T00:00:03",
+  "checked": "2026-12-03T20:07"
+ }
 }
