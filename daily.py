@@ -203,6 +203,11 @@ def done_topics():
     return [l.strip() for l in open(DONE_FILE, encoding='utf-8') if l.strip() and not l.startswith('#')]
 
 
+def norm_topic(t):
+    t = re.sub(r'(?i)^what\s+(if|happens\s+if)\s+', '', str(t))
+    return re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
+
+
 def get_next():
     """Queued topic teased by the previous video: returns (topic, category)."""
     if os.path.exists(DONE_FILE):
@@ -465,6 +470,10 @@ def daily_run(cid):
         try:
             genes = plan[i - 1]
             queued, queued_cat = get_next()
+            done_norm = {norm_topic(t) for t in avoid + [m['title'] for m in made]}
+            if queued and norm_topic(queued) in done_norm:
+                log(f'queued topic already made, skipped: {queued}')
+                queued, queued_cat = '', None
             if queued and queued_cat:
                 genes['category'] = queued_cat       # topic was teased yesterday / by the previous video
             cfg = mock_cfg(i) if MOCK else ask_gemini(models, avoid + [m['title'] for m in made], genes, brief,
@@ -486,6 +495,9 @@ def daily_run(cid):
                 json.dump(cfg, open(conf_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             path = engine.build(cfg, OUT, workers=2, log=log)
             made.append(cfg)
+            if not MOCK:
+                with open(DONE_FILE, 'a', encoding='utf-8') as f:
+                    f.write(cfg['title'].strip() + '\n')
             yt = None
             if YT_ON:
                 try:
@@ -503,9 +515,6 @@ def daily_run(cid):
             traceback.print_exc()
             tg_text(cid, f'⚠️ Video {i} gagal dibuat: {str(e)[:300]}')
     if made and not MOCK:
-        with open(DONE_FILE, 'a', encoding='utf-8') as f:
-            for c in made:
-                f.write(c['title'].strip() + '\n')
         with open(os.path.join(CONF_DIR, 'learning_log.txt'), 'a', encoding='utf-8') as f:
             f.write(f'\n=== {WIB:%Y-%m-%d} ===\n{report}\nToday genes: ' + json.dumps([c.get('genes') for c in made]) + '\n')
     if TG and cid:
