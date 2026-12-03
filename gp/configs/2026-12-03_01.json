@@ -1,0 +1,120 @@
+{
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-12-03",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold (XAUUSD) Daily Brief Dec 3 | BULLISH | Golden Pips Gate Check #shorts",
+ "description": "Gold closed at 3,676.70 (-0.08%). Bias: bullish. Previous day high 3,704.40, low 3,662.90, 5-day range 3,549.90 - 3,731.30.\nAnalysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-03. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "GOLD",
+    "*DAILY BRIEF*"
+   ],
+   "big": "$3,676.70",
+   "sub": "-0.08% LAST SESSION",
+   "say": "Here is what gold is doing on Thursday, December 3. Last close: 3,677 dollars, down 0.08 percent."
+  },
+  {
+   "type": "chart",
+   "real": "h1",
+   "head": [
+    "H4 BIAS:",
+    "*BULLISH*"
+   ],
+   "say": "The H4 SuperTrend is bullish, and the H1 agrees. The last H1 break of structure closed up through 3,696. The nearest bullish fair value gap sits between 3,638 and 3,646, and it is fresh."
+  },
+  {
+   "type": "gates",
+   "head": [
+    "GOLDEN PIPS",
+    "*GATE CHECK*"
+   ],
+   "gates": [
+    [
+     [
+      "H4 SUPERTREND BULL",
+      true
+     ],
+     [
+      "H1 SUPERTREND AGREES",
+      true
+     ],
+     [
+      "H1 BOS CLOSED UP",
+      true
+     ]
+    ],
+    [
+     [
+      "FRESH/PARTIAL FVG WITH BIAS",
+      true
+     ],
+     [
+      "INSIDE FIB 0.236-0.786",
+      true
+     ]
+    ],
+    [
+     [
+      "NO HIGH-IMPACT NEWS NEXT 12H",
+      true
+     ]
+    ]
+   ],
+   "verdict": "ZONE READY - WAIT FOR 2 M15 FVGs",
+   "say": "Gates one and two pass. The method still waits for at least two M15 fair value gaps inside the zone before any limit order. This is a method check, not a trade signal."
+  },
+  {
+   "type": "levels",
+   "head": [
+    "KEY LEVELS",
+    "*TODAY*"
+   ],
+   "say": "Key levels: previous day high 3,704, previous day low 3,663. The five day range is 3,550 to 3,731, and gold moves about 114 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,676.70",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,704.40",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,662.90",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,731.30",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,549.90",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "114.48",
+     4294296898
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Not financial advice. Follow Golden Pips and learn the method one day at a time."
+  }
+ ],
+ "yt_id": "SBvnO2N5G3o"
+}

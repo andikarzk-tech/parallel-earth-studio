@@ -1,0 +1,58 @@
+{
+ "title": "Mental State Trading Rule",
+ "topic": "trading only when your mental state is 7 out of 10 or higher",
+ "yt_title": "Why Trading Below a 7/10 Mental State Destroys Accounts #shorts",
+ "description": "Learn why the Golden Pips Method requires your mental state to be at least 7 out of 10 before taking any trade.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #smartmoney #daytrading #tradingpsychology #forextraining",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "YOUR MINDSET",
+    "*IS A TRADE GATE*"
+   ],
+   "say": "Would you fly a plane if the pilot was exhausted and distracted? Trading gold requires the exact same mental discipline.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "If your mental state is below seven out of ten, do not open a single position.",
+   "say": "Under the Golden Pips Method, trading requires a mental state of at least seven out of ten. Zero exceptions."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "FATIGUE EQUALS",
+    "*COSTLY MISTAKES*"
+   ],
+   "big": "-100%",
+   "label": "Focus lost means profit lost",
+   "say": "When stress is high and focus drops, traders break their own rules and chase bad entries."
+  },
+  {
+   "type": "points",
+   "head": [
+    "PRE-SESSION",
+    "*CHECKLIST RULES*"
+   ],
+   "points": [
+    "Rate your mental state strictly",
+    "Check daily P&L and news",
+    "Stop trading after two losses"
+   ],
+   "say": "Always complete your pre-session check. If you fail the mental check, close the charts and walk away."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Master the Golden Pips Method and protect your capital. This is education only, not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "8_YM7yVY0XA"
+}

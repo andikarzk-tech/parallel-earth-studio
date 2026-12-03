@@ -1,0 +1,63 @@
+{
+ "title": "Fresh, partial or mitigated: the binary FVG rule",
+ "topic": "Fresh, partial or mitigated: the binary FVG rule",
+ "yt_title": "Stop Trading Dead Fair Value Gaps on Gold #shorts",
+ "description": "Learn how to classify Fair Value Gaps as fresh, partial, or mitigated using the Golden Pips Method. Master binary zone rules for XAUUSD.",
+ "hashtags": "#goldtrading #xauusd #smartmoney #tradingeducation #forextrading #daytrading #fairvaluegap",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "STOP TRADING",
+    "*DEAD GAPS*"
+   ],
+   "say": "Stop trading dead Fair Value Gaps. Not all gaps on your gold chart are created equal.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "THE FVG",
+    "*RULE*"
+   ],
+   "say": "A three-candle impulse leaves a gap. Status is binary. If no candle body has entered, it is fresh and valid."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THREE GAP",
+    "*STATUSES*"
+   ],
+   "points": [
+    "Fresh: zero bodies inside",
+    "Partial: bodies fill under 50 percent",
+    "Mitigated: filled 50 percent or more"
+   ],
+   "say": "Under the Golden Pips Method, check three states. Fresh is valid. Partial needs confirmation. Mitigated is skipped entirely."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "ZERO",
+    "*EXCEPTIONS*"
+   ],
+   "big": "50%",
+   "label": "Mitigation threshold for invalidation",
+   "say": "If bodies fill fifty percent or more, the institutional interest is gone. Zero exceptions."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Master the Golden Pips Method for XAUUSD. This is education, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "6hjP2OXYtcA"
+}
