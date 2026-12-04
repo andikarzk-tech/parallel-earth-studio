@@ -4,7 +4,7 @@
  "voice": "am_michael",
  "speed": 1.05,
  "yt_title": "Gold (XAUUSD) Daily Brief Dec 4 | MIXED | Golden Pips System Check #shorts",
- "description": "Gold closed at 3,662.10 (-2.89%). Bias: mixed. Previous day high 3,778.70, low 3,653.80, 5-day range 3,594.80 - 3,803.60.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-04. News: ForexFactory calendar (UTC).",
+ "description": "Gold closed at 3,661.20 (-2.91%). Bias: mixed. Previous day high 3,778.70, low 3,654.00, 5-day range 3,594.80 - 3,803.60.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-04. News: ForexFactory calendar (UTC).",
  "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
  "scenes": [
   {
@@ -13,9 +13,9 @@
     "GOLD",
     "*DAILY BRIEF*"
    ],
-   "big": "$3,662.10",
-   "sub": "-2.89% LAST SESSION",
-   "say": "Gold daily brief for Friday, December 4. Gold closed the last session at 3,662 dollars, down 2.89 percent."
+   "big": "$3,661.20",
+   "sub": "-2.91% LAST SESSION",
+   "say": "Gold daily brief for Friday, December 4. Gold closed the last session at 3,661 dollars, down 2.91 percent."
   },
   {
    "type": "chart",
@@ -82,7 +82,7 @@
    "rows": [
     [
      "LAST CLOSE",
-     "3,662.10",
+     "3,661.20",
      4294309626
     ],
     [
@@ -92,7 +92,7 @@
     ],
     [
      "PREV DAY LOW",
-     "3,653.80",
+     "3,654.00",
      4280468830
     ],
     [
@@ -107,7 +107,7 @@
     ],
     [
      "AVG DAILY RANGE",
-     "126.48",
+     "126.46",
      4294296898
     ]
    ]
