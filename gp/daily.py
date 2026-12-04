@@ -230,6 +230,44 @@ def check_channel(tok):
     log(f'channel check ok: {title} {handle}')
 
 
+# Playlist per format, found by title prefix on the channel (no hard-coded IDs).
+PLAYLISTS = {'brief': 'Gold System Check', 'lesson': 'Backtest Lab', 'mindset': 'Trader Mindset'}
+_PL_CACHE = {}
+_PL_WARNED = {}
+
+
+def add_to_playlist(tok, vid, fmt):
+    """Best effort: never blocks the upload. Needs the 'youtube' (or youtube.force-ssl) OAuth scope."""
+    prefix = PLAYLISTS.get(fmt)
+    if not prefix:
+        return
+    try:
+        if not _PL_CACHE:
+            r = requests.get('https://www.googleapis.com/youtube/v3/playlists', timeout=30,
+                             params={'part': 'snippet', 'mine': 'true', 'maxResults': 50},
+                             headers={'Authorization': f'Bearer {tok}'})
+            for it in (r.json().get('items') or []) if r.status_code == 200 else []:
+                _PL_CACHE[it['snippet']['title']] = it['id']
+        pid = next((i for t, i in _PL_CACHE.items() if t.lower().startswith(prefix.lower())), None)
+        if not pid:
+            log('playlist not found:', prefix); return
+        r = requests.post('https://www.googleapis.com/youtube/v3/playlistItems', params={'part': 'snippet'}, timeout=30,
+                          headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'},
+                          data=json.dumps({'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}))
+        if r.status_code == 200:
+            log('playlist added:', prefix)
+            return
+        log('playlist add failed', r.status_code, r.text[:200])
+        cid = chat_id()
+        if r.status_code == 403 and TG and cid and not _PL_WARNED:
+            _PL_WARNED['x'] = 1
+            requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', timeout=60, data={'chat_id': cid, 'text':
+                          f'ℹ️ Golden Pips: video {vid} belum masuk playlist "{prefix}" — token YouTube belum punya izin playlist '
+                          '(perlu otorisasi ulang dengan scope youtube). Bisa ditambahkan manual di Studio.'})
+    except Exception as e:
+        log('playlist error:', e)
+
+
 def publish_time(slot):
     h, m = (int(x) for x in slot.split(':'))
     now_wib = NOW + datetime.timedelta(hours=7)
@@ -244,11 +282,12 @@ def yt_upload(path, cfg, slot):
     title = str(cfg.get('yt_title') or cfg.get('title')).strip()
     if '#shorts' not in title.lower() and len(title) < 90:
         title += ' #shorts'
-    desc = (f"{cfg.get('description', '')}\n\nGolden Pips - gold (XAUUSD) trading education built on the Golden Pips System by GoldenPipsID (backtested on 9.7 years of XAUUSD): "
-            "3 gates, multiple-FVG entries, swing-origin stops. Scripts are AI-assisted and checked against the method; narration is an AI voice.\n"
-            "Educational content only. Not financial advice. Trading involves risk.\n\n" + str(cfg.get('hashtags', '')))
+    desc = (f"{cfg.get('description', '')}\n\nGolden Pips - data-driven gold (XAUUSD) trading. Strategies are backtested on 9.7 years of XAUUSD "
+            "with costs included; the surviving system runs as a live MT5 forward test. Live results (wins and losses): https://t.me/goldenpipsid\n"
+            "Scripts are AI-assisted and fact-checked against our research log; narration is an AI voice.\n"
+            "Educational content only. Not financial advice. Past performance does not guarantee future results.\n\n" + str(cfg.get('hashtags', '')))
     tags = list(dict.fromkeys([w.lstrip('#') for w in re.split(r'[\s,]+', str(cfg.get('hashtags', ''))) if w.strip('#')] +
-                              ['xauusd', 'gold trading', 'smart money concepts', 'Golden Pips']))[:15]
+                              ['xauusd', 'gold trading', 'gold backtest', 'Golden Pips']))[:15]
     body = {'snippet': {'title': title[:100], 'description': desc[:4900], 'tags': tags, 'categoryId': '27',
                         'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
             'status': {'privacyStatus': 'private', 'publishAt': when_utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
@@ -272,6 +311,7 @@ def yt_upload(path, cfg, slot):
                 raise RuntimeError(f'upload {r.status_code}: {r.text[:300]}')
             vid = r.json()['id']
             log('youtube uploaded', vid, f'publish {when_wib:%Y-%m-%d %H:%M} WIB')
+            add_to_playlist(tok, vid, cfg.get('format', ''))
             return vid, when_wib
         except Exception as e:
             last = e
