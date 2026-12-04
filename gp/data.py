@@ -124,7 +124,7 @@ def brief_config(d, now_utc):
     if st:
         reg, ed = d.get('regime', 0), st.get('ema_dir', 0)
         word = 'UPTREND' if (reg == 1 and ed == 1) else 'DOWNTREND' if (reg == -1 and ed == -1) else 'MIXED'
-        st['ann'] = [a for a in st.get('ann', []) if a[0] != 'box']   # no SMC boxes: the system does not use them
+        st['ann'] = []   # no SMC boxes/BOS lines: the system uses trend filters (EMA 50/200 drawn on the chart)
         rtxt = {1: 'up', -1: 'down', 0: 'unknown'}
         scenes.append({'type': 'chart', 'real': 'h1', 'head': ['SYSTEM VIEW:', f'*{word}*'],
                        'say': f"The six month trend is {rtxt[reg]}, and on the hourly chart the 50 EMA is "
@@ -324,9 +324,15 @@ def structure(h1, log=print):
         ann.append(('hline', bos[1], bos[2] - off, min(len(win) - 1, bos[3] - off + 2), 'BOS', 0xFF60A5FA, bos[3] - off))
     cl = [c['c'] for c in h1]
     ema_dir = (1 if ema_last(cl, 50) > ema_last(cl, 200) else -1) if len(cl) >= 200 else 0
+    def ema_series(vals, n):
+        k, e, out = 2 / (n + 1), None, []
+        for v in vals:
+            e = v if e is None else v * k + e * (1 - k); out.append(e)
+        return out
     day = h1[-24:]
     return {
         'ema_dir': ema_dir, 'hi24': max(c['h'] for c in day), 'lo24': min(c['l'] for c in day),
+        'ema50': ema_series(cl, 50)[-48:], 'ema200': ema_series(cl, 200)[-48:],
         'h1': [[c['o'], c['h'], c['l'], c['c']] for c in win], 'st': [v for v, _ in st1[-48:]], 'ann': ann,
         'h4_dir': d4, 'h1_dir': d1, 'bos': bos[0] if bos else 0, 'bos_level': bos[1] if bos else None,
         'zone': (z_lo, z_hi), 'gap': in_zone[0] if in_zone else (with_bias[0] if with_bias else None),

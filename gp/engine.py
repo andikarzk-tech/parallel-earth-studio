@@ -323,6 +323,8 @@ def draw_chart(cv, t, D, candles, ann, n_ctx, box=(70, 640, 1010, 1380), lines=N
             prices.append(a[1])
     for lv in (levels or []):
         prices.append(lv[1])
+    for vals, _c, _l in (lines or []):   # keep overlay lines (e.g. EMA 200) inside the chart box
+        prices += [v for v in vals if v == v]
     lo, hi = min(prices), max(prices)
     pad = (hi - lo) * 0.12 + 1e-9
     lo, hi = lo - pad, hi + pad
@@ -791,7 +793,8 @@ def prep(cfg):
     st = data.get('st')
     for sc in cfg['scenes']:
         if sc.get('type') == 'chart' and sc.get('real') == 'h1' and st:
-            sc['_real'] = (st['h1'], [tuple(a) for a in st['ann']], 30, [(st['st'], GOLD, 'SUPERTREND')], [])
+            lines = [(st['ema50'], GOLD, 'EMA 50'), (st['ema200'], BLUE, 'EMA 200')] if st.get('ema50') else [(st['st'], GOLD, 'SUPERTREND')]
+            sc['_real'] = (st['h1'], [tuple(a) for a in st['ann']], 30, lines, [])
         elif sc.get('type') == 'chart' and sc.get('real'):
             sc['_real'] = real
         if sc.get('type') == 'levels' and not sc.get('rows'):
