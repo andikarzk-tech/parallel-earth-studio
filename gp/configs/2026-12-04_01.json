@@ -3,9 +3,9 @@
  "title": "Gold Daily Brief 2026-12-04",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_title": "Gold (XAUUSD) Daily Brief Dec 4 | BULLISH | Golden Pips Gate Check #shorts",
- "description": "Gold closed at 3,667.60 (-2.74%). Bias: bullish. Previous day high 3,778.70, low 3,666.80, 5-day range 3,594.80 - 3,803.60.\nAnalysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-04. News: ForexFactory calendar (UTC).",
- "hashtags": "#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading",
+ "yt_title": "Gold (XAUUSD) Daily Brief Dec 4 | MIXED | Golden Pips System Check #shorts",
+ "description": "Gold closed at 3,662.10 (-2.89%). Bias: mixed. Previous day high 3,778.70, low 3,653.80, 5-day range 3,594.80 - 3,803.60.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-04. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
  "scenes": [
   {
    "type": "hook",
@@ -13,48 +13,53 @@
     "GOLD",
     "*DAILY BRIEF*"
    ],
-   "big": "$3,667.60",
-   "sub": "-2.74% LAST SESSION",
-   "say": "Gold daily brief for Friday, December 4. Gold closed the last session at 3,668 dollars, down 2.74 percent."
+   "big": "$3,662.10",
+   "sub": "-2.89% LAST SESSION",
+   "say": "Gold daily brief for Friday, December 4. Gold closed the last session at 3,662 dollars, down 2.89 percent."
   },
   {
    "type": "chart",
    "real": "h1",
    "head": [
-    "H4 BIAS:",
-    "*BULLISH*"
+    "SYSTEM VIEW:",
+    "*MIXED*"
    ],
-   "say": "The H4 SuperTrend is bullish, and the H1 disagrees. The last H1 break of structure closed down through 3,751. The nearest bullish fair value gap sits between 3,638 and 3,646, and it is fresh."
+   "say": "The six month trend is down, and on the hourly chart the 50 EMA is above the 200 EMA. They disagree, so the trend strategies stand aside."
   },
   {
    "type": "gates",
    "head": [
     "GOLDEN PIPS",
-    "*GATE CHECK*"
+    "*SYSTEM CHECK*"
+   ],
+   "names": [
+    "TREND FILTER",
+    "MARKET",
+    "NEWS FILTER"
    ],
    "gates": [
     [
      [
-      "H4 SUPERTREND BULL",
+      "6-MONTH TREND DOWN",
       true
      ],
      [
-      "H1 SUPERTREND AGREES",
-      false
+      "H1 EMA 50/200 UP",
+      true
      ],
      [
-      "H1 BOS CLOSED UP",
+      "BOTH AGREE",
       false
      ]
     ],
     [
      [
-      "FRESH/PARTIAL FVG WITH BIAS",
+      "24H RANGE 3,654 - 3,804",
       true
      ],
      [
-      "INSIDE FIB 0.236-0.786",
-      false
+      "DAILY MOVE ~126 USD",
+      true
      ]
     ],
     [
@@ -64,8 +69,8 @@
      ]
     ]
    ],
-   "verdict": "NO SETUP - GATE 1 FAILS",
-   "say": "Gate one fails, so the method says no trade. Bias and structure must line up first. And with high-impact news ahead, gate three says be careful around the release. This is a method check, not a trade signal."
+   "verdict": "MIXED - SYSTEM STANDS ASIDE",
+   "say": "Trend filters disagree. The system takes no trend trades until they line up again. High-impact news is ahead, so the system pauses around the release. This is a system check, not a trade signal."
   },
   {
    "type": "levels",
@@ -73,11 +78,11 @@
     "KEY LEVELS",
     "*TODAY*"
    ],
-   "say": "Key levels: previous day high 3,779, previous day low 3,667. The five day range is 3,595 to 3,804, and gold moves about 126 dollars on an average day.",
+   "say": "Key levels: previous day high 3,779, previous day low 3,654. The five day range is 3,595 to 3,804, and gold moves about 126 dollars on an average day.",
    "rows": [
     [
      "LAST CLOSE",
-     "3,667.60",
+     "3,662.10",
      4294309626
     ],
     [
@@ -87,7 +92,7 @@
     ],
     [
      "PREV DAY LOW",
-     "3,666.80",
+     "3,653.80",
      4280468830
     ],
     [
@@ -102,7 +107,7 @@
     ],
     [
      "AVG DAILY RANGE",
-     "125.55",
+     "126.48",
      4294296898
     ]
    ]
@@ -141,8 +146,7 @@
     "FOLLOW FOR",
     "*DAILY GOLD*"
    ],
-   "say": "This is education, not financial advice. Follow Golden Pips for the gate check every trading day."
+   "say": "This is education, not financial advice. Follow Golden Pips for the system check every trading day."
   }
- ],
- "yt_id": "aulrY4p1x_s"
+ ]
 }
