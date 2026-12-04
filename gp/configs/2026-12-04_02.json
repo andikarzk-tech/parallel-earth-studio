@@ -1,0 +1,68 @@
+{
+ "title": "Multiple FVG Entry Strategy",
+ "topic": "The multiple-FVG entry trigger: why 2 gaps beat 1",
+ "yt_title": "Why 2 Fair Value Gaps Beat 1 on Gold #shorts",
+ "description": "Learn why entering on multiple Fair Value Gaps increases setup reliability in Gold trading. Discover the Golden Pips rule for low-risk entry execution.",
+ "hashtags": "#xauusd #goldtrading #smc #fairvaluegap #priceaction #forex #tradingeducation",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WHY ONE FVG",
+    "*IS NOT ENOUGH*"
+   ],
+   "say": "Why do single Fair Value Gaps fail so often on Gold? One gap can just be noise. To catch real institutional accumulation, you need multiple gaps.",
+   "tag": "SMC LESSON"
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "IDENTIFYING THE",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "Look at this structure. A strong impulse leaves a fresh Fair Value Gap, but entering on just one gap inside the retracement carries high risk."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE TWO-FVG",
+    "*ENTRY RULE*"
+   ],
+   "points": [
+    "Wait for 2 M15 FVGs",
+    "Limit at lowest FVG",
+    "Stop below origin low"
+   ],
+   "say": "Under the Golden Pips Method, wait for at least two M15 gaps inside the higher timeframe zone. Place a limit order at the lowest gap plus a two-pip buffer."
+  },
+  {
+   "type": "quote",
+   "quote": "One gap shows momentum, but multiple gaps reveal true institutional footprint.",
+   "say": "One gap shows temporary momentum, but multiple gaps reveal true institutional footprints. Strict patience separates valid setups from high-risk traps."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "MINIMUM RISK",
+    "*REWARD RATIO*"
+   ],
+   "big": "1:1.5",
+   "label": "Minimum trade risk ratio",
+   "say": "Always verify your risk-reward ratio first. If the setup does not offer at least 1 to 1.5 to the nearest swing high liquidity, skip it zero exceptions."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Follow Golden Pips for rule-based Gold trading mechanics. Educational purposes only, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "JlgR9zdshZU"
+}

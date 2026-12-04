@@ -1,0 +1,148 @@
+{
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-12-04",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold (XAUUSD) Daily Brief Dec 4 | BULLISH | Golden Pips Gate Check #shorts",
+ "description": "Gold closed at 3,667.60 (-2.74%). Bias: bullish. Previous day high 3,778.70, low 3,666.80, 5-day range 3,594.80 - 3,803.60.\nAnalysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-04. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "GOLD",
+    "*DAILY BRIEF*"
+   ],
+   "big": "$3,667.60",
+   "sub": "-2.74% LAST SESSION",
+   "say": "Gold daily brief for Friday, December 4. Gold closed the last session at 3,668 dollars, down 2.74 percent."
+  },
+  {
+   "type": "chart",
+   "real": "h1",
+   "head": [
+    "H4 BIAS:",
+    "*BULLISH*"
+   ],
+   "say": "The H4 SuperTrend is bullish, and the H1 disagrees. The last H1 break of structure closed down through 3,751. The nearest bullish fair value gap sits between 3,638 and 3,646, and it is fresh."
+  },
+  {
+   "type": "gates",
+   "head": [
+    "GOLDEN PIPS",
+    "*GATE CHECK*"
+   ],
+   "gates": [
+    [
+     [
+      "H4 SUPERTREND BULL",
+      true
+     ],
+     [
+      "H1 SUPERTREND AGREES",
+      false
+     ],
+     [
+      "H1 BOS CLOSED UP",
+      false
+     ]
+    ],
+    [
+     [
+      "FRESH/PARTIAL FVG WITH BIAS",
+      true
+     ],
+     [
+      "INSIDE FIB 0.236-0.786",
+      false
+     ]
+    ],
+    [
+     [
+      "NO HIGH-IMPACT NEWS NEXT 12H",
+      false
+     ]
+    ]
+   ],
+   "verdict": "NO SETUP - GATE 1 FAILS",
+   "say": "Gate one fails, so the method says no trade. Bias and structure must line up first. And with high-impact news ahead, gate three says be careful around the release. This is a method check, not a trade signal."
+  },
+  {
+   "type": "levels",
+   "head": [
+    "KEY LEVELS",
+    "*TODAY*"
+   ],
+   "say": "Key levels: previous day high 3,779, previous day low 3,667. The five day range is 3,595 to 3,804, and gold moves about 126 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,667.60",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,778.70",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,666.80",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,803.60",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,594.80",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "125.55",
+     4294296898
+    ]
+   ]
+  },
+  {
+   "type": "news",
+   "head": [
+    "NEWS TO",
+    "*WATCH*"
+   ],
+   "say": "High-impact US news, times in UTC: Average Hourly Earnings m/m at 13:30, Non-Farm Employment Change at 13:30, Unemployment Rate at 13:30.",
+   "events": [
+    {
+     "time": "13:30",
+     "day": "Fri",
+     "title": "Average Hourly Earnings m/m",
+     "utc": "2026-12-04T13:30:00"
+    },
+    {
+     "time": "13:30",
+     "day": "Fri",
+     "title": "Non-Farm Employment Change",
+     "utc": "2026-12-04T13:30:00"
+    },
+    {
+     "time": "13:30",
+     "day": "Fri",
+     "title": "Unemployment Rate",
+     "utc": "2026-12-04T13:30:00"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "This is education, not financial advice. Follow Golden Pips for the gate check every trading day."
+  }
+ ],
+ "yt_id": "aulrY4p1x_s"
+}

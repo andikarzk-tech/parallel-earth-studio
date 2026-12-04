@@ -6,3 +6,5 @@ A BOS only counts when a candle CLOSES beyond the level
 two losses and the computer goes off
 Fresh, partial or mitigated: the binary FVG rule
 trading only when your mental state is 7 out of 10 or higher
+The multiple-FVG entry trigger: why 2 gaps beat 1
+the 5-minute post-trade review
