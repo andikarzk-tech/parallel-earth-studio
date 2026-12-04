@@ -22,7 +22,7 @@ BULL = 0xFF22C55E
 BEAR = 0xFFEF4444
 BLUE = 0xFF60A5FA
 PURPLE = 0xFFA78BFA
-TAGS = {'brief': 'XAUUSD DAILY BRIEF', 'lesson': 'SMC LESSON', 'mindset': 'TRADER MINDSET'}
+TAGS = {'brief': 'XAUUSD DAILY BRIEF', 'lesson': 'BACKTEST LAB', 'mindset': 'TRADER MINDSET'}
 
 S = {}
 
@@ -581,7 +581,7 @@ def sc_gates(cv, t, D, sc):
     """Golden Pips 3-gate check: items tick in one by one, then the verdict."""
     backdrop(cv, t)
     headline(cv, sc.get('head') or ['GOLDEN PIPS', '*GATE CHECK*'], t, 380, 92)
-    names = ['GATE 1 - BIAS', 'GATE 2 - ZONE', 'GATE 3 - EXECUTION']
+    names = sc.get('names') or ['GATE 1 - BIAS', 'GATE 2 - ZONE', 'GATE 3 - EXECUTION']
     gates = sc.get('gates') or []
     y = 520
     step = max(0.35, (D * 0.7) / max(1, sum(len(g) for g in gates) + len(gates)))

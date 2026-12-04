@@ -9,7 +9,7 @@ def _stooq():
     r.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(r.text)))
     out = []
-    for row in rows[-120:]:
+    for row in rows[-200:]:
         try:
             out.append({'date': row['Date'], 'o': float(row['Open']), 'h': float(row['High']), 'l': float(row['Low']), 'c': float(row['Close'])})
         except (KeyError, ValueError):
@@ -20,7 +20,7 @@ def _stooq():
 
 
 def _yahoo():
-    r = requests.get('https://query1.finance.yahoo.com/v8/finance/chart/GC=F', params={'interval': '1d', 'range': '6mo'}, headers=UA, timeout=30)
+    r = requests.get('https://query1.finance.yahoo.com/v8/finance/chart/GC=F', params={'interval': '1d', 'range': '1y'}, headers=UA, timeout=30)
     r.raise_for_status()
     res = r.json()['chart']['result'][0]
     q = res['indicators']['quote'][0]
@@ -92,6 +92,7 @@ def brief_data(now_utc, log=print):
         'wh': max(c['h'] for c in cs[-5:]), 'wl': min(c['l'] for c in cs[-5:]),
         'atr': atr(cs), 'ema20': ema_last(closes, 20), 'ema50': ema_last(closes, 50),
         'events': ev, 'news_ok': ok, 'st': None,
+        'regime': (1 if closes[-1] > closes[-127] else -1) if len(closes) >= 127 else 0,
     }
     h1 = intraday(log)
     if h1:
@@ -118,31 +119,35 @@ def brief_config(d, now_utc):
     st = d.get('st')
     hooks = [f"Gold daily brief for {when}. Gold closed the last session at {money(c)} dollars, {'up' if up else 'down'} {abs(d['chg']):.2f} percent.",
              f"Here is what gold is doing on {when}. Last close: {money(c)} dollars, {'up' if up else 'down'} {abs(d['chg']):.2f} percent.",
-             f"{when}. Gold finished the last session {'up' if up else 'down'} {abs(d['chg']):.2f} percent at {money(c)} dollars. Let's run the Golden Pips check."]
+             f"{when}. Gold finished the last session {'up' if up else 'down'} {abs(d['chg']):.2f} percent at {money(c)} dollars. Let's run the Golden Pips system check."]
     scenes = [{'type': 'hook', 'head': ['GOLD', '*DAILY BRIEF*'], 'big': '$' + f"{c:,.2f}", 'sub': f"{chg} LAST SESSION", 'say': rnd.choice(hooks)}]
     if st:
-        bull = st['h4_dir'] == 1
-        word = 'BULLISH' if bull else 'BEARISH'
-        agree = st['h1_dir'] == st['h4_dir']
-        bos_txt = ('The last H1 break of structure closed ' + ('up' if st['bos'] == 1 else 'down') +
-                   (f" through {money(st['bos_level'])}." if st['bos_level'] else '.')) if st['bos'] else 'There is no clean H1 break of structure yet.'
-        g = st['gap']
-        gap_txt = (f"The nearest {'bullish' if g['dir'] == 1 else 'bearish'} fair value gap sits between {money(g['lo'])} and {money(g['hi'])}, "
-                   f"and it is {g['status'].lower()}.") if g else 'There is no fresh fair value gap in the bias direction right now.'
-        scenes.append({'type': 'chart', 'real': 'h1', 'head': ['H4 BIAS:', f'*{word}*'],
-                       'say': f"The H4 SuperTrend is {word.lower()}, and the H1 {'agrees' if agree else 'disagrees'}. {bos_txt} {gap_txt}"})
+        reg, ed = d.get('regime', 0), st.get('ema_dir', 0)
+        word = 'UPTREND' if (reg == 1 and ed == 1) else 'DOWNTREND' if (reg == -1 and ed == -1) else 'MIXED'
+        st['ann'] = [a for a in st.get('ann', []) if a[0] != 'box']   # no SMC boxes: the system does not use them
+        rtxt = {1: 'up', -1: 'down', 0: 'unknown'}
+        scenes.append({'type': 'chart', 'real': 'h1', 'head': ['SYSTEM VIEW:', f'*{word}*'],
+                       'say': f"The six month trend is {rtxt[reg]}, and on the hourly chart the 50 EMA is "
+                              f"{'above' if ed == 1 else 'below'} the 200 EMA. "
+                              + ('Both agree, so the Golden Pips System only looks for buy setups today.' if word == 'UPTREND' else
+                                 'Both agree, so the Golden Pips System only looks for sell setups today.' if word == 'DOWNTREND' else
+                                 'They disagree, so the trend strategies stand aside.')})
         news_soon = [e for e in ev if e.get('utc', '') <= (now_utc + datetime.timedelta(hours=12)).isoformat()]
+        g1 = [('6-MONTH TREND ' + ('UP' if reg == 1 else 'DOWN' if reg == -1 else 'N/A'), reg != 0),
+              ('H1 EMA 50/200 ' + ('UP' if ed == 1 else 'DOWN'), ed != 0), ('BOTH AGREE', word != 'MIXED')]
+        g2 = [(f"24H RANGE {money(st['lo24'])} - {money(st['hi24'])}", True), (f"DAILY MOVE ~{money(d['atr'])} USD", True)]
         g3 = [('NO HIGH-IMPACT NEWS NEXT 12H', not news_soon)]
-        if not st['g1_ok']:
-            verdict, vsay = 'NO SETUP - GATE 1 FAILS', 'Gate one fails, so the method says no trade. Bias and structure must line up first.'
-        elif not st['g2_ok']:
-            verdict, vsay = 'WAIT - GATE 2 NOT READY', 'Gate one passes, but there is no valid zone yet. The method says wait for price to come to a fresh gap inside the zero point two three six to zero point seven eight six retracement.'
+        if word == 'MIXED':
+            verdict, vsay = 'MIXED - SYSTEM STANDS ASIDE', 'Trend filters disagree. The system takes no trend trades until they line up again.'
         else:
-            verdict, vsay = 'ZONE READY - WAIT FOR 2 M15 FVGs', 'Gates one and two pass. The method still waits for at least two M15 fair value gaps inside the zone before any limit order.'
+            side = 'BUY' if word == 'UPTREND' else 'SELL'
+            verdict = f'{side} SIDE ONLY - WAIT FOR A SETUP'
+            vsay = (f"Direction is {side.lower()} only. The system still needs its own trigger: a pullback, a 24 hour breakout, "
+                    f"or a wave three break. No trigger, no trade.")
         if news_soon:
-            vsay += ' And with high-impact news ahead, gate three says be careful around the release.'
-        scenes.append({'type': 'gates', 'head': ['GOLDEN PIPS', '*GATE CHECK*'], 'gates': [st['gate1'], st['gate2'], g3], 'verdict': verdict,
-                       'say': vsay + ' This is a method check, not a trade signal.'})
+            vsay += ' High-impact news is ahead, so the system pauses around the release.'
+        scenes.append({'type': 'gates', 'head': ['GOLDEN PIPS', '*SYSTEM CHECK*'], 'names': ['TREND FILTER', 'MARKET', 'NEWS FILTER'],
+                       'gates': [g1, g2, g3], 'verdict': verdict, 'say': vsay + ' This is a system check, not a trade signal.'})
     else:
         e20, e50 = d['ema20'], d['ema50']
         pos = lambda v: 'above' if c > v else 'below'
@@ -156,17 +161,17 @@ def brief_config(d, now_utc):
         lst = ', '.join(f"{e['title']} at {e['time']}" for e in ev[:3])
         scenes.append({'type': 'news', 'head': ['NEWS TO', '*WATCH*'], 'say': f'High-impact US news, times in UTC: {lst}.'})
     scenes.append({'type': 'cta', 'head': ['FOLLOW FOR', '*DAILY GOLD*'],
-                   'say': rnd.choice(['This is education, not financial advice. Follow Golden Pips for the gate check every trading day.',
-                                      'Not financial advice. Follow Golden Pips and learn the method one day at a time.'])})
+                   'say': rnd.choice(['This is education, not financial advice. Follow Golden Pips for the system check every trading day.',
+                                      'Not financial advice. Follow Golden Pips for tested gold strategies, wins and losses.'])})
     bias = scenes[1]['head'][1].strip('*')
     return {
         'format': 'brief', 'title': f"Gold Daily Brief {now_utc:%Y-%m-%d}", 'voice': 'am_michael', 'speed': 1.05,
-        'yt_title': f"Gold (XAUUSD) Daily Brief {now_utc:%b} {now_utc.day} | {bias} | Golden Pips Gate Check #shorts",
+        'yt_title': f"Gold (XAUUSD) Daily Brief {now_utc:%b} {now_utc.day} | {bias} | Golden Pips System Check #shorts",
         'description': (f"Gold closed at {c:,.2f} ({chg}). Bias: {bias.lower()}. Previous day high {d['pdh']:,.2f}, low {d['pdl']:,.2f}, "
                         f"5-day range {d['wl']:,.2f} - {d['wh']:,.2f}.\n"
-                        f"Analysis: the Golden Pips Method (3-gate rules by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\n"
+                        f"Analysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\n"
                         f"Data: {d['source']} and gold futures H1, session {d['date']}. News: ForexFactory calendar (UTC)."),
-        'hashtags': '#xauusd #gold #goldtrading #smartmoneyconcepts #fairvaluegap #trading',
+        'hashtags': '#xauusd #gold #goldtrading #backtest #algotrading #trading',
         'data': d, 'scenes': scenes,
     }
 
@@ -317,7 +322,11 @@ def structure(h1, log=print):
         ann.append(('box', g['lo'], g['hi'], g['i'] - off, len(win), f"H1 FVG - {g['status']}", 0xFFF5C542, max(0, g['i'] - off + 1)))
     if bos and bos[2] >= off:
         ann.append(('hline', bos[1], bos[2] - off, min(len(win) - 1, bos[3] - off + 2), 'BOS', 0xFF60A5FA, bos[3] - off))
+    cl = [c['c'] for c in h1]
+    ema_dir = (1 if ema_last(cl, 50) > ema_last(cl, 200) else -1) if len(cl) >= 200 else 0
+    day = h1[-24:]
     return {
+        'ema_dir': ema_dir, 'hi24': max(c['h'] for c in day), 'lo24': min(c['l'] for c in day),
         'h1': [[c['o'], c['h'], c['l'], c['c']] for c in win], 'st': [v for v, _ in st1[-48:]], 'ann': ann,
         'h4_dir': d4, 'h1_dir': d1, 'bos': bos[0] if bos else 0, 'bos_level': bos[1] if bos else None,
         'zone': (z_lo, z_hi), 'gap': in_zone[0] if in_zone else (with_bias[0] if with_bias else None),
