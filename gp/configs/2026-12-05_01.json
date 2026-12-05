@@ -1,0 +1,63 @@
+{
+ "title": "M5 Gold Scalping Backtest Results",
+ "topic": "Scalping gold on M5: 1,400 variations tested",
+ "yt_title": "Does M5 Gold Scalping Actually Work? 1,400 Tests #shorts",
+ "description": "We backtested over 1,400 variations of M5 and M15 gold scalping on 9.7 years of real XAUUSD data. Here is why tight intraday strategies failed after real costs.",
+ "hashtags": "#gold #xauusd #forex #daytrading #backtest #scalping #trading #goldpips",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "CAN YOU SCALP",
+    "*GOLD ON M5?*"
+   ],
+   "say": "Can you consistently scalp gold on the five-minute chart? We backtested over fourteen hundred M5 and M15 variations across nearly ten years of real data to find out.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "TESTING THE",
+    "*M5 TREND*"
+   ],
+   "say": "Many traders try to catch fast five-minute trend moves using tight stops. On paper it looks easy, but real market execution tells a completely different story."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BACKTEST",
+    "*RESULTS*"
+   ],
+   "big": "0 / 1,400",
+   "label": "VARIATIONS PASSED",
+   "say": "The result? Zero out of more than fourteen hundred scalping variations passed our tests. Even under generous assumptions, the best profit factor was only zero point nine four."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY M5 SCALPING",
+    "*FAILS IN DATA*"
+   ],
+   "points": [
+    "COST EATS 10-20% OF ATR",
+    "INTRABAR NOISE HITS STOPS",
+    "MAX PROFIT FACTOR 0.94"
+   ],
+   "say": "Two exact factors killed every single variation. First, a standard thirty-cent trade cost devours ten to twenty percent of an average five-minute move. Second, intrabar price noise constantly wipes out tight stops before moves develop."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Backtests show that wider stops and longer holds survived, while tight scalping failed. Follow Golden Pips for real data, not trading hype."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "JprfHUKk6Zs"
+}

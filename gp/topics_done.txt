@@ -8,3 +8,6 @@ Fresh, partial or mitigated: the binary FVG rule
 trading only when your mental state is 7 out of 10 or higher
 The multiple-FVG entry trigger: why 2 gaps beat 1
 the 5-minute post-trade review
+Scalping gold on M5: 1,400 variations tested
+why most backtests lie (and how to catch it)
+Fair value gaps tested on 9.7 years of gold

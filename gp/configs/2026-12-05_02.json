@@ -1,0 +1,62 @@
+{
+ "title": "Why Most Backtests Lie",
+ "topic": "why most backtests lie (and how to catch it)",
+ "yt_title": "Why Most Gold Backtests Lie (And How to Catch It) #shorts",
+ "description": "Discover why backtests with high win rates fail in live trading and how to verify real edges. Learn the tests every gold strategy must pass.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #backtesting #riskmanagement #forextrading #tradingstrategy",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WHY BACKTESTS",
+    "*LIE TO YOU*"
+   ],
+   "say": "That strategy with a seventy percent win rate looks amazing on paper, but it will probably fail live. Most backtests lie because they ignore real execution costs.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "head": [
+    "THE TRADING",
+    "*REALITY*"
+   ],
+   "quote": "A backtest without real trading friction is just expensive fiction.",
+   "say": "A backtest without real trading friction is just expensive fiction. Without spread and slippage, paper profits quickly turn into real losses."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BRUTAL",
+    "*DRAWDOWN MATH*"
+   ],
+   "big": "+100%",
+   "label": "GAIN TO RECOVER 50% LOSS",
+   "say": "Here is pure math: if you take a fifty percent drawdown, you need a one hundred percent gain just to get back to even."
+  },
+  {
+   "type": "points",
+   "head": [
+    "HOW TO CATCH",
+    "*A FAKE EDGE*"
+   ],
+   "points": [
+    "Include real trading costs",
+    "Test on unseen data",
+    "Outperform random entries"
+   ],
+   "say": "Across our 9.7 years of gold research, every strategy must pass three strict rules: include real trading costs, profit on unseen data, and outperform random entries."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for honest, data-backed gold research. Past backtest results do not guarantee future performance, and this is not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "i1WsyZWYvO0"
+}

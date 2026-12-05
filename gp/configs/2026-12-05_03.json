@@ -1,0 +1,68 @@
+{
+ "title": "We Tested Fair Value Gaps on 9.7 Years of Gold",
+ "topic": "Fair value gaps tested on 9.7 years of gold",
+ "yt_title": "We Backtested Fair Value Gaps on 10 Years of Gold #shorts",
+ "description": "We tested fair value gap limit entries across 9.7 years of gold data to see if they hold up. Here is what the backtest revealed after accounting for real trading costs.",
+ "hashtags": "#goldtrading #xauusd #tradingstrategy #backtesting #smc #priceaction #forexeducation",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "DO FAIR VALUE",
+    "*GAPS WORK?*"
+   ],
+   "say": "Do Fair Value Gap limit orders actually work in gold? We tested forty-eight variations across 9.7 years of real XAUUSD data to find out.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "THE SETUP:",
+    "*BULLISH FVG*"
+   ],
+   "say": "Here is the classic textbook setup. A three-candle displacement leaves an imbalance, and traders place buy limits expecting price to bounce and continue upward."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "TESTED ON",
+    "*9.7 YEARS DATA*"
+   ],
+   "big": "0 OF 48",
+   "label": "VARIATIONS PASSED",
+   "say": "We tested H1 and H4 fair value gap limit entries from 2017 to 2026. Zero of forty-eight variations passed, finishing with a losing median profit factor of 0.92."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY FVGS",
+    "*FAILED IN GOLD*"
+   ],
+   "points": [
+    "Costs erase the edge",
+    "Median PF below 1.0",
+    "Pullbacks lagged breakouts"
+   ],
+   "say": "Why did they fail? First, a thirty-cent spread and slippage cost erases paper profits. Second, the median profit factor was just 0.92. Pullback entries underperformed entering breakouts directly."
+  },
+  {
+   "type": "quote",
+   "quote": "A clean pattern on a chart is not an automated edge.",
+   "say": "A clean pattern on a historical chart is not an automated edge once you factor in real market execution."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Past backtest performance does not predict future results. Subscribe to Golden Pips for data-driven gold research. This is educational, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "FajDWYG82xc"
+}
