@@ -1,0 +1,58 @@
+{
+ "title": "Drawdown Realities",
+ "topic": "a 20 percent drawdown is normal for a real system",
+ "yt_title": "Why A 20% Drawdown Is Normal In Gold Trading #shorts",
+ "description": "Backtests across 9.7 years of XAUUSD data prove that drawdowns are unavoidable. Here is why a 20% drawdown is completely normal.",
+ "hashtags": "#goldtrading #xauusd #tradingpsychology #backtest #riskmanagement #forex",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "DO YOU PANIC",
+    "*AT A DRAWDOWN?*"
+   ],
+   "say": "Do you panic and pull the plug the second your gold trading account drops into the red?",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "A twenty percent drawdown is completely normal for a tested system at one percent risk.",
+   "say": "Here is the hard truth: across nine point seven years of backtesting, a twenty percent drawdown was completely normal when risking one percent per trade."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "MATH CHECK",
+    "*RECOVERY NEEDED*"
+   ],
+   "big": "+25%",
+   "label": "gain needed to recover from 20%",
+   "say": "Remember the math: if your account drops twenty percent, you need a twenty-five percent gain just to get back to breakeven, not twenty."
+  },
+  {
+   "type": "points",
+   "head": [
+    "DRAWDOWN DATA",
+    "*9.7 YEARS TESTED*"
+   ],
+   "points": [
+    "1% risk gave a 20% max drawdown",
+    "9 of 10 years finished positive",
+    "Risking 2% pushed drawdown to 36%"
+   ],
+   "say": "When we tested our four combined strategies on gold from 2017 to 2026, nine of ten years were profitable. But risking one percent per strategy still suffered a twenty percent max drawdown. If you double risk to two percent, drawdown surges to thirty-six percent."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Above one point five percent risk, drawdowns explode faster than profits. Follow Golden Pips for real data and transparent backtests. Not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "VpTnngW0dH8"
+}

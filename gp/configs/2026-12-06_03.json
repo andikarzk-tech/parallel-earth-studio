@@ -1,0 +1,63 @@
+{
+ "title": "Triple SuperTrend Alignment Tested",
+ "topic": "Triple SuperTrend alignment: tested and failed",
+ "yt_title": "We Tested Triple SuperTrend Alignment on Gold #shorts",
+ "description": "We backtested Triple SuperTrend indicator alignment across 9.7 years of real XAUUSD data. Here are the honest backtest results after real trading costs.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #backtesting #forextrading #supertrend #technicalanalysis #algotrading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "TRIPLE",
+    "*SUPERTREND?*"
+   ],
+   "say": "Traders love stacking three SuperTrend indicators across M15, H1, and H4, waiting for all three to turn green before entering gold.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "TIMEFRAME",
+    "*ALIGNMENT*"
+   ],
+   "say": "The theory looks simple: wait for higher highs, clean trend confirmation across three timeframes, and ride the momentum."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BACKTEST",
+    "*RESULTS*"
+   ],
+   "big": "0 / 27",
+   "label": "VARIATIONS PASSED",
+   "say": "So we put it through our four tests on 9.7 years of real XAUUSD data with 0.30 dollar trading costs. Out of 27 variations, zero passed. The median profit factor was just 0.90."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY IT",
+    "*FAILED*"
+   ],
+   "points": [
+    "Indicators lag behind price",
+    "Entries happen late",
+    "Costs destroy edge"
+   ],
+   "say": "Why did it fail? Stacking three trend indicators creates massive lag. By the time every timeframe confirms, the move is over, and spread plus slippage wipes out any remaining edge."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for honest gold research based on data, not theory. Backtest results are educational and never financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Es1kuayCFOw"
+}

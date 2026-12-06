@@ -1,0 +1,68 @@
+{
+ "title": "Order Blocks Backtested on Gold",
+ "topic": "Order blocks tested: do they really work?",
+ "yt_title": "Do Order Blocks Actually Work on Gold? Backtest Lab #shorts",
+ "description": "We backtested 48 order block variations across 9.7 years of gold data with realistic transaction costs. Here is what the data showed.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #orderblocks #forexeducation #backtesting #smartmoneyconcepts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "DO ORDER BLOCKS",
+    "*ACTUALLY WORK?*"
+   ],
+   "say": "Order blocks dominate trading social media. But do they actually make money on gold?",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "THE ORDER BLOCK",
+    "*SETUP*"
+   ],
+   "say": "The theory says institutions leave unfilled orders at the last down-candle before a rally, so placing a limit order there should catch the rebound."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BACKTEST",
+    "*RESULTS*"
+   ],
+   "big": "0 / 48",
+   "label": "VARIATIONS PASSED",
+   "say": "We tested forty-eight order block limit entry variations on H1 and H4 candles across nine point seven years of gold data with real costs. Zero passed. The median profit factor was just zero point seven eight."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY ORDER BLOCKS",
+    "*FAILED ON GOLD*"
+   ],
+   "points": [
+    "Momentum cuts through limit orders",
+    "Real costs wipe out narrow edges",
+    "Pullbacks underperform breakouts"
+   ],
+   "say": "Why did they fail? Strong momentum regularly cuts straight through blind limits, realistic spreads destroy tight targets, and waiting for pullbacks consistently underperformed entering the breakout directly."
+  },
+  {
+   "type": "quote",
+   "quote": "Simple rules and strict testing beat complex discretionary checklists.",
+   "say": "A hand-picked chart looks convincing in hindsight, but systematic testing removes the illusion. Simple rules beat complex discretionary setups every time."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for data-backed gold testing. Real data, no hype, education only."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "VsiNDbcMLDk"
+}

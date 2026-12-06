@@ -11,3 +11,6 @@ the 5-minute post-trade review
 Scalping gold on M5: 1,400 variations tested
 why most backtests lie (and how to catch it)
 Fair value gaps tested on 9.7 years of gold
+Order blocks tested: do they really work?
+a 20 percent drawdown is normal for a real system
+Triple SuperTrend alignment: tested and failed
