@@ -2976,5 +2976,10 @@
  },
  "min_seconds": 66,
  "yt_id": "RPWP0mX-uoY",
- "publish_at": "2026-12-05T15:00"
+ "publish_at": "2026-12-05T15:00",
+ "stats": {
+  "views": 2,
+  "published": "2026-12-05T08:00:18",
+  "checked": "2026-12-06T00:18"
+ }
 }
