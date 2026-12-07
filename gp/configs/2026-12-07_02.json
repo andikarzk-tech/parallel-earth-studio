@@ -1,17 +1,17 @@
 {
- "title": "Elliott Wave 3 Backtest on Gold",
- "topic": "Elliott Wave 3: the one pattern that passed",
- "yt_title": "We Tested Elliott Wave 3 on 9.7 Years of Gold Data #shorts",
- "description": "We backtested the Elliott Wave 3 setup on 9.7 years of XAUUSD data. Here are the honest results from our research log.",
- "hashtags": "#trading #goldtrading #xauusd #backtesting #technicalanalysis #forextrading #tradingstrategies #goldenpips",
+ "title": "The 55-Day Breakout Strategy on Gold",
+ "topic": "The Turtle 55-day breakout on gold",
+ "yt_title": "Does the 55-Day Breakout Actually Work on Gold? #shorts",
+ "description": "We tested the classic 55-day breakout rule on 9.7 years of XAUUSD data with real trading costs. Here is what the backtest data revealed.",
+ "hashtags": "#xauusd #goldtrading #backtesting #priceaction #forextrading #tradingstrategy #gold",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "CAN ELLIOTT WAVE",
-    "*SURVIVE GOLD?*"
+    "CAN A SIMPLE",
+    "*BREAKOUT WIN?*"
    ],
-   "say": "Most classic chart patterns fail on real gold data, but our nine point seven year backtest found one setup that actually survived.",
+   "say": "Can a simple fifty-five day breakout rule actually beat the gold market after factoring in real spreads and slippage?",
    "tag": "BACKTEST LAB"
   },
   {
@@ -19,45 +19,45 @@
    "pattern": "bos",
    "direction": "bull",
    "head": [
-    "ELLIOTT WAVE 3",
-    "*ENTRY RULES*"
+    "D1 BREAKOUT",
+    "*SYSTEM SETUP*"
    ],
-   "say": "We map swings using an ATR zigzag. Wave one moves up, then wave two retraces fifty to seventy-eight point six percent. We place a buy stop at the wave one high, stop at wave two low, and target two point six one eight times wave one."
+   "say": "We place a daily buy stop at the fifty-five day high, trading only in the direction of the six-month trend. When price pushes above that structural level, the order triggers without discretionary guessing."
   },
   {
    "type": "stat",
    "head": [
-    "OUTPERFORMED",
-    "*RANDOM ENTRIES*"
+    "9.7-YEAR DATA",
+    "*PROFIT FACTOR*"
    ],
-   "big": "PF 1.67",
-   "label": "PROFIT FACTOR ON H1 GOLD",
-   "say": "In our nine point seven year backtest on the one-hour timeframe, this setup produced a profit factor of one point six seven with a forty-six percent win rate."
+   "big": "3.6 PF",
+   "label": "PROFIT FACTOR IN BACKTEST",
+   "say": "Across nine point seven years of historical XAUUSD data with thirty cents per trade in costs, this rule delivered a profit factor of three point six."
   },
   {
    "type": "points",
    "head": [
-    "WHY WAVE 3",
-    "*PASSED THE TEST*"
+    "RESEARCH LOG",
+    "*CRUCIAL CAVEATS*"
    ],
    "points": [
-    "6-month trend filter",
-    "2.618 expansion target",
-    "Beat 300 random tests"
+    "Only 5 trades per year",
+    "2 ATR stop 3 ATR trail",
+    "Small sample size warning"
    ],
-   "say": "Why did it pass? It trades strictly with the six-month trend and moving averages, captures large reward expansions, and zero out of three hundred random-entry simulations could match it."
+   "say": "Here is the critical catch from our log. It averages only about five trades a year, using a two ATR stop and a three ATR trailing exit. Because the sample size is so small, treat this result with caution."
   },
   {
    "type": "cta",
    "head": [
-    "FOLLOW FOR",
-    "*TESTED DATA*"
+    "HONEST DATA",
+    "*GOLDEN PIPS*"
    ],
-   "say": "Follow Golden Pips for honest backtested gold strategies. Past performance does not guarantee future results."
+   "say": "We test trading ideas across thousands of candles to separate real edges from random noise. Subscribe to Golden Pips for strictly backtested gold research."
   }
  ],
  "format": "lesson",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "jvFHthMGN7M"
+ "yt_id": "wX-2SB4I-0E"
 }

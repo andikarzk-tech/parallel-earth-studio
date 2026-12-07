@@ -1,68 +1,62 @@
 {
- "title": "Why Zero Trade Months Are Normal in Gold Trading",
- "topic": "months with zero trades are part of the plan",
- "yt_title": "Why Doing Nothing in Gold Trading Is Part of the Plan #shorts",
- "description": "Trading discipline means accepting quiet market conditions without forcing low-quality entries. Here is what 9.7 years of gold research taught us about trade frequency.",
- "hashtags": "#goldtrading #xauusd #tradingmindset #backtesting #priceaction #forex #shorts",
+ "title": "Scaling Gold Trading Risk Safely",
+ "topic": "growing risk slowly: 0.5 to 0.75 to 1 percent",
+ "yt_title": "The Smart Way to Scale Your Risk on Gold #shorts",
+ "description": "Risking too much too early destroys trading accounts before an edge can work. Discover how scaling your risk systematically protects capital and builds longevity.",
+ "hashtags": "#goldtrading #xauusd #riskmanagement #tradingmindset #forextrading #tradingpsychology #backtesting",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "THE HARDEST PART",
-    "*OF GOLD TRADING*"
+    "DONT BLOW UP",
+    "YOUR *ACCOUNT*"
    ],
-   "say": "The hardest part of systematic gold trading is doing absolutely nothing when setups are missing.",
+   "say": "Risking three percent per trade on gold feels easy until a normal losing streak wipes out half your account.",
    "tag": "TRADER MINDSET"
   },
   {
    "type": "quote",
-   "quote": "Patience is not waiting for a setup, it is refusing to trade without one.",
-   "say": "Doing nothing protects capital when market conditions fail your strict system rules."
+   "head": [
+    "EARN THE RIGHT",
+    "TO *TRADE BIGGER*"
+   ],
+   "quote": "You do not deserve higher risk until your discipline survives a drawdown.",
+   "say": "Position sizing is earned through consistency, not enthusiasm. You scale position size only after your execution proves itself over time."
   },
   {
    "type": "stat",
    "head": [
-    "AVERAGE MONTHLY",
-    "*TRADE COUNT*"
+    "DRAWDOWN",
+    "DANGER *ZONE*"
    ],
-   "big": "16 TRADES",
-   "label": "average across 4 strategies",
-   "say": "In our 9.7-year backtest of four combined gold strategies, we averaged sixteen trades a month, but some months had zero."
+   "big": "-50%",
+   "label": "drawdown at 3% risk",
+   "say": "In our nine-point-seven-year gold backtest, one percent risk produced a twenty percent maximum drawdown. Push risk to three percent, and drawdown spikes to fifty percent, requiring a one hundred percent gain just to recover."
   },
   {
    "type": "points",
    "head": [
-    "WHY ZERO TRADES",
-    "*IS NORMAL*"
+    "THE STEP-UP",
+    "*RISK LADDER*"
    ],
    "points": [
-    "Edge comes from strict rules",
-    "No setup means zero risk",
-    "Overtrading destroys capital"
+    "Start at 0.5% risk",
+    "Step up after 3 green months",
+    "Step down at 10% drawdown"
    ],
-   "say": "Edge comes from strict rules, not high activity. When gold offers no valid setups, taking zero trades protects your capital."
-  },
-  {
-   "type": "stat",
-   "head": [
-    "DRAWDOWN MATH",
-    "*TO RECOVER*"
-   ],
-   "big": "+100%",
-   "label": "needed after 50% loss",
-   "say": "Here is pure math: if you force bad trades and lose fifty percent, you need a full one hundred percent gain just to break even."
+   "say": "We scale risk slowly. Start at zero point five percent. Step up to zero point seven five, then one percent, only after three profitable months. If drawdown reaches ten percent, step right back down."
   },
   {
    "type": "cta",
    "head": [
-    "FOLLOW FOR",
+    "DATA-BACKED",
     "*GOLD RESEARCH*"
    ],
-   "say": "Follow Golden Pips for honest, data-backed gold research. Backtests do not guarantee future results, and this is not financial advice."
+   "say": "Follow Golden Pips for data-backed gold research and honest backtests. Educational content, not financial advice."
   }
  ],
  "format": "mindset",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "Bju80lScT1g"
+ "yt_id": "xOn3DcOrLGc"
 }
