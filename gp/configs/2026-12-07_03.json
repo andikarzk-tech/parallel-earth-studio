@@ -1,62 +1,59 @@
 {
- "title": "Scaling Gold Trading Risk Safely",
- "topic": "growing risk slowly: 0.5 to 0.75 to 1 percent",
- "yt_title": "The Smart Way to Scale Your Risk on Gold #shorts",
- "description": "Risking too much too early destroys trading accounts before an edge can work. Discover how scaling your risk systematically protects capital and builds longevity.",
- "hashtags": "#goldtrading #xauusd #riskmanagement #tradingmindset #forextrading #tradingpsychology #backtesting",
+ "title": "Why Gold Scalping Destroys Trading Accounts",
+ "topic": "why scalping feels productive but loses money",
+ "yt_title": "Why Scalping Gold Destroys Your Account #shorts",
+ "description": "We tested over 1,400 gold scalping variations across 9.7 years of real data. Discover why fast-paced trading feels productive but loses money after costs.",
+ "hashtags": "#xauusd #goldtrading #scalping #tradingmindset #backtesting #forexeducation #goldenpips",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "DONT BLOW UP",
-    "YOUR *ACCOUNT*"
+    "WHY SCALPING",
+    "*FEELS GOOD*",
+    "BUT FAILS"
    ],
-   "say": "Risking three percent per trade on gold feels easy until a normal losing streak wipes out half your account.",
+   "say": "Why does scalping gold feel so exciting while slowly draining your account? The answer comes down to hard math, not fast reflexes.",
    "tag": "TRADER MINDSET"
   },
   {
    "type": "quote",
-   "head": [
-    "EARN THE RIGHT",
-    "TO *TRADE BIGGER*"
-   ],
-   "quote": "You do not deserve higher risk until your discipline survives a drawdown.",
-   "say": "Position sizing is earned through consistency, not enthusiasm. You scale position size only after your execution proves itself over time."
+   "quote": "Constant action creates the illusion of progress, but transaction costs dictate your final balance.",
+   "say": "Constant trading creates the illusion of progress, but transaction costs silently destroy your edge."
   },
   {
    "type": "stat",
    "head": [
-    "DRAWDOWN",
-    "DANGER *ZONE*"
+    "1,400 SCALPS",
+    "*ZERO PASSED*"
    ],
-   "big": "-50%",
-   "label": "drawdown at 3% risk",
-   "say": "In our nine-point-seven-year gold backtest, one percent risk produced a twenty percent maximum drawdown. Push risk to three percent, and drawdown spikes to fifty percent, requiring a one hundred percent gain just to recover."
+   "big": "0 / 1,400",
+   "label": "Scalping setups survived costs",
+   "say": "We backtested over fourteen hundred M5 and M15 scalping variations across nine point seven years of real gold data. Zero passed. The highest profit factor was zero point nine four."
   },
   {
    "type": "points",
    "head": [
-    "THE STEP-UP",
-    "*RISK LADDER*"
+    "THE HIDDEN",
+    "*DEATH TRAP*"
    ],
    "points": [
-    "Start at 0.5% risk",
-    "Step up after 3 green months",
-    "Step down at 10% drawdown"
+    "Spread eats small gains",
+    "Intrabar noise hits stops",
+    "Wider holds survive"
    ],
-   "say": "We scale risk slowly. Start at zero point five percent. Step up to zero point seven five, then one percent, only after three profitable months. If drawdown reaches ten percent, step right back down."
+   "say": "Here is why scalping fails. First, a thirty-cent cost eats ten to twenty percent of a normal five-minute move. Second, random intrabar noise repeatedly triggers tight stop losses."
   },
   {
    "type": "cta",
    "head": [
-    "DATA-BACKED",
-    "*GOLD RESEARCH*"
+    "FOLLOW FOR",
+    "*GOLD DATA*"
    ],
-   "say": "Follow Golden Pips for data-backed gold research and honest backtests. Educational content, not financial advice."
+   "say": "Follow Golden Pips for honest, backtested gold research. Past performance never guarantees future returns. Educational content only, not financial advice."
   }
  ],
  "format": "mindset",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "xOn3DcOrLGc"
+ "yt_id": "6tFYQYqmxos"
 }

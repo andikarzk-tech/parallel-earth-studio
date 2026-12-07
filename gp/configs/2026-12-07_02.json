@@ -1,63 +1,68 @@
 {
- "title": "The 55-Day Breakout Strategy on Gold",
- "topic": "The Turtle 55-day breakout on gold",
- "yt_title": "Does the 55-Day Breakout Actually Work on Gold? #shorts",
- "description": "We tested the classic 55-day breakout rule on 9.7 years of XAUUSD data with real trading costs. Here is what the backtest data revealed.",
- "hashtags": "#xauusd #goldtrading #backtesting #priceaction #forextrading #tradingstrategy #gold",
+ "title": "The 70 Percent Win-Rate RSI Scalper That Failed",
+ "topic": "The 70% win-rate RSI scalper that failed",
+ "yt_title": "Why This 70% Win-Rate RSI Gold Strategy Failed #shorts",
+ "description": "We backtested an RSI dip-buying strategy boasting a 70 percent win rate over 9.7 years of XAUUSD data. Here is why high win rates can still lose money after accounting for real trading costs.",
+ "hashtags": "#goldtrading #xauusd #backtest #rsi #scalping #tradingresearch #tradingstrategy #forex",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "CAN A SIMPLE",
-    "*BREAKOUT WIN?*"
+    "A 70% WIN RATE",
+    "*IS A TRAP*"
    ],
-   "say": "Can a simple fifty-five day breakout rule actually beat the gold market after factoring in real spreads and slippage?",
+   "say": "A seventy percent win rate sounds like easy profit, but on gold, it was a complete failure.",
    "tag": "BACKTEST LAB"
   },
   {
    "type": "chart",
-   "pattern": "bos",
+   "pattern": "trend",
    "direction": "bull",
    "head": [
-    "D1 BREAKOUT",
-    "*SYSTEM SETUP*"
+    "RSI DIP BUYING",
+    "*IN UPTREND*"
    ],
-   "say": "We place a daily buy stop at the fifty-five day high, trading only in the direction of the six-month trend. When price pushes above that structural level, the order triggers without discretionary guessing."
+   "say": "The concept was simple: buy quick dips using RSI when gold is in an uptrend."
   },
   {
    "type": "stat",
    "head": [
-    "9.7-YEAR DATA",
-    "*PROFIT FACTOR*"
+    "9.7 YEAR TEST",
+    "*FAILED*"
    ],
-   "big": "3.6 PF",
-   "label": "PROFIT FACTOR IN BACKTEST",
-   "say": "Across nine point seven years of historical XAUUSD data with thirty cents per trade in costs, this rule delivered a profit factor of three point six."
+   "big": "0.94",
+   "label": "BEST PROFIT FACTOR",
+   "say": "We tested RSI dip-buying across nine point seven years of real XAUUSD data. It looked great over two years, but across the full test, even optimistic scalping variations topped out at a profit factor of zero point nine four."
   },
   {
    "type": "points",
    "head": [
-    "RESEARCH LOG",
-    "*CRUCIAL CAVEATS*"
+    "WHY HIGH WIN",
+    "*RATES FAIL*"
    ],
    "points": [
-    "Only 5 trades per year",
-    "2 ATR stop 3 ATR trail",
-    "Small sample size warning"
+    "Intrabar noise hits tight stops",
+    "Spread and slippage eat profit",
+    "Losses outweigh small wins"
    ],
-   "say": "Here is the critical catch from our log. It averages only about five trades a year, using a two ATR stop and a three ATR trailing exit. Because the sample size is so small, treat this result with caution."
+   "say": "Why did it fail? Intrabar noise repeatedly hits tight stops, transaction costs eat small profits, and rare losses wipe out tiny gains."
+  },
+  {
+   "type": "quote",
+   "quote": "A high win rate means nothing without measuring risk, reward, and transaction costs.",
+   "say": "A high win rate means nothing if your rare losses wipe out all your small wins after real costs."
   },
   {
    "type": "cta",
    "head": [
-    "HONEST DATA",
-    "*GOLDEN PIPS*"
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
    ],
-   "say": "We test trading ideas across thousands of candles to separate real edges from random noise. Subscribe to Golden Pips for strictly backtested gold research."
+   "say": "Follow Golden Pips for real data and backtested gold research. Past performance does not guarantee future results."
   }
  ],
  "format": "lesson",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "wX-2SB4I-0E"
+ "yt_id": "h1sqVhYu7wg"
 }
