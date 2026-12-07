@@ -14,3 +14,5 @@ Fair value gaps tested on 9.7 years of gold
 Order blocks tested: do they really work?
 a 20 percent drawdown is normal for a real system
 Triple SuperTrend alignment: tested and failed
+Elliott Wave 3: the one pattern that passed
+months with zero trades are part of the plan

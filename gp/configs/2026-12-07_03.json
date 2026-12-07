@@ -1,0 +1,68 @@
+{
+ "title": "Why Zero Trade Months Are Normal in Gold Trading",
+ "topic": "months with zero trades are part of the plan",
+ "yt_title": "Why Doing Nothing in Gold Trading Is Part of the Plan #shorts",
+ "description": "Trading discipline means accepting quiet market conditions without forcing low-quality entries. Here is what 9.7 years of gold research taught us about trade frequency.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #backtesting #priceaction #forex #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "THE HARDEST PART",
+    "*OF GOLD TRADING*"
+   ],
+   "say": "The hardest part of systematic gold trading is doing absolutely nothing when setups are missing.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "Patience is not waiting for a setup, it is refusing to trade without one.",
+   "say": "Doing nothing protects capital when market conditions fail your strict system rules."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "AVERAGE MONTHLY",
+    "*TRADE COUNT*"
+   ],
+   "big": "16 TRADES",
+   "label": "average across 4 strategies",
+   "say": "In our 9.7-year backtest of four combined gold strategies, we averaged sixteen trades a month, but some months had zero."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY ZERO TRADES",
+    "*IS NORMAL*"
+   ],
+   "points": [
+    "Edge comes from strict rules",
+    "No setup means zero risk",
+    "Overtrading destroys capital"
+   ],
+   "say": "Edge comes from strict rules, not high activity. When gold offers no valid setups, taking zero trades protects your capital."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "DRAWDOWN MATH",
+    "*TO RECOVER*"
+   ],
+   "big": "+100%",
+   "label": "needed after 50% loss",
+   "say": "Here is pure math: if you force bad trades and lose fifty percent, you need a full one hundred percent gain just to break even."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for honest, data-backed gold research. Backtests do not guarantee future results, and this is not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Bju80lScT1g"
+}

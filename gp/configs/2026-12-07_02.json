@@ -1,0 +1,63 @@
+{
+ "title": "Elliott Wave 3 Backtest on Gold",
+ "topic": "Elliott Wave 3: the one pattern that passed",
+ "yt_title": "We Tested Elliott Wave 3 on 9.7 Years of Gold Data #shorts",
+ "description": "We backtested the Elliott Wave 3 setup on 9.7 years of XAUUSD data. Here are the honest results from our research log.",
+ "hashtags": "#trading #goldtrading #xauusd #backtesting #technicalanalysis #forextrading #tradingstrategies #goldenpips",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "CAN ELLIOTT WAVE",
+    "*SURVIVE GOLD?*"
+   ],
+   "say": "Most classic chart patterns fail on real gold data, but our nine point seven year backtest found one setup that actually survived.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "ELLIOTT WAVE 3",
+    "*ENTRY RULES*"
+   ],
+   "say": "We map swings using an ATR zigzag. Wave one moves up, then wave two retraces fifty to seventy-eight point six percent. We place a buy stop at the wave one high, stop at wave two low, and target two point six one eight times wave one."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "OUTPERFORMED",
+    "*RANDOM ENTRIES*"
+   ],
+   "big": "PF 1.67",
+   "label": "PROFIT FACTOR ON H1 GOLD",
+   "say": "In our nine point seven year backtest on the one-hour timeframe, this setup produced a profit factor of one point six seven with a forty-six percent win rate."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY WAVE 3",
+    "*PASSED THE TEST*"
+   ],
+   "points": [
+    "6-month trend filter",
+    "2.618 expansion target",
+    "Beat 300 random tests"
+   ],
+   "say": "Why did it pass? It trades strictly with the six-month trend and moving averages, captures large reward expansions, and zero out of three hundred random-entry simulations could match it."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*TESTED DATA*"
+   ],
+   "say": "Follow Golden Pips for honest backtested gold strategies. Past performance does not guarantee future results."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "jvFHthMGN7M"
+}
