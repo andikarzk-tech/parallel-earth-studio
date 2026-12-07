@@ -2806,5 +2806,10 @@
  },
  "min_seconds": 66,
  "yt_id": "NAgU2PYXXBc",
- "publish_at": "2026-12-06T15:00"
+ "publish_at": "2026-12-06T15:00",
+ "stats": {
+  "views": 37,
+  "published": "2026-12-06T08:00:19",
+  "checked": "2026-12-07T00:25"
+ }
 }

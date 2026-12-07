@@ -3164,5 +3164,10 @@
  },
  "min_seconds": 66,
  "yt_id": "DAC_DCklmvQ",
- "publish_at": "2026-12-06T19:00"
+ "publish_at": "2026-12-06T19:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-06T12:00:28",
+  "checked": "2026-12-07T00:25"
+ }
 }
