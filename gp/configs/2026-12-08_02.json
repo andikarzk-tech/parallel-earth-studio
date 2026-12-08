@@ -1,17 +1,17 @@
 {
- "title": "Does Your Setup Have an Edge or Just Luck?",
- "topic": "Why we test every strategy against random entries",
- "yt_title": "Is Your Gold Strategy Just Luck? Tested on 9.7 Years #shorts",
- "description": "We tested trading setups against random coin-flip entries across 9.7 years of gold data. See why most popular chart patterns fail this crucial test.",
- "hashtags": "#goldtrading #xauusd #backtesting #algorithmictrading #forexeducation #tradingstrategy",
+ "title": "In-Sample vs Out-Of-Sample Data Testing in Gold",
+ "topic": "In-sample vs out-of-sample: how strategies fool you",
+ "yt_title": "Why 90% of Backtested Strategies Fail in Live Gold Trading #shorts",
+ "description": "Learn why curve-fitting on historical data tricks traders and how out-of-sample testing reveals true edge. Tested on 9.7 years of real XAUUSD data by Golden Pips.",
+ "hashtags": "#goldtrading #xauusd #backtesting #tradingstrategy #forex #daytrading #shorts",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "IS YOUR EDGE",
-    "*JUST LUCK?*"
+    "WHY STRATEGIES",
+    "*FAIL LIVE*"
    ],
-   "say": "Most traders think their favorite chart pattern makes them money, but our nine-point-seven years of data reveals a brutal truth.",
+   "say": "Ever built a trading strategy that looked like pure profit on historical data, only to watch it completely collapse in live markets?",
    "tag": "BACKTEST LAB"
   },
   {
@@ -19,45 +19,44 @@
    "pattern": "trend",
    "direction": "bull",
    "head": [
-    "THE TREND",
-    "*ILLUSION*"
+    "IN-SAMPLE",
+    "*DATA CURVE*"
    ],
-   "say": "When gold is in a strong uptrend, buying at complete random with a basic trailing stop can easily look profitable. The trend does the work."
+   "say": "That is curve-fitting. When you optimize rules on 2017 to 2022 data, you are testing in-sample. The strategy over-fits past moves, giving a false illusion of edge."
   },
   {
    "type": "stat",
    "head": [
-    "RANDOM ENTRY",
-    "*TEST*"
+    "OUT-OF-SAMPLE",
+    "*REALITY CHECK*"
    ],
-   "big": "0%",
-   "label": "RANDOM ENTRIES MATCHED WAVE 3",
-   "say": "That is why we test setups against random entries. Across three hundred random-entry simulations, zero percent could match our Elliott Wave three entry."
+   "big": "9.7 YRS",
+   "label": "RSI dip strategy failed",
+   "say": "For example, an RSI dip-buying setup showed a seventy percent win rate over two years in-sample. But tested out-of-sample across 9.7 years of data, it completely failed."
   },
   {
    "type": "points",
    "head": [
-    "PATTERNS THAT",
-    "*FAILED*"
+    "TWO CRITICAL",
+    "*DATA RULES*"
    ],
    "points": [
-    "Head and shoulders matched random",
-    "MACD divergence had no edge",
-    "Profit came from trend alone"
+    "Test unseen data",
+    "Equal weights win"
    ],
-   "say": "Classic patterns like head and shoulders or MACD divergence looked profitable, but random entries with the same trend filter did just as well. The pattern had zero real edge."
+   "say": "Always validate rules on unseen 2023 to 2026 data. Also, optimizing strategy weights failed out-of-sample, whereas equal weighting proved far more reliable."
   },
   {
    "type": "cta",
    "head": [
     "FOLLOW FOR",
-    "*REAL RESEARCH*"
+    "*GOLD RESEARCH*"
    ],
-   "say": "Most edges are just the trend in disguise. Backtests are not financial advice. Subscribe to Golden Pips for strictly tested gold research."
+   "say": "Follow Golden Pips as we test gold strategies on 9.7 years of real data and share what actually survives. Past performance does not guarantee future results."
   }
  ],
  "format": "lesson",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "s5Ext-dse2s"
+ "yt_id": "92MkCGxHQXg"
 }

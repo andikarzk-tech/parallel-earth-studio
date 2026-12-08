@@ -1,71 +1,63 @@
 {
- "title": "Surviving a Losing Streak in Gold",
- "topic": "trusting a system during a losing streak",
- "yt_title": "Why Traders Quit Their Edge in Drawdowns #shorts",
- "description": "Losing streaks shake trader psychology and cause system abandonment. Here is how tested data and risk math keep you disciplined.",
- "hashtags": "#goldtrading #xauusd #tradingmindset #forexrisk #backtesting #priceaction #tradingpsychology",
+ "title": "Process Over Outcome in Gold Trading",
+ "topic": "process over outcome",
+ "yt_title": "Why Winning Trades Can Still Be Bad Trades #shorts",
+ "description": "Discover why judging trades by outcome instead of execution is fatal in gold trading. Backtested data reveals why process always beats short-term profit.",
+ "hashtags": "#goldtrading #xauusd #tradingpsychology #backtesting #riskmanagement #forextrading #tradermindset",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "WHY TRADERS",
-    "*ABANDON EDGES*"
+    "A WINNING TRADE",
+    "CAN STILL BE",
+    "*A BAD TRADE*"
    ],
-   "say": "Why do traders abandon a proven strategy during a normal drawdown? They mistake a temporary losing streak for a broken system.",
+   "say": "A winning trade in gold can still be a terrible trade, while a losing trade can be completely correct.",
    "tag": "TRADER MINDSET"
   },
   {
    "type": "quote",
-   "quote": "A tested edge does not guarantee every trade; it protects your account over hundreds.",
-   "say": "A tested edge doesn't guarantee every trade; it protects your account over hundreds of trades."
+   "head": [
+    "JUDGE EXECUTION",
+    "*NOT THE PNL*"
+   ],
+   "quote": "Execution is the only thing you control.",
+   "say": "Across nine-point-seven years of gold data, our Elliott Wave strategy had a forty-six percent win rate. Over half of its valid trades lost money, yet it achieved a one-point-six-seven profit factor."
   },
   {
    "type": "stat",
    "head": [
-    "THE MATH OF",
-    "*DRAWDOWNS*"
+    "THE DRAWDOWN",
+    "*MATH TRAP*"
    ],
    "big": "+100%",
-   "label": "GAIN TO RECOVER",
-   "say": "Pure math shows losing 50% requires a 100% gain just to break even. Doubling your risk after losses destroys accounts."
+   "label": "gain needed to recover",
+   "say": "If poor execution leads to a fifty percent drawdown, pure math dictates you need a one hundred percent gain just to break even."
   },
   {
    "type": "points",
    "head": [
-    "SURVIVING THE",
-    "*LOSING STREAK*"
+    "HOW TO SHIFT",
+    "*YOUR MINDSET*"
    ],
    "points": [
-    "Cap risk at 1%",
-    "Max drawdown -20%",
-    "Process over emotion"
+    "Grade execution only",
+    "Accept trade randomness",
+    "Trust proven sample size"
    ],
-   "say": "In our 9.7-year gold research, capping risk at 1% per strategy limited max drawdown to 20%. Process beats emotion."
-  },
-  {
-   "type": "points",
-   "head": [
-    "TRUST THE",
-    "*DATA*"
-   ],
-   "points": [
-    "2021 was -11%",
-    "9 of 10 years positive",
-    "Long-term sample"
-   ],
-   "say": "Even profitable strategies face negative periods, like 2021 ending down 11%. Real edges require long-term discipline."
+   "say": "Grade every trade on rule adherence, not profit. Individual outcomes are random, but strict rules tested over large samples deliver the edge."
   },
   {
    "type": "cta",
    "head": [
     "FOLLOW FOR",
-    "*REAL RESEARCH*"
+    "*REAL DATA*"
    ],
-   "say": "Follow Golden Pips for data-backed gold research. Past performance does not guarantee future results. Not financial advice."
+   "say": "We test every trading idea on real gold data so you can trade with hard evidence. Follow Golden Pips for data-driven research. Not financial advice."
   }
  ],
  "format": "mindset",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "xZOTyjxpxIs"
+ "yt_id": "3JQ8kXaHwAQ"
 }

@@ -4,7 +4,7 @@
  "voice": "am_michael",
  "speed": 1.05,
  "yt_title": "Gold (XAUUSD) Daily Brief Dec 8 | MIXED | Golden Pips System Check #shorts",
- "description": "Gold closed at 3,793.80 (+0.24%). Bias: mixed. Previous day high 3,826.30, low 3,781.50, 5-day range 3,594.80 - 3,847.80.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-08. News: ForexFactory calendar (UTC).",
+ "description": "Gold closed at 3,795.00 (+0.27%). Bias: mixed. Previous day high 3,826.30, low 3,781.50, 5-day range 3,594.80 - 3,847.80.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-08. News: ForexFactory calendar (UTC).",
  "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
  "scenes": [
   {
@@ -13,9 +13,9 @@
     "GOLD",
     "*DAILY BRIEF*"
    ],
-   "big": "$3,793.80",
-   "sub": "+0.24% LAST SESSION",
-   "say": "Tuesday, December 8. Gold finished the last session up 0.24 percent at 3,794 dollars. Let's run the Golden Pips system check."
+   "big": "$3,795.00",
+   "sub": "+0.27% LAST SESSION",
+   "say": "Tuesday, December 8. Gold finished the last session up 0.27 percent at 3,795 dollars. Let's run the Golden Pips system check."
   },
   {
    "type": "chart",
@@ -82,7 +82,7 @@
    "rows": [
     [
      "LAST CLOSE",
-     "3,793.80",
+     "3,795.00",
      4294309626
     ],
     [
@@ -155,5 +155,5 @@
    "say": "This is education, not financial advice. Follow Golden Pips for the system check every trading day."
   }
  ],
- "yt_id": "mTPTpN4jh9k"
+ "yt_id": "MnRn1a0pbgY"
 }
