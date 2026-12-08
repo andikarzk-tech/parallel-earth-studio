@@ -22,3 +22,5 @@ The 70% win-rate RSI scalper that failed
 why scalping feels productive but loses money
 Break and retest vs the breakout itself
 two losses and the day is over
+Why we test every strategy against random entries
+trusting a system during a losing streak

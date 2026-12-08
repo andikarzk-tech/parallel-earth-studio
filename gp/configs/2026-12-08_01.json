@@ -1,0 +1,159 @@
+{
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-12-08",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold (XAUUSD) Daily Brief Dec 8 | MIXED | Golden Pips System Check #shorts",
+ "description": "Gold closed at 3,793.80 (+0.24%). Bias: mixed. Previous day high 3,826.30, low 3,781.50, 5-day range 3,594.80 - 3,847.80.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-08. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "GOLD",
+    "*DAILY BRIEF*"
+   ],
+   "big": "$3,793.80",
+   "sub": "+0.24% LAST SESSION",
+   "say": "Tuesday, December 8. Gold finished the last session up 0.24 percent at 3,794 dollars. Let's run the Golden Pips system check."
+  },
+  {
+   "type": "chart",
+   "real": "h1",
+   "head": [
+    "SYSTEM VIEW:",
+    "*MIXED*"
+   ],
+   "say": "The six month trend is down, and on the hourly chart the 50 EMA is above the 200 EMA. They disagree, so the trend strategies stand aside."
+  },
+  {
+   "type": "gates",
+   "head": [
+    "GOLDEN PIPS",
+    "*SYSTEM CHECK*"
+   ],
+   "names": [
+    "TREND FILTER",
+    "MARKET",
+    "NEWS FILTER"
+   ],
+   "gates": [
+    [
+     [
+      "6-MONTH TREND DOWN",
+      true
+     ],
+     [
+      "H1 EMA 50/200 UP",
+      true
+     ],
+     [
+      "BOTH AGREE",
+      false
+     ]
+    ],
+    [
+     [
+      "24H RANGE 3,782 - 3,826",
+      true
+     ],
+     [
+      "DAILY MOVE ~129 USD",
+      true
+     ]
+    ],
+    [
+     [
+      "NO HIGH-IMPACT NEWS NEXT 12H",
+      true
+     ]
+    ]
+   ],
+   "verdict": "MIXED - SYSTEM STANDS ASIDE",
+   "say": "Trend filters disagree. The system takes no trend trades until they line up again. This is a system check, not a trade signal."
+  },
+  {
+   "type": "levels",
+   "head": [
+    "KEY LEVELS",
+    "*TODAY*"
+   ],
+   "say": "Key levels: previous day high 3,826, previous day low 3,782. The five day range is 3,595 to 3,848, and gold moves about 129 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,793.80",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,826.30",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,781.50",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,847.80",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,594.80",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "129.36",
+     4294296898
+    ]
+   ]
+  },
+  {
+   "type": "news",
+   "head": [
+    "NEWS TO",
+    "*WATCH*"
+   ],
+   "say": "High-impact US news, times in UTC: Federal Funds Rate at 19:00, FOMC Economic Projections at 19:00, FOMC Statement at 19:00.",
+   "events": [
+    {
+     "time": "19:00",
+     "day": "Wed",
+     "title": "Federal Funds Rate",
+     "utc": "2026-12-09T19:00:00"
+    },
+    {
+     "time": "19:00",
+     "day": "Wed",
+     "title": "FOMC Economic Projections",
+     "utc": "2026-12-09T19:00:00"
+    },
+    {
+     "time": "19:00",
+     "day": "Wed",
+     "title": "FOMC Statement",
+     "utc": "2026-12-09T19:00:00"
+    },
+    {
+     "time": "19:30",
+     "day": "Wed",
+     "title": "FOMC Press Conference",
+     "utc": "2026-12-09T19:30:00"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "This is education, not financial advice. Follow Golden Pips for the system check every trading day."
+  }
+ ],
+ "yt_id": "mTPTpN4jh9k"
+}
