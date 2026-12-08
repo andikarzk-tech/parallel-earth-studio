@@ -63,6 +63,8 @@ HOOKS = {
     'myth': 'Terra\'s FIRST line breaks a common belief: "Everyone thinks ... They are wrong."',
 }
 EXPLORE = 0.3     # share of choices spent on trying new things
+FOCUS_CATS = ['everyday life', 'oceans', 'planet earth']   # data: kategori ini paling banyak ditonton
+FOCUS_SHARE = 0.6  # 60% topik dari kategori terbukti, sisanya tetap eksperimen
 MIN_AGE_H = 12    # a video needs this many hours online before it is judged
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'media': 'http://search.yahoo.com/mrss/'}
 
@@ -179,6 +181,9 @@ def pick_genes(state, rnd=random):
     """Choose one value per gene: exploit winners, keep exploring."""
     out = {}
     for g, values in GENES.items():
+        if g == 'category' and rnd.random() < FOCUS_SHARE:
+            out[g] = rnd.choice(FOCUS_CATS)
+            continue
         seen = state.get(g, {})
         untested = [v for v in values if v not in seen]
         if rnd.random() < EXPLORE or not seen:
@@ -249,6 +254,9 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space'):
             'Tease it in the brand scene and put it in "next_topic".\n'
             'Both must be different from all of these already-made topics:\n- ' + '\n- '.join(avoid[-150:] or ['(none yet)']) +
             f'\n\nHOOK STYLE: {HOOKS[genes["hook"]]}'
+            '\nOPENING RULE (most important): the very first spoken line (max 12 words) must already show the most '
+            'dramatic, concrete consequence of the what-if, with a number or a strong image. No greeting, no intro, no '
+            '"I live in that world". Scene 1 visual must show that same dramatic moment.'
             f'\nUse accent "{genes["accent"]}", style "{genes["style"]}".'
             f'\n{FXLEVEL.get(genes.get("fxlevel"), FXLEVEL["light"])}'
             f'\n\n{brief}'
@@ -266,7 +274,7 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space'):
 
 EDITOR = ('''You are a ruthless YouTube Shorts retention editor and a careful science fact-checker.
 Improve this Parallel Earth script (JSON below) so more viewers watch to the end:
-- the first line must hook in under 2 seconds; every line must make the viewer want the next one
+- the first line must hook in under 2 seconds: max 12 words, the most dramatic concrete consequence, no greeting or intro; every line must make the viewer want the next one
 - cut filler words, use vivid concrete numbers and images, keep Terra and Para's personalities and the running gags
 - FIX any fact that is wrong or exaggerated (real-science parts must be accurate)
 - keep the exact same JSON schema, keys, scene types, scene order, visual fields and "next_topic"; keep 8-14 scenes and 150-250 spoken words in total
