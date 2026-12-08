@@ -20,3 +20,5 @@ The Turtle 55-day breakout on gold
 growing risk slowly: 0.5 to 0.75 to 1 percent
 The 70% win-rate RSI scalper that failed
 why scalping feels productive but loses money
+Break and retest vs the breakout itself
+two losses and the day is over

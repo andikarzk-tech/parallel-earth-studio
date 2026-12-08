@@ -1,0 +1,57 @@
+{
+ "title": "Why Stop Trading After Two Losses?",
+ "topic": "two losses and the day is over",
+ "yt_title": "Why We Stop Gold Trading After 2 Losses #shorts",
+ "description": "Learn why setting a strict daily loss cap protects your trading capital from emotional drawdown. We break down the math behind recovery and revenge trading.",
+ "hashtags": "#xauusd #goldtrading #riskmanagement #tradingpsychology #backtesting #forex #daytrading #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WHY STOP AT",
+    "*TWO LOSSES?*"
+   ],
+   "say": "Why do we stop trading gold after taking just two losses in a single day?",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "The market does not owe you a recovery, but revenge trading demands your entire account.",
+   "say": "Chasing intraday losses turns normal bad luck into catastrophic drawdowns. When frustration takes over, market noise wipes out traders."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "MATH OF A",
+    "*BIG DRAWDOWN*"
+   ],
+   "big": "+100%",
+   "label": "gain to recover a 50% loss",
+   "say": "Here is the math: if your account drops by 50 percent, you need a 100 percent gain just to recover back to breakeven."
+  },
+  {
+   "type": "points",
+   "head": [
+    "RULES FOR",
+    "*DAILY LIMITS*"
+   ],
+   "points": [
+    "Cap at two losses",
+    "Prevent tilted trading",
+    "Preserve risk capital"
+   ],
+   "say": "That is why in our tested M15 24-hour breakout strategy, rules mandate stopping after two losses in a day. That single cap protects capital during noisy market conditions."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*TESTED DATA*"
+   ],
+   "say": "Follow Golden Pips for data-backed XAUUSD research and raw backtest facts. Remember, past results never guarantee future performance and this is strictly educational, not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05
+}

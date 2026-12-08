@@ -1,0 +1,67 @@
+{
+ "title": "Break and Retest vs Breakout on Gold",
+ "topic": "Break and retest vs the breakout itself",
+ "yt_title": "Does the Break and Retest ACTUALLY Work on Gold? #shorts",
+ "description": "We backtested the classic break and retest strategy on 9.7 years of XAUUSD data. Here is how it compares to entering direct breakouts.",
+ "hashtags": "#gold #xauusd #daytrading #forex #tradingstrategy #backtesting #goldenpips",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "BREAKOUT OR",
+    "*RETEST?*"
+   ],
+   "say": "Traders swear by waiting for a break and retest on gold. But does waiting actually make money?",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "BREAK OF",
+    "*STRUCTURE*"
+   ],
+   "say": "Price breaks above a swing high, then pulls back to retest that level before moving higher."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BACKTEST",
+    "*RESULT*"
+   ],
+   "big": "0.97",
+   "label": "Break & Retest PF",
+   "say": "We backtested the break and retest across nine point seven years of real gold data with transaction costs. The profit factor was just zero point nine seven."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHAT THE",
+    "*DATA SHOWS*"
+   ],
+   "points": [
+    "Retests miss strong moves",
+    "Pullbacks performed worse",
+    "Breakouts outperformed"
+   ],
+   "say": "Entering after a pullback actually performed worse than entering directly on the breakout itself. Waiting for a retest misses gold's strongest moves."
+  },
+  {
+   "type": "quote",
+   "quote": "Waiting for the perfect pullback often means watching the entire move leave without you.",
+   "say": "Waiting for the perfect pullback often means watching the entire move leave without you."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for data-backed gold research. Past backtested results do not guarantee future results. Not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05
+}
