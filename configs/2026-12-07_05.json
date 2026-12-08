@@ -2828,5 +2828,10 @@
  },
  "min_seconds": 66,
  "yt_id": "KspOBWNu43Y",
- "publish_at": "2026-12-07T11:00"
+ "publish_at": "2026-12-07T11:00",
+ "stats": {
+  "views": 0,
+  "published": "2026-12-07T04:00:23",
+  "checked": "2026-12-08T06:10"
+ }
 }

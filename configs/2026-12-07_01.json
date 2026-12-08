@@ -2707,5 +2707,10 @@
  },
  "min_seconds": 66,
  "yt_id": "HQGu02Cl610",
- "publish_at": "2026-12-07T19:00"
+ "publish_at": "2026-12-07T19:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-07T12:00:18",
+  "checked": "2026-12-08T06:10"
+ }
 }
