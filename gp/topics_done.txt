@@ -30,3 +30,5 @@ The 0.30 dollar cost that kills most gold strategies
 why a 46 percent win rate can still be profitable
 Wyckoff spring tested on gold
 never moving your stop loss further away
+Liquidity sweeps: what the backtest said
+drawdown math: lose 50 percent, need 100 percent

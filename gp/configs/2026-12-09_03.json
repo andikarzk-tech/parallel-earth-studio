@@ -1,27 +1,27 @@
 {
- "title": "Never Move Your Stop Loss Further Away",
- "topic": "never moving your stop loss further away",
- "yt_title": "Why Moving Your Stop Loss Destroys You #shorts",
- "description": "Moving your stop loss is the fastest trap in trading. Here is the mathematical truth about drawdown recovery and trade discipline on gold.",
- "hashtags": "#xauusd #goldtrading #riskmanagement #tradingmindset #forexeducation #tradingpsychology #drawdown",
+ "title": "The Math of Drawdown in Gold Trading",
+ "topic": "drawdown math: lose 50 percent, need 100 percent",
+ "yt_title": "Why a 50% Loss Destroys Gold Traders #shorts",
+ "description": "Discover why recovering from trading losses is exponentially harder than losing money. Learn how 9.7 years of gold data proves the necessity of strict risk caps.",
+ "hashtags": "#xauusd #goldtrading #riskmanagement #tradingpsychology #forextrading #tradingstrategy #shorts",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "MOVING YOUR",
-    "*STOP LOSS?*"
+    "THE BRUTAL TRUTH",
+    "ABOUT *DRAWDOWN*"
    ],
-   "say": "Have you ever moved your stop loss further away just hoping gold would turn around? It is the fastest trap in trading.",
+   "say": "Why do most gold traders wipe out after a bad streak? It is not bad luck. It is pure, ruthless math.",
    "tag": "TRADER MINDSET"
   },
   {
    "type": "quote",
    "head": [
-    "ACCEPT THE",
-    "*SMALL LOSS*"
+    "PROTECT YOUR",
+    "*CAPITAL FIRST*"
    ],
-   "quote": "A planned stop is trading discipline; moving it is emotional denial.",
-   "say": "Moving a stop loss turns a calculated trade into an unmanaged gamble. When price hits your stop level, accept the loss and protect your capital."
+   "quote": "Losing money happens linearly, but recovery demands exponential growth.",
+   "say": "Trading losses compound against you fast. Recovering lost capital is not linear. Every percentage point you drop demands an exponentially higher return just to break even."
   },
   {
    "type": "stat",
@@ -30,33 +30,33 @@
     "*RECOVERY*"
    ],
    "big": "+100%",
-   "label": "gain to recover a 50% loss",
-   "say": "Look at the pure math of drawdowns. If an uncontrolled loss cuts your account by fifty percent, you need a one hundred percent gain just to get back to breakeven."
+   "label": "TO RECOVER A 50% DRAWDOWN",
+   "say": "If you take a fifty percent loss on gold, you do not need fifty percent to recover. Pure math requires a full one hundred percent gain just to get back to zero."
   },
   {
    "type": "points",
    "head": [
-    "SURVIVE THE",
-    "*DRAWDOWN*"
+    "WHAT 9.7 YEARS",
+    "OF *DATA PROVED*"
    ],
    "points": [
-    "Cap risk at 1%",
-    "Never move stops",
-    "Preserve your edge"
+    "1% risk -> -20% max DD",
+    "3% risk -> -50% max DD",
+    "Cap risk at 1% maximum"
    ],
-   "say": "In our 9.7-year gold research, capping risk at one percent per strategy kept maximum drawdown at about twenty percent. Letting losses run destroys any statistical edge."
+   "say": "Testing nine point seven years of gold data showed this clearly. One percent risk kept max drawdown to twenty percent. At three percent risk, drawdown plunged to fifty percent. Above one point five percent, drawdown grows much faster than profit, so we cap risk at one percent."
   },
   {
    "type": "cta",
    "head": [
     "FOLLOW FOR",
-    "*DAILY GOLD*"
+    "*REAL RESEARCH*"
    ],
-   "say": "Follow Golden Pips for real data and honest gold backtests. Past performance does not guarantee future results. Not financial advice."
+   "say": "Follow Golden Pips for verified gold backtests and risk research. Past performance does not guarantee future results."
   }
  ],
  "format": "mindset",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "bQh28LNuISQ"
+ "yt_id": "hUBFd2iWjHE"
 }

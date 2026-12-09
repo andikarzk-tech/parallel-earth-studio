@@ -1,17 +1,17 @@
 {
- "title": "Wyckoff Spring Tested on Gold",
- "topic": "Wyckoff spring tested on gold",
- "yt_title": "Can Wyckoff Springs Beat Gold? We Tested 48 Ways #shorts",
- "description": "We tested 48 variations of the Wyckoff spring on 9.7 years of real gold data. Here is what happened to the setup once real trading costs were included.",
- "hashtags": "#xauusd #goldtrading #tradingresearch #wyckoff #backtesting #technicalanalysis #shorts",
+ "title": "Liquidity Sweeps: What the Backtest Said",
+ "topic": "Liquidity sweeps: what the backtest said",
+ "yt_title": "Do Liquidity Sweeps Work on Gold? 9-Year Backtest #shorts",
+ "description": "We backtested smart money liquidity sweep concepts across 9.7 years of real XAUUSD data. Here is what the objective backtest showed.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #backtesting #forex #tradingstrategy #smartmoneyconcepts",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "WYCKOFF SPRINGS",
-    "*FAIL ON GOLD?*"
+    "LIQUIDITY SWEEPS",
+    "*DO THEY WORK?*"
    ],
-   "say": "Does the Wyckoff spring trap sellers on gold, or does it trap you? We tested forty-eight rule-based variations across nine point seven years of real data.",
+   "say": "Traders love liquidity sweeps on gold. But what happens when you test smart money concepts on real data instead of hindsight cherry-picks?",
    "tag": "BACKTEST LAB"
   },
   {
@@ -19,10 +19,10 @@
    "pattern": "sweep",
    "direction": "bull",
    "head": [
-    "THE WYCKOFF",
-    "*SPRING SWEEP*"
+    "THE CLASSIC",
+    "*SWEEP SETUP*"
    ],
-   "say": "The classic spring looks clean on hindsight charts: price sweeps below a key support level to hunt liquidity, then quickly snaps back upward."
+   "say": "The textbook setup looks obvious: price takes out equal lows to grab liquidity, wicks lower, and reverses upward for a clean entry."
   },
   {
    "type": "stat",
@@ -30,34 +30,39 @@
     "BACKTEST",
     "*RESULTS*"
    ],
-   "big": "0.86",
-   "label": "MEDIAN PROFIT FACTOR",
-   "say": "The data tells a brutal truth. Exactly zero out of forty-eight variations passed our tests, finishing with a losing median profit factor of zero point eight six."
+   "big": "0.60 PF",
+   "label": "STRICT SMC PROFIT FACTOR",
+   "say": "We coded our old three-gate SMC method with strict rules across nine point seven years of gold data. After real trading costs, it produced a profit factor of just zero point six zero."
   },
   {
    "type": "points",
    "head": [
-    "WHY THE SPRING",
-    "*FAILED ON GOLD*"
+    "WHY SWEEPS",
+    "*STRUGGLED*"
    ],
    "points": [
-    "Zero of forty-eight passed tests",
-    "Cost of thirty cents cuts profits",
-    "Breakouts trend instead of reversing"
+    "Intrabar noise hits stops",
+    "0.30 dollar trade costs",
+    "No edge over random entries"
    ],
-   "say": "Why did they fail? First, trading costs of thirty cents per trade wipe out small bounces. Second, in gold, support breaks often spark real trend continuation rather than clean traps."
+   "say": "Why did it fail? Intrabar noise consistently hits tight stops on lower timeframes. In addition, real costs of thirty cents per trade wipe out small theoretical edges."
+  },
+  {
+   "type": "quote",
+   "quote": "A clean pattern on hindsight charts often vanishes against real market costs.",
+   "say": "A clean pattern on hindsight charts often vanishes against real market costs. If an idea cannot beat random entries and standard spreads, it has no real edge."
   },
   {
    "type": "cta",
    "head": [
-    "FOLLOW FOR",
-    "*REAL RESEARCH*"
+    "GOLDEN PIPS",
+    "*RESEARCH*"
    ],
-   "say": "Subscribe to Golden Pips for data-backed gold research, where every setup faces real market costs and out-of-sample data. Nothing here is financial advice."
+   "say": "Follow Golden Pips for objective gold research tested on nine point seven years of market data. Educational research only, not financial advice."
   }
  ],
  "format": "lesson",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "yCkvrwK-CCk"
+ "yt_id": "C8NV2FzVjeI"
 }
