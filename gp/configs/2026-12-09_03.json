@@ -1,0 +1,58 @@
+{
+ "title": "Why a 46% Win Rate Can Still Win in Gold",
+ "topic": "why a 46 percent win rate can still be profitable",
+ "yt_title": "Can You Profit with a 46% Win Rate in Gold? #shorts",
+ "description": "We break down the math behind why high win rates are not required to build an edge in gold trading. See how risk-to-reward ratios change the game based on 9.7 years of backtested research.",
+ "hashtags": "#xauusd #goldtrading #tradingmindset #riskmanagement #backtesting #forexeducation #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "LOSE MORE TRADES",
+    "*AND STILL PROFIT?*"
+   ],
+   "say": "Can you lose more than half your trades and still come out ahead in gold?",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "A high win rate means nothing without the size of wins and losses.",
+   "say": "Most traders obsess over winning eighty percent of the time. But in gold research, a high win rate means nothing without payout size and trading costs."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "STRATEGY C",
+    "*BACKTEST*"
+   ],
+   "big": "46%",
+   "label": "WIN RATE WITH 1.67 PF",
+   "say": "Across nine-point-seven years of real gold data, our Strategy C won only forty-six percent of trades, yet achieved a solid one-point-six-seven profit factor."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE ASYMMETRIC",
+    "*MATH*"
+   ],
+   "points": [
+    "Lose 54 trades at 1R",
+    "Win 46 trades at 2R",
+    "Net gain of plus 38R"
+   ],
+   "say": "Here is the math. If you lose fifty-four trades risking one R, you lose fifty-four R. But win forty-six trades averaging two R, and you gain ninety-two R. That leaves plus thirty-eight R."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "TEST BEFORE",
+    "*YOU RISK*"
+   ],
+   "say": "Stop chasing ninety percent win rate illusions. Follow Golden Pips for data-driven gold research. Past backtests do not guarantee future results."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "xJaWj6hhhdI"
+}

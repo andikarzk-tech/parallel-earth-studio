@@ -26,3 +26,5 @@ Why we test every strategy against random entries
 trusting a system during a losing streak
 In-sample vs out-of-sample: how strategies fool you
 process over outcome
+The 0.30 dollar cost that kills most gold strategies
+why a 46 percent win rate can still be profitable

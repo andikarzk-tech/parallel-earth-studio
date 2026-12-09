@@ -1,0 +1,63 @@
+{
+ "title": "The 0.30 Dollar Cost That Destroys Gold Scalpers",
+ "topic": "The 0.30 dollar cost that kills most gold strategies",
+ "yt_title": "The $0.30 Cost That Kills Gold Strategies #shorts",
+ "description": "We tested over 1,400 gold scalping setups across 9.7 years of data to see how fees impact performance. Discover why realistic trading costs eliminate lower timeframe strategies.",
+ "hashtags": "#xauusd #goldtrading #tradingbacktest #forextrading #tradingstrategy #priceaction #riskmanagement",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "THE HIDDEN FEE",
+    "*KILLS TRADERS*"
+   ],
+   "say": "Why do so many gold strategies look profitable on paper, but drain real trading accounts the moment you trade live?",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "CLEAN UPTREND",
+    "*LOOKS EASY*"
+   ],
+   "say": "On lower timeframes, a scalp setup looks clean as price trends upward. Traders enter with tight stops, expecting quick profits."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "9.7-YEAR TEST",
+    "*SCALP RESULTS*"
+   ],
+   "big": "0 / 1400",
+   "label": "Scalping setups passed",
+   "say": "We backtested over 1,400 M5 and M15 scalping setups across 9.7 years of XAUUSD data. Zero variations passed, with a peak profit factor of just 0.94."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY THE COST",
+    "*DESTROYS EDGES*"
+   ],
+   "points": [
+    "0.30 eats 10-20% move",
+    "Noise hits tight stops",
+    "Wider stops survived"
+   ],
+   "say": "The main culprit is standard trading costs. A 0.30 dollar spread and slippage fee eats 10 to 20 percent of an average M5 ATR move, while intrabar noise triggers tight stops."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL DATA*"
+   ],
+   "say": "Wider stops and longer holds survived our tests, but fast scalping failed. Subscribe to Golden Pips for honest, data-backed gold research."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "mm9FVgLxdQg"
+}
