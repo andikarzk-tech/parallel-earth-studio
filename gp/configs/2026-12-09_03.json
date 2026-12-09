@@ -1,58 +1,62 @@
 {
- "title": "Why a 46% Win Rate Can Still Win in Gold",
- "topic": "why a 46 percent win rate can still be profitable",
- "yt_title": "Can You Profit with a 46% Win Rate in Gold? #shorts",
- "description": "We break down the math behind why high win rates are not required to build an edge in gold trading. See how risk-to-reward ratios change the game based on 9.7 years of backtested research.",
- "hashtags": "#xauusd #goldtrading #tradingmindset #riskmanagement #backtesting #forexeducation #shorts",
+ "title": "Never Move Your Stop Loss Further Away",
+ "topic": "never moving your stop loss further away",
+ "yt_title": "Why Moving Your Stop Loss Destroys You #shorts",
+ "description": "Moving your stop loss is the fastest trap in trading. Here is the mathematical truth about drawdown recovery and trade discipline on gold.",
+ "hashtags": "#xauusd #goldtrading #riskmanagement #tradingmindset #forexeducation #tradingpsychology #drawdown",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "LOSE MORE TRADES",
-    "*AND STILL PROFIT?*"
+    "MOVING YOUR",
+    "*STOP LOSS?*"
    ],
-   "say": "Can you lose more than half your trades and still come out ahead in gold?",
+   "say": "Have you ever moved your stop loss further away just hoping gold would turn around? It is the fastest trap in trading.",
    "tag": "TRADER MINDSET"
   },
   {
    "type": "quote",
-   "quote": "A high win rate means nothing without the size of wins and losses.",
-   "say": "Most traders obsess over winning eighty percent of the time. But in gold research, a high win rate means nothing without payout size and trading costs."
+   "head": [
+    "ACCEPT THE",
+    "*SMALL LOSS*"
+   ],
+   "quote": "A planned stop is trading discipline; moving it is emotional denial.",
+   "say": "Moving a stop loss turns a calculated trade into an unmanaged gamble. When price hits your stop level, accept the loss and protect your capital."
   },
   {
    "type": "stat",
    "head": [
-    "STRATEGY C",
-    "*BACKTEST*"
+    "THE MATH OF",
+    "*RECOVERY*"
    ],
-   "big": "46%",
-   "label": "WIN RATE WITH 1.67 PF",
-   "say": "Across nine-point-seven years of real gold data, our Strategy C won only forty-six percent of trades, yet achieved a solid one-point-six-seven profit factor."
+   "big": "+100%",
+   "label": "gain to recover a 50% loss",
+   "say": "Look at the pure math of drawdowns. If an uncontrolled loss cuts your account by fifty percent, you need a one hundred percent gain just to get back to breakeven."
   },
   {
    "type": "points",
    "head": [
-    "THE ASYMMETRIC",
-    "*MATH*"
+    "SURVIVE THE",
+    "*DRAWDOWN*"
    ],
    "points": [
-    "Lose 54 trades at 1R",
-    "Win 46 trades at 2R",
-    "Net gain of plus 38R"
+    "Cap risk at 1%",
+    "Never move stops",
+    "Preserve your edge"
    ],
-   "say": "Here is the math. If you lose fifty-four trades risking one R, you lose fifty-four R. But win forty-six trades averaging two R, and you gain ninety-two R. That leaves plus thirty-eight R."
+   "say": "In our 9.7-year gold research, capping risk at one percent per strategy kept maximum drawdown at about twenty percent. Letting losses run destroys any statistical edge."
   },
   {
    "type": "cta",
    "head": [
-    "TEST BEFORE",
-    "*YOU RISK*"
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
    ],
-   "say": "Stop chasing ninety percent win rate illusions. Follow Golden Pips for data-driven gold research. Past backtests do not guarantee future results."
+   "say": "Follow Golden Pips for real data and honest gold backtests. Past performance does not guarantee future results. Not financial advice."
   }
  ],
  "format": "mindset",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "xJaWj6hhhdI"
+ "yt_id": "bQh28LNuISQ"
 }

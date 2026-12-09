@@ -4,7 +4,7 @@
  "voice": "am_michael",
  "speed": 1.05,
  "yt_title": "Gold (XAUUSD) Daily Brief Dec 9 | MIXED | Golden Pips System Check #shorts",
- "description": "Gold closed at 3,781.80 (-0.40%). Bias: mixed. Previous day high 3,841.70, low 3,760.50, 5-day range 3,653.60 - 3,847.80.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-09. News: ForexFactory calendar (UTC).",
+ "description": "Gold closed at 3,862.20 (+1.71%). Bias: mixed. Previous day high 3,881.20, low 3,740.00, 5-day range 3,653.60 - 3,881.20.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-09. News: ForexFactory calendar (UTC).",
  "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
  "scenes": [
   {
@@ -13,9 +13,9 @@
     "GOLD",
     "*DAILY BRIEF*"
    ],
-   "big": "$3,781.80",
-   "sub": "-0.40% LAST SESSION",
-   "say": "Here is what gold is doing on Wednesday, December 9. Last close: 3,782 dollars, down 0.40 percent."
+   "big": "$3,862.20",
+   "sub": "+1.71% LAST SESSION",
+   "say": "Here is what gold is doing on Wednesday, December 9. Last close: 3,862 dollars, up 1.71 percent."
   },
   {
    "type": "chart",
@@ -54,23 +54,23 @@
     ],
     [
      [
-      "24H RANGE 3,760 - 3,842",
+      "24H RANGE 3,740 - 3,881",
       true
      ],
      [
-      "DAILY MOVE ~125 USD",
+      "DAILY MOVE ~129 USD",
       true
      ]
     ],
     [
      [
       "NO HIGH-IMPACT NEWS NEXT 12H",
-      false
+      true
      ]
     ]
    ],
    "verdict": "MIXED - SYSTEM STANDS ASIDE",
-   "say": "Trend filters disagree. The system takes no trend trades until they line up again. High-impact news is ahead, so the system pauses around the release. This is a system check, not a trade signal."
+   "say": "Trend filters disagree. The system takes no trend trades until they line up again. This is a system check, not a trade signal."
   },
   {
    "type": "levels",
@@ -78,26 +78,26 @@
     "KEY LEVELS",
     "*TODAY*"
    ],
-   "say": "Key levels: previous day high 3,842, previous day low 3,760. The five day range is 3,654 to 3,848, and gold moves about 125 dollars on an average day.",
+   "say": "Key levels: previous day high 3,881, previous day low 3,740. The five day range is 3,654 to 3,881, and gold moves about 129 dollars on an average day.",
    "rows": [
     [
      "LAST CLOSE",
-     "3,781.80",
+     "3,862.20",
      4294309626
     ],
     [
      "PREV DAY HIGH",
-     "3,841.70",
+     "3,881.20",
      4293870660
     ],
     [
      "PREV DAY LOW",
-     "3,760.50",
+     "3,740.00",
      4280468830
     ],
     [
      "5-DAY HIGH",
-     "3,847.80",
+     "3,881.20",
      4293870660
     ],
     [
@@ -107,7 +107,7 @@
     ],
     [
      "AVG DAILY RANGE",
-     "125.18",
+     "129.46",
      4294296898
     ]
    ]
@@ -118,36 +118,30 @@
     "NEWS TO",
     "*WATCH*"
    ],
-   "say": "High-impact US news, times in UTC: Federal Funds Rate at 19:00, FOMC Economic Projections at 19:00, FOMC Statement at 19:00.",
+   "say": "High-impact US news, times in UTC: Core CPI m/m at 13:30, Core CPI y/y at 13:30, CPI m/m at 13:30.",
    "events": [
-    {
-     "time": "19:00",
-     "day": "Wed",
-     "title": "Federal Funds Rate",
-     "utc": "2026-12-09T19:00:00"
-    },
-    {
-     "time": "19:00",
-     "day": "Wed",
-     "title": "FOMC Economic Projections",
-     "utc": "2026-12-09T19:00:00"
-    },
-    {
-     "time": "19:00",
-     "day": "Wed",
-     "title": "FOMC Statement",
-     "utc": "2026-12-09T19:00:00"
-    },
-    {
-     "time": "19:30",
-     "day": "Wed",
-     "title": "FOMC Press Conference",
-     "utc": "2026-12-09T19:30:00"
-    },
     {
      "time": "13:30",
      "day": "Thu",
      "title": "Core CPI m/m",
+     "utc": "2026-12-10T13:30:00"
+    },
+    {
+     "time": "13:30",
+     "day": "Thu",
+     "title": "Core CPI y/y",
+     "utc": "2026-12-10T13:30:00"
+    },
+    {
+     "time": "13:30",
+     "day": "Thu",
+     "title": "CPI m/m",
+     "utc": "2026-12-10T13:30:00"
+    },
+    {
+     "time": "13:30",
+     "day": "Thu",
+     "title": "CPI y/y",
      "utc": "2026-12-10T13:30:00"
     }
    ]
@@ -161,5 +155,5 @@
    "say": "Not financial advice. Follow Golden Pips for tested gold strategies, wins and losses."
   }
  ],
- "yt_id": "iovZVvwAY5c"
+ "yt_id": "NeVuIAUYfMU"
 }
