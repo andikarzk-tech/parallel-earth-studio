@@ -1,63 +1,63 @@
 {
- "title": "Testing the Gold NFP News Straddle",
- "topic": "NFP straddle: buy and sell stops around the news",
- "yt_title": "Testing the Gold NFP Straddle on 9.7 Years #shorts",
- "description": "We backtested straddling the NFP release on gold across 9.7 years of real data. Here is what spread and slippage do to this popular strategy.",
- "hashtags": "#goldtrading #xauusd #forextrading #tradingstrategy #backtesting #priceaction #nfp",
+ "title": "Do Harmonic Patterns Work on Gold? 9.7-Year Backtest",
+ "topic": "Harmonic patterns (Gartley, Bat) put to the test",
+ "yt_title": "Do Harmonic Patterns Actually Work on Gold? #shorts",
+ "description": "We tested harmonic patterns like the Gartley and Bat on 9.7 years of gold data. Here is what the backtest numbers reveal about geometric reversal trading.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #forextrading #backtesting #harmonicpatterns #priceaction",
  "scenes": [
   {
    "type": "hook",
    "head": [
-    "CAN YOU TRADE",
-    "*THE NFP NEWS?*"
+    "DO HARMONIC",
+    "*PATTERNS WORK?*"
    ],
-   "say": "Can you beat gold news by straddling Non-Farm Payrolls with buy and sell stops? Many traders think catching the instant spike is free money.",
+   "say": "Do harmonic patterns actually work on gold, or are they just random shapes on a chart? We put them to the test.",
    "tag": "BACKTEST LAB"
   },
   {
    "type": "chart",
-   "pattern": "trend",
+   "pattern": "choch",
    "direction": "bull",
    "head": [
-    "THE STRADDLE",
-    "*BREAKOUT IDEA*"
+    "REVERSAL",
+    "*STRUCTURE*"
    ],
-   "say": "The idea assumes gold explodes into a clean trend after the release, triggering your stop order and running straight into profit."
+   "say": "Traders use harmonics to predict reversals. Structurally, a downtrend forms lower highs and lower lows. When price breaks cleanly above that lower high, structure shifts upward with a change of character."
   },
   {
    "type": "stat",
    "head": [
-    "NFP STRADDLE",
-    "*TEST RESULTS*"
+    "9.7-YEAR",
+    "*BACKTEST*"
    ],
-   "big": "0 / 10",
-   "label": "variations passed",
-   "say": "We put this to the test on nine point seven years of gold data. Out of ten straddle variations, zero passed, with a median profit factor of just zero point eight seven."
+   "big": "0",
+   "label": "Variations Passed",
+   "say": "We tested harmonic setups across nine point seven years of gold data. Factoring in real thirty-cent trading costs, exactly zero variations passed our strict validation rules."
   },
   {
    "type": "points",
    "head": [
-    "WHY THE NEWS",
-    "*STRADDLE FAILS*"
+    "WHY HARMONICS",
+    "*FAILED*"
    ],
    "points": [
-    "Extreme spread widening",
-    "Severe slippage on fills",
-    "Frequent double wicks"
+    "30-cent cost wipes profits",
+    "Failed out-of-sample data",
+    "No edge over random entries"
    ],
-   "say": "Why does it fail? First, spreads widen aggressively during news releases. Second, severe slippage ruins your entry fills. Third, whipsaws often trigger both pending orders, taking two full losses in seconds."
+   "say": "Why did they fail? First, real costs instantly wiped out theoretical profits. Second, setups fit to historical data collapsed out of sample, proving they held no genuine edge over random entries."
   },
   {
    "type": "cta",
    "head": [
-    "FOLLOW FOR",
-    "*REAL RESEARCH*"
+    "TESTED DATA",
+    "*NOT OPINIONS*"
    ],
-   "say": "Past backtest results never guarantee future performance. Follow Golden Pips for verified gold research and real data. This is education, not financial advice."
+   "say": "We test every strategy on real data so you do not have to guess. Follow Golden Pips for verified gold research. Backtests do not guarantee future results."
   }
  ],
  "format": "lesson",
  "voice": "am_michael",
  "speed": 1.05,
- "yt_id": "k4P9Mhcd0TU"
+ "yt_id": "LvZjyHu8JEU"
 }

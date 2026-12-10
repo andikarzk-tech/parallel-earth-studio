@@ -4,7 +4,7 @@
  "voice": "am_michael",
  "speed": 1.05,
  "yt_title": "Gold (XAUUSD) Daily Brief Dec 10 | MIXED | Golden Pips System Check #shorts",
- "description": "Gold closed at 3,715.30 (-2.28%). Bias: mixed. Previous day high 3,867.10, low 3,713.90, 5-day range 3,653.60 - 3,881.20.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-10. News: ForexFactory calendar (UTC).",
+ "description": "Gold closed at 3,707.00 (-2.49%). Bias: mixed. Previous day high 3,712.60, low 3,702.80, 5-day range 3,653.60 - 3,881.20.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-10. News: ForexFactory calendar (UTC).",
  "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
  "scenes": [
   {
@@ -13,9 +13,9 @@
     "GOLD",
     "*DAILY BRIEF*"
    ],
-   "big": "$3,715.30",
-   "sub": "-2.28% LAST SESSION",
-   "say": "Here is what gold is doing on Thursday, December 10. Last close: 3,715 dollars, down 2.28 percent."
+   "big": "$3,707.00",
+   "sub": "-2.49% LAST SESSION",
+   "say": "Here is what gold is doing on Thursday, December 10. Last close: 3,707 dollars, down 2.49 percent."
   },
   {
    "type": "chart",
@@ -54,11 +54,11 @@
     ],
     [
      [
-      "24H RANGE 3,712 - 3,881",
+      "24H RANGE 3,702 - 3,858",
       true
      ],
      [
-      "DAILY MOVE ~130 USD",
+      "DAILY MOVE ~127 USD",
       true
      ]
     ],
@@ -78,21 +78,21 @@
     "KEY LEVELS",
     "*TODAY*"
    ],
-   "say": "Key levels: previous day high 3,867, previous day low 3,714. The five day range is 3,654 to 3,881, and gold moves about 130 dollars on an average day.",
+   "say": "Key levels: previous day high 3,713, previous day low 3,703. The five day range is 3,654 to 3,881, and gold moves about 127 dollars on an average day.",
    "rows": [
     [
      "LAST CLOSE",
-     "3,715.30",
+     "3,707.00",
      4294309626
     ],
     [
      "PREV DAY HIGH",
-     "3,867.10",
+     "3,712.60",
      4293870660
     ],
     [
      "PREV DAY LOW",
-     "3,713.90",
+     "3,702.80",
      4280468830
     ],
     [
@@ -107,7 +107,7 @@
     ],
     [
      "AVG DAILY RANGE",
-     "130.49",
+     "126.61",
      4294296898
     ]
    ]
@@ -121,5 +121,5 @@
    "say": "This is education, not financial advice. Follow Golden Pips for the system check every trading day."
   }
  ],
- "yt_id": "21879fHfdMU"
+ "yt_id": "vReqZLmMwoQ"
 }
