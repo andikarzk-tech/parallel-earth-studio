@@ -32,3 +32,5 @@ Wyckoff spring tested on gold
 never moving your stop loss further away
 Liquidity sweeps: what the backtest said
 drawdown math: lose 50 percent, need 100 percent
+NFP straddle: buy and sell stops around the news
+trading less to earn more

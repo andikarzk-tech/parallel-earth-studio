@@ -1,0 +1,63 @@
+{
+ "title": "Testing the Gold NFP News Straddle",
+ "topic": "NFP straddle: buy and sell stops around the news",
+ "yt_title": "Testing the Gold NFP Straddle on 9.7 Years #shorts",
+ "description": "We backtested straddling the NFP release on gold across 9.7 years of real data. Here is what spread and slippage do to this popular strategy.",
+ "hashtags": "#goldtrading #xauusd #forextrading #tradingstrategy #backtesting #priceaction #nfp",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "CAN YOU TRADE",
+    "*THE NFP NEWS?*"
+   ],
+   "say": "Can you beat gold news by straddling Non-Farm Payrolls with buy and sell stops? Many traders think catching the instant spike is free money.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "THE STRADDLE",
+    "*BREAKOUT IDEA*"
+   ],
+   "say": "The idea assumes gold explodes into a clean trend after the release, triggering your stop order and running straight into profit."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "NFP STRADDLE",
+    "*TEST RESULTS*"
+   ],
+   "big": "0 / 10",
+   "label": "variations passed",
+   "say": "We put this to the test on nine point seven years of gold data. Out of ten straddle variations, zero passed, with a median profit factor of just zero point eight seven."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY THE NEWS",
+    "*STRADDLE FAILS*"
+   ],
+   "points": [
+    "Extreme spread widening",
+    "Severe slippage on fills",
+    "Frequent double wicks"
+   ],
+   "say": "Why does it fail? First, spreads widen aggressively during news releases. Second, severe slippage ruins your entry fills. Third, whipsaws often trigger both pending orders, taking two full losses in seconds."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Past backtest results never guarantee future performance. Follow Golden Pips for verified gold research and real data. This is education, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "k4P9Mhcd0TU"
+}
