@@ -1,0 +1,71 @@
+{
+ "title": "Conquering FOMO in Gold Trading",
+ "topic": "fear of missing out on a breakout",
+ "yt_title": "How FOMO Destroys Gold Accounts: The Math Explained #shorts",
+ "description": "Chasing late breakouts in XAUUSD is a classic trader mistake. Here is what 9.7 years of backtest data and pure math teach us about managing risk.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #backtesting #daytrading #riskmanagement #forex",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "STOP CHASING",
+    "*GOLD BREAKOUTS*"
+   ],
+   "say": "Chasing a gold breakout after the candle already exploded is how traders destroy their accounts. Here is what 9.7 years of data actually proves.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "A missed move costs zero dollars, but FOMO costs equity.",
+   "say": "Remember this fundamental rule: a missed move costs you exactly zero dollars, but a panicked FOMO trade costs real equity."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "THE MATH OF",
+    "*BIG DRAWDOWN*"
+   ],
+   "big": "+100%",
+   "label": "Gain needed to recover a 50% loss",
+   "say": "Pure math shows why drawdown is lethal. If you lose 50 percent of your balance, you need a 100 percent gain just to get back to even."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHAT THE DATA",
+    "*ACTUALLY PROVES*"
+   ],
+   "points": [
+    "Risk capped at 1 percent",
+    "Skip over-extended moves",
+    "Tested on 9.7 years"
+   ],
+   "say": "Across 9.7 years of XAUUSD testing, we cap risk at 1 percent per strategy because drawdowns compound rapidly above 1.5 percent. Our trend system even skips moves extended over 1.8 ATR."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE LESSON FOR",
+    "*XAUUSD TRADERS*"
+   ],
+   "points": [
+    "Costs destroy late entries",
+    "Patience protects capital",
+    "Backtests are not guarantees"
+   ],
+   "say": "With real trading costs of 30 cents per trade, chasing extended moves turns edges negative. Strict rules always beat emotional impulses, though past backtests never guarantee future returns."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "SUBSCRIBE TO",
+    "*GOLDEN PIPS*"
+   ],
+   "say": "Subscribe to Golden Pips for raw data, disciplined risk rules, and honest gold backtests. Content is educational only, never financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "4VlNoJrlyyU"
+}
