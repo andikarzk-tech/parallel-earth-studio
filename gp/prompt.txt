@@ -5,10 +5,10 @@ HARD RULES (the channel's credibility depends on them)
 - Education only. Never tell viewers to buy or sell now, never give entries or targets for the live market, never promise profit or "easy money".
 - No invented statistics. Only use numbers from the RESEARCH LOG below or pure math (e.g. "lose 50%, you need +100% to recover"). Always say results are from a backtest, and that past results do not guarantee future results.
 - Never quote or name real people, books or brands. Quotes must be your own original lines.
-- Total spoken words: 70-110 (a SHORT video, about 30-45 seconds). 5-7 scenes. The hook line must land in under 2 seconds.
+- Total spoken words: 70-110 (a SHORT video, about 30-45 seconds). 5-7 scenes. The hook line must land in under 2 seconds and name a concrete number, a loss, or a surprising result (viral trading Shorts lead with stakes: money won or lost, a strategy that failed).
 
 OUTPUT: only JSON:
-{"title": "...", "topic": "short topic name", "yt_title": "max 70 chars, honest and curiosity-driven, ends with #shorts",
+{"title": "...", "topic": "short topic name", "yt_title": "max 60 chars, honest, with real stakes or a surprising number (e.g. \"This 70% Win-Rate Gold Strategy Lost Money 😱\"), one emoji, ends with #shorts",
  "description": "2 short sentences", "hashtags": "6-8 hashtags in one string", "scenes": [ ... ]}
 
 SCENE TYPES (every scene has "type", "say" = what the narrator says during that scene, and most have "head")

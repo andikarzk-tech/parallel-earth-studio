@@ -117,7 +117,12 @@ def brief_config(d, now_utc):
     chg = f"{'+' if up else '-'}{abs(d['chg']):.2f}%"
     ev = d['events']
     st = d.get('st')
-    hooks = [f"Gold daily brief for {when}. Gold closed the last session at {money(c)} dollars, {'up' if up else 'down'} {abs(d['chg']):.2f} percent.",
+    usd = abs(c - c / (1 + d['chg'] / 100))
+    move = f"{'jumped' if up else 'dropped'} {usd:,.0f} dollars"
+    hooks = [f"Gold just {move}. Buy, sell, or stay out? Our backtested system answers.",
+             f"Gold {move} in one session. Here is what a tested system does next.",
+             f"{usd:,.0f} dollars in one day. Gold {'ripped higher' if up else 'sank'}. Should you chase it?"]
+    _old_hooks = [f"Gold daily brief for {when}. Gold closed the last session at {money(c)} dollars, {'up' if up else 'down'} {abs(d['chg']):.2f} percent.",
              f"Here is what gold is doing on {when}. Last close: {money(c)} dollars, {'up' if up else 'down'} {abs(d['chg']):.2f} percent.",
              f"{when}. Gold finished the last session {'up' if up else 'down'} {abs(d['chg']):.2f} percent at {money(c)} dollars. Let's run the Golden Pips system check."]
     scenes = [{'type': 'hook', 'head': ['GOLD', '*DAILY BRIEF*'], 'big': '$' + f"{c:,.2f}", 'sub': f"{chg} LAST SESSION", 'say': rnd.choice(hooks)}]
@@ -166,7 +171,7 @@ def brief_config(d, now_utc):
     bias = scenes[1]['head'][1].strip('*')
     return {
         'format': 'brief', 'title': f"Gold Daily Brief {now_utc:%Y-%m-%d}", 'voice': 'am_michael', 'speed': 1.05,
-        'yt_title': f"Gold (XAUUSD) Daily Brief {now_utc:%b} {now_utc.day} | {bias} | Golden Pips System Check #shorts",
+        'yt_title': f"Gold {'Jumped' if up else 'Dropped'} ${usd:,.0f}: Buy, Sell or Wait? {'🚀' if up else '😱'} ({now_utc:%b} {now_utc.day}) #shorts",
         'description': (f"Gold closed at {c:,.2f} ({chg}). Bias: {bias.lower()}. Previous day high {d['pdh']:,.2f}, low {d['pdl']:,.2f}, "
                         f"5-day range {d['wl']:,.2f} - {d['wh']:,.2f}.\n"
                         f"Analysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\n"

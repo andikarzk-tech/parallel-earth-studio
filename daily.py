@@ -63,8 +63,8 @@ HOOKS = {
     'myth': 'Terra\'s FIRST line breaks a common belief: "Everyone thinks ... They are wrong."',
 }
 EXPLORE = 0.3     # share of choices spent on trying new things
-FOCUS_CATS = ['everyday life', 'planet earth', 'technology']   # 'oceans' dikeluarkan: 7 dari 30 video terakhir soal laut
-FOCUS_SHARE = 0.4  # 40% topik dari kategori terbukti, sisanya eksperimen
+FOCUS_CATS = ['planet earth', 'space', 'everyday life']   # outlier viral What-If Des 2026: fisika skala planet + 'X hilang 5 detik'
+FOCUS_SHARE = 0.6  # 60% topik dari kategori terbukti viral, sisanya eksperimen
 RECENT_DAYS = 14   # subjek yang sudah dipakai 14 hari terakhir dilarang muncul lagi
 CAT_GAP = 3        # kategori yang sama tidak boleh muncul di 3 video terakhir
 MIN_AGE_H = 12    # a video needs this many hours online before it is judged
@@ -316,7 +316,8 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space', banned
             f'\nUse accent "{genes["accent"]}", style "{genes["style"]}".'
             f'\n{FXLEVEL.get(genes.get("fxlevel"), FXLEVEL["light"])}'
             f'\n\n{brief}'
-            '\nAlso add these top-level keys: "yt_title" (max 70 chars, catchy, ends with #shorts), '
+            '\nAlso add these top-level keys: "yt_title" (max 55 chars before " #shorts": "What If ...?" + ONE emoji from 😱 💀 🤯 🌍, '
+            'keep the time limit if the topic has one, nothing else, ends with #shorts), '
             '"description" (2 short sentences), "hashtags" (5-8 hashtags in one string).')
     for rnd in range(3):
         if rnd:
