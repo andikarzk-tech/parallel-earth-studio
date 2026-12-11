@@ -94,6 +94,14 @@ def tgl_id(iso):
     return f'{d} {bulan[m - 1]} {y}'
 
 
+def price_detail(p):
+    d = p['promo']
+    t = (f"Basic {rp(p['basic'] - d)}, Premium {rp(p['premium'] - d)}, Eksklusif {rp(p['eksklusif'] - d)}")
+    if d:
+        t += f" (harga promo pembukaan sampai {tgl_id(p['sampai'])}; normal {rp(p['basic'])} / {rp(p['premium'])} / {rp(p['eksklusif'])})"
+    return t + f". \"Mulai {rp(p['basic'] - d)}\" HANYA boleh untuk paket Basic, jangan dikaitkan dengan Premium/foto/galeri/musik."
+
+
 def price_text(p):
     mulai = p['basic'] - p['promo']
     if p['promo']:
@@ -111,7 +119,7 @@ FAKTA YANG BOLEH DIPAKAI (jangan menambah fakta lain):
 - 2 tema: Jawa Klasik (hijau tua & emas) dan Modern Minimalis (krem & hijau).
 - Fitur: nama tamu di setiap undangan, hitung mundur, Google Maps, simpan ke kalender, konfirmasi hadir via WhatsApp,
   amplop digital, link khusus per tamu. Paket Premium: foto, galeri, musik latar.
-- Harga {harga}. Undangan jadi maksimal 1x24 jam setelah pembayaran terkonfirmasi. Pesan & bayar QRIS lewat link di bio / WhatsApp.
+- Harga per paket: {harga}. Undangan jadi maksimal 1x24 jam setelah pembayaran terkonfirmasi. Pesan & bayar QRIS lewat link di bio / WhatsApp.
 
 ATURAN WAJIB:
 - Bahasa Indonesia santai, hangat, sopan. Boleh 1 emoji per teks, tidak wajib.
@@ -168,6 +176,16 @@ def check(cfg, fmt, p):
     if fmt == 'tips':
         rest = re.sub(r'\b\d\b', '', rest)          # "3 tips", "3-4 minggu" untuk tips umum
     assert not re.search(r'\d', rest), 'ada angka yang tidak diizinkan'
+    harga = {'basic': (rp(p['basic'] - p['promo']), rp(p['basic'])), 'premium': (rp(p['premium'] - p['promo']), rp(p['premium'])),
+             'eksklusif': (rp(p['eksklusif'] - p['promo']), rp(p['eksklusif']))}
+    for kal in re.split(r'(?<=[.!?\n])\s+', blob):
+        low = kal.lower()
+        for pk, (h1, h2) in harga.items():
+            lain = [x for k2, v in harga.items() if k2 != pk for x in v if x not in (h1, h2)]
+            if pk in low and any(x in kal for x in lain) and h1 not in kal and h2 not in kal:
+                raise AssertionError(f'harga tidak cocok dengan paket {pk}: "{kal[:80]}"')
+        if re.search(r'foto|galeri|musik', low) and harga['basic'][0] in kal and 'basic' not in low and 'premium' not in low:
+            raise AssertionError('harga Basic dipakai untuk fitur Premium')
     tags = [t if t.startswith('#') else '#' + t for t in cfg.get('hashtags', []) if str(t).strip()][:5]
     return {'hook': hook, 'lines': lines[:n + 1], 'cta': cta, 'caption': str(cfg.get('caption', '')).strip(),
             'hashtags': [re.sub(r'[^#\w]', '', t) for t in tags] or ['#undangandigital', '#undanganpernikahan', '#janurdigital']}
@@ -217,7 +235,7 @@ def cloudflare(prompt):
 def write_script(fmt, fitur, p, hist):
     old = '; '.join(h.get('hook', '') for h in hist[-20:]) or '-'
     brief = BRIEF[fmt].format(fitur=FITUR[fitur][2] if fitur else '')
-    prompt = PROMPT.format(fmt=NAMA_FORMAT[fmt], brief=brief, harga=price_text(p), old=old, n=N_LINES.get(fmt, 3))
+    prompt = PROMPT.format(fmt=NAMA_FORMAT[fmt], brief=brief, harga=price_detail(p), old=old, n=N_LINES.get(fmt, 3))
     for writer in (gemini, gemini, cloudflare):
         cfg = writer(prompt)
         if not cfg:
