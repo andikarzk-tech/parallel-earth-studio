@@ -2724,5 +2724,10 @@
  },
  "min_seconds": 66,
  "yt_id": "WIOPJngUpVI",
- "publish_at": "2026-12-11T07:00"
+ "publish_at": "2026-12-11T07:00",
+ "stats": {
+  "views": 1,
+  "published": "2026-12-11T00:00:21",
+  "checked": "2026-12-11T09:19"
+ }
 }
