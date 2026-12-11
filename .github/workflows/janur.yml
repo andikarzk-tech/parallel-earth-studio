@@ -1,0 +1,76 @@
+name: Janur Digital Daily
+
+on:
+  schedule:
+    # 1 video per hari, dikirim ke Telegram sekitar 16:45 WIB supaya bisa diposting malam (19:00 WIB).
+    # Jadwal GitHub kadang terlewat: 2 percobaan cadangan, dilewati kalau video hari ini sudah dibuat.
+    - cron: '43 9 * * *'    # 16:43 WIB
+    - cron: '51 10 * * *'   # 17:51 WIB (cadangan)
+    - cron: '57 11 * * *'   # 18:57 WIB (cadangan)
+  workflow_dispatch:
+    inputs:
+      format:
+        description: 'Kosong = rotasi otomatis. Atau: demo, cetak_digital, pov, fitur, pilih_tema, tips, bts'
+        default: ''
+      mode:
+        description: 'auto = dicatat di riwayat, preview = uji coba (tidak dicatat)'
+        default: 'auto'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: janur
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q playwright numpy requests pillow
+          python -m playwright install --with-deps chromium > /dev/null
+
+      - name: Make video
+        working-directory: janur
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          JD_FORMAT: ${{ github.event.inputs.format || '' }}
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+        run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          TODAY=$(TZ=Asia/Jakarta date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"date\": \"${TODAY}\"" history.json 2>/dev/null; then
+            echo "Video ${TODAY} sudah dibuat, run cadangan dilewati."
+            exit 0
+          fi
+          python daily.py
+
+      - name: Remember history
+        if: always()
+        run: |
+          git config user.name "janur-digital-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -e janur/history.json ] && git add janur/history.json
+          git commit -m "janur digital: update riwayat" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: janur-video
+          path: janur/out/*.mp4
+          retention-days: 7
