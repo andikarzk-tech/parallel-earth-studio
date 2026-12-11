@@ -37,3 +37,5 @@ trading less to earn more
 Harmonic patterns (Gartley, Bat) put to the test
 revenge trading
 fear of missing out on a breakout
+Bollinger Band mean reversion on gold
+boredom trades

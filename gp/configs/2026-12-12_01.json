@@ -1,0 +1,63 @@
+{
+ "title": "Bollinger Bands Mean Reversion Backtest on Gold",
+ "topic": "Bollinger Band mean reversion on gold",
+ "yt_title": "36 Bollinger Strategies on Gold: Zero Passed 📉 #shorts",
+ "description": "We tested 36 Bollinger Band mean reversion variations across 9.7 years of gold data. Here is why fading gold trends failed our backtests.",
+ "hashtags": "#goldtrading #xauusd #tradingstrategies #backtesting #technicalanalysis #forextrading #tradingeducation",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "BOLLINGER BANDS",
+    "*ZERO OF 36*"
+   ],
+   "say": "We tested thirty-six variations of Bollinger Band mean reversion on gold. Zero passed our backtests.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "THE TREND",
+    "*IGNORES BANDS*"
+   ],
+   "say": "When gold enters a powerful bull trend, it rides the upper band higher instead of snapping back."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BACKTEST",
+    "*RESULTS*"
+   ],
+   "big": "0.80",
+   "label": "MEDIAN PROFIT FACTOR",
+   "say": "Across nine point seven years of data, the median profit factor was just zero point eight zero."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY IT",
+    "*FAILED*"
+   ],
+   "points": [
+    "Trend overrides bands",
+    "Costs erase bounces",
+    "Fading gold loses"
+   ],
+   "say": "Fading gold failed because strong trends blow through the bands, and real trading costs erase any small bounce."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DATA FIRST*"
+   ],
+   "say": "Past backtests do not guarantee future returns. Follow Golden Pips for honest gold research. Not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "C-rGFVfJcPI"
+}

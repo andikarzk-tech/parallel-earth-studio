@@ -1,0 +1,58 @@
+{
+ "title": "The Brutal Math of Boredom Trading",
+ "topic": "boredom trades",
+ "yt_title": "Boredom Trades Cost You -50% in Gold 📉 #shorts",
+ "description": "Taking trades out of boredom can destroy your account balance. Discover how often a real backtested gold system actually takes trades.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #backtesting #tradingpsychology #forextrading #gold",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "BORED TRADERS",
+    "*LOSE ACCOUNTS*"
+   ],
+   "say": "Taking trades out of boredom is the fastest way to drop fifty percent in gold.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "quote": "Patience pays you to sit on your hands until the edge appears.",
+   "say": "Waiting is the job. When the market offers no valid setup, doing nothing protects your capital."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "THE MATH OF",
+    "*RECOVERY*"
+   ],
+   "big": "+100%",
+   "label": "GAIN TO BREAK EVEN",
+   "say": "Pure math: if you drop fifty percent, you need a plus one hundred percent gain just to break even."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE REALITY OF",
+    "*OUR SYSTEM*"
+   ],
+   "points": [
+    "Only 16 trades monthly",
+    "Some months have zero",
+    "Quality beats action"
+   ],
+   "say": "Across nine point seven years of testing, our four combined strategies take only about sixteen trades a month. Some months see zero."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*TESTED GOLD DATA*"
+   ],
+   "say": "Follow Golden Pips for verified gold research. Backtests do not guarantee future returns. Not financial advice."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "WbtIvpp0ExY"
+}
