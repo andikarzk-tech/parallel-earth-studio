@@ -10,17 +10,17 @@ THE HOSTS
 - Make it funny and surprising: at least 2 jokes or witty reactions per video, but every fact stays accurate.
 
 RULES
-- 10 to 12 scenes. Total dialogue 175-210 words (the video MUST be longer than 65 seconds).
+- 7 to 9 scenes. Total dialogue 85-115 words. The video must be SHORT: 30-45 seconds. Every line earns its place; cut anything slow.
 - Every scene has "lines": 1-3 dialogue lines, each {"who":"terra" or "para","mood":"happy|excited|shocked|scared|thinking|sad","text":"..."}. Each line max 25 words. Pick a mood that fits the line.
 - Simple, vivid English. Facts must be scientifically accurate; say "could" or "might" when uncertain.
-- Scene 1 = hook: Terra's FIRST line (max 12 words) states the most dramatic, concrete consequence straight away (e.g. "Every city on Earth is underwater in 3 days!"). Para then names the what-if in one short line. No greetings, no slow intro. Scene 1 visual shows that dramatic moment.
-- Then 3-5 escalating consequences, then one surprising REAL fact about our actual world (the twist), then "brand", then "cta".
+- Scene 1 = hook and MUST be type "event" (never "title"): its "art" shows the single most dramatic moment of the whole video. Terra's FIRST line (max 10 words) states the most dramatic, concrete consequence straight away (e.g. "Every city on Earth is underwater in 3 days!"). Para then names the what-if in one short line. No greetings, no slow intro. Scene 1 visual shows that dramatic moment.
+- Then 3-4 escalating consequences, then one surprising REAL fact about our actual world (the twist), then "brand", then "cta".
 - brand scene: first a CLIFFHANGER line by Para teasing the NEXT episode, exactly about the NEXT TOPIC given below (e.g. "Next time, Blue, I will show you a world where the Sun turns blue!"), then the last line "Welcome to Parallel Earth!".
 - cta scene: an A-or-B question for comments. Add "a" and "b" (each 1-4 words) and a line like "Would you pick A, endless summer, or B, endless night? Comment below!"
 - Optional per scene: "action" for both hosts, one of shiver | sweat | jump | tremble | float | dizzy (e.g. float when gravity disappears, shiver in ice ages). Optional "transition":"portal" on the scene where the story jumps into Para's world (usually scene 2). Other scenes may set "transition" to slice | iris | glitch | bars | shutter (otherwise the engine rotates them).
 - Never name real living people. No politics, no violence details.
 - "head" = 1-3 SHORT uppercase lines (max 3 words each). Wrap ONE line in *stars* to highlight it, e.g. ["THE OCEANS","*RISE*"], or ONE word inside a line, e.g. ["THE OCEANS","WOULD *BOIL*"].
-- Use at least 6 different scene types, including exactly one "split" and 1-2 "prop". Do not repeat the same type more than twice.
+- Use at least 4 different scene types: at most one "split" and at most one "prop". "event" may be used for up to half the scenes; other types max twice.
 - Pick "accent" from: orange, red, green, purple, cyan, yellow. Pick "style" from: space, grid, dust. Vary them between videos.
 
 JSON SHAPE
@@ -82,4 +82,4 @@ EXAMPLE OF ONE SCENE
 
 Also add a top-level key "next_topic": the NEXT TOPIC as instructed below.
 
-Before answering, check: valid JSON, every scene has "type" and "lines", the last two scenes are brand then cta, total dialogue 175-210 words.
+Before answering, check: valid JSON, every scene has "type" and "lines", the last two scenes are brand then cta, scene 1 is type "event", total dialogue 85-115 words.

@@ -15,7 +15,7 @@ CONF_DIR = os.path.join(ROOT, 'configs')
 COMPILED_FILE = os.path.join(ROOT, 'compiled.txt')
 MODE = (os.environ.get('MODE', 'auto') or 'auto').lower()   # auto | daily | compile | both
 COMPILE_MIN = int(os.environ.get('COMPILE_MIN', '5') or 5)
-MIN_SECONDS = 66
+MIN_SECONDS = 0     # Shorts dibuat 30-45 detik (retensi > durasi); 0 = tanpa durasi minimum
 WIB = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=7)
 CHAT_FILE = os.path.join(ROOT, 'telegram_chat_id.txt')
 NEXT_FILE = os.path.join(ROOT, 'next_topic.txt')
@@ -63,8 +63,10 @@ HOOKS = {
     'myth': 'Terra\'s FIRST line breaks a common belief: "Everyone thinks ... They are wrong."',
 }
 EXPLORE = 0.3     # share of choices spent on trying new things
-FOCUS_CATS = ['everyday life', 'oceans', 'planet earth']   # data: kategori ini paling banyak ditonton
-FOCUS_SHARE = 0.6  # 60% topik dari kategori terbukti, sisanya tetap eksperimen
+FOCUS_CATS = ['everyday life', 'planet earth', 'technology']   # 'oceans' dikeluarkan: 7 dari 30 video terakhir soal laut
+FOCUS_SHARE = 0.4  # 40% topik dari kategori terbukti, sisanya eksperimen
+RECENT_DAYS = 14   # subjek yang sudah dipakai 14 hari terakhir dilarang muncul lagi
+CAT_GAP = 3        # kategori yang sama tidak boleh muncul di 3 video terakhir
 MIN_AGE_H = 12    # a video needs this many hours online before it is judged
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'media': 'http://search.yahoo.com/mrss/'}
 
@@ -177,12 +179,15 @@ def learn_from_data(conf_dir):
     return state, brief, report
 
 
-def pick_genes(state, rnd=random):
+def pick_genes(state, rnd=random, avoid_cats=None):
     """Choose one value per gene: exploit winners, keep exploring."""
     out = {}
+    block = set(c for c in (avoid_cats or []) if c)
     for g, values in GENES.items():
-        if g == 'category' and rnd.random() < FOCUS_SHARE:
-            out[g] = rnd.choice(FOCUS_CATS)
+        if g == 'category':
+            pool = [v for v in values if v not in block] or values
+            focus = [v for v in FOCUS_CATS if v not in block]
+            out[g] = rnd.choice(focus) if (focus and rnd.random() < FOCUS_SHARE) else rnd.choice(pool)
             continue
         seen = state.get(g, {})
         untested = [v for v in values if v not in seen]
@@ -230,6 +235,55 @@ def set_next(topic, category=None):
     open(DONE_FILE, 'w', encoding='utf-8').write(''.join(l if l.endswith('\n') else l + '\n' for l in lines))
 
 
+STOP = set('''what if happens the a an of to in on into for with and or as at by from was were is are be been had has have would could
+every all each any no never never suddenly instantly overnight times time one two ten twice half more less than its it their our your
+earth earths world humans human people we you could did do does got get became become turned turn made make like only always
+bigger smaller deeper higher lower larger longer shorter faster slower stronger weaker heavier lighter hotter colder closer farther
+built close dark down up disappeared vanished vanish fell felt four three five grew grow lost lose stopped stop started start moved move
+reached completely earlier later everyone everybody nobody someone forgot forget froze glowed flowed dried dropped entered cooled burned
+backward backwards bottom green blue red purple yellow orange pink black white size speed weighed weigh solid pure real future giant tiny
+huge normal same other again forever inside outside under over away instead back kept keep came come went could still even just
+needed need never sudden real true false world's planet's dogs' felt fully totally speak spoke talk talked think thought learn
+happened high hour hours second seconds third year years working invented melted walked replaced showed read tripled visible
+physical level kilometer kilometers meter meters mile miles space water light minute minutes day days week weeks
+'''.split())
+
+
+def subject_words(t):
+    ws = norm_topic(t).split()
+    out = set()
+    for w in ws:
+        if w in STOP or len(w) < 4 or w.isdigit():
+            continue
+        out.add(w[:-1] if w.endswith('s') and len(w) > 4 else w)   # oceans -> ocean
+    return out
+
+
+def recent_configs(days=RECENT_DAYS):
+    lim = (WIB - datetime.timedelta(days=days)).strftime('%Y-%m-%d')
+    out = []
+    for p in sorted(glob.glob(os.path.join(CONF_DIR, '*.json'))):
+        if os.path.basename(p)[:10] >= lim:
+            try:
+                out.append(json.load(open(p, encoding='utf-8')))
+            except Exception:
+                pass
+    return out
+
+
+def banned_subjects(extra_titles=()):
+    ban = set()
+    for c in recent_configs():
+        ban |= subject_words(c.get('title', ''))
+    for t in extra_titles:
+        ban |= subject_words(t)
+    return ban
+
+
+def recent_cats(n=CAT_GAP):
+    return [((c.get('genes') or {}).get('category')) for c in recent_configs()][-n:]
+
+
 def pick_model():
     r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'pageSize': 200}, headers={'x-goog-api-key': KEY}, timeout=30)
     r.raise_for_status()
@@ -247,12 +301,14 @@ def pick_model():
     return cands[:7]
 
 
-def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space'):
+def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space', banned=()):
     topic_txt = (f'TOPIC (use exactly this): What if {topic}?' if topic else
                  f'TOPIC: invent ONE fresh, surprising "What if" topic yourself in the category "{genes["category"]}".')
     user = (PROMPT + f'\n\n{topic_txt}\nNEXT TOPIC (you choose it): a fresh, surprising "What if" in the category "{next_cat}". '
             'Tease it in the brand scene and put it in "next_topic".\n'
             'Both must be different from all of these already-made topics:\n- ' + '\n- '.join(avoid[-150:] or ['(none yet)']) +
+            '\nBANNED SUBJECTS (used in the last 14 days, do NOT build the topic or next topic around any of them): '
+            + (', '.join(sorted(banned)) or '(none)') +
             f'\n\nHOOK STYLE: {HOOKS[genes["hook"]]}'
             '\nOPENING RULE (most important): the very first spoken line (max 12 words) must already show the most '
             'dramatic, concrete consequence of the what-if, with a number or a strong image. No greeting, no intro, no '
@@ -274,10 +330,10 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space'):
 
 EDITOR = ('''You are a ruthless YouTube Shorts retention editor and a careful science fact-checker.
 Improve this Parallel Earth script (JSON below) so more viewers watch to the end:
-- the first line must hook in under 2 seconds: max 12 words, the most dramatic concrete consequence, no greeting or intro; every line must make the viewer want the next one
+- the first line must hook in under 2 seconds: max 10 words, the most dramatic concrete consequence, no greeting or intro; every line must make the viewer want the next one
 - cut filler words, use vivid concrete numbers and images, keep Terra and Para's personalities and the running gags
 - FIX any fact that is wrong or exaggerated (real-science parts must be accurate)
-- keep the exact same JSON schema, keys, scene types, scene order, visual fields and "next_topic"; keep 8-14 scenes and 150-250 spoken words in total
+- keep the exact same JSON schema, keys, scene types, scene order, visual fields and "next_topic"; keep 6-10 scenes and 80-120 spoken words in total (30-45 second video), scene 1 stays type "event"
 Return ONLY the full improved JSON.''')
 
 
@@ -327,7 +383,8 @@ def try_models(models, user):
 
 def validate(cfg):
     sc = cfg.get('scenes')
-    assert isinstance(sc, list) and 8 <= len(sc) <= 14, 'need 8-14 scenes'
+    assert isinstance(sc, list) and 6 <= len(sc) <= 10, 'need 6-10 scenes'
+    assert sc[0].get('type') == 'event', 'scene 1 must be an event (hook visual)'
     def scene_text(s):
         ls = s.get('lines') or []
         if ls:
@@ -336,7 +393,7 @@ def validate(cfg):
     for s in sc:
         assert isinstance(s, dict) and s.get('type') and scene_text(s).strip(), 'scene missing type/lines'
     words = sum(len(scene_text(s).split()) for s in sc)
-    assert 150 <= words <= 250, f'narration length {words} words'
+    assert 70 <= words <= 130, f'narration length {words} words'
     assert cfg.get('title'), 'missing title'
 
 
@@ -472,7 +529,10 @@ def daily_run(cid):
     state, brief, report = ({g: {} for g in GENES}, '', '') if MOCK else learn_from_data(CONF_DIR)
     log(report)
     tg_text(cid, report)
-    plan = [pick_genes(state) for _ in range(N + 1)]   # genes for today's videos (+1 = tomorrow's first topic category)
+    plan, used = [], list(recent_cats())
+    for _ in range(N + 1):   # genes for today's videos (+1 = tomorrow's first topic category)
+        g = pick_genes(state, avoid_cats=used[-CAT_GAP:])
+        plan.append(g); used.append(g['category'])
     made = []
     for i in range(1, N + 1):
         try:
@@ -484,13 +544,26 @@ def daily_run(cid):
                 queued, queued_cat = '', None
             if queued and queued_cat:
                 genes['category'] = queued_cat       # topic was teased yesterday / by the previous video
-            cfg = mock_cfg(i) if MOCK else ask_gemini(models, avoid + [m['title'] for m in made], genes, brief,
-                                                      queued or None, plan[i]['category'])
+            banned = banned_subjects([m['title'] for m in made])
+            if queued and subject_words(queued) & banned:
+                log(f'queued topic repeats a recent subject, skipped: {queued}')
+                queued = ''
+            cfg = None
+            for attempt in range(3):
+                cfg = mock_cfg(i) if MOCK else ask_gemini(models, avoid + [m['title'] for m in made], genes, brief,
+                                                          queued or None, plan[i]['category'], banned)
+                clash = set() if MOCK else subject_words(cfg.get('title', '')) & banned
+                if not clash:
+                    break
+                log(f'topic repeats recent subject {sorted(clash)}: {cfg.get("title")} -> asking again')
+                queued = ''
+            else:
+                raise RuntimeError('Gemini kept repeating recent subjects')
             if not MOCK:
                 cfg = polish(models, cfg)
                 nt = str(cfg.get('next_topic') or '').strip()
                 nt = re.sub(r'(?i)^what if\s+', '', nt).rstrip('?').strip()
-                if nt:
+                if nt and not (subject_words(nt) & banned_subjects([m['title'] for m in made] + [cfg['title']])):
                     set_next(nt, plan[i]['category'])
             log(f'[{i}/{N}] {cfg["title"]} | genes {genes}')
             cfg['genes'] = genes
@@ -623,6 +696,7 @@ def compile_run(cid):
         with open(COMPILED_FILE, 'a') as f:
             for p in files:
                 f.write(os.path.basename(p) + '\n')
+            f.write(f'#week {WIB:%Y-%m-%d}\n')
     return 1
 
 

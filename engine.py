@@ -2288,6 +2288,7 @@ ART_STYLE = ('vibrant 3D cartoon illustration, playful animated movie style, dra
              'exaggerated epic scale, one clear main subject in the middle of the frame, deep background with atmosphere, '
              'no text, no letters, no words, no logos, no watermark, no close-up human faces')
 _ART_LAST = [0.0]
+_CF_EMPTY = [False]
 
 
 def ai_art(prompt, path, seed, log=print):
@@ -2296,7 +2297,7 @@ def ai_art(prompt, path, seed, log=print):
     import requests, base64, urllib.parse
     full = f"{str(prompt).strip().rstrip('.')}. {ART_STYLE}"
     acc, tok = os.environ.get('CF_ACCOUNT_ID', '').strip(), os.environ.get('CF_API_TOKEN', '').strip()
-    if acc and tok:
+    if acc and tok and not _CF_EMPTY[0]:
         try:
             r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
                               headers={'Authorization': f'Bearer {tok}'}, json={'prompt': full[:2000], 'steps': 4}, timeout=120)
@@ -2304,6 +2305,8 @@ def ai_art(prompt, path, seed, log=print):
             if img:
                 open(path, 'wb').write(base64.b64decode(img))
                 return 'cloudflare'
+            if 'daily free allocation' in r.text:
+                _CF_EMPTY[0] = True   # kuota habis: jangan coba lagi di run ini
             log(f'    cloudflare: {r.text[:160]}')
         except Exception as e:
             log(f'    cloudflare failed: {str(e)[:120]}')

@@ -11,7 +11,7 @@ on:
     inputs:
       videos:
         description: 'Jumlah video Shorts'
-        default: '1'
+        default: '2'
       mode:
         description: 'auto = harian (+ video panjang tiap Minggu), daily, compile, both'
         default: 'auto'
@@ -63,7 +63,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          VIDEOS: ${{ github.event.inputs.videos || vars.VIDEOS || '1' }}
+          # 2 Shorts/hari (variabel repo VIDEOS sengaja diabaikan: volume tinggi + retensi rendah menurunkan jangkauan)
+          VIDEOS: ${{ github.event.inputs.videos || '2' }}
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           PE_MODEL_DIR: ${{ github.workspace }}/models
           PE_FONT_DIR: ${{ github.workspace }}/fonts
@@ -73,6 +74,12 @@ jobs:
           git fetch -q origin main && git reset -q --hard origin/main
           TODAY=$(TZ=Asia/Jakarta date +%F)
           if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
+            # Hari Minggu: kalau video panjang mingguan belum jadi (run pertama terpotong), run cadangan membuatnya.
+            if [ "$(TZ=Asia/Jakarta date +%u)" = "7" ] && ! grep -q "^#week ${TODAY}" compiled.txt 2>/dev/null; then
+              echo "Stok ${TODAY} ada, kompilasi mingguan belum: buat kompilasi."
+              MODE=compile python daily.py
+              exit 0
+            fi
             echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."
             exit 0
           fi

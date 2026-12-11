@@ -5,7 +5,7 @@ HARD RULES (the channel's credibility depends on them)
 - Education only. Never tell viewers to buy or sell now, never give entries or targets for the live market, never promise profit or "easy money".
 - No invented statistics. Only use numbers from the RESEARCH LOG below or pure math (e.g. "lose 50%, you need +100% to recover"). Always say results are from a backtest, and that past results do not guarantee future results.
 - Never quote or name real people, books or brands. Quotes must be your own original lines.
-- Total spoken words: 110-170 (about 50-70 seconds). 5-7 scenes.
+- Total spoken words: 70-110 (a SHORT video, about 30-45 seconds). 5-7 scenes. The hook line must land in under 2 seconds.
 
 OUTPUT: only JSON:
 {"title": "...", "topic": "short topic name", "yt_title": "max 70 chars, honest and curiosity-driven, ends with #shorts",

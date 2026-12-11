@@ -11,7 +11,7 @@ on:
     inputs:
       videos:
         description: 'Jumlah video (maks 3)'
-        default: '3'
+        default: '2'
       mode:
         description: 'auto = upload ke YouTube, preview = 1 video tanpa upload'
         default: 'auto'
@@ -61,7 +61,7 @@ jobs:
           GP_YT_REFRESH_TOKEN: ${{ secrets.GP_YT_REFRESH_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          GP_VIDEOS: ${{ github.event.inputs.videos || '3' }}
+          GP_VIDEOS: ${{ github.event.inputs.videos || '2' }}
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           GP_MODEL_DIR: ${{ github.workspace }}/models
           GP_FONT_DIR: ${{ github.workspace }}/fonts

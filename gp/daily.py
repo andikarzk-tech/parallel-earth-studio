@@ -12,8 +12,10 @@ CONF_DIR = os.path.join(ROOT, 'configs'); os.makedirs(CONF_DIR, exist_ok=True)
 DONE_FILE = os.path.join(ROOT, 'topics_done.txt')
 CHAT_FILE = os.path.join(os.path.dirname(ROOT), 'telegram_chat_id.txt')
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+WIB = NOW + datetime.timedelta(hours=7)
+DAY = f'{WIB:%Y-%m-%d}'   # nama file pakai tanggal WIB, sama dengan cek 'stok hari ini' di workflow (dulu UTC -> brief ter-upload 3x)
 MODE = (os.environ.get('MODE') or 'auto').lower()
-N = int(os.environ.get('GP_VIDEOS', '3')) if os.environ.get('GP_VIDEOS', '3').strip().isdigit() else 3
+N = int(os.environ.get('GP_VIDEOS', '2')) if os.environ.get('GP_VIDEOS', '2').strip().isdigit() else 2
 KEY = os.environ.get('GEMINI_API_KEY', '').strip()
 TG = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 YT_ID = os.environ.get('YT_CLIENT_ID', '').strip()
@@ -71,6 +73,18 @@ def next_item(pool, key=lambda x: x):
     return fresh[0]
 
 
+def made_titles(days=3):
+    """yt_title of every video made in the last few days (stops the same daily brief going up twice)."""
+    out = set()
+    for f in os.listdir(CONF_DIR):
+        if f.endswith('.json') and f[:10] >= f'{WIB - datetime.timedelta(days=days):%Y-%m-%d}':
+            try:
+                out.add(json.load(open(os.path.join(CONF_DIR, f), encoding='utf-8')).get('yt_title'))
+            except Exception:
+                pass
+    return out
+
+
 # ---------------- Gemini ----------------
 def pick_models():
     r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', params={'pageSize': 200}, headers={'x-goog-api-key': KEY}, timeout=30)
@@ -97,7 +111,7 @@ def validate(cfg):
             assert p in engine.PATTERNS, f'bad pattern {p}'
             s['pattern'] = p + ('_bear' if str(s.get('direction', 'bull')).lower().startswith('bear') else '')
     words = sum(len(str(s['say']).split()) for s in sc)
-    assert 75 <= words <= 200, f'{words} words'
+    assert 60 <= words <= 130, f'{words} words'
     banned = re.compile(r'\b(buy now|sell now|guaranteed|get rich|signal)\b', re.I)
     assert not banned.search(json.dumps(cfg)), 'banned phrase'
     assert cfg.get('yt_title'), 'missing yt_title'
@@ -161,7 +175,7 @@ def cloudflare_llm(user):
 
 EDITOR = ('You are a strict editor and fact-checker for a gold trading research Short. Fix anything that contradicts the METHOD (research log), '
           'any trading claim that is wrong, any buy/sell instruction for the live market, any profit promise, any number that is not in the research log or pure math. '
-          'Make the hook sharper and every line easier to follow. Keep the exact same JSON schema, scene types, scene order, patterns and 110-170 '
+          'Make the hook sharper and every line easier to follow. Keep the exact same JSON schema, scene types, scene order, patterns and 70-110 '
           'spoken words. Return only the full JSON.')
 
 
@@ -351,7 +365,7 @@ def tg_video(cid, path, cfg, yt):
 
 # ---------------- main ----------------
 def plan():
-    weekend = NOW.weekday() >= 5
+    weekend = WIB.weekday() >= 5
     order = ['lesson', 'mindset', 'lesson2'] if weekend else ['brief', 'lesson', 'mindset']
     if PREVIEW:
         return [MODE.split('-', 1)[1]] if '-' in MODE else order[:1]
@@ -368,7 +382,7 @@ def main():
                 if name.startswith('new:'):
                     models = models or pick_models()
                     cfg = script(models, 'lesson', force=name[4:])
-                    key = f'{NOW:%Y-%m-%d}_re_{len(os.listdir(CONF_DIR))}'
+                    key = f'{DAY}_re_{len(os.listdir(CONF_DIR))}'
                 else:
                     key = name
                     cfg = json.load(open(os.path.join(CONF_DIR, name + '.json'), encoding='utf-8'))
@@ -407,6 +421,9 @@ def main():
                 d = data.brief_data(NOW, log)
                 if d:
                     cfg = data.brief_config(d, NOW)
+                    if not PREVIEW and cfg.get('yt_title') in made_titles():
+                        log(f'brief already uploaded, skipped: {cfg.get("yt_title")}')
+                        continue
                 else:
                     log('no market data -> lesson instead'); fmt = 'lesson'
             if cfg is None:
@@ -425,7 +442,7 @@ def main():
             keep['scenes'] = [{k: v for k, v in s.items() if not k.startswith('_')} for s in cfg['scenes']]
             if yt and yt[0]:
                 keep['yt_id'] = yt[0]
-            json.dump(keep, open(os.path.join(CONF_DIR, f'{NOW:%Y-%m-%d}_{i:02d}.json'), 'w'), ensure_ascii=False, indent=1)
+            json.dump(keep, open(os.path.join(CONF_DIR, f'{DAY}_{i:02d}.json'), 'w'), ensure_ascii=False, indent=1)
             if fmt != 'brief' and not PREVIEW:
                 mark(cfg['topic'])
             if PREVIEW:
