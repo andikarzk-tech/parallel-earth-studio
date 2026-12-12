@@ -1,0 +1,62 @@
+{
+ "title": "Why Drawdowns Destroy Traders",
+ "topic": "the danger of changing rules after one bad week",
+ "yt_title": "Why a 50% Drawdown Destroys Most Traders 📉 #shorts",
+ "description": "Abandoning your trading rules during normal variance destroys accounts. Here is what 9.7 years of gold backtesting reveals about risk, drawdowns, and recovery math.",
+ "hashtags": "#goldtrading #xauusd #tradingmindset #riskmanagement #forextrading #tradingpsychology #backtesting",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "ONE BAD STREAK",
+    "*CAN RUIN YOU*"
+   ],
+   "say": "Take a 50% drawdown on gold, and you need a 100% gain just to break even.",
+   "tag": "TRADER MINDSET"
+  },
+  {
+   "type": "quote",
+   "head": [
+    "STOP SWITCHING",
+    "*YOUR RULES*"
+   ],
+   "quote": "Abandoning a tested system during a drawdown guarantees failure.",
+   "say": "Traders constantly abandon their rules after a few red days, trading away backtested edge for panic."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "THE MATH OF",
+    "*RECOVERY*"
+   ],
+   "big": "+100%",
+   "label": "GAIN TO BREAK EVEN",
+   "say": "In our 9.7-year XAUUSD research, risking 3% produced a 50% drawdown. Recovering takes a 100% gain."
+  },
+  {
+   "type": "points",
+   "head": [
+    "MANAGING THE",
+    "*DRAWDOWN*"
+   ],
+   "points": [
+    "Cap risk at 1%",
+    "Step down at -10%",
+    "Judge over 100+ trades"
+   ],
+   "say": "Even our winning 4-strategy portfolio had a 20% drawdown at 1% risk. Cap risk at 1% and step down after a 10% drop."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DATA FIRST*"
+   ],
+   "say": "Follow Golden Pips for real gold backtests and disciplined risk rules. Past results never guarantee future returns."
+  }
+ ],
+ "format": "mindset",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "zyXlXaPEEp4"
+}

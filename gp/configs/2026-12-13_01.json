@@ -1,0 +1,63 @@
+{
+ "title": "Daily Pivot Breakouts Tested on Gold",
+ "topic": "Daily pivot points: breakout and bounce tested",
+ "yt_title": "We Tested Daily Pivots on Gold for 10 Years 📉 #shorts",
+ "description": "We backtested 48 daily pivot breakout and bounce strategies across 9.7 years of gold data. Here is why every single variation failed to produce an edge.",
+ "hashtags": "#goldtrading #xauusd #tradingstrategy #backtesting #daytrading #forextrading #goldenpips",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "48 PIVOT SETUPS",
+    "*ZERO SURVIVED*"
+   ],
+   "say": "We tested forty-eight daily pivot setups on gold, and zero survived our backtests.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "PIVOT BREAKOUT",
+    "*ON GOLD CHART*"
+   ],
+   "say": "Traders expect daily pivot breakouts to deliver an edge as price pushes through resistance."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "MEDIAN RESULT",
+    "*BELOW BREAKEVEN*"
+   ],
+   "big": "0.87",
+   "label": "MEDIAN PROFIT FACTOR",
+   "say": "Across nine point seven years of data, zero of forty-eight variations passed, posting a median profit factor of zero point eight seven."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY DAILY",
+    "*PIVOTS FAIL*"
+   ],
+   "points": [
+    "Static math ignores liquidity",
+    "Intraday noise triggers stops",
+    "Trading costs erase edge"
+   ],
+   "say": "Static pivot math ignores market context, intraday noise hits stops, and thirty-cent trading costs erase the edge."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Subscribe to Golden Pips for real gold research. Past performance never guarantees future returns."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "wZnFzQLYBJc"
+}
