@@ -27,6 +27,12 @@ TG = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
 YT_ID = os.environ.get('YT_CLIENT_ID', '').strip()
 YT_SECRET = os.environ.get('YT_CLIENT_SECRET', '').strip()
 YT_REFRESH = os.environ.get('BHL_YT_REFRESH_TOKEN', '').strip()
+if not YT_REFRESH and YT_SECRET:  # token saved (encrypted) by the "Big Head Life Auth" workflow
+    try:
+        from auth import load_refresh_token
+        YT_REFRESH = load_refresh_token(YT_SECRET)
+    except Exception:
+        YT_REFRESH = ''
 IG_TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
 IG_USER = os.environ.get('IG_USER_ID', '').strip()
 IG_VER = os.environ.get('IG_API_VERSION', 'v23.0').strip()
