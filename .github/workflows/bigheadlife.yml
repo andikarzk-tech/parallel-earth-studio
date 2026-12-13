@@ -2,7 +2,7 @@ name: Big Head Life Daily
 
 on:
   schedule:
-    - cron: '41 22 * * *'   # 05:41 WIB, setelah Winning Content Finder (04:17 WIB)
+    - cron: '20 0 * * *'    # 07:20 WIB: tepat setelah jatah gratis Cloudflare reset (00:00 UTC)
   workflow_dispatch:
     inputs:
       mode:

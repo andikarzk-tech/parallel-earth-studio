@@ -495,12 +495,15 @@ def subtitles(ctx, t, sc, y):
 
 
 # ---------------------------------------------------------------- backgrounds
+_CF_EMPTY = [False]
+
+
 def cf_art(setting, path, seed, log=print):
     acc, tok = os.environ.get('CF_ACCOUNT_ID', '').strip(), os.environ.get('CF_API_TOKEN', '').strip()
-    if not (acc and tok):
-        return False
-    import requests
     prompt = f'{setting}. {ART_STYLE}'
+    if not (acc and tok) or _CF_EMPTY[0]:
+        return pollinations(prompt, path, seed, log)
+    import requests
     try:
         r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
                           headers={'Authorization': f'Bearer {tok}'}, json={'prompt': prompt[:2000], 'steps': 4},
@@ -512,9 +515,32 @@ def cf_art(setting, path, seed, log=print):
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf',
                             f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', path], check=True)
             return True
-        log(f'    cloudflare: {r.text[:160]}')
+        if 'daily free allocation' in r.text:
+            _CF_EMPTY[0] = True
+        log(f'    cloudflare: {r.text[:120]}')
     except Exception as e:
         log(f'    cloudflare failed: {str(e)[:120]}')
+    return pollinations(prompt, path, seed, log)
+
+
+def pollinations(prompt, path, seed, log=print):
+    """Free fallback (no key) when the Cloudflare daily allocation is used up."""
+    import requests, urllib.parse, time as _t
+    url = ('https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:1200]) +
+           f'?width=768&height=1344&seed={seed}&nologo=true&model=flux&private=true')
+    for attempt in range(2):
+        try:
+            r = requests.get(url, timeout=150)
+            if r.status_code == 200 and r.headers.get('content-type', '').startswith('image') and len(r.content) > 30000:
+                raw = path + '.img'
+                open(raw, 'wb').write(r.content)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf',
+                                f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', path], check=True)
+                return True
+            log(f'    pollinations {r.status_code}')
+        except Exception as e:
+            log(f'    pollinations failed: {str(e)[:100]}')
+        _t.sleep(15)
     return False
 
 
