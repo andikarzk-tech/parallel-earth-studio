@@ -98,7 +98,8 @@ def slug(s):
 
 
 # ---------------------------------------------------------------- mascot
-def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0, vis=None, gaze=0.0):
+def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0, vis=None, gaze=0.0,
+         brow_up=0.0, blink_now=False):
     """Head of a character. r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
     lw = r * 0.07
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -131,6 +132,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
     # eyebrows
     brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
             'panic': (-0.06, 0.05), 'smug': (0.02, -0.06), 'confused': (-0.10, 0.06)}.get(expr, (0.0, 0.0))
+    ctx.save()
+    ctx.translate(0, -r * 0.08 * brow_up)
     ctx.set_source_rgb(*NAVY)
     ctx.set_line_width(lw * 1.1)
     for sx in (-1, 1):
@@ -151,8 +154,9 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
                      ex + sx * r * 0.18, yout if sx > 0 else yin)
         ctx.stroke()
 
+    ctx.restore()
     # eyes
-    blink = (t % 3.7) < 0.12
+    blink = (t % 3.7) < 0.12 or blink_now
     for sx in (-1, 1):
         ex, ey = cx + sx * r * 0.36, cy - r * 0.14
         if expr == 'sleepy' or blink:
@@ -196,7 +200,7 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
     o = clamp(mouth)
     ctx.set_line_width(lw)
     if vis and vis != 'rest' and expr not in ('sleepy',):
-        viseme_mouth(ctx, mx, my, r, vis, expr, lw)
+        viseme_mouth(ctx, mx, my, r, vis, expr, lw, mouth)
     elif expr in ('happy', 'love') or (o > 0.15 and expr not in ('sad', 'cry', 'smug', 'angry', 'confused', 'sleepy', 'panic', 'shock')):
         depth = 0.18 + 0.30 * max(o, 0.5)
         wid = 0.40
@@ -338,14 +342,49 @@ def viseme_track(wt, env, n):
     return track
 
 
-def viseme_mouth(ctx, mx, my, r, vis, expr, lw):
+def refine_visemes(track, a, env):
+    """Pick vowel shapes from the real audio: bright sound (high spectral centroid) -> E, dark -> O/U, middle -> A.
+    Closures (M, F) and pauses keep coming from the text timing."""
+    hop = SR // FPS
+    cents = []
+    win = np.hanning(hop)
+    freqs = np.fft.rfftfreq(hop, 1 / SR)
+    for i in range(len(track)):
+        seg = a[i * hop:(i + 1) * hop]
+        if len(seg) < hop:
+            cents.append(0.0)
+            continue
+        mag = np.abs(np.fft.rfft(seg * win))
+        cents.append(float((mag * freqs).sum() / (mag.sum() + 1e-9)))
+    voiced = [c for c, e in zip(cents, env) if e > 0.1 and c > 0]
+    if len(voiced) < 5:
+        return track
+    lo, hi = np.percentile(voiced, 30), np.percentile(voiced, 72)
+    out = list(track)
+    for f, v in enumerate(track):
+        if v in ('rest', 'M', 'F'):
+            continue
+        c = cents[f]
+        if c >= hi:
+            out[f] = 'E'
+        elif c <= lo:
+            out[f] = 'U' if v == 'U' or (f < len(env) and env[f] < 0.35) else 'O'
+        else:
+            out[f] = 'L' if v == 'L' else 'A'
+    for f in range(1, len(out) - 1):
+        if out[f] != out[f - 1] and out[f + 1] != out[f]:
+            out[f] = out[f - 1]
+    return out
+
+
+def viseme_mouth(ctx, mx, my, r, vis, expr, lw, open_k=1.0):
     corner = {'happy': 0.06, 'love': 0.06, 'smug': 0.04, 'sad': -0.05, 'cry': -0.06, 'angry': -0.04}.get(expr, 0.0)
     w, h, teeth_top, teeth_bot, tongue = {
         'A': (0.30, 0.30, True, False, True), 'E': (0.36, 0.15, True, True, False), 'O': (0.17, 0.22, False, False, True),
         'U': (0.10, 0.11, False, False, False), 'F': (0.26, 0.10, True, False, False), 'L': (0.26, 0.19, True, False, True),
         'M': (0.22, 0.0, False, False, False)}.get(vis, (0.2, 0.12, False, False, False))
     w *= r
-    h *= r
+    h *= r * (0.55 + 0.6 * clamp(open_k))
     cy_ = my + r * 0.06
     if vis == 'M':  # lips pressed together
         ctx.move_to(mx - w, cy_ - corner * r)
@@ -529,7 +568,7 @@ def gesture_at(sc, t):
     A, B = GESTURES[prev], GESTURES[cur]
     mix = lambda a, b: tuple(x + (y - x) * e for x, y in zip(a, b))
     nod = math.sin(math.pi * clamp((t - start) / 0.28)) * 0.07 if start >= 0 else 0.0
-    return mix(A[0], B[0]), mix(A[1], B[1]), A[2] + (B[2] - A[2]) * e + nod, A[3] + (B[3] - A[3]) * e
+    return mix(A[0], B[0]), mix(A[1], B[1]), A[2] + (B[2] - A[2]) * e + nod, A[3] + (B[3] - A[3]) * e, nod / 0.07
 
 
 def pose(action, t, mouth, expr, sc=None, held=None):
@@ -537,13 +576,14 @@ def pose(action, t, mouth, expr, sc=None, held=None):
     anticipation and overshoot instead of plain sine waves."""
     p = {'bob': 0.0, 'lean': 0.0, 'tilt': 0.0, 'sq': 1.0, 'jump': 0.0, 'lying': 0.0,
          'hand_l': (-0.95, -0.05), 'hand_r': (0.95, -0.05), 'foot_l': (-0.28, 0.0), 'foot_r': (0.28, 0.0),
-         'scroll': 0.0, 'shake': 0.0, 'hair_v': 0.0, 'dx': 0.0, 'look': 0.0, 'breath': 0.0}
+         'scroll': 0.0, 'shake': 0.0, 'hair_v': 0.0, 'dx': 0.0, 'look': 0.0, 'breath': 0.0, 'brow': 0.0}
     # life: breathing, weight shift, eye darts
     p['breath'] = math.sin(t * 2.1) * 0.012
     p['lean'] = math.sin(t * 0.9) * 0.012
     p['look'] = kf((t * 0.77) % 3.0, [(0, 0.0), (0.9, 0.0), (1.0, -0.6), (1.7, -0.6), (1.8, 0.4), (2.6, 0.4), (2.7, 0.0)])
     if sc is not None and action in ('idle', 'talk'):
-        hl, hr, tilt, lean = gesture_at(sc, t)
+        hl, hr, tilt, lean, emph = gesture_at(sc, t)
+        p['brow'] = emph
         drift = math.sin(t * 1.7) * 0.03
         p['hand_l'] = (hl[0], hl[1] + drift)
         p['hand_r'] = (hr[0], hr[1] - drift)
@@ -626,6 +666,23 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['hand_r'] = (0.45, -0.25 + abs(math.sin(t * 18 + 1.5)) * 0.08)
         p['lean'] = 0.05
         p['look'] = 0
+    if action == 'cross':  # arms crossed, foot tapping
+        p['hand_l'] = (0.45, -0.42)
+        p['hand_r'] = (-0.45, -0.38)
+        p['foot_r'] = (0.3, -max(0, math.sin(t * 9)) * 0.07)
+        p['tilt'] = 0.05
+    elif action == 'headshake':
+        p['tilt'] = math.sin(t * 7) * 0.12 * (0.5 + 0.5 * math.sin(t * 0.8))
+        p['hand_l'] = (-0.62, 0.02)
+        p['hand_r'] = (0.62, 0.02)
+    elif action == 'hips':
+        p['hand_l'] = (-0.62, 0.02)
+        p['hand_r'] = (0.62, 0.02)
+        p['tilt'] = 0.08 + math.sin(t * 1.3) * 0.03
+    elif action == 'cheer':
+        p['hand_l'] = (-0.95, -1.15 + math.sin(t * 8) * 0.12)
+        p['hand_r'] = (0.95, -1.15 - math.sin(t * 8) * 0.12)
+        p['bob'] = abs(math.sin(t * 8)) * 0.05
     if expr == 'panic' and action in ('idle', 'talk'):
         p['hand_l'] = (-0.95, -1.15 + math.sin(t * 14) * 0.15)
         p['hand_r'] = (0.95, -1.15 - math.sin(t * 14) * 0.15)
@@ -708,10 +765,18 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
             hand_r_pos = (hx_, hy_)
     # head on neck, tilted, spring hair
     hy = neck_y - r * 0.85
+    p0 = pose(action, t - 0.07, mouth, expr, sc, held)
+    lag_y = (p['jump'] - p0['jump'] + p['bob'] - p0['bob']) * r * 0.55
+    lag_rot = -(p['lean'] - p0['lean']) * 1.1
+    blink_now = False
+    for g in (sc or {}).get('_groups') or []:
+        if 0.0 < t - g[-1][2] < 0.11:
+            blink_now = True
     ctx.save()
-    ctx.translate(0, neck_y)
-    ctx.rotate(p['tilt'])
-    face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'], vis=vis, gaze=p['look'])
+    ctx.translate(0, neck_y + lag_y)
+    ctx.rotate(p['tilt'] + lag_rot)
+    face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'] + lag_y / r * 3 - lag_rot * 2, vis=vis,
+         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now)
     ctx.restore()
     if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm'):
         hx_, hy_ = hand_r_pos
@@ -891,6 +956,12 @@ def shots(sc, si):
         out.append((t, min(dur, t + ln), name))
         t += ln
         k += 1 if (k + si) % 2 else 2
+    if two and len(out) >= 2 and dur > 2.6:  # cut to the other character's reaction
+        i = len(out) // 2
+        a, b, _ = out[i]
+        out[i] = (a, min(b, a + 1.1), 'react')
+        if b > a + 1.1:
+            out.insert(i + 1, (a + 1.1, b, 'wide'))
     return out
 
 
@@ -898,6 +969,8 @@ def camera(sc, t):
     for a, b, name in sc['_shots']:
         if a <= t < b or b >= sc['_dur'] - 0.01:
             lt = t - a
+            if name == 'react':
+                return 1.5 * (1.0 + 0.04 * (1 - clamp(lt / 0.2))), 'other', 0.0
             if name == 'crash':
                 return 1.0 + 0.75 * (1 - (1 - clamp(lt / 0.18)) ** 3), 'face', 1.0 if lt < 0.35 else 0.0
             base = 1.0 if sc.get('other', 'none') != 'none' else 1.12
@@ -1523,7 +1596,7 @@ def build(cfg, out_dir='out', log=print, tts=None):
         rms = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(a) else 0 for i in range(nfr)])
         ref = np.percentile(rms[rms > 0], 90) if np.any(rms > 0) else 1
         sc['_env'] = np.clip(rms / (ref + 1e-9), 0, 1)
-        sc['_vis'] = viseme_track(sc['_wt'], sc['_env'], nfr)
+        sc['_vis'] = refine_visemes(viseme_track(sc['_wt'], sc['_env'], nfr), a, sc['_env'])
         plan_gestures(sc)
         segs.append(a)
     voice_track = np.concatenate(segs)
@@ -1691,7 +1764,9 @@ def frame(ctx, sc, si, t, gt, total, nsc):
 
     # camera
     z, focus, shake = camera(sc, t)
-    if focus == 'face':
+    if focus == 'other' and two:
+        fx_, fy_ = ox, gy - r * 0.95 * 2.05
+    elif focus == 'face':
         fx_, fy_ = head
     elif lying:
         fx_, fy_ = W / 2, gy - r * 1.3
@@ -1700,14 +1775,20 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     k = clamp((z - 1.0) / 0.6)
     ay = fy_ + (1000 - fy_) * k
     ax = fx_ + (W / 2 - fx_) * k
-    sx_ = math.sin(gt * 57) * 22 * shake
-    sy_ = math.cos(gt * 49) * 22 * shake
+    sx_ = math.sin(gt * 57) * 22 * shake + math.sin(gt * 0.71) * 7 + math.sin(gt * 1.37) * 4   # + handheld sway
+    sy_ = math.cos(gt * 49) * 22 * shake + math.sin(gt * 0.53 + 1) * 6 + math.sin(gt * 1.91) * 3
     ctx.save()
     ctx.translate(ax + sx_, ay + sy_)
+    ctx.rotate(math.sin(gt * 0.6) * 0.004)
     ctx.scale(z, z)
     ctx.translate(-fx_, -fy_)
 
-    # background (scrolls when walking/running)
+    # background (parallax: it zooms less than the characters; scrolls when walking/running)
+    ctx.save()
+    pz = (1 + (z - 1) * 0.5) / z
+    ctx.translate(fx_, fy_)
+    ctx.scale(pz, pz)
+    ctx.translate(-fx_ - sx_ * 0.4, -fy_ - sy_ * 0.4)
     bg = sc['_bg']
     scroll = pose(action, t, mouth, expr)['scroll'] * r
     pat = cairo.SurfacePattern(bg)
@@ -1719,6 +1800,14 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.rectangle(-W, -H, W * 3, H * 3)
     ctx.set_source(pat)
     ctx.fill()
+    ctx.restore()
+    if not any(w in str(sc.get('setting', '')).lower() for w in ('street', 'road', 'park', 'outside', 'city', 'bus')):
+        for i in range(26):  # dust motes floating in the room light
+            px = (i * 263 + gt * (12 + i % 5 * 4)) % (W + 200) - 100
+            py = (i * 151 + math.sin(gt * 0.6 + i) * 40 - gt * 8) % (H * 0.75)
+            ctx.arc(px, py, 2.5 + i % 4, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.98, 0.9, 0.28 + 0.15 * math.sin(gt * 2 + i))
+            ctx.fill()
     if action == 'run':
         fx_layer(ctx, 'speed', mx, head[1], r, t, False)
     fx = sc.get('fx', 'none')
@@ -1750,8 +1839,11 @@ def frame(ctx, sc, si, t, gt, total, nsc):
             ctx.fill()
             ctx.restore()
     if two:
-        character(ctx, ox, gy, r * 0.95, sc['other'], sc.get('other_expression', 'smug'), 0.0, t + 1.3,
-                  'idle', appear=ease_back(clamp((t - 0.12) / 0.32)) if sc.get('_enter') else 1.0)
+        oe = sc.get('other_expression', 'smug')
+        oact = {'angry': 'cross', 'smug': 'hips', 'confused': 'headshake', 'sad': 'headshake', 'cry': 'headshake',
+                'happy': 'cheer' if expr in ('happy', 'love') else 'idle', 'love': 'cheer'}.get(oe, 'idle')
+        character(ctx, ox, gy, r * 0.95, sc['other'], oe, 0.0, t + 1.3, oact,
+                  appear=ease_back(clamp((t - 0.12) / 0.32)) if sc.get('_enter') else 1.0)
 
     if lying:
         # pillow, the sleeper (rotated: head on the pillow), then the blanket over the body
@@ -1811,8 +1903,8 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.set_source(vg)
     ctx.paint()
 
-    # flash on location change
-    if sc.get('_enter') and t < 0.12:
+    # flash on the very first shot
+    if sc.get('_enter') and si == 0 and t < 0.12:
         ctx.set_source_rgba(1, 1, 1, 0.7 * (1 - t / 0.12))
         ctx.paint()
 
@@ -1827,6 +1919,22 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.rectangle(0, 0, W * p, 10)
     ctx.set_source_rgb(*YELLOW)
     ctx.fill()
+
+    # whip-pan into a new location (motion-blurred slide)
+    if sc.get('_enter') and si > 0 and t < 0.2:
+        k = (1 - t / 0.2) ** 2
+        tgt = ctx.get_target()
+        tgt.flush()
+        snap = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        c2 = cairo.Context(snap)
+        c2.set_source_surface(tgt, 0, 0)
+        c2.paint()
+        off = k * W * 0.55
+        ctx.set_source_rgb(*NAVY)
+        ctx.paint()
+        for j, a_ in ((0, 1.0), (1, 0.35), (2, 0.25), (3, 0.18), (4, 0.12)):
+            ctx.set_source_surface(snap, off + j * k * 55, 0)
+            ctx.paint_with_alpha(a_)
 
 
 def prepare(scenes):
