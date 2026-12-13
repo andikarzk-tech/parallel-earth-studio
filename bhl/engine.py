@@ -67,6 +67,32 @@ def fill_stroke(ctx, fill, lw, a=1.0):
     ctx.stroke()
 
 
+def shade(c, k=0.82):
+    return tuple(max(0.0, x * k) for x in c)
+
+
+def shaded_fill(ctx, col, lw, bx, by, bw, bh, a=1.0, light=(-0.22, -0.24)):
+    """Fill the current path with a cel-shaded look (darker lower-right crescent, soft highlight), then outline it.
+    (bx, by, bw, bh) = approximate centre + half-size of the shape."""
+    path = ctx.copy_path()
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgba(*shade(col), a)
+    ctx.fill()
+    ellipse(ctx, bx + bw * light[0], by + bh * light[1], bw * 1.02, bh * 1.02)
+    ctx.set_source_rgba(*col, a)
+    ctx.fill()
+    ellipse(ctx, bx + bw * -0.42, by + bh * -0.50, bw * 0.30, bh * 0.20)
+    ctx.set_source_rgba(1, 1, 1, 0.28 * a)
+    ctx.fill()
+    ctx.restore()
+    ctx.new_path()
+    ctx.append_path(path)
+    ctx.set_source_rgba(*NAVY, a)
+    ctx.set_line_width(lw)
+    ctx.stroke()
+
+
 def slug(s):
     return re.sub(r'[^a-z0-9]+', '_', str(s).lower()).strip('_')[:60] or 'video'
 
@@ -84,15 +110,28 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0)
 
     # ears + head
     for sx in (-1, 1):
-        ellipse(ctx, cx + sx * r * 0.98, cy + r * 0.08, r * 0.16, r * 0.22)
-        fill_stroke(ctx, skin, lw)
+        ex_ = cx + sx * r * 0.98
+        ellipse(ctx, ex_, cy + r * 0.08, r * 0.16, r * 0.22)
+        shaded_fill(ctx, skin, lw, ex_, cy + r * 0.08, r * 0.16, r * 0.22)
+        ctx.arc(ex_ + sx * r * 0.01, cy + r * 0.08, r * 0.08, math.pi * 0.6 if sx > 0 else -math.pi * 0.4,
+                math.pi * 1.4 if sx > 0 else math.pi * 0.4)
+        ctx.set_source_rgb(*shade(skin, 0.7))
+        ctx.set_line_width(lw * 0.6)
+        ctx.stroke()
     ellipse(ctx, cx, cy, r, r * 0.94)
-    fill_stroke(ctx, skin, lw)
+    shaded_fill(ctx, skin, lw * 1.1, cx, cy, r, r * 0.94)
     hair(ctx, cx, cy, r, who, expr, hair_lag, lw)
+    # nose
+    ctx.move_to(cx - r * 0.03, cy + r * 0.06)
+    ctx.curve_to(cx + r * 0.09, cy + r * 0.08, cx + r * 0.09, cy + r * 0.17, cx - r * 0.02, cy + r * 0.17)
+    ctx.set_source_rgb(*shade(skin, 0.62))
+    ctx.set_line_width(lw * 0.65)
+    ctx.stroke()
 
     # eyebrows
     brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
             'panic': (-0.06, 0.05), 'smug': (0.02, -0.06), 'confused': (-0.10, 0.06)}.get(expr, (0.0, 0.0))
+    ctx.set_source_rgb(*NAVY)
     ctx.set_line_width(lw * 1.1)
     for sx in (-1, 1):
         ex = cx + sx * r * 0.36
@@ -312,15 +351,29 @@ def limb(ctx, x0, y0, x1, y1, bend, col, width, end_col=None, end_r=0):
     dx, dy = x1 - x0, y1 - y0
     ln = math.hypot(dx, dy) or 1
     cx_, cy_ = mx - dy / ln * bend, my + dx / ln * bend
-    for w, c in ((width * 1.45, NAVY), (width, col)):
-        ctx.move_to(x0, y0)
-        ctx.curve_to(cx_, cy_, cx_, cy_, x1, y1)
+    for w, c, off in ((width * 1.45, NAVY, 0), (width, shade(col), 0), (width * 0.55, col, -width * 0.18)):
+        ctx.move_to(x0 + off, y0 + off)
+        ctx.curve_to(cx_ + off, cy_ + off, cx_ + off, cy_ + off, x1 + off, y1 + off)
         ctx.set_source_rgb(*c)
         ctx.set_line_width(w)
         ctx.stroke()
     if end_r:
-        ellipse(ctx, x1, y1, end_r, end_r)
-        fill_stroke(ctx, end_col or col, width * 0.3)
+        ang = math.atan2(dy, dx)
+        hc = end_col or col
+        # cuff
+        ctx.move_to(x1 - math.cos(ang) * end_r * 0.9 - math.sin(ang) * width * 0.62,
+                    y1 - math.sin(ang) * end_r * 0.9 + math.cos(ang) * width * 0.62)
+        ctx.line_to(x1 - math.cos(ang) * end_r * 0.9 + math.sin(ang) * width * 0.62,
+                    y1 - math.sin(ang) * end_r * 0.9 - math.cos(ang) * width * 0.62)
+        ctx.set_source_rgb(*shade(col, 0.6))
+        ctx.set_line_width(width * 0.28)
+        ctx.stroke()
+        # mitten + thumb
+        tx, ty = x1 + math.cos(ang - 1.2) * end_r * 0.95, y1 + math.sin(ang - 1.2) * end_r * 0.95
+        ellipse(ctx, tx, ty, end_r * 0.42, end_r * 0.42)
+        fill_stroke(ctx, hc, width * 0.26)
+        ellipse(ctx, x1 + math.cos(ang) * end_r * 0.2, y1 + math.sin(ang) * end_r * 0.2, end_r * 1.05, end_r * 0.95)
+        shaded_fill(ctx, hc, width * 0.3, x1, y1, end_r, end_r)
 
 
 def pose(action, t, mouth, expr):
@@ -442,15 +495,38 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     for fx_, fy_ in (p['foot_l'], p['foot_r']):
         fx, fy = fx_ * r, fy_ * r
         limb(ctx, fx * 0.45, hip_y, fx, fy - r * 0.06, r * 0.05 * (1 if fx > 0 else -1), c['pants'], r * 0.17)
-        ellipse(ctx, fx + r * 0.06, fy - r * 0.02, r * 0.17, r * 0.09)
-        fill_stroke(ctx, c['shoes'], lw * 0.7)
+        rr(ctx, fx - r * 0.12, fy - r * 0.01, r * 0.38, r * 0.06, r * 0.03)
+        fill_stroke(ctx, (0.95, 0.95, 0.95), lw * 0.5)
+        ellipse(ctx, fx + r * 0.06, fy - r * 0.05, r * 0.18, r * 0.09)
+        shaded_fill(ctx, c['shoes'], lw * 0.7, fx + r * 0.06, fy - r * 0.05, r * 0.18, r * 0.09)
     # torso
     bw = r * 0.46
     ctx.move_to(-bw, hip_y + r * 0.05)
     ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.6, neck_y, 0, neck_y)
     ctx.curve_to(bw * 0.6, neck_y, bw * 1.05, neck_y + r * 0.15, bw, hip_y + r * 0.05)
     ctx.close_path()
-    fill_stroke(ctx, c['shirt'], lw)
+    shaded_fill(ctx, c['shirt'], lw, 0, (hip_y + neck_y) / 2, bw, (hip_y - neck_y) / 2)
+    # belt
+    ctx.move_to(-bw * 0.98, hip_y - r * 0.02)
+    ctx.line_to(bw * 0.98, hip_y - r * 0.02)
+    ctx.set_source_rgb(*shade(c['pants'], 0.7))
+    ctx.set_line_width(r * 0.07)
+    ctx.stroke()
+    rr(ctx, -r * 0.06, hip_y - r * 0.06, r * 0.12, r * 0.08, r * 0.02)
+    fill_stroke(ctx, (0.95, 0.80, 0.35), lw * 0.4)
+    # collar
+    for sx in (-1, 1):
+        ctx.move_to(0, neck_y + r * 0.03)
+        ctx.line_to(sx * r * 0.20, neck_y + r * 0.02)
+        ctx.line_to(sx * r * 0.12, neck_y + r * 0.17)
+        ctx.close_path()
+        fill_stroke(ctx, (1, 1, 1) if who != 'friend' else shade(c['shirt'], 0.85), lw * 0.5)
+    # pocket
+    if who in ('me', 'friend'):
+        rr(ctx, bw * 0.25, neck_y + r * 0.26, r * 0.17, r * 0.15, r * 0.03)
+        ctx.set_source_rgb(*shade(c['shirt'], 0.75))
+        ctx.set_line_width(lw * 0.45)
+        ctx.stroke()
     if who == 'boss':  # tie
         ctx.move_to(0, neck_y + r * 0.05)
         ctx.line_to(-r * 0.07, neck_y + r * 0.35)
@@ -885,7 +961,7 @@ def cf_art(setting, path, seed, log=print):
             raw = path + '.jpg'
             open(raw, 'wb').write(base64.b64decode(img))
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf',
-                            f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', path], check=True)
+                            f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=2.2', path], check=True)
             return True
         if 'daily free allocation' in r.text:
             _CF_EMPTY[0] = True
@@ -893,6 +969,131 @@ def cf_art(setting, path, seed, log=print):
     except Exception as e:
         log(f'    cloudflare failed: {str(e)[:120]}')
     return False
+
+
+def depth_blur(path, sigma=2.2):
+    """Soft depth of field so the characters pop off the background."""
+    tmp = path + '.blur.png'
+    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-vf', f'gblur=sigma={sigma}', tmp])
+    if r.returncode == 0:
+        os.replace(tmp, path)
+
+
+def room_decor(c, kind, fy, night, wall, floor, lw, seed):
+    # light pool from the window
+    lg = cairo.RadialGradient(260, 760, 40, 260, 900, 900)
+    lg.add_color_stop_rgba(0, 1, 0.97, 0.85, 0.0 if night else 0.35)
+    lg.add_color_stop_rgba(1, 1, 0.97, 0.85, 0)
+    c.rectangle(0, 0, W, fy)
+    c.set_source(lg)
+    c.fill()
+    # skirting board
+    c.rectangle(0, fy - 34, W, 34)
+    c.set_source_rgb(*shade(wall, 0.85))
+    c.fill_preserve()
+    c.set_source_rgb(*NAVY)
+    c.set_line_width(lw * 0.6)
+    c.stroke()
+    # floor planks / tiles with perspective
+    c.set_source_rgba(*shade(floor, 0.8), 1)
+    c.set_line_width(4)
+    for i in range(-6, 14):
+        c.move_to(W / 2 + i * 130 * 0.35, fy)
+        c.line_to(W / 2 + i * 130 * 1.6, H)
+    for y in (fy + 90, fy + 230, fy + 420):
+        c.move_to(0, y)
+        c.line_to(W, y)
+    c.stroke()
+    # rug
+    if kind in ('bedroom', 'living', 'office'):
+        ellipse(c, W * 0.58, fy + 300, 420, 110)
+        fill_stroke(c, (0.95, 0.55, 0.45) if kind != 'office' else (0.55, 0.65, 0.85), lw * 0.6)
+        ellipse(c, W * 0.58, fy + 300, 330, 80)
+        c.set_source_rgba(1, 1, 1, 0.35)
+        c.set_line_width(6)
+        c.stroke()
+    if kind not in ('bath', 'gym'):
+        # curtains
+        for x0, d in ((70, 1), (450, -1)):
+            c.move_to(x0, 500)
+            c.curve_to(x0 + d * 60, 650, x0 + d * 20, 820, x0 + d * 70, 980)
+            c.line_to(x0 - d * 10, 980)
+            c.line_to(x0 - d * 10, 500)
+            c.close_path()
+            fill_stroke(c, (0.95, 0.75, 0.40) if not night else (0.45, 0.38, 0.30), lw * 0.6)
+        rr(c, 40, 480, 440, 26, 10)
+        fill_stroke(c, (0.55, 0.38, 0.28), lw * 0.5)
+    # wall frames + clock + shelf
+    if kind in ('bedroom', 'living', 'office', 'kitchen', 'cafe'):
+        rr(c, 820, 560 + (seed % 3) * 15, 170, 130, 8)
+        fill_stroke(c, (0.98, 0.95, 0.88), lw * 0.6)
+        c.move_to(840, 670)
+        c.line_to(890, 610)
+        c.line_to(930, 650)
+        c.line_to(970, 600)
+        c.set_source_rgb(0.45, 0.70, 0.55)
+        c.set_line_width(8)
+        c.stroke()
+        if kind == 'living':
+            return_clock = True
+        else:
+            return_clock = False
+        ellipse(c, 640 if not return_clock else 980, 640 if not return_clock else 440, 62, 62)
+        fill_stroke(c, (1, 1, 1), lw * 0.6)
+        c.set_source_rgb(*NAVY)
+        c.set_line_width(6)
+        ccx, ccy = (640, 640) if not return_clock else (980, 440)
+        c.move_to(ccx, ccy); c.line_to(ccx, ccy - 42)
+        c.move_to(ccx, ccy); c.line_to(ccx + 30, ccy + 12)
+        c.stroke()
+    if kind in ('bedroom', 'living', 'class'):
+        rr(c, 600, 470 if kind != 'class' else 950, 260, 22, 6)
+        fill_stroke(c, (0.60, 0.42, 0.30), lw * 0.5)
+        cols = [(0.90, 0.35, 0.35), (0.30, 0.60, 0.90), (0.95, 0.80, 0.35), (0.45, 0.75, 0.50), (0.70, 0.50, 0.85)]
+        x = 615
+        base = 470 if kind != 'class' else 950
+        for i, col in enumerate(cols):
+            h = 70 + (i * 17) % 35
+            rr(c, x, base - h, 34, h, 4)
+            fill_stroke(c, col, lw * 0.4)
+            x += 40
+    if kind in ('living', 'bedroom', 'cafe'):
+        rr(c, 40, fy - 140, 90, 110, 12)
+        fill_stroke(c, (0.85, 0.50, 0.35), lw * 0.6)
+        for k in range(5):
+            ang = -2.6 + k * 0.5
+            ellipse(c, 85 + math.cos(ang) * 60, fy - 170 + math.sin(ang) * 70, 26, 48)
+            fill_stroke(c, (0.35, 0.72, 0.45), lw * 0.4)
+
+
+def street_decor(c, fy, night, lw):
+    # clouds or stars
+    if night:
+        c.set_source_rgba(1, 1, 0.9, 0.9)
+        for i in range(30):
+            c.arc((i * 211) % W, (i * 97) % 600 + 40, 3 + i % 3, 0, 2 * math.pi)
+            c.fill()
+    else:
+        for cx_, cy_, k in ((200, 260, 1.0), (760, 180, 0.8), (980, 420, 0.6)):
+            for dx, dy, rr_ in ((-60, 10, 55), (0, -15, 70), (65, 10, 55)):
+                ellipse(c, cx_ + dx * k, cy_ + dy * k, rr_ * k * 1.3, rr_ * k)
+                c.set_source_rgba(1, 1, 1, 0.95)
+                c.fill()
+    # sidewalk + trees + lamp posts
+    c.rectangle(0, fy, W, 70)
+    c.set_source_rgb(0.80, 0.80, 0.84)
+    c.fill()
+    for x in (120, 760):
+        rr(c, x - 14, fy - 240, 28, 250, 8)
+        fill_stroke(c, (0.55, 0.38, 0.25), lw * 0.6)
+        for dx, dy, rr_ in ((-60, -260, 80), (50, -280, 85), (0, -340, 90)):
+            ellipse(c, x + dx, fy + dy, rr_, rr_ * 0.9)
+            fill_stroke(c, (0.35, 0.70, 0.40), lw * 0.6)
+    x = 470
+    rr(c, x - 8, fy - 380, 16, 390, 6)
+    fill_stroke(c, (0.30, 0.32, 0.38), lw * 0.5)
+    ellipse(c, x, fy - 390, 36, 26)
+    fill_stroke(c, (1.0, 0.92, 0.55) if night else (0.92, 0.92, 0.95), lw * 0.5)
 
 
 def flat_bg(path, setting, seed):
@@ -1043,6 +1244,10 @@ def flat_bg(path, setting, seed):
             c.stroke()
             c.move_to(900, 760); c.line_to(1020, 760); c.line_to(990, 650); c.line_to(930, 650); c.close_path()
             fill_stroke(c, (1.0, 0.90, 0.55), lw)
+    if kind != 'street':
+        room_decor(c, kind, fy, night, wall, floor, lw, seed)
+    else:
+        street_decor(c, fy, night, lw)
     # soft dots for texture
     c.set_source_rgba(1, 1, 1, 0.10 if not night else 0.05)
     for y in range(40, int(fy), 120):
@@ -1050,6 +1255,7 @@ def flat_bg(path, setting, seed):
             c.arc(x, y, 6, 0, 2 * math.pi)
             c.fill()
     srf.write_to_png(path)
+    depth_blur(path)
 
 
 # ---------------------------------------------------------------- audio
@@ -1236,12 +1442,28 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     # ground shadows
     for x_, on in ((mx, True), (ox, two)):
         if on:
-            ellipse(ctx, x_, gy + 6, r * 0.75, r * 0.13)
-            ctx.set_source_rgba(0, 0, 0, 0.18)
+            g = cairo.RadialGradient(x_, gy + 6, 0, x_, gy + 6, r * 0.85)
+            g.add_color_stop_rgba(0, 0, 0, 0.08, 0.32)
+            g.add_color_stop_rgba(1, 0, 0, 0.08, 0)
+            ctx.save()
+            ctx.translate(x_, gy + 6)
+            ctx.scale(1, 0.2)
+            ctx.translate(-x_, -(gy + 6))
+            ctx.arc(x_, gy + 6, r * 0.85, 0, 2 * math.pi)
+            ctx.set_source(g)
             ctx.fill()
+            ctx.restore()
     if two:
         character(ctx, ox, gy, r * 0.95, sc['other'], sc.get('other_expression', 'smug'), 0.0, t + 1.3,
                   'idle', appear=ease_back(clamp((t - 0.12) / 0.32)) if sc.get('_enter') else 1.0)
+    z_crash = sc['_shots'] and sc['_shots'][0][2] == 'crash' and t < 0.3
+    if action in ('run', 'jump', 'fall', 'dance', 'celebrate') or z_crash:
+        for k_, a_ in ((3, 0.12), (1.5, 0.22)):
+            ctx.push_group()
+            character(ctx, mx, gy, r, 'me', expr, mouth, t - k_ / FPS * (2 if action == 'run' else 1), action,
+                      flip=two and action == 'point', appear=appear)
+            ctx.pop_group_to_source()
+            ctx.paint_with_alpha(a_)
     hy = character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=two and action == 'point', appear=appear)
     kind = sc.get('prop', 'none')
     if kind != 'none':
@@ -1257,6 +1479,15 @@ def frame(ctx, sc, si, t, gt, total, nsc):
             ang = gt * 3 + i * 1.25
             star(ctx, mx + math.cos(ang) * r * 0.9, head_y + r * 1.2 + math.sin(ang) * r * 0.3, r * 0.12, YELLOW)
     ctx.restore()
+
+    # colour grade: warm wash + vignette
+    ctx.set_source_rgba(1.0, 0.86, 0.62, 0.06)
+    ctx.paint()
+    vg = cairo.RadialGradient(W / 2, H * 0.52, H * 0.35, W / 2, H * 0.52, H * 0.78)
+    vg.add_color_stop_rgba(0, 0, 0, 0.05, 0)
+    vg.add_color_stop_rgba(1, 0, 0, 0.05, 0.38)
+    ctx.set_source(vg)
+    ctx.paint()
 
     # flash on location change
     if sc.get('_enter') and t < 0.12:
