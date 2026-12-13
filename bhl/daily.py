@@ -122,6 +122,9 @@ Rules for every video:
   conflict/reaction (the boss staring, mom judging, the cat unimpressed). "other_expression": their face (same list).
 - "fx": visual effect or none: one of none, impact (big shock moment), speed, sparkle, rain (sad), idea, hearts, stars, fire (stress).
 - "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed.
+  phone/coffee/wallet/money are held in his hand; laptop sits on a desk (pair with action "type"); food is a plate on a
+  table; alarm stands on a nightstand; clock hangs on the wall; bed + action "sleep" (or expression "sleepy") = he is
+  lying in bed under a blanket, bed with another action = he stands in front of his bed.
 - Keep the same "setting" text for consecutive scenes in the same place (only change it when the location changes).
 - "setting": short description of an EMPTY cartoon background place (no people), e.g. "messy bedroom at night with window".
 - "title": under 60 chars, curiosity + relatable (e.g. "When the alarm rings for the 5th time").
