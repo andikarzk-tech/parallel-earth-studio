@@ -1,0 +1,326 @@
+"""
+Big Head Life daily: winning-content report -> Gemini writes N relatable caricature Shorts -> engine renders
+-> Telegram preview -> YouTube (scheduled) + Instagram Reels (published).
+
+Secrets/env: GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (optional, falls back to telegram_chat_id.txt),
+YT_CLIENT_ID, YT_CLIENT_SECRET, BHL_YT_REFRESH_TOKEN (optional: YouTube upload),
+IG_ACCESS_TOKEN + IG_USER_ID (optional: Instagram Reels), CF_ACCOUNT_ID + CF_API_TOKEN (optional: AI backgrounds),
+BHL_VIDEOS (default 2), BHL_SLOTS (WIB publish times, default 07:30,20:30), MODE (daily | preview).
+"""
+import datetime
+import json
+import os
+import random
+import re
+import sys
+import time
+
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import engine  # noqa: E402
+
+GEMINI = os.environ.get('GEMINI_API_KEY', '').strip()
+TG = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+YT_ID = os.environ.get('YT_CLIENT_ID', '').strip()
+YT_SECRET = os.environ.get('YT_CLIENT_SECRET', '').strip()
+YT_REFRESH = os.environ.get('BHL_YT_REFRESH_TOKEN', '').strip()
+IG_TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
+IG_USER = os.environ.get('IG_USER_ID', '').strip()
+IG_VER = os.environ.get('IG_API_VERSION', 'v23.0').strip()
+N = int(os.environ.get('BHL_VIDEOS', '2') or 2)
+SLOTS = [s.strip() for s in os.environ.get('BHL_SLOTS', '07:30,20:30').split(',') if s.strip()]
+MODE = os.environ.get('MODE', 'daily').strip().lower()
+OUT = os.path.join(ROOT, 'out')
+DONE = os.path.join(HERE, 'done.txt')
+CONF_DIR = os.path.join(HERE, 'configs')
+SECRETS = [s for s in (GEMINI, TG, YT_SECRET, YT_REFRESH, IG_TOKEN) if s]
+
+
+def scrub(text):
+    text = str(text)
+    for s in SECRETS:
+        text = text.replace(s, '***')
+    return text
+
+
+def log(*a):
+    print(scrub(' '.join(str(x) for x in a)), flush=True)
+
+
+def err(e):
+    r = getattr(e, 'response', None)
+    if r is not None:
+        try:
+            body = r.json()
+            msg = (body.get('error') or {}).get('message') if isinstance(body.get('error'), dict) else body.get('error')
+        except ValueError:
+            msg = r.text[:200]
+        return scrub(f'HTTP {r.status_code}: {msg}')
+    return scrub(f'{type(e).__name__}: {str(e)[:200]}')
+
+
+# ---------------- ideas from the Winning Content Finder ----------------
+def winning_report():
+    try:
+        items = requests.get('https://api.github.com/repos/andikarzk-tech/winning-finder/contents/reports', timeout=30).json()
+        names = sorted(i['name'] for i in items if i.get('name', '').endswith('.md'))
+        if not names:
+            return ''
+        txt = requests.get(f'https://raw.githubusercontent.com/andikarzk-tech/winning-finder/main/reports/{names[-1]}',
+                           timeout=30).text
+        return txt[:5000]
+    except Exception as e:
+        log('winning report not available:', err(e))
+        return ''
+
+
+def done_titles():
+    if not os.path.exists(DONE):
+        return []
+    return [l.strip() for l in open(DONE, encoding='utf-8') if l.strip()][-200:]
+
+
+# ---------------- Gemini ----------------
+def pick_models():
+    r = requests.get('https://generativelanguage.googleapis.com/v1beta/models', headers={'x-goog-api-key': GEMINI}, timeout=30)
+    r.raise_for_status()
+    names = [m['name'] for m in r.json().get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+    bad = ('image', 'tts', 'audio', 'embedding', 'live', 'thinking', 'robotics', 'computer', 'gemma', 'learnlm')
+    good = [n for n in names if 'flash' in n and not any(b in n for b in bad)]
+
+    def score(n):
+        ver = re.search(r'gemini-(\d+(?:\.\d+)?)', n)
+        return (float(ver.group(1)) if ver else 0, 'lite' not in n, 'preview' not in n and 'exp' not in n)
+    good.sort(key=score, reverse=True)
+    log('Gemini models to try:', good[:4])
+    return good[:4] or ['models/gemini-3.5-flash-lite']
+
+
+PROMPT = """You write daily YouTube Shorts / Instagram Reels for "Big Head Life": funny, relatable caricature animations.
+The ONLY character is one cartoon guy with a huge head (call him "me" — first person). Global English audience.
+
+Today's winning Shorts in our niche (titles + views, plus pattern notes):
+<<<
+{report}
+>>>
+
+Write {n} NEW videos that copy the PATTERN of what wins (relatable everyday pain, instant recognition, a twist),
+never the content. Avoid these past titles: {avoid}
+
+Rules for every video:
+- 5 to 7 scenes, total narration 70 to 95 words (about 30 seconds). First scene = the hook (instantly relatable).
+- Last scene is a punchline twist that makes people comment or share ("tag someone who...").
+- "say": first-person narration, casual, short sentences, funny. No profanity, no real people, brands or copyrighted characters.
+- "caption": 2-6 word meme caption shown on screen (ALL different from the narration wording).
+- "expression": one of happy, shock, panic, sleepy, angry, sad, smug, cry, love, confused.
+- "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed.
+- "setting": short description of an EMPTY cartoon background place (no people), e.g. "messy bedroom at night with window".
+- "title": under 60 chars, curiosity + relatable (e.g. "When the alarm rings for the 5th time").
+- "description": 1-2 sentences + a question for the comments.
+- "hashtags": 6-8 hashtags incl. #shorts #relatable #funny.
+
+Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags": "...",
+"scenes": [{{"setting": "...", "expression": "...", "prop": "...", "caption": "...", "say": "..."}}]}}]}}"""
+
+
+def ask_gemini(report, n, avoid):
+    prompt = PROMPT.format(report=report or '(no report today — use evergreen relatable topics)', n=n,
+                           avoid='; '.join(avoid[-60:]) or 'none')
+    last = None
+    for model in pick_models():
+        for attempt in range(2):
+            try:
+                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent',
+                                  headers={'x-goog-api-key': GEMINI}, timeout=180,
+                                  json={'contents': [{'parts': [{'text': prompt}]}],
+                                        'generationConfig': {'temperature': 1.0, 'responseMimeType': 'application/json'}})
+                r.raise_for_status()
+                txt = r.json()['candidates'][0]['content']['parts'][0]['text']
+                vids = json.loads(re.search(r'\{.*\}', txt, re.S).group(0)).get('videos', [])
+                vids = [v for v in vids if valid(v)]
+                if vids:
+                    log(f'{model}: {len(vids)} videos')
+                    return vids[:n]
+                last = 'no valid videos in answer'
+            except Exception as e:
+                last = err(e)
+                log(f'{model} attempt {attempt + 1}:', last)
+                time.sleep(10)
+    raise RuntimeError(f'Gemini failed: {last}')
+
+
+def valid(v):
+    sc = v.get('scenes') if isinstance(v, dict) else None
+    if not v.get('title') or not isinstance(sc, list) or not 3 <= len(sc) <= 9:
+        return False
+    for s in sc:
+        if not isinstance(s, dict) or not str(s.get('say', '')).strip():
+            return False
+        if str(s.get('expression', '')).lower() not in engine.EXPRESSIONS:
+            s['expression'] = 'happy'
+        if str(s.get('prop', '')).lower() not in engine.PROPS:
+            s['prop'] = 'none'
+    return True
+
+
+# ---------------- Telegram ----------------
+def chat_id():
+    cid = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+    f = os.path.join(ROOT, 'telegram_chat_id.txt')
+    if not cid and os.path.exists(f):
+        cid = open(f).read().strip()
+    return cid
+
+
+def tg_text(cid, text):
+    if TG and cid:
+        requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', timeout=30,
+                      data={'chat_id': cid, 'text': scrub(text)[:4000], 'disable_web_page_preview': 'true'})
+
+
+def tg_video(cid, path, caption):
+    if not (TG and cid):
+        return
+    try:
+        with open(path, 'rb') as f:
+            requests.post(f'https://api.telegram.org/bot{TG}/sendVideo', timeout=300,
+                          data={'chat_id': cid, 'caption': scrub(caption)[:1000], 'supports_streaming': 'true'},
+                          files={'video': f}).raise_for_status()
+    except Exception as e:
+        log('telegram video failed:', err(e))
+        tg_text(cid, caption)
+
+
+# ---------------- YouTube ----------------
+def publish_time(slot):
+    h, m = (int(x) for x in slot.split(':'))
+    now_wib = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=7)
+    t = now_wib.replace(hour=h, minute=m, second=0, microsecond=0)
+    while t < now_wib + datetime.timedelta(minutes=45):
+        t += datetime.timedelta(days=1)
+    return t - datetime.timedelta(hours=7), t
+
+
+def yt_upload(path, v, slot):
+    r = requests.post('https://oauth2.googleapis.com/token', timeout=30,
+                      data={'client_id': YT_ID, 'client_secret': YT_SECRET, 'refresh_token': YT_REFRESH,
+                            'grant_type': 'refresh_token'})
+    r.raise_for_status()
+    tok = r.json()['access_token']
+    when_utc, when_wib = publish_time(slot)
+    title = str(v['title']).strip()
+    if '#shorts' not in title.lower() and len(title) < 90:
+        title += ' #shorts'
+    tags = [w.lstrip('#') for w in re.split(r'[\s,]+', v.get('hashtags', '')) if w.strip('#')]
+    tags = list(dict.fromkeys(tags + ['relatable', 'funny', 'cartoon', 'Big Head Life']))[:15]
+    desc = f"{v.get('description', '')}\n\nSubscribe for a new relatable moment every day 😅\n\n{v.get('hashtags', '')}"
+    body = {'snippet': {'title': title[:100], 'description': desc[:4900], 'tags': tags, 'categoryId': '23',
+                        'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
+            'status': {'privacyStatus': 'private', 'publishAt': when_utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                       'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False}}
+    size = os.path.getsize(path)
+    r = requests.post('https://www.googleapis.com/upload/youtube/v3/videos', timeout=60,
+                      params={'uploadType': 'resumable', 'part': 'snippet,status'},
+                      headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json; charset=UTF-8',
+                               'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)},
+                      data=json.dumps(body))
+    r.raise_for_status()
+    with open(path, 'rb') as f:
+        r = requests.put(r.headers['Location'], data=f, timeout=1800,
+                         headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'video/mp4', 'Content-Length': str(size)})
+    r.raise_for_status()
+    return r.json()['id'], when_wib
+
+
+# ---------------- Instagram Reels (Instagram API with Instagram Login) ----------------
+def ig_upload(path, v):
+    base = f'https://graph.instagram.com/{IG_VER}'
+    caption = f"{v['title']}\n\n{v.get('description', '')}\n\n{v.get('hashtags', '')}"[:2100]
+    r = requests.post(f'{base}/{IG_USER}/media', timeout=60,
+                      data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
+                            'share_to_feed': 'true', 'access_token': IG_TOKEN})
+    r.raise_for_status()
+    j = r.json()
+    cid, uri = j['id'], j.get('uri') or f'https://rupload.facebook.com/ig-api-upload/{IG_VER}/{j["id"]}'
+    size = os.path.getsize(path)
+    with open(path, 'rb') as f:
+        r = requests.post(uri, data=f, timeout=600,
+                          headers={'Authorization': f'OAuth {IG_TOKEN}', 'offset': '0', 'file_size': str(size)})
+    r.raise_for_status()
+    for _ in range(40):  # wait until Instagram has processed the video (up to ~10 min)
+        time.sleep(15)
+        st = requests.get(f'{base}/{cid}', params={'fields': 'status_code,status', 'access_token': IG_TOKEN}, timeout=30).json()
+        code = st.get('status_code')
+        if code == 'FINISHED':
+            break
+        if code in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f"instagram processing {code}: {st.get('status')}")
+    else:
+        raise RuntimeError('instagram processing timeout')
+    r = requests.post(f'{base}/{IG_USER}/media_publish', timeout=60, data={'creation_id': cid, 'access_token': IG_TOKEN})
+    r.raise_for_status()
+    return r.json().get('id')
+
+
+def ig_refresh():
+    """Long-lived Instagram tokens last 60 days; refreshing extends them. Run daily, harmless if it fails."""
+    try:
+        r = requests.get('https://graph.instagram.com/refresh_access_token', timeout=30,
+                         params={'grant_type': 'ig_refresh_token', 'access_token': IG_TOKEN})
+        if r.ok:
+            log('instagram token refreshed, expires in', r.json().get('expires_in'), 's')
+    except Exception as e:
+        log('instagram token refresh failed:', err(e))
+
+
+# ---------------- main ----------------
+def main():
+    cid = chat_id()
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(CONF_DIR, exist_ok=True)
+    n = 1 if MODE == 'preview' else N
+    vids = ask_gemini(winning_report(), n, done_titles())
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
+    if IG_TOKEN and IG_USER and MODE != 'preview':
+        ig_refresh()
+    for i, v in enumerate(vids, 1):
+        v['voice'] = random.choice(['am_puck', 'am_michael', 'am_fenrir'])
+        log(f'--- Video {i}/{len(vids)}: {v["title"]}')
+        path = engine.build(v, OUT, log=log)
+        notes = []
+        if MODE != 'preview' and YT_ID and YT_SECRET and YT_REFRESH:
+            try:
+                vid, when = yt_upload(path, v, SLOTS[(i - 1) % len(SLOTS)])
+                notes.append(f'📅 YouTube: tayang {when:%d %b %H:%M} WIB\nhttps://studio.youtube.com/video/{vid}/edit')
+            except Exception as e:
+                notes.append(f'⚠️ YouTube gagal: {err(e)}')
+        if MODE != 'preview' and IG_TOKEN and IG_USER:
+            try:
+                mid = ig_upload(path, v)
+                notes.append(f'📸 Instagram: Reels sudah tayang (id {mid})')
+            except Exception as e:
+                notes.append(f'⚠️ Instagram gagal: {err(e)}')
+        cap = f"🧑‍🎨 Big Head Life {i}/{len(vids)}\n\n{v['title']}\n\n{v.get('description', '')}\n{v.get('hashtags', '')}"
+        if notes:
+            cap += '\n\n' + '\n'.join(notes)
+        elif MODE == 'preview':
+            cap += '\n\n🔎 PREVIEW: tidak diunggah.'
+        tg_video(cid, path, cap)
+        if MODE != 'preview':
+            clean = {k: val for k, val in v.items() if not k.startswith('_')}
+            clean['scenes'] = [{k: val for k, val in s.items() if not k.startswith('_')} for s in v['scenes']]
+            json.dump(clean, open(os.path.join(CONF_DIR, f'{today}_{i}.json'), 'w'), indent=1, ensure_ascii=False)
+            with open(DONE, 'a', encoding='utf-8') as f:
+                f.write(v['title'].strip() + '\n')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as e:
+        log('FAILED:', err(e))
+        tg_text(chat_id(), f'❌ Big Head Life gagal: {err(e)}')
+        raise

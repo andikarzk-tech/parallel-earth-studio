@@ -1,0 +1,753 @@
+"""
+Big Head Life engine: one JSON config -> Kokoro voice-over + AI cartoon backgrounds + animated
+big-head caricature (cairo) + captions + bouncy music -> finished 1080x1920 MP4.
+
+Config:
+{"title": "...", "voice": "am_puck",
+ "scenes": [{"setting": "messy bedroom at night", "expression": "sleepy", "prop": "alarm",
+             "caption": "ME AT 6:00 AM", "say": "Narration for this beat."}, ...]}
+
+Env: BHL_MODEL_DIR (kokoro-v1.0.onnx, voices-v1.0.bin), CF_ACCOUNT_ID + CF_API_TOKEN (optional backgrounds)
+"""
+import base64
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+
+import numpy as np
+import cairocffi as cairo
+
+W, H, FPS, SR = 1080, 1920, 30, 24000
+MODEL_DIR = os.environ.get('BHL_MODEL_DIR', 'models')
+FONT = os.environ.get('BHL_FONT', 'DejaVu Sans')
+
+NAVY = (0x1B / 255, 0x1F / 255, 0x3B / 255)
+YELLOW = (1.0, 0xD2 / 255, 0x3F / 255)
+SKIN = (1.0, 0xCF / 255, 0xA8 / 255)
+CHEEK = (1.0, 0x8F / 255, 0x8F / 255)
+TEAL = (0x16 / 255, 0xB8 / 255, 0xA6 / 255)
+WHITE = (1.0, 1.0, 1.0)
+CORAL = (1.0, 0x5A / 255, 0x5F / 255)
+SKY = (0x6C / 255, 0xC7 / 255, 1.0)
+RED = (0.93, 0.25, 0.25)
+
+EXPRESSIONS = ('happy', 'shock', 'panic', 'sleepy', 'angry', 'sad', 'smug', 'cry', 'love', 'confused')
+PROPS = ('none', 'alarm', 'phone', 'wallet', 'coffee', 'laptop', 'food', 'money', 'clock', 'bed')
+ART_STYLE = ('flat 2D cartoon background illustration, bright cheerful colors, simple shapes, thick clean outlines, '
+             'empty scene with no people and no characters, no text, no letters, vertical composition, '
+             'wide space in the lower half, children cartoon style')
+
+
+# ---------------------------------------------------------------- helpers
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def ease_back(x, s=1.7):
+    x = clamp(x) - 1
+    return 1 + (s + 1) * x ** 3 + s * x ** 2
+
+
+def ellipse(ctx, cx, cy, rx, ry):
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.scale(max(rx, 0.01), max(ry, 0.01))
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+
+
+def fill_stroke(ctx, fill, lw, a=1.0):
+    ctx.set_source_rgba(*fill, a)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(*NAVY, a)
+    ctx.set_line_width(lw)
+    ctx.stroke()
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '_', str(s).lower()).strip('_')[:60] or 'video'
+
+
+# ---------------------------------------------------------------- mascot
+def mascot(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0):
+    """The Big Head Life character. r = head radius. mouth 0..1 = how open (talking)."""
+    lw = r * 0.07
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+
+    # tiny body + arms
+    bw, bh = r * 0.55, r * 0.62
+    by = cy + r * 0.82
+    for sx in (-1, 1):
+        wave = math.sin(t * (9 if expr == 'panic' else 3) + sx) * (0.25 if expr in ('panic', 'happy', 'love') else 0.08)
+        ctx.move_to(cx + sx * bw * 0.85, by + bh * 0.25)
+        ctx.line_to(cx + sx * (bw * 1.45), by + bh * (0.15 - wave * 1.2))
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw * 1.25)
+        ctx.stroke()
+        ellipse(ctx, cx + sx * bw * 1.5, by + bh * (0.12 - wave * 1.2), r * 0.09, r * 0.09)
+        fill_stroke(ctx, SKIN, lw * 0.7)
+    ctx.move_to(cx - bw, by + bh)
+    ctx.curve_to(cx - bw, by, cx - bw * 0.5, by - bh * 0.15, cx, by - bh * 0.15)
+    ctx.curve_to(cx + bw * 0.5, by - bh * 0.15, cx + bw, by, cx + bw, by + bh)
+    ctx.close_path()
+    fill_stroke(ctx, TEAL, lw)
+
+    # ears + head
+    for sx in (-1, 1):
+        ellipse(ctx, cx + sx * r * 0.98, cy + r * 0.08, r * 0.16, r * 0.22)
+        fill_stroke(ctx, SKIN, lw)
+    ellipse(ctx, cx, cy, r, r * 0.94)
+    fill_stroke(ctx, SKIN, lw)
+
+    # hair tuft (stands up when shocked)
+    up = 1.45 if expr in ('shock', 'panic') else 1.0
+    ctx.set_source_rgb(*NAVY)
+    ctx.set_line_width(lw * 1.3)
+    for dx, h, lean in ((-0.18, 0.30, -0.12), (0.0, 0.40, 0.0), (0.18, 0.28, 0.14)):
+        x0, y0 = cx + dx * r, cy - r * 0.90
+        h *= up
+        ctx.move_to(x0, y0)
+        ctx.curve_to(x0 + lean * r, y0 - h * r * 0.5, x0 + lean * r * 1.6, y0 - h * r * 0.8, x0 + lean * r * 2.2, y0 - h * r)
+        ctx.stroke()
+
+    # eyebrows
+    brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
+            'panic': (-0.06, 0.05), 'smug': (0.02, -0.06), 'confused': (-0.10, 0.06)}.get(expr, (0.0, 0.0))
+    ctx.set_line_width(lw * 1.1)
+    for sx in (-1, 1):
+        ex = cx + sx * r * 0.36
+        if expr == 'angry':  # straight brows slanting down toward the nose
+            ctx.move_to(ex + sx * r * 0.2, cy - r * 0.55)
+            ctx.line_to(ex - sx * r * 0.16, cy - r * 0.38)
+            ctx.set_source_rgb(*NAVY)
+            ctx.stroke()
+            continue
+        inner, outer = brow
+        if expr == 'confused' and sx > 0:
+            inner, outer = 0.05, -0.05
+        yin = cy - r * (0.47 - inner)
+        yout = cy - r * (0.47 - outer)
+        ctx.move_to(ex - sx * r * 0.17, yin if sx > 0 else yout)
+        ctx.curve_to(ex - sx * r * 0.05, cy - r * 0.56 + inner * r * 0.5, ex + sx * r * 0.08, cy - r * 0.56,
+                     ex + sx * r * 0.18, yout if sx > 0 else yin)
+        ctx.stroke()
+
+    # eyes
+    blink = (t % 3.7) < 0.12
+    for sx in (-1, 1):
+        ex, ey = cx + sx * r * 0.36, cy - r * 0.14
+        if expr == 'sleepy' or blink:
+            ctx.move_to(ex - r * 0.2, ey + r * 0.02)
+            ctx.curve_to(ex - r * 0.1, ey + r * 0.12, ex + r * 0.1, ey + r * 0.12, ex + r * 0.2, ey + r * 0.02)
+            ctx.set_source_rgb(*NAVY)
+            ctx.set_line_width(lw * 1.1)
+            ctx.stroke()
+            continue
+        if expr == 'love':
+            heart(ctx, ex, ey, r * 0.22, CORAL, lw * 0.6)
+            continue
+        if expr == 'smug':
+            ellipse(ctx, ex, ey, r * 0.22, r * 0.14)
+            fill_stroke(ctx, WHITE, lw)
+            ctx.set_source_rgb(*NAVY)
+            ellipse(ctx, ex + r * 0.06, ey + r * 0.02, r * 0.09, r * 0.09)
+            ctx.fill()
+            continue
+        big = 1.25 if expr in ('shock', 'panic') else 1.0
+        ellipse(ctx, ex, ey, r * 0.24 * big, r * 0.27 * big)
+        fill_stroke(ctx, WHITE, lw)
+        jitter = math.sin(t * 40) * r * 0.02 if expr == 'panic' else 0
+        pr = 0.07 if expr in ('shock', 'panic') else 0.11
+        look = 0.0 if expr in ('shock', 'panic', 'confused') else 0.07
+        ctx.set_source_rgb(*NAVY)
+        ellipse(ctx, ex + r * look + jitter, ey + r * 0.02, r * pr, r * (pr + 0.02))
+        ctx.fill()
+        ctx.set_source_rgb(*WHITE)
+        ctx.arc(ex + r * (look + 0.03) + jitter, ey - r * 0.03, r * 0.03, 0, 2 * math.pi)
+        ctx.fill()
+
+    # cheeks
+    ctx.set_source_rgba(*CHEEK, 0.75 if expr in ('love', 'smug') else 0.5)
+    for sx in (-1, 1):
+        ellipse(ctx, cx + sx * r * 0.62, cy + r * 0.26, r * 0.13, r * 0.08)
+        ctx.fill()
+
+    # mouth
+    mx, my = cx, cy + r * 0.32
+    o = clamp(mouth)
+    ctx.set_line_width(lw)
+    if expr in ('happy', 'love') or (o > 0.15 and expr not in ('sad', 'cry', 'smug', 'angry', 'confused', 'sleepy', 'panic', 'shock')):
+        depth = 0.18 + 0.30 * max(o, 0.5)
+        wid = 0.40
+        ctx.move_to(mx - r * wid, my)
+        ctx.curve_to(mx - r * wid * 0.75, my + r * depth * 1.4, mx + r * wid * 0.75, my + r * depth * 1.4, mx + r * wid, my)
+        ctx.close_path()
+        ctx.save()
+        ctx.clip_preserve()
+        fill_stroke(ctx, NAVY, lw)
+        ctx.set_source_rgb(*CORAL)
+        ellipse(ctx, mx, my + r * depth * 1.1, r * 0.2, r * 0.12)
+        ctx.fill()
+        ctx.set_source_rgb(*WHITE)
+        ctx.rectangle(mx - r * wid, my - r * 0.01, r * wid * 2, r * 0.08)
+        ctx.fill()
+        ctx.restore()
+        ctx.move_to(mx - r * wid, my)
+        ctx.curve_to(mx - r * wid * 0.75, my + r * depth * 1.4, mx + r * wid * 0.75, my + r * depth * 1.4, mx + r * wid, my)
+        ctx.close_path()
+        ctx.set_source_rgb(*NAVY)
+        ctx.stroke()
+    elif expr in ('shock', 'panic'):
+        ellipse(ctx, mx, my + r * 0.08, r * (0.13 if expr == 'shock' else 0.2), r * (0.15 + 0.08 * o))
+        fill_stroke(ctx, NAVY, lw)
+        ctx.set_source_rgb(*CORAL)
+        ellipse(ctx, mx, my + r * 0.16, r * 0.07, r * 0.05)
+        ctx.fill()
+    elif expr in ('sad', 'cry', 'angry'):
+        open_ = 0.06 + 0.14 * o
+        ctx.move_to(mx - r * 0.28, my + r * 0.16)
+        ctx.curve_to(mx - r * 0.15, my - r * open_, mx + r * 0.15, my - r * open_, mx + r * 0.28, my + r * 0.16)
+        if expr == 'angry':
+            ctx.close_path()
+            fill_stroke(ctx, NAVY, lw)
+        else:
+            ctx.set_source_rgb(*NAVY)
+            ctx.stroke()
+    elif expr == 'smug':
+        ctx.move_to(mx - r * 0.22, my + r * 0.06)
+        ctx.curve_to(mx - r * 0.05, my + r * 0.12, mx + r * 0.15, my + r * 0.08, mx + r * 0.28, my - r * 0.06)
+        ctx.set_source_rgb(*NAVY)
+        ctx.stroke()
+    else:  # confused / sleepy
+        ctx.move_to(mx - r * 0.2, my + r * 0.08)
+        for i in range(1, 5):
+            ctx.line_to(mx - r * 0.2 + i * r * 0.1, my + r * (0.08 + (0.05 if i % 2 else -0.0)))
+        ctx.set_source_rgb(*NAVY)
+        ctx.stroke()
+        if o > 0.2:
+            ellipse(ctx, mx, my + r * 0.12, r * 0.08, r * 0.06 * (1 + o))
+            fill_stroke(ctx, NAVY, lw * 0.6)
+
+    # extras per expression
+    if expr == 'panic' or expr == 'shock':
+        for k, (dx, dy) in enumerate(((0.80, -0.55), (-0.85, -0.45))):
+            yy = cy + r * dy + ((t * 0.6 + k * 0.5) % 1.0) * r * 0.25
+            drop(ctx, cx + r * dx, yy, r * 0.12, lw)
+    if expr == 'cry':
+        for sx in (-1, 1):
+            k = (t * 1.2 + (sx > 0) * 0.5) % 1.0
+            drop(ctx, cx + sx * r * 0.36, cy + r * (0.05 + k * 0.55), r * 0.08, lw * 0.7)
+    if expr == 'angry':
+        vx, vy, s = cx + r * 0.62, cy - r * 0.62, r * 0.13 * (1 + 0.1 * math.sin(t * 12))
+        ctx.set_source_rgb(*RED)
+        ctx.set_line_width(lw * 0.9)
+        for a0 in range(4):
+            ang = a0 * math.pi / 2 + math.pi / 4
+            ctx.move_to(vx + math.cos(ang) * s * 0.4, vy + math.sin(ang) * s * 0.4)
+            ctx.line_to(vx + math.cos(ang) * s, vy + math.sin(ang) * s)
+        ctx.stroke()
+    if expr == 'sleepy':
+        for k in range(3):
+            ph = (t * 0.5 + k / 3) % 1.0
+            zx, zy, zs = cx + r * (0.75 + ph * 0.4), cy - r * (0.6 + ph * 0.7), r * (0.12 + ph * 0.1)
+            text_outline(ctx, 'Z', zx, zy, zs * 1.6, WHITE, NAVY, a=1 - ph)
+    if expr == 'confused':
+        text_outline(ctx, '?', cx + r * 0.95, cy - r * 0.75 + math.sin(t * 3) * r * 0.05, r * 0.5, YELLOW, NAVY)
+    if expr == 'love':
+        for k in range(2):
+            ph = (t * 0.6 + k * 0.5) % 1.0
+            heart(ctx, cx + r * (0.9 - k * 1.8), cy - r * (0.5 + ph * 0.6), r * 0.13, CORAL, lw * 0.5, a=1 - ph)
+
+
+def drop(ctx, x, y, s, lw):
+    ctx.move_to(x, y - s * 1.6)
+    ctx.curve_to(x + s, y, x + s * 0.9, y + s * 0.9, x, y + s * 0.9)
+    ctx.curve_to(x - s * 0.9, y + s * 0.9, x - s, y, x, y - s * 1.6)
+    ctx.close_path()
+    fill_stroke(ctx, SKY, lw * 0.7)
+
+
+def heart(ctx, x, y, s, col, lw, a=1.0):
+    ctx.move_to(x, y + s * 0.9)
+    ctx.curve_to(x - s * 1.6, y - s * 0.2, x - s * 0.7, y - s * 1.3, x, y - s * 0.45)
+    ctx.curve_to(x + s * 0.7, y - s * 1.3, x + s * 1.6, y - s * 0.2, x, y + s * 0.9)
+    ctx.close_path()
+    fill_stroke(ctx, col, lw, a)
+
+
+# ---------------------------------------------------------------- props (held/next to the character)
+def prop(ctx, kind, x, y, s, t):
+    lw = s * 0.08
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    shake = math.sin(t * 50) * s * 0.06
+    if kind in ('alarm', 'clock'):
+        x += shake if kind == 'alarm' else 0
+        for sx in (-1, 1):
+            ellipse(ctx, x + sx * s * 0.55, y - s * 0.75, s * 0.28, s * 0.22)
+            fill_stroke(ctx, CORAL, lw)
+        ellipse(ctx, x, y, s * 0.85, s * 0.85)
+        fill_stroke(ctx, CORAL if kind == 'alarm' else SKY, lw)
+        ellipse(ctx, x, y, s * 0.65, s * 0.65)
+        fill_stroke(ctx, WHITE, lw * 0.7)
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw)
+        ctx.move_to(x, y)
+        ctx.line_to(x, y - s * 0.45)
+        ctx.move_to(x, y)
+        ctx.line_to(x + s * 0.32 * math.cos(t), y + s * 0.32 * math.sin(t))
+        ctx.stroke()
+    elif kind == 'phone':
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(-0.12)
+        rr(ctx, -s * 0.45, -s * 0.85, s * 0.9, s * 1.7, s * 0.15)
+        fill_stroke(ctx, NAVY, lw)
+        rr(ctx, -s * 0.36, -s * 0.72, s * 0.72, s * 1.42, s * 0.08)
+        ctx.set_source_rgb(*SKY)
+        ctx.fill()
+        # battery
+        lvl = 0.12 + 0.08 * (math.sin(t * 6) > 0)
+        rr(ctx, -s * 0.2, -s * 0.15, s * 0.36, s * 0.2, s * 0.04)
+        fill_stroke(ctx, WHITE, lw * 0.5)
+        ctx.rectangle(-s * 0.18, -s * 0.13, s * 0.32 * lvl * 3, s * 0.16)
+        ctx.set_source_rgb(*RED)
+        ctx.fill()
+        ctx.restore()
+    elif kind in ('wallet', 'money'):
+        if kind == 'wallet':
+            rr(ctx, x - s * 0.8, y - s * 0.5, s * 1.6, s * 1.0, s * 0.15)
+            fill_stroke(ctx, (0.55, 0.35, 0.2), lw)
+            rr(ctx, x + s * 0.2, y - s * 0.2, s * 0.6, s * 0.4, s * 0.1)
+            fill_stroke(ctx, (0.7, 0.48, 0.3), lw * 0.7)
+            # a moth flying out = empty wallet
+            ph = (t * 0.7) % 1.0
+            mx_, my_ = x - s * 0.2 + ph * s * 0.6, y - s * (0.7 + ph * 0.9)
+            for sx in (-1, 1):
+                ellipse(ctx, mx_ + sx * s * 0.12, my_, s * 0.12, s * 0.08 * (1 + 0.5 * math.sin(t * 30)))
+                fill_stroke(ctx, (0.85, 0.82, 0.75), lw * 0.4, 1 - ph)
+        else:
+            for k in range(3):
+                yy = y - k * s * 0.25 + math.sin(t * 4 + k) * s * 0.05
+                rr(ctx, x - s * 0.8, yy - s * 0.35, s * 1.6, s * 0.7, s * 0.08)
+                fill_stroke(ctx, (0.45, 0.8, 0.45), lw * 0.7)
+            text_outline(ctx, '$', x, y - s * 0.45, s * 0.6, WHITE, NAVY)
+    elif kind == 'coffee':
+        rr(ctx, x - s * 0.5, y - s * 0.5, s * 1.0, s * 1.1, s * 0.12)
+        fill_stroke(ctx, WHITE, lw)
+        ellipse(ctx, x + s * 0.6, y, s * 0.2, s * 0.25)
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw)
+        ctx.stroke()
+        for k in range(3):
+            ph = (t * 0.8 + k / 3) % 1.0
+            ctx.move_to(x - s * 0.25 + k * s * 0.25, y - s * (0.6 + ph * 0.6))
+            ctx.rel_curve_to(s * 0.1, -s * 0.1, -s * 0.1, -s * 0.2, 0, -s * 0.3)
+            ctx.set_source_rgba(*NAVY, 0.6 * (1 - ph))
+            ctx.stroke()
+    elif kind == 'laptop':
+        rr(ctx, x - s * 0.9, y - s * 0.75, s * 1.8, s * 1.1, s * 0.08)
+        fill_stroke(ctx, (0.75, 0.78, 0.85), lw)
+        rr(ctx, x - s * 0.78, y - s * 0.65, s * 1.56, s * 0.9, s * 0.05)
+        ctx.set_source_rgb(*SKY)
+        ctx.fill()
+        rr(ctx, x - s * 1.05, y + s * 0.35, s * 2.1, s * 0.18, s * 0.06)
+        fill_stroke(ctx, (0.75, 0.78, 0.85), lw)
+    elif kind == 'food':
+        ellipse(ctx, x, y + s * 0.2, s * 0.95, s * 0.3)
+        fill_stroke(ctx, WHITE, lw)
+        ellipse(ctx, x, y - s * 0.05, s * 0.6, s * 0.4)
+        fill_stroke(ctx, (0.95, 0.62, 0.25), lw)
+        for k in range(3):
+            ph = (t * 0.8 + k / 3) % 1.0
+            ctx.move_to(x - s * 0.3 + k * s * 0.3, y - s * (0.5 + ph * 0.5))
+            ctx.rel_curve_to(s * 0.1, -s * 0.1, -s * 0.1, -s * 0.2, 0, -s * 0.3)
+            ctx.set_source_rgba(*NAVY, 0.5 * (1 - ph))
+            ctx.set_line_width(lw)
+            ctx.stroke()
+    elif kind == 'bed':
+        rr(ctx, x - s * 1.3, y - s * 0.2, s * 2.6, s * 0.6, s * 0.1)
+        fill_stroke(ctx, SKY, lw)
+        rr(ctx, x - s * 1.2, y - s * 0.45, s * 0.7, s * 0.35, s * 0.15)
+        fill_stroke(ctx, WHITE, lw)
+
+
+def rr(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+# ---------------------------------------------------------------- text
+def text_outline(ctx, s, x, y, size, color, outline, a=1.0, bold=True):
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+    xb, yb, tw, th, xa, _ = ctx.text_extents(s)
+    ctx.move_to(x - tw / 2 - xb, y)
+    ctx.text_path(s)
+    path = ctx.copy_path()
+    ctx.set_source_rgba(*outline, a)
+    ctx.set_line_width(size * 0.16)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
+    ctx.append_path(path)
+    ctx.set_source_rgba(*color, a)
+    ctx.fill()
+
+
+def text_width(ctx, s, size):
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(size)
+    return ctx.text_extents(s)[4]
+
+
+def wrap(ctx, s, size, maxw):
+    words, lines, cur = str(s).split(), [], ''
+    for w in words:
+        nxt = (cur + ' ' + w).strip()
+        if text_width(ctx, nxt, size) <= maxw or not cur:
+            cur = nxt
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def caption_block(ctx, s, cy, maxsize, maxw, pop):
+    """Big meme caption, auto-sized, max 3 lines."""
+    s = str(s).upper()
+    size = maxsize
+    while size > 48:
+        lines = wrap(ctx, s, size, maxw)
+        if len(lines) <= 3:
+            break
+        size -= 6
+    lines = wrap(ctx, s, size, maxw)[:3]
+    k = ease_back(pop)
+    ctx.save()
+    ctx.translate(W / 2, cy)
+    ctx.scale(k, k)
+    lh = size * 1.12
+    y0 = -lh * (len(lines) - 1) / 2 + size * 0.36
+    for i, ln in enumerate(lines):
+        text_outline(ctx, ln, 0, y0 + i * lh, size, WHITE, NAVY)
+    ctx.restore()
+
+
+def word_times(say, start, end):
+    words = str(say).split()
+    if not words:
+        return []
+    wts = [len(w) + (4 if w[-1] in '.!?' else 2 if w[-1] in ',;:' else 0) + 2 for w in words]
+    tot = float(sum(wts))
+    out, c = [], start
+    for w, wt in zip(words, wts):
+        d = (end - start) * wt / tot
+        out.append((w, c, c + d))
+        c += d
+    return out
+
+
+def word_groups(wt, maxw=3):
+    groups, cur = [], []
+    for item in wt:
+        cur.append(item)
+        if len(cur) >= maxw or item[0][-1] in '.!?,;:':
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def subtitles(ctx, t, sc, y):
+    groups = sc.get('_groups') or []
+    for g in groups:
+        if g[0][1] - 0.05 <= t < g[-1][2] + 0.05:
+            line = ' '.join(w for w, _, _ in g)
+            size = 66
+            while text_width(ctx, line, size) > W - 140 and size > 40:
+                size -= 4
+            tw = text_width(ctx, line, size)
+            rr(ctx, W / 2 - tw / 2 - 34, y - size * 1.0, tw + 68, size * 1.45, 26)
+            ctx.set_source_rgba(*NAVY, 0.82)
+            ctx.fill()
+            # highlight the word being said
+            x = W / 2 - tw / 2
+            ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+            ctx.set_font_size(size)
+            for w, a, b in g:
+                ww = ctx.text_extents(w + ' ')[4]
+                ctx.move_to(x, y)
+                ctx.set_source_rgb(*(YELLOW if a <= t < b else WHITE))
+                ctx.show_text(w + ' ')
+                x += ww
+            return
+
+
+# ---------------------------------------------------------------- backgrounds
+def cf_art(setting, path, seed, log=print):
+    acc, tok = os.environ.get('CF_ACCOUNT_ID', '').strip(), os.environ.get('CF_API_TOKEN', '').strip()
+    if not (acc and tok):
+        return False
+    import requests
+    prompt = f'{setting}. {ART_STYLE}'
+    try:
+        r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
+                          headers={'Authorization': f'Bearer {tok}'}, json={'prompt': prompt[:2000], 'steps': 4, 'seed': seed},
+                          timeout=120)
+        img = (r.json().get('result') or {}).get('image')
+        if img:
+            raw = path + '.jpg'
+            open(raw, 'wb').write(base64.b64decode(img))
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf',
+                            f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', path], check=True)
+            return True
+        log(f'    cloudflare: {r.text[:160]}')
+    except Exception as e:
+        log(f'    cloudflare failed: {str(e)[:120]}')
+    return False
+
+
+def flat_bg(path, setting, seed):
+    """Fallback: soft two-tone cartoon backdrop with floor and dots."""
+    h = int(hashlib.md5(setting.encode()).hexdigest()[:6], 16)
+    hue = (h % 360) / 360.0
+    import colorsys
+    top = colorsys.hsv_to_rgb(hue, 0.35, 0.98)
+    floor = colorsys.hsv_to_rgb(hue, 0.45, 0.85)
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    ctx = cairo.Context(s)
+    ctx.set_source_rgb(*top)
+    ctx.paint()
+    ctx.set_source_rgba(1, 1, 1, 0.25)
+    for y in range(0, H, 90):
+        for x in range((y // 90 % 2) * 45, W, 90):
+            ctx.arc(x, y, 7, 0, 2 * math.pi)
+            ctx.fill()
+    ctx.rectangle(0, H * 0.70, W, H * 0.30)
+    ctx.set_source_rgb(*floor)
+    ctx.fill()
+    s.write_to_png(path)
+
+
+# ---------------------------------------------------------------- audio
+def music(dur, seed=1):
+    """Light bouncy pluck loop so Shorts are not silent between lines."""
+    rng = np.random.default_rng(seed)
+    bpm = 112
+    beat = 60 / bpm
+    n = int(dur * SR)
+    out = np.zeros(n, dtype=np.float32)
+    scale = [0, 2, 4, 7, 9, 12]
+    root = 220 * 2 ** (rng.integers(0, 5) / 12)
+    prog = [0, 5, 3, 4]
+    t_ = 0.0
+    step = 0
+    while t_ < dur:
+        chord = prog[(step // 8) % 4]
+        semi = scale[rng.integers(0, len(scale))] + [0, 5, 3, 7][chord % 4]
+        f = root * 2 ** (semi / 12)
+        ln = int(SR * beat * 0.9)
+        tt = np.arange(ln) / SR
+        note = (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 7)
+        i0 = int(t_ * SR)
+        out[i0:i0 + ln] += note[:max(0, min(ln, n - i0))] * 0.10
+        if step % 2 == 0:  # soft kick
+            kl = int(SR * 0.12)
+            kt = np.arange(kl) / SR
+            kick = np.sin(2 * np.pi * (90 - 300 * kt) * kt) * np.exp(-kt * 30)
+            out[i0:i0 + kl] += kick[:max(0, min(kl, n - i0))] * 0.18
+        t_ += beat / 2
+        step += 1
+    return out
+
+
+def pop_sfx():
+    ln = int(SR * 0.12)
+    t = np.arange(ln) / SR
+    return (np.sin(2 * np.pi * (600 + 2200 * t) * t) * np.exp(-t * 35) * 0.35).astype(np.float32)
+
+
+def trim_silence(a, thr=0.01):
+    idx = np.where(np.abs(a) > thr)[0]
+    return a[max(0, idx[0] - 600):idx[-1] + 1200] if len(idx) else a
+
+
+# ---------------------------------------------------------------- build
+def build(cfg, out_dir='out', log=print, tts=None):
+    """tts(text, voice, speed) -> float32 array @24k. Defaults to Kokoro."""
+    os.makedirs(out_dir, exist_ok=True)
+    name = slug(cfg.get('title', 'big_head_life'))
+    work = os.path.join(out_dir, 'bhl_work_' + name)
+    os.makedirs(work, exist_ok=True)
+    scenes = [s for s in cfg.get('scenes', []) if isinstance(s, dict) and str(s.get('say', '')).strip()]
+    if not scenes:
+        raise ValueError('config has no scenes')
+
+    if tts is None:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(os.path.join(MODEL_DIR, 'kokoro-v1.0.onnx'), os.path.join(MODEL_DIR, 'voices-v1.0.bin'))
+
+        def tts(txt, v, spd):
+            a, _ = k.create(txt, voice=v, speed=spd, lang='en-gb' if v.startswith('b') else 'en-us')
+            return np.asarray(a, dtype=np.float32)
+
+    voice = str(cfg.get('voice') or 'am_puck')
+    speed = float(cfg.get('speed') or 1.05)
+
+    # 1) voice-over per scene
+    log(f'Scenes: {len(scenes)} -> voice-over ({voice})')
+    segs = []
+    for sc in scenes:
+        a = trim_silence(tts(str(sc['say']).strip(), voice, speed))
+        lead, tail = 0.25, 0.35
+        a = np.concatenate([np.zeros(int(SR * lead)), a, np.zeros(int(SR * tail))]).astype(np.float32)
+        sc['_dur'] = len(a) / SR
+        sc['_groups'] = word_groups(word_times(sc['say'], lead, sc['_dur'] - tail))
+        hop = SR // FPS
+        nfr = len(a) // hop + 1
+        rms = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(a) else 0 for i in range(nfr)])
+        ref = np.percentile(rms[rms > 0], 90) if np.any(rms > 0) else 1
+        sc['_env'] = np.clip(rms / (ref + 1e-9), 0, 1)
+        segs.append(a)
+    voice_track = np.concatenate(segs)
+    total = len(voice_track) / SR
+    log(f'Duration {total:.1f} s')
+
+    # 2) backgrounds
+    for i, sc in enumerate(scenes):
+        p = os.path.join(work, f'bg{i}.png')
+        if not os.path.exists(p):
+            setting = str(sc.get('setting') or 'cozy living room')
+            if not cf_art(setting, p, 1000 + i, log):
+                flat_bg(p, setting, i)
+        sc['_bg'] = cairo.ImageSurface.create_from_png(p)
+
+    # 3) audio mix: voice + music + pop at each scene start
+    n = len(voice_track)
+    mix = voice_track.copy()
+    bgm = music(total + 0.5, seed=int(hashlib.md5(name.encode()).hexdigest()[:4], 16))
+    bgm = np.pad(bgm, (0, max(0, n - len(bgm))))[:n]
+    mix += bgm * 0.6
+    c = 0.0
+    pop = pop_sfx()
+    for sc in scenes:
+        i0 = int(c * SR)
+        mix[i0:i0 + len(pop)] += pop[:max(0, n - i0)]
+        c += sc['_dur']
+    mix = np.clip(mix / max(1.0, np.max(np.abs(mix)) / 0.95), -1, 1)
+    wav = os.path.join(work, 'audio.wav')
+    import soundfile as sf
+    sf.write(wav, mix, SR)
+
+    # 4) frames -> ffmpeg
+    out = os.path.join(out_dir, name + '.mp4')
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+           '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    t0 = 0.0
+    for si, sc in enumerate(scenes):
+        nf = int(round(sc['_dur'] * FPS))
+        for f in range(nf):
+            t = f / FPS
+            frame(ctx, sc, si, t, t0 + t, total, len(scenes))
+            surf.flush()
+            pr.stdin.write(bytes(surf.get_data()))
+        t0 += sc['_dur']
+    pr.stdin.close()
+    if pr.wait() != 0:
+        raise RuntimeError('ffmpeg failed')
+    log('Video:', out)
+    return out
+
+
+def frame(ctx, sc, si, t, gt, total, nsc):
+    # background with slow push-in
+    bg = sc['_bg']
+    z = 1.0 + 0.05 * min(1.0, t / max(sc['_dur'], 0.1))
+    ctx.save()
+    ctx.translate(W / 2, H / 2)
+    ctx.scale(z * W / bg.get_width(), z * H / bg.get_height())
+    ctx.translate(-bg.get_width() / 2, -bg.get_height() / 2)
+    ctx.set_source_surface(bg, 0, 0)
+    ctx.paint()
+    ctx.restore()
+    # gentle vignette at bottom for readability
+    g = cairo.LinearGradient(0, H * 0.55, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.35)
+    ctx.rectangle(0, H * 0.55, W, H * 0.45)
+    ctx.set_source(g)
+    ctx.fill()
+
+    expr = str(sc.get('expression', 'happy')).lower()
+    expr = expr if expr in EXPRESSIONS else 'happy'
+    env = sc['_env']
+    fi = min(len(env) - 1, int(t * FPS))
+    mouth = float(env[fi])
+    # entrance: pop up from below + squash bounce while talking
+    enter = ease_back(t / 0.35)
+    r = 255
+    cx = W / 2 + (math.sin(gt * 30) * 6 if expr == 'panic' else 0)
+    cy = H * 0.60 + (1 - enter) * 500 - abs(math.sin(gt * 6)) * 10 * (mouth > 0.2)
+    ctx.save()
+    ctx.translate(cx, cy)
+    sq = 1 + 0.025 * math.sin(gt * 12) * (mouth > 0.2)
+    ctx.scale(1 / sq, sq)
+    mascot(ctx, 0, 0, r, expr, mouth, gt)
+    ctx.restore()
+
+    kind = str(sc.get('prop', 'none')).lower()
+    if kind in PROPS and kind != 'none':
+        k = ease_back(clamp((t - 0.15) / 0.35))
+        if kind == 'bed':
+            prop(ctx, kind, W / 2, cy + r * 1.75, 170 * k, gt)
+        else:
+            prop(ctx, kind, W / 2 + r * 1.25, cy + r * 0.55, 135 * k, gt)
+
+    caption_block(ctx, sc.get('caption', ''), 380, 104, W - 120, clamp(t / 0.3))
+    subtitles(ctx, t, sc, H - 190)
+
+    # brand + progress
+    text_outline(ctx, 'BIG HEAD LIFE', W / 2, 120, 36, YELLOW, NAVY)
+    p = clamp(gt / max(total, 0.1))
+    ctx.rectangle(0, 0, W, 10)
+    ctx.set_source_rgba(1, 1, 1, 0.3)
+    ctx.fill()
+    ctx.rectangle(0, 0, W * p, 10)
+    ctx.set_source_rgb(*YELLOW)
+    ctx.fill()
+
+
+def still(cfg, scene_index, t, path, tts=None):
+    """Render one frame for previews/tests (no Kokoro needed when tts is given)."""
+    sc = cfg['scenes'][scene_index]
+    sc.setdefault('_dur', 3.0)
+    sc.setdefault('_env', np.full(int(sc['_dur'] * FPS) + 1, 0.6))
+    sc.setdefault('_groups', word_groups(word_times(sc.get('say', ''), 0.25, sc['_dur'] - 0.3)))
+    if '_bg' not in sc:
+        p = path + '.bg.png'
+        flat_bg(p, str(sc.get('setting', 'room')), scene_index)
+        sc['_bg'] = cairo.ImageSurface.create_from_png(p)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    frame(cairo.Context(surf), sc, scene_index, t, t, sc['_dur'] * len(cfg['scenes']), len(cfg['scenes']))
+    surf.write_to_png(path)
+
+
+if __name__ == '__main__':
+    import sys
+    cfg = json.load(open(sys.argv[1]))
+    build(cfg, sys.argv[2] if len(sys.argv) > 2 else 'out')

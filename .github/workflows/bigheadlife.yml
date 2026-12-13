@@ -1,0 +1,81 @@
+name: Big Head Life Daily
+
+on:
+  schedule:
+    - cron: '41 22 * * *'   # 05:41 WIB, setelah Winning Content Finder (04:17 WIB)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily = buat + upload, preview = 1 video ke Telegram saja'
+        default: 'preview'
+      videos:
+        description: 'Jumlah video (mode daily)'
+        default: '2'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: big-head-life
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0-inter-4.1
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fonts-dejavu-core > /dev/null
+          pip install -q kokoro-onnx soundfile cairocffi requests numpy
+          mkdir -p models
+          [ -f models/kokoro-v1.0.onnx ] || wget -q -O models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f models/voices-v1.0.bin ] || wget -q -O models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Make videos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          BHL_YT_REFRESH_TOKEN: ${{ secrets.BHL_YT_REFRESH_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          BHL_MODEL_DIR: ${{ github.workspace }}/models
+          MODE: ${{ github.event.inputs.mode || 'daily' }}
+          BHL_VIDEOS: ${{ github.event.inputs.videos || '2' }}
+        run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          python bhl/daily.py
+
+      - name: Remember titles
+        if: always()
+        run: |
+          git config user.name "big-head-life-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in bhl/done.txt bhl/configs; do [ -e "$f" ] && git add "$f"; done
+          git commit -m "big head life: update titles" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: big-head-life
+          path: out/*.mp4
+          retention-days: 7
