@@ -1,0 +1,63 @@
+{
+ "title": "London and New York Session Breakouts Backtested on Gold",
+ "topic": "London and New York session breakouts tested",
+ "yt_title": "Gold Session Breakouts Failed 9.7 Years of Data 📉 #shorts",
+ "description": "We tested London and New York session breakouts on 9.7 years of real gold data. Discover why these popular intraday setups fail once real trading costs are applied.",
+ "hashtags": "#xauusd #goldtrading #tradingstrategy #forextrading #backtesting #priceaction #daytrading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "SESSION BREAKS",
+    "*LOSE MONEY?*"
+   ],
+   "say": "Do London or New York session breakouts actually work on gold? We backtested 9.7 years of data.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "THE SESSION",
+    "*BREAKOUT SETUP*"
+   ],
+   "say": "Traders mark the early session high, watch for a higher low, and expect price to break structure upward."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "SESSION BREAKS",
+    "*FAILED TEST*"
+   ],
+   "big": "FAILED",
+   "label": "After trading costs",
+   "say": "Both London and New York session breakouts failed once we included real thirty-cent trading costs."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY SESSION",
+    "*BREAKOUTS FAIL*"
+   ],
+   "points": [
+    "Noise hits tight stops",
+    "Costs eat small moves",
+    "No entry edge"
+   ],
+   "say": "Intraday noise repeatedly triggers tight stops. Meanwhile, spread and slippage eat up tiny targets on lower timeframes."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for data-backed gold research. Past performance does not guarantee future results. Not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "HEGexVRqJu4"
+}
