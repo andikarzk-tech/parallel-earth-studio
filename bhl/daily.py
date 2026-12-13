@@ -116,14 +116,21 @@ Rules for every video:
 - "say": first-person narration, casual, short sentences, funny. No profanity, no real people, brands or copyrighted characters.
 - "caption": 2-6 word meme caption shown on screen (ALL different from the narration wording).
 - "expression": one of happy, shock, panic, sleepy, angry, sad, smug, cry, love, confused.
+- "action": what "me" physically does (ACT it out, vary it every scene): one of idle, talk, walk, run, jump, fall,
+  facepalm, shrug, point, dance, sleep, shiver, type, celebrate.
+- "other": second character in the scene or none: one of none, boss, friend, mom, cat. Use it in 2-3 scenes for
+  conflict/reaction (the boss staring, mom judging, the cat unimpressed). "other_expression": their face (same list).
+- "fx": visual effect or none: one of none, impact (big shock moment), speed, sparkle, rain (sad), idea, hearts, stars, fire (stress).
 - "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed.
+- Keep the same "setting" text for consecutive scenes in the same place (only change it when the location changes).
 - "setting": short description of an EMPTY cartoon background place (no people), e.g. "messy bedroom at night with window".
 - "title": under 60 chars, curiosity + relatable (e.g. "When the alarm rings for the 5th time").
 - "description": 1-2 sentences + a question for the comments.
 - "hashtags": 6-8 hashtags incl. #shorts #relatable #funny.
 
 Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags": "...",
-"scenes": [{{"setting": "...", "expression": "...", "prop": "...", "caption": "...", "say": "..."}}]}}]}}"""
+"scenes": [{{"setting": "...", "expression": "...", "action": "...", "other": "...", "other_expression": "...",
+"fx": "...", "prop": "...", "caption": "...", "say": "..."}}]}}]}}"""
 
 
 def ask_gemini(report, n, avoid):

@@ -72,47 +72,23 @@ def slug(s):
 
 
 # ---------------------------------------------------------------- mascot
-def mascot(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0):
-    """The Big Head Life character. r = head radius. mouth 0..1 = how open (talking)."""
+def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0):
+    """Head of a character. r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
     lw = r * 0.07
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-
-    # tiny body + arms
-    bw, bh = r * 0.55, r * 0.62
-    by = cy + r * 0.82
-    for sx in (-1, 1):
-        wave = math.sin(t * (9 if expr == 'panic' else 3) + sx) * (0.25 if expr in ('panic', 'happy', 'love') else 0.08)
-        ctx.move_to(cx + sx * bw * 0.85, by + bh * 0.25)
-        ctx.line_to(cx + sx * (bw * 1.45), by + bh * (0.15 - wave * 1.2))
-        ctx.set_source_rgb(*NAVY)
-        ctx.set_line_width(lw * 1.25)
-        ctx.stroke()
-        ellipse(ctx, cx + sx * bw * 1.5, by + bh * (0.12 - wave * 1.2), r * 0.09, r * 0.09)
-        fill_stroke(ctx, SKIN, lw * 0.7)
-    ctx.move_to(cx - bw, by + bh)
-    ctx.curve_to(cx - bw, by, cx - bw * 0.5, by - bh * 0.15, cx, by - bh * 0.15)
-    ctx.curve_to(cx + bw * 0.5, by - bh * 0.15, cx + bw, by, cx + bw, by + bh)
-    ctx.close_path()
-    fill_stroke(ctx, TEAL, lw)
+    skin = CAST.get(who, CAST['me'])['skin']
+    if who == 'mom':  # bun behind the head
+        ellipse(ctx, cx, cy - r * 0.95, r * 0.38, r * 0.30)
+        fill_stroke(ctx, (0.35, 0.22, 0.15), lw)
 
     # ears + head
     for sx in (-1, 1):
         ellipse(ctx, cx + sx * r * 0.98, cy + r * 0.08, r * 0.16, r * 0.22)
-        fill_stroke(ctx, SKIN, lw)
+        fill_stroke(ctx, skin, lw)
     ellipse(ctx, cx, cy, r, r * 0.94)
-    fill_stroke(ctx, SKIN, lw)
-
-    # hair tuft (stands up when shocked)
-    up = 1.45 if expr in ('shock', 'panic') else 1.0
-    ctx.set_source_rgb(*NAVY)
-    ctx.set_line_width(lw * 1.3)
-    for dx, h, lean in ((-0.18, 0.30, -0.12), (0.0, 0.40, 0.0), (0.18, 0.28, 0.14)):
-        x0, y0 = cx + dx * r, cy - r * 0.90
-        h *= up
-        ctx.move_to(x0, y0)
-        ctx.curve_to(x0 + lean * r, y0 - h * r * 0.5, x0 + lean * r * 1.6, y0 - h * r * 0.8, x0 + lean * r * 2.2, y0 - h * r)
-        ctx.stroke()
+    fill_stroke(ctx, skin, lw)
+    hair(ctx, cx, cy, r, who, expr, hair_lag, lw)
 
     # eyebrows
     brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
@@ -277,6 +253,402 @@ def heart(ctx, x, y, s, col, lw, a=1.0):
     ctx.curve_to(x + s * 0.7, y - s * 1.3, x + s * 1.6, y - s * 0.2, x, y + s * 0.9)
     ctx.close_path()
     fill_stroke(ctx, col, lw, a)
+
+
+# ---------------------------------------------------------------- cast + rig (v2)
+CAST = {
+    'me': {'skin': SKIN, 'shirt': TEAL, 'pants': (0.25, 0.32, 0.55), 'shoes': NAVY},
+    'boss': {'skin': (0.98, 0.80, 0.66), 'shirt': (0.30, 0.33, 0.40), 'pants': (0.22, 0.24, 0.30), 'shoes': (0.12, 0.10, 0.10)},
+    'friend': {'skin': (0.82, 0.60, 0.42), 'shirt': (1.0, 0.55, 0.30), 'pants': (0.30, 0.45, 0.70), 'shoes': (0.95, 0.95, 0.95)},
+    'mom': {'skin': (1.0, 0.84, 0.72), 'shirt': (0.85, 0.40, 0.60), 'pants': (0.55, 0.30, 0.50), 'shoes': (0.40, 0.20, 0.30)},
+}
+ACTIONS = ('idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate')
+OTHERS = ('none', 'boss', 'friend', 'mom', 'cat')
+FXS = ('none', 'impact', 'speed', 'sparkle', 'rain', 'idea', 'hearts', 'stars', 'fire')
+
+
+def hair(ctx, cx, cy, r, who, expr, lag, lw):
+    ctx.set_source_rgb(*NAVY)
+    if who == 'me':
+        up = 1.45 if expr in ('shock', 'panic') else 1.0
+        ctx.set_line_width(lw * 1.3)
+        for dx, h, lean in ((-0.18, 0.30, -0.12), (0.0, 0.40, 0.0), (0.18, 0.28, 0.14)):
+            x0, y0 = cx + dx * r, cy - r * 0.90
+            h *= up
+            sw = lag * r * 0.35 * h
+            ctx.move_to(x0, y0)
+            ctx.curve_to(x0 + lean * r, y0 - h * r * 0.5, x0 + lean * r * 1.6 + sw * 0.5, y0 - h * r * 0.8,
+                         x0 + lean * r * 2.2 + sw, y0 - h * r)
+            ctx.stroke()
+    elif who == 'boss':  # grey side hair + mustache
+        for sx in (-1, 1):
+            ellipse(ctx, cx + sx * r * 0.82, cy - r * 0.35, r * 0.22, r * 0.28)
+            fill_stroke(ctx, (0.75, 0.75, 0.78), lw * 0.8)
+        ctx.move_to(cx - r * 0.32, cy + r * 0.24)
+        ctx.curve_to(cx - r * 0.15, cy + r * 0.08, cx, cy + r * 0.20, cx, cy + r * 0.20)
+        ctx.curve_to(cx, cy + r * 0.20, cx + r * 0.15, cy + r * 0.08, cx + r * 0.32, cy + r * 0.24)
+        ctx.curve_to(cx + r * 0.15, cy + r * 0.20, cx, cy + r * 0.24, cx - r * 0.32, cy + r * 0.24)
+        fill_stroke(ctx, (0.45, 0.45, 0.50), lw * 0.6)
+    elif who == 'friend':  # cap
+        ctx.move_to(cx - r * 0.95, cy - r * 0.30)
+        ctx.curve_to(cx - r * 0.95, cy - r * 1.15, cx + r * 0.95, cy - r * 1.15, cx + r * 0.95, cy - r * 0.30)
+        ctx.close_path()
+        fill_stroke(ctx, (0.20, 0.55, 0.95), lw)
+        ctx.move_to(cx + r * 0.30, cy - r * 0.36)
+        ctx.curve_to(cx + r * 0.9, cy - r * 0.42, cx + r * 1.35, cy - r * 0.30, cx + r * 1.40, cy - r * 0.22)
+        ctx.line_to(cx + r * 0.30, cy - r * 0.26)
+        ctx.close_path()
+        fill_stroke(ctx, (0.20, 0.55, 0.95), lw)
+    elif who == 'mom':  # fringe
+        ctx.move_to(cx - r * 0.95, cy - r * 0.15)
+        ctx.curve_to(cx - r * 1.0, cy - r * 1.05, cx + r * 1.0, cy - r * 1.05, cx + r * 0.95, cy - r * 0.15)
+        ctx.curve_to(cx + r * 0.5, cy - r * 0.55, cx - r * 0.2, cy - r * 0.50, cx - r * 0.95, cy - r * 0.15)
+        fill_stroke(ctx, (0.35, 0.22, 0.15), lw)
+
+
+def limb(ctx, x0, y0, x1, y1, bend, col, width, end_col=None, end_r=0):
+    """Noodle limb with a soft elbow/knee. bend = sideways offset of the middle."""
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy) or 1
+    cx_, cy_ = mx - dy / ln * bend, my + dx / ln * bend
+    for w, c in ((width * 1.45, NAVY), (width, col)):
+        ctx.move_to(x0, y0)
+        ctx.curve_to(cx_, cy_, cx_, cy_, x1, y1)
+        ctx.set_source_rgb(*c)
+        ctx.set_line_width(w)
+        ctx.stroke()
+    if end_r:
+        ellipse(ctx, x1, y1, end_r, end_r)
+        fill_stroke(ctx, end_col or col, width * 0.3)
+
+
+def pose(action, t, mouth, expr):
+    """Returns a dict of pose params; units are relative to head radius r."""
+    p = {'bob': 0.0, 'lean': 0.0, 'tilt': 0.0, 'sq': 1.0, 'jump': 0.0, 'lying': 0.0,
+         'hand_l': (-0.95, -0.05), 'hand_r': (0.95, -0.05), 'foot_l': (-0.28, 0.0), 'foot_r': (0.28, 0.0),
+         'scroll': 0.0, 'shake': 0.0, 'hair_v': 0.0, 'dx': 0.0}
+    br = math.sin(t * 2.2)
+    p['bob'] = br * 0.02
+    p['hand_l'] = (-0.95, -0.05 + br * 0.03)
+    p['hand_r'] = (0.95, -0.05 - br * 0.03)
+    talk = mouth > 0.25
+    if action in ('idle', 'talk') and talk:  # talking gestures
+        g = math.sin(t * 4.5)
+        p['hand_r'] = (1.0, -0.45 + g * 0.18)
+        p['tilt'] = math.sin(t * 2.0) * 0.06
+        p['hair_v'] = g * 0.3
+    if action == 'walk':
+        ph = t * 7.0
+        s_ = math.sin(ph)
+        p['foot_l'] = (-0.2 + s_ * 0.32, -max(0, -math.cos(ph)) * 0.12)
+        p['foot_r'] = (0.2 - s_ * 0.32, -max(0, math.cos(ph)) * 0.12)
+        p['hand_l'] = (-0.85 - s_ * 0.3, 0.0)
+        p['hand_r'] = (0.85 + s_ * 0.3, 0.0)
+        p['bob'] = abs(math.cos(ph)) * 0.05
+        p['scroll'] = t * 0.9
+        p['hair_v'] = math.sin(ph * 2) * 0.35
+    elif action == 'run':
+        ph = t * 13.0
+        s_ = math.sin(ph)
+        p['foot_l'] = (-0.1 + s_ * 0.5, -max(0, -math.cos(ph)) * 0.28)
+        p['foot_r'] = (0.1 - s_ * 0.5, -max(0, math.cos(ph)) * 0.28)
+        p['hand_l'] = (-0.55 - s_ * 0.55, -0.35 + abs(s_) * 0.2)
+        p['hand_r'] = (0.55 + s_ * 0.55, -0.35 + abs(s_) * 0.2)
+        p['bob'] = abs(math.cos(ph)) * 0.09
+        p['lean'] = 0.16
+        p['scroll'] = t * 2.8
+        p['hair_v'] = -0.9
+    elif action == 'jump':
+        ph = (t * 1.25) % 1.0
+        h = math.sin(min(ph / 0.75, 1.0) * math.pi) if ph < 0.75 else 0
+        p['jump'] = h * 0.9
+        land = ph >= 0.75 or ph < 0.08
+        p['sq'] = 0.86 if land else 1.0 + h * 0.06
+        p['hand_l'] = (-0.75, -1.05 * h - 0.05)
+        p['hand_r'] = (0.75, -1.05 * h - 0.05)
+        p['foot_l'] = (-0.32, -h * 0.05)
+        p['foot_r'] = (0.32, -h * 0.05)
+        p['hair_v'] = (1 - h) * 0.8 - 0.4
+    elif action == 'fall':
+        k = clamp(t / 0.55)
+        p['lean'] = -1.45 * (k ** 2)
+        p['lying'] = k
+        p['dx'] = k * 1.1
+        p['hand_l'] = (-1.1, -0.9)
+        p['hand_r'] = (1.1, -0.7)
+        p['shake'] = 1.0 if 0.5 < t < 0.75 else 0.0
+        p['hair_v'] = 0.6
+    elif action == 'facepalm':
+        p['hand_r'] = (0.35, -1.45)
+        p['tilt'] = -0.12
+        p['bob'] = -0.03
+    elif action == 'shrug':
+        k = 0.5 + 0.5 * math.sin(t * 3.0)
+        p['hand_l'] = (-1.15, -0.55 - k * 0.2)
+        p['hand_r'] = (1.15, -0.55 - k * 0.2)
+        p['tilt'] = 0.12
+        p['bob'] = -k * 0.04
+    elif action == 'point':
+        p['hand_r'] = (1.55, -0.55 + math.sin(t * 6) * 0.04)
+        p['lean'] = 0.05
+    elif action in ('dance', 'celebrate'):
+        ph = t * (6.0 if action == 'dance' else 9.0)
+        s_ = math.sin(ph)
+        p['lean'] = s_ * 0.12
+        p['hand_l'] = (-0.95, -1.2 + s_ * 0.35)
+        p['hand_r'] = (0.95, -1.2 - s_ * 0.35)
+        p['bob'] = abs(s_) * 0.07
+        p['foot_l'] = (-0.3, -max(0, s_) * 0.12)
+        p['foot_r'] = (0.3, -max(0, -s_) * 0.12)
+        p['hair_v'] = s_ * 0.6
+    elif action == 'sleep':
+        p['tilt'] = 0.25
+        p['bob'] = math.sin(t * 1.4) * 0.03
+        p['hand_l'] = (-0.75, 0.1)
+        p['hand_r'] = (0.75, 0.1)
+    elif action == 'shiver':
+        p['shake'] = 0.35
+        p['hand_l'] = (0.35, -0.2)
+        p['hand_r'] = (-0.35, -0.25)
+    elif action == 'type':
+        p['hand_l'] = (-0.45, -0.25 + abs(math.sin(t * 18)) * 0.08)
+        p['hand_r'] = (0.45, -0.25 + abs(math.sin(t * 18 + 1.5)) * 0.08)
+        p['lean'] = 0.05
+    if expr == 'panic' and action in ('idle', 'talk'):
+        p['hand_l'] = (-0.95, -1.15 + math.sin(t * 14) * 0.15)
+        p['hand_r'] = (0.95, -1.15 - math.sin(t * 14) * 0.15)
+        p['shake'] = max(p['shake'], 0.25)
+    return p
+
+
+def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='idle', flip=False, appear=1.0):
+    """Full-body cartoon character standing with feet at (gx, gy). Head radius r."""
+    if who == 'cat':
+        return cat(ctx, gx, gy, r * 0.75, expr, t, appear)
+    c = CAST.get(who, CAST['me'])
+    p = pose(action, t, mouth, expr)
+    lw = r * 0.07
+    ctx.save()
+    sh = p['shake']
+    ctx.translate(gx + (p['dx'] * (-1 if flip else 1) + math.sin(t * 61) * 0.05 * sh) * r, gy - p['jump'] * r - (1 - appear) * r * 4)
+    if flip:
+        ctx.scale(-1, 1)
+    ctx.rotate(p['lean'])
+    ctx.scale(1 / p['sq'], p['sq'])
+    hip_y = -r * 0.55 - p['bob'] * r
+    neck_y = hip_y - r * 0.62
+    # legs
+    for fx_, fy_ in (p['foot_l'], p['foot_r']):
+        fx, fy = fx_ * r, fy_ * r
+        limb(ctx, fx * 0.45, hip_y, fx, fy - r * 0.06, r * 0.05 * (1 if fx > 0 else -1), c['pants'], r * 0.17)
+        ellipse(ctx, fx + r * 0.06, fy - r * 0.02, r * 0.17, r * 0.09)
+        fill_stroke(ctx, c['shoes'], lw * 0.7)
+    # torso
+    bw = r * 0.46
+    ctx.move_to(-bw, hip_y + r * 0.05)
+    ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.6, neck_y, 0, neck_y)
+    ctx.curve_to(bw * 0.6, neck_y, bw * 1.05, neck_y + r * 0.15, bw, hip_y + r * 0.05)
+    ctx.close_path()
+    fill_stroke(ctx, c['shirt'], lw)
+    if who == 'boss':  # tie
+        ctx.move_to(0, neck_y + r * 0.05)
+        ctx.line_to(-r * 0.07, neck_y + r * 0.35)
+        ctx.line_to(0, neck_y + r * 0.50)
+        ctx.line_to(r * 0.07, neck_y + r * 0.35)
+        ctx.close_path()
+        fill_stroke(ctx, RED, lw * 0.6)
+    # arms
+    for sx, (hx, hy) in ((-1, p['hand_l']), (1, p['hand_r'])):
+        sx0, sy0 = sx * bw * 0.8, neck_y + r * 0.14
+        hx_, hy_ = hx * r * 0.62, neck_y + r * 0.14 + (hy + 0.45) * r * 0.62
+        limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.08, c['shirt'], r * 0.15, c['skin'], r * 0.11)
+    # head on neck, tilted, spring hair
+    hy = neck_y - r * 0.85
+    ctx.save()
+    ctx.translate(0, neck_y)
+    ctx.rotate(p['tilt'])
+    face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'])
+    ctx.restore()
+    if action == 'facepalm':  # hand drawn again in front of the face
+        ellipse(ctx, p['hand_r'][0] * r * 0.62, neck_y + r * 0.14 + (p['hand_r'][1] + 0.45) * r * 0.62, r * 0.14, r * 0.14)
+        fill_stroke(ctx, c['skin'], lw * 0.7)
+    ctx.restore()
+    return hy - p['jump'] * r  # head centre y (ground coords) for camera focus
+
+
+def cat(ctx, gx, gy, r, expr, t, appear=1.0):
+    lw = r * 0.08
+    ctx.save()
+    ctx.translate(gx, gy - (1 - appear) * r * 4)
+    orange, white = (1.0, 0.70, 0.35), (1, 1, 1)
+    # tail
+    ctx.move_to(r * 0.7, -r * 0.4)
+    ctx.curve_to(r * 1.4, -r * 0.6, r * 1.3, -r * (1.3 + 0.2 * math.sin(t * 3)), r * 1.0, -r * 1.5)
+    ctx.set_source_rgb(*NAVY)
+    ctx.set_line_width(r * 0.24)
+    ctx.stroke()
+    ctx.move_to(r * 0.7, -r * 0.4)
+    ctx.curve_to(r * 1.4, -r * 0.6, r * 1.3, -r * (1.3 + 0.2 * math.sin(t * 3)), r * 1.0, -r * 1.5)
+    ctx.set_source_rgb(*orange)
+    ctx.set_line_width(r * 0.15)
+    ctx.stroke()
+    ellipse(ctx, 0, -r * 0.45, r * 0.75, r * 0.5)
+    fill_stroke(ctx, orange, lw)
+    hy = -r * 1.25 + math.sin(t * 2) * r * 0.03
+    for sx in (-1, 1):
+        ctx.move_to(sx * r * 0.55, hy - r * 0.2)
+        ctx.line_to(sx * r * 0.5, hy - r * 0.95)
+        ctx.line_to(sx * r * 0.1, hy - r * 0.55)
+        ctx.close_path()
+        fill_stroke(ctx, orange, lw)
+    ellipse(ctx, 0, hy, r * 0.65, r * 0.55)
+    fill_stroke(ctx, orange, lw)
+    judging = expr in ('smug', 'angry', 'confused', 'happy')
+    for sx in (-1, 1):
+        ellipse(ctx, sx * r * 0.25, hy - r * 0.05, r * 0.13, r * (0.06 if judging else 0.14))
+        fill_stroke(ctx, white, lw * 0.6)
+        ellipse(ctx, sx * r * 0.25, hy - r * 0.05, r * 0.05, r * (0.04 if judging else 0.1))
+        ctx.set_source_rgb(*NAVY)
+        ctx.fill()
+    ctx.move_to(-r * 0.08, hy + r * 0.15)
+    ctx.line_to(r * 0.08, hy + r * 0.15)
+    ctx.line_to(0, hy + r * 0.24)
+    ctx.close_path()
+    fill_stroke(ctx, CORAL, lw * 0.5)
+    ctx.restore()
+    return gy + hy
+
+
+# ---------------------------------------------------------------- effects
+def fx_layer(ctx, kind, x, y, r, t, front):
+    """Background (front=False) or foreground effects around a character whose head centre is (x, y)."""
+    if kind == 'impact' and not front:
+        k = clamp(t / 0.25)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(t * 0.4)
+        n = 14
+        ctx.move_to(r * 2.6 * k, 0)
+        for i in range(1, n * 2 + 1):
+            rad = (r * 2.6 if i % 2 == 0 else r * 1.5) * k
+            ang = i * math.pi / n
+            ctx.line_to(math.cos(ang) * rad, math.sin(ang) * rad)
+        ctx.close_path()
+        fill_stroke(ctx, YELLOW, r * 0.05, 0.9)
+        ctx.restore()
+    elif kind == 'speed' and not front:
+        ctx.set_line_width(10)
+        for i in range(14):
+            yy = (i * 157 + 80) % H
+            ln = 220 + (i * 61) % 260
+            xx = (W - ((t * 2200 + i * 311) % (W + ln * 2))) + ln
+            ctx.move_to(xx, yy)
+            ctx.line_to(xx + ln, yy)
+            ctx.set_source_rgba(1, 1, 1, 0.55)
+            ctx.stroke()
+    elif kind == 'rain' and front:
+        cy = y - r * 1.9
+        for dx in (-0.55, 0, 0.55):
+            ellipse(ctx, x + dx * r, cy, r * 0.55, r * 0.35)
+            fill_stroke(ctx, (0.55, 0.60, 0.70), r * 0.05)
+        ctx.set_line_width(r * 0.04)
+        ctx.set_source_rgb(*SKY)
+        for i in range(8):
+            ph = (t * 1.6 + i * 0.13) % 1.0
+            xx = x + (-0.8 + i * 0.23) * r
+            yy = cy + r * 0.3 + ph * r * 1.4
+            ctx.move_to(xx, yy)
+            ctx.line_to(xx - r * 0.05, yy + r * 0.18)
+            ctx.stroke()
+    elif kind == 'idea' and front:
+        k = ease_back(clamp(t / 0.35))
+        bx, by_ = x + r * 1.1, y - r * 1.45
+        ctx.save()
+        ctx.translate(bx, by_)
+        ctx.scale(k, k)
+        for i in range(8):
+            ang = i * math.pi / 4 + t
+            ctx.move_to(math.cos(ang) * r * 0.5, math.sin(ang) * r * 0.5)
+            ctx.line_to(math.cos(ang) * r * 0.7, math.sin(ang) * r * 0.7)
+        ctx.set_source_rgb(*YELLOW)
+        ctx.set_line_width(r * 0.06)
+        ctx.stroke()
+        ellipse(ctx, 0, 0, r * 0.32, r * 0.36)
+        fill_stroke(ctx, (1.0, 0.95, 0.55), r * 0.05)
+        rr(ctx, -r * 0.14, r * 0.3, r * 0.28, r * 0.2, r * 0.05)
+        fill_stroke(ctx, (0.7, 0.7, 0.75), r * 0.04)
+        ctx.restore()
+    elif kind in ('sparkle', 'stars') and front:
+        for i in range(7):
+            ph = (t * 0.9 + i / 7) % 1.0
+            ang = i * 0.9
+            rad = r * (1.2 + ph * 0.9)
+            star(ctx, x + math.cos(ang) * rad, y + math.sin(ang) * rad * 0.8, r * 0.16 * (1 - ph), YELLOW if kind == 'stars' else WHITE)
+    elif kind == 'hearts' and front:
+        for i in range(5):
+            ph = (t * 0.7 + i / 5) % 1.0
+            heart(ctx, x + (-1.2 + i * 0.6) * r, y - r * (1.0 + ph * 1.3), r * 0.14, CORAL, r * 0.03, a=1 - ph)
+    elif kind == 'fire' and not front:
+        for i in range(9):
+            xx = x + (-1.6 + i * 0.4) * r
+            hh = r * (0.9 + 0.35 * math.sin(t * 9 + i * 1.7))
+            base = y + r * 2.4
+            ctx.move_to(xx - r * 0.25, base)
+            ctx.curve_to(xx - r * 0.25, base - hh * 0.6, xx, base - hh * 0.8, xx, base - hh)
+            ctx.curve_to(xx, base - hh * 0.8, xx + r * 0.25, base - hh * 0.6, xx + r * 0.25, base)
+            ctx.close_path()
+            fill_stroke(ctx, (1.0, 0.45 + 0.1 * (i % 2), 0.15), r * 0.04, 0.9)
+
+
+def star(ctx, x, y, s, col):
+    if s <= 0.5:
+        return
+    ctx.move_to(x, y - s)
+    for i in range(1, 10):
+        rad = s if i % 2 == 0 else s * 0.42
+        ang = -math.pi / 2 + i * math.pi / 5
+        ctx.line_to(x + math.cos(ang) * rad, y + math.sin(ang) * rad)
+    ctx.close_path()
+    fill_stroke(ctx, col, s * 0.18)
+
+
+# ---------------------------------------------------------------- camera
+def shots(sc, si):
+    """Edited-feel camera: alternate wide / medium / close every ~1.5-2.2 s, crash zoom on big reactions."""
+    dur = sc['_dur']
+    expr = sc.get('expression', 'happy')
+    action = sc.get('action', 'idle')
+    two = sc.get('other', 'none') not in ('none', '')
+    big = expr in ('shock', 'panic', 'angry') and action not in ('fall', 'jump', 'run') and not two
+    cycle = [(1.0, 'wide'), (1.28, 'mid'), (1.6, 'close')]
+    if two or action in ('fall', 'jump', 'run', 'walk', 'dance', 'celebrate'):
+        cycle = [(1.0, 'wide'), (1.15, 'wide2'), (1.0, 'wide')]
+    out, t, k = [], 0.0, si % 3
+    if big:
+        out.append((0.0, 0.45, 'crash'))
+        t = 0.45
+        k = 2
+    while t < dur - 0.2:
+        ln = 1.5 + ((si * 7 + len(out) * 3) % 5) * 0.18
+        z, name = cycle[k % 3]
+        out.append((t, min(dur, t + ln), name))
+        t += ln
+        k += 1 if (k + si) % 2 else 2
+    return out
+
+
+def camera(sc, t):
+    for a, b, name in sc['_shots']:
+        if a <= t < b or b >= sc['_dur'] - 0.01:
+            lt = t - a
+            if name == 'crash':
+                return 1.0 + 0.75 * (1 - (1 - clamp(lt / 0.18)) ** 3), 'face', 1.0 if lt < 0.35 else 0.0
+            base = 1.0 if sc.get('other', 'none') != 'none' else 1.12
+            z = base * {'wide': 1.0, 'wide2': 1.15, 'mid': 1.22, 'close': 1.45}[name]
+            punch = 1.0 + 0.05 * (1 - clamp(lt / 0.2))  # tiny settle after each cut
+            return z * punch, ('face' if name == 'close' else 'body'), 0.0
+    return 1.0, 'body', 0.0
 
 
 # ---------------------------------------------------------------- props (held/next to the character)
@@ -733,6 +1105,7 @@ def build(cfg, out_dir='out', log=print, tts=None):
     scenes = [s for s in cfg.get('scenes', []) if isinstance(s, dict) and str(s.get('say', '')).strip()]
     if not scenes:
         raise ValueError('config has no scenes')
+    prepare(scenes)
 
     if tts is None:
         from kokoro_onnx import Kokoro
@@ -780,10 +1153,13 @@ def build(cfg, out_dir='out', log=print, tts=None):
     bgm = np.pad(bgm, (0, max(0, n - len(bgm))))[:n]
     mix += bgm * 0.6
     c = 0.0
-    pop = pop_sfx()
     for sc in scenes:
-        i0 = int(c * SR)
-        mix[i0:i0 + len(pop)] += pop[:max(0, n - i0)]
+        sc['_shots'] = shots(sc, scenes.index(sc))
+        for st, kind in sfx_events(sc):
+            fx_ = sfx(kind)
+            i0 = int((c + st) * SR)
+            if i0 < n:
+                mix[i0:i0 + len(fx_)] += fx_[:n - i0]
         c += sc['_dur']
     mix = np.clip(mix / max(1.0, np.max(np.abs(mix)) / 0.95), -1, 1)
     wav = os.path.join(work, 'audio.wav')
@@ -815,54 +1191,82 @@ def build(cfg, out_dir='out', log=print, tts=None):
 
 
 def frame(ctx, sc, si, t, gt, total, nsc):
-    # background with slow push-in
-    bg = sc['_bg']
-    z = 1.0 + 0.05 * min(1.0, t / max(sc['_dur'], 0.1))
-    ctx.save()
-    ctx.translate(W / 2, H / 2)
-    ctx.scale(z * W / bg.get_width(), z * H / bg.get_height())
-    ctx.translate(-bg.get_width() / 2, -bg.get_height() / 2)
-    ctx.set_source_surface(bg, 0, 0)
-    ctx.paint()
-    ctx.restore()
-    # gentle vignette at bottom for readability
-    g = cairo.LinearGradient(0, H * 0.55, 0, H)
-    g.add_color_stop_rgba(0, 0, 0, 0, 0)
-    g.add_color_stop_rgba(1, 0, 0, 0, 0.35)
-    ctx.rectangle(0, H * 0.55, W, H * 0.45)
-    ctx.set_source(g)
-    ctx.fill()
-
-    expr = str(sc.get('expression', 'happy')).lower()
-    expr = expr if expr in EXPRESSIONS else 'happy'
+    r = 200
+    gy = 1720
+    two = sc.get('other', 'none') in OTHERS and sc.get('other', 'none') != 'none'
+    mx = W * 0.64 if two else W / 2
+    ox = W * 0.27
+    action = sc.get('action', 'idle')
+    expr = sc.get('expression', 'happy')
     env = sc['_env']
-    fi = min(len(env) - 1, int(t * FPS))
-    mouth = float(env[fi])
-    # entrance: pop up from below + squash bounce while talking
-    enter = ease_back(t / 0.35)
-    r = 255
-    cx = W / 2 + (math.sin(gt * 30) * 6 if expr == 'panic' else 0)
-    cy = H * 0.60 + (1 - enter) * 500 - abs(math.sin(gt * 6)) * 10 * (mouth > 0.2)
+    mouth = float(env[min(len(env) - 1, int(t * FPS))])
+    appear = ease_back(clamp(t / 0.32)) if sc.get('_enter') else 1.0
+
+    # camera
+    z, focus, shake = camera(sc, t)
+    head_y = gy - r * 2.05
+    fx_, fy_ = (mx, head_y) if focus == 'face' else ((mx + ox) / 2 if two and z < 1.2 else mx, gy - r * 1.45)
+    k = clamp((z - 1.0) / 0.6)
+    ay = fy_ + (1000 - fy_) * k
+    ax = fx_ + (W / 2 - fx_) * k
+    sx_ = math.sin(gt * 57) * 22 * shake
+    sy_ = math.cos(gt * 49) * 22 * shake
     ctx.save()
-    ctx.translate(cx, cy)
-    sq = 1 + 0.025 * math.sin(gt * 12) * (mouth > 0.2)
-    ctx.scale(1 / sq, sq)
-    mascot(ctx, 0, 0, r, expr, mouth, gt)
+    ctx.translate(ax + sx_, ay + sy_)
+    ctx.scale(z, z)
+    ctx.translate(-fx_, -fy_)
+
+    # background (scrolls when walking/running)
+    bg = sc['_bg']
+    scroll = pose(action, t, mouth, expr)['scroll'] * r
+    pat = cairo.SurfacePattern(bg)
+    pat.set_extend(cairo.EXTEND_REFLECT)
+    m = cairo.Matrix()
+    m.scale(bg.get_width() / (W * 1.02), bg.get_height() / (H * 1.02))
+    m.translate(scroll + W * 0.01 + math.sin(gt * 0.3) * 8, H * 0.01)
+    pat.set_matrix(m)
+    ctx.rectangle(-W, -H, W * 3, H * 3)
+    ctx.set_source(pat)
+    ctx.fill()
+    if action == 'run':
+        fx_layer(ctx, 'speed', mx, head_y, r, t, False)
+
+    fx = sc.get('fx', 'none')
+    fx_layer(ctx, fx, mx, head_y, r, t, False)
+    # ground shadows
+    for x_, on in ((mx, True), (ox, two)):
+        if on:
+            ellipse(ctx, x_, gy + 6, r * 0.75, r * 0.13)
+            ctx.set_source_rgba(0, 0, 0, 0.18)
+            ctx.fill()
+    if two:
+        character(ctx, ox, gy, r * 0.95, sc['other'], sc.get('other_expression', 'smug'), 0.0, t + 1.3,
+                  'idle', appear=ease_back(clamp((t - 0.12) / 0.32)) if sc.get('_enter') else 1.0)
+    hy = character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=two and action == 'point', appear=appear)
+    kind = sc.get('prop', 'none')
+    if kind != 'none':
+        pk = ease_back(clamp((t - 0.15) / 0.35))
+        if kind == 'bed':
+            prop(ctx, kind, mx, gy - r * 0.1, 150 * pk, gt)
+        else:
+            side = -1 if two else 1
+            prop(ctx, kind, mx + side * r * 1.35, gy - r * 1.25, 115 * pk, gt)
+    fx_layer(ctx, fx, mx, head_y, r, t, True)
+    if action == 'fall' and t > 0.55:
+        for i in range(5):
+            ang = gt * 3 + i * 1.25
+            star(ctx, mx + math.cos(ang) * r * 0.9, head_y + r * 1.2 + math.sin(ang) * r * 0.3, r * 0.12, YELLOW)
     ctx.restore()
 
-    kind = str(sc.get('prop', 'none')).lower()
-    if kind in PROPS and kind != 'none':
-        k = ease_back(clamp((t - 0.15) / 0.35))
-        if kind == 'bed':
-            prop(ctx, kind, W / 2, cy + r * 1.75, 170 * k, gt)
-        else:
-            prop(ctx, kind, W / 2 + r * 1.25, cy + r * 0.55, 135 * k, gt)
+    # flash on location change
+    if sc.get('_enter') and t < 0.12:
+        ctx.set_source_rgba(1, 1, 1, 0.7 * (1 - t / 0.12))
+        ctx.paint()
 
-    caption_block(ctx, sc.get('caption', ''), 380, 104, W - 120, clamp(t / 0.3))
-    subtitles(ctx, t, sc, H - 190)
-
-    # brand + progress
-    text_outline(ctx, 'BIG HEAD LIFE', W / 2, 120, 36, YELLOW, NAVY)
+    # UI (not affected by camera)
+    caption_block(ctx, sc.get('caption', ''), 330, 100, W - 120, clamp(t / 0.3))
+    subtitles(ctx, t, sc, 640)
+    text_outline(ctx, 'BIG HEAD LIFE', W / 2, 110, 34, YELLOW, NAVY)
     p = clamp(gt / max(total, 0.1))
     ctx.rectangle(0, 0, W, 10)
     ctx.set_source_rgba(1, 1, 1, 0.3)
@@ -872,10 +1276,84 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.fill()
 
 
+def prepare(scenes):
+    """Normalise fields and mark scene entrances (camera shots are made once durations are known)."""
+    prev = None
+    for si, sc in enumerate(scenes):
+        for key, allowed, default in (('expression', EXPRESSIONS, 'happy'), ('prop', PROPS, 'none'),
+                                      ('action', ACTIONS, 'idle'), ('other', OTHERS, 'none'), ('fx', FXS, 'none'),
+                                      ('other_expression', EXPRESSIONS, 'smug')):
+            v = str(sc.get(key, default) or default).lower().strip()
+            sc[key] = v if v in allowed else default
+        setting = str(sc.get('setting', '')).lower().strip()
+        sc['_enter'] = si == 0 or setting != prev
+        prev = setting
+
+
+# ---------------------------------------------------------------- sound effects
+def _env(n, attack=0.005, decay=8.0):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(attack, 1e-4)) * np.exp(-t * decay)
+
+
+def sfx(kind):
+    rng = np.random.default_rng(len(kind))
+    if kind == 'whoosh':
+        n = int(SR * 0.35)
+        noise = rng.standard_normal(n)
+        t = np.arange(n) / SR
+        sweep = np.sin(np.cumsum(2 * np.pi * (300 + 2500 * t / t[-1]) / SR))
+        out = noise * (0.5 + 0.5 * sweep) * np.sin(np.pi * t / t[-1]) ** 2 * 0.22
+    elif kind == 'boing':
+        n = int(SR * 0.4)
+        t = np.arange(n) / SR
+        f = 180 + 420 * np.exp(-t * 6) * (1 + 0.3 * np.sin(2 * np.pi * 14 * t))
+        out = np.sin(np.cumsum(2 * np.pi * f / SR)) * _env(n, 0.003, 6) * 0.35
+    elif kind == 'thud':
+        n = int(SR * 0.35)
+        t = np.arange(n) / SR
+        out = (np.sin(2 * np.pi * (70 - 40 * t) * t) + 0.3 * rng.standard_normal(n) * np.exp(-t * 40)) * _env(n, 0.002, 10) * 0.6
+    elif kind == 'ding':
+        n = int(SR * 0.8)
+        t = np.arange(n) / SR
+        out = (np.sin(2 * np.pi * 1318 * t) + 0.5 * np.sin(2 * np.pi * 2637 * t)) * _env(n, 0.002, 5) * 0.22
+    elif kind == 'sting':  # dramatic "dun dun"
+        n = int(SR * 0.9)
+        t = np.arange(n) / SR
+        out = np.zeros(n)
+        for st, f in ((0.0, 110), (0.32, 98)):
+            i0 = int(st * SR)
+            tt = t[:n - i0]
+            out[i0:] += (np.sin(2 * np.pi * f * tt) + 0.6 * np.sign(np.sin(2 * np.pi * f * 2 * tt)) * 0.3) * np.exp(-tt * 4) * 0.35
+    else:  # pop
+        n = int(SR * 0.12)
+        t = np.arange(n) / SR
+        out = np.sin(2 * np.pi * (600 + 2200 * t) * t) * np.exp(-t * 35) * 0.35
+    return out.astype(np.float32)
+
+
+def sfx_events(sc):
+    ev = [(0.0, 'whoosh' if sc.get('_enter') else 'pop')]
+    if sc['expression'] in ('shock', 'panic') or sc['action'] == 'fall':
+        ev.append((0.05, 'sting'))
+    if sc['action'] == 'fall':
+        ev.append((0.55, 'thud'))
+    if sc['action'] == 'jump':
+        t = 0.0
+        while t < sc['_dur'] - 0.3:
+            ev.append((t + 0.02, 'boing'))
+            t += 0.8
+    if sc['fx'] in ('sparkle', 'idea', 'hearts', 'stars'):
+        ev.append((0.25, 'ding'))
+    return ev
+
+
 def still(cfg, scene_index, t, path, tts=None):
     """Render one frame for previews/tests (no Kokoro needed when tts is given)."""
+    prepare(cfg['scenes'])
     sc = cfg['scenes'][scene_index]
     sc.setdefault('_dur', 3.0)
+    sc['_shots'] = shots(sc, scene_index)
     sc.setdefault('_env', np.full(int(sc['_dur'] * FPS) + 1, 0.6))
     sc.setdefault('_groups', word_groups(word_times(sc.get('say', ''), 0.25, sc['_dur'] - 0.3)))
     if '_bg' not in sc:
