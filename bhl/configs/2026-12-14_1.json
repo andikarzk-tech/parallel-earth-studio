@@ -1,74 +1,74 @@
 {
- "title": "Why Does Your Body Do This in Quiet Rooms?",
- "description": "That awkward moment when your body decides to roar in a dead-silent room. Has your stomach ever betrayed you like this?",
- "hashtags": "#shorts #relatable #funny #animation #cartoon #comedy #awkward #humor",
+ "title": "Why Does Your Body Fake Fall in Bed?",
+ "description": "Ever get violently zapped awake right as you fall asleep? How often does this random fake fall happen to you?",
+ "hashtags": "#shorts #relatable #funny #animation #sleep #humor #cartoon",
  "scenes": [
   {
-   "setting": "quiet cartoon modern office with plain desks",
-   "expression": "panic",
-   "action": "shiver",
+   "setting": "cozy bedroom with moonlight through the window",
+   "expression": "sleepy",
+   "action": "sleep",
    "other": "none",
-   "other_expression": "confused",
+   "other_expression": "sleepy",
    "fx": "none",
-   "prop": "laptop",
-   "caption": "Absolute dead silence",
-   "say": "Why does my stomach stay completely silent all day, until the entire room goes dead quiet?"
+   "prop": "bed",
+   "caption": "PEAK PEACEFUL VIBES",
+   "say": "You're finally comfortable, drifting off to sleep, feeling completely at peace."
   },
   {
-   "setting": "quiet cartoon modern office with plain desks",
-   "expression": "shock",
-   "action": "type",
-   "other": "boss",
-   "other_expression": "angry",
-   "fx": "impact",
-   "prop": "laptop",
-   "caption": "Internal dinosaur awakens",
-   "say": "The second nobody is talking, my belly decides to summon an ancient demon."
-  },
-  {
-   "setting": "quiet cartoon modern office with plain desks",
-   "expression": "confused",
-   "action": "point",
-   "other": "boss",
-   "other_expression": "shock",
-   "fx": "none",
-   "prop": "none",
-   "caption": "Blaming the office furniture",
-   "say": "I quickly wiggle my chair so people think it was just squeaky leather."
-  },
-  {
-   "setting": "quiet cartoon modern office with plain desks",
-   "expression": "smug",
-   "action": "talk",
-   "other": "boss",
-   "other_expression": "confused",
-   "fx": "sparkle",
-   "prop": "coffee",
-   "caption": "Acting totally innocent",
-   "say": "I look around like, who made that awful noise? Definitely not me, guys."
-  },
-  {
-   "setting": "quiet cartoon modern office with plain desks",
+   "setting": "cozy bedroom with moonlight through the window",
    "expression": "panic",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "panic",
+   "fx": "impact",
+   "prop": "bed",
+   "caption": "GHOST PUSHED ME",
+   "say": "Then out of nowhere, your entire body violently twitches like you stepped off a fifty-story cliff!"
+  },
+  {
+   "setting": "cozy bedroom with moonlight through the window",
+   "expression": "shock",
    "action": "facepalm",
    "other": "none",
-   "other_expression": "confused",
-   "fx": "fire",
-   "prop": "none",
-   "caption": "Round two begins",
-   "say": "Then my stomach drops a bass boost so loud the floor literally vibrates."
+   "other_expression": "shock",
+   "fx": "stars",
+   "prop": "clock",
+   "caption": "SYSTEM REBOOT FAILED",
+   "say": "Heart pounding, brain fully rebooted, wondering who just pushed me into another dimension."
   },
   {
-   "setting": "quiet cartoon modern office with plain desks",
-   "expression": "cry",
-   "action": "run",
-   "other": "none",
-   "other_expression": "confused",
-   "fx": "speed",
+   "setting": "cozy bedroom with moonlight through the window",
+   "expression": "confused",
+   "action": "shrug",
+   "other": "cat",
+   "other_expression": "angry",
+   "fx": "idea",
    "prop": "none",
-   "caption": "Time to evacuate",
-   "say": "I am not even hungry. My organs just hate my social life."
+   "caption": "BRAIN LOGIC AT NIGHT",
+   "say": "Scientists say your brain thinks your relaxing muscles mean you're literally dying, so it zaps you awake."
+  },
+  {
+   "setting": "cozy bedroom with moonlight through the window",
+   "expression": "cry",
+   "action": "shiver",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "none",
+   "caption": "JUDGED BY THE WITNESS",
+   "say": "My cat just stares at me like I possessed demonic energy."
+  },
+  {
+   "setting": "cozy bedroom with moonlight through the window",
+   "expression": "angry",
+   "action": "point",
+   "other": "none",
+   "other_expression": "angry",
+   "fx": "none",
+   "prop": "phone",
+   "caption": "GUESS WHO IS AWAKE",
+   "say": "Thanks brain! Now I am wide awake at 3 AM planning my life from scratch."
   }
  ],
- "voice": "am_michael"
+ "voice": "am_puck"
 }
