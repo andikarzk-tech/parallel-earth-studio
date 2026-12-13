@@ -36,6 +36,8 @@ if not YT_REFRESH and YT_SECRET:  # token saved (encrypted) by the "Big Head Lif
 IG_TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
 IG_USER = os.environ.get('IG_USER_ID', '').strip()
 IG_VER = os.environ.get('IG_API_VERSION', 'v23.0').strip()
+# graph.facebook.com = Unified login / system-user token (new Meta apps); graph.instagram.com = old Instagram-login tokens
+IG_HOST = os.environ.get('IG_GRAPH_HOST', 'graph.facebook.com').strip()
 N = int(os.environ.get('BHL_VIDEOS', '2') or 2)
 SLOTS = [s.strip() for s in os.environ.get('BHL_SLOTS', '07:30,20:30').split(',') if s.strip()]
 MODE = os.environ.get('MODE', 'daily').strip().lower()
@@ -253,7 +255,7 @@ def yt_upload(path, v, slot):
 
 # ---------------- Instagram Reels (Instagram API with Instagram Login) ----------------
 def ig_upload(path, v):
-    base = f'https://graph.instagram.com/{IG_VER}'
+    base = f'https://{IG_HOST}/{IG_VER}'
     caption = f"{v['title']}\n\n{v.get('description', '')}\n\n{v.get('hashtags', '')}"[:2100]
     r = requests.post(f'{base}/{IG_USER}/media', timeout=60,
                       data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
@@ -300,7 +302,7 @@ def main():
     n = 1 if MODE == 'preview' else N
     vids = ask_gemini(winning_report(), n, done_titles())
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
-    if IG_TOKEN and IG_USER and MODE != 'preview':
+    if IG_TOKEN and IG_USER and MODE != 'preview' and 'instagram' in IG_HOST:
         ig_refresh()
     for i, v in enumerate(vids, 1):
         v['voice'] = random.choice(['am_puck', 'am_michael', 'am_fenrir'])
