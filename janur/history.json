@@ -5,5 +5,12 @@
   "fitur": null,
   "hook": "Mau undangan pernikahan seanggun ini?",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-13",
+  "format": "cetak_digital",
+  "fitur": null,
+  "hook": "Masih bingung pilih cetak atau digital?",
+  "writer": "gemini"
  }
 ]
