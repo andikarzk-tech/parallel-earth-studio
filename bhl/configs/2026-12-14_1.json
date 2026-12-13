@@ -1,0 +1,74 @@
+{
+ "title": "Why Does Your Body Do This in Quiet Rooms?",
+ "description": "That awkward moment when your body decides to roar in a dead-silent room. Has your stomach ever betrayed you like this?",
+ "hashtags": "#shorts #relatable #funny #animation #cartoon #comedy #awkward #humor",
+ "scenes": [
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "laptop",
+   "caption": "Absolute dead silence",
+   "say": "Why does my stomach stay completely silent all day, until the entire room goes dead quiet?"
+  },
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "shock",
+   "action": "type",
+   "other": "boss",
+   "other_expression": "angry",
+   "fx": "impact",
+   "prop": "laptop",
+   "caption": "Internal dinosaur awakens",
+   "say": "The second nobody is talking, my belly decides to summon an ancient demon."
+  },
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "confused",
+   "action": "point",
+   "other": "boss",
+   "other_expression": "shock",
+   "fx": "none",
+   "prop": "none",
+   "caption": "Blaming the office furniture",
+   "say": "I quickly wiggle my chair so people think it was just squeaky leather."
+  },
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "smug",
+   "action": "talk",
+   "other": "boss",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "coffee",
+   "caption": "Acting totally innocent",
+   "say": "I look around like, who made that awful noise? Definitely not me, guys."
+  },
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "panic",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "none",
+   "caption": "Round two begins",
+   "say": "Then my stomach drops a bass boost so loud the floor literally vibrates."
+  },
+  {
+   "setting": "quiet cartoon modern office with plain desks",
+   "expression": "cry",
+   "action": "run",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "speed",
+   "prop": "none",
+   "caption": "Time to evacuate",
+   "say": "I am not even hungry. My organs just hate my social life."
+  }
+ ],
+ "voice": "am_michael"
+}
