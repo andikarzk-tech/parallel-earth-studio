@@ -283,7 +283,7 @@ def main():
     os.makedirs(CONF_DIR, exist_ok=True)
     n = 1 if MODE == 'preview' else N
     vids = ask_gemini(winning_report(), n, done_titles())
-    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
     if IG_TOKEN and IG_USER and MODE != 'preview':
         ig_refresh()
     for i, v in enumerate(vids, 1):

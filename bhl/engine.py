@@ -503,7 +503,7 @@ def cf_art(setting, path, seed, log=print):
     prompt = f'{setting}. {ART_STYLE}'
     try:
         r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
-                          headers={'Authorization': f'Bearer {tok}'}, json={'prompt': prompt[:2000], 'steps': 4, 'seed': seed},
+                          headers={'Authorization': f'Bearer {tok}'}, json={'prompt': prompt[:2000], 'steps': 4},
                           timeout=120)
         img = (r.json().get('result') or {}).get('image')
         if img:
