@@ -502,7 +502,7 @@ def cf_art(setting, path, seed, log=print):
     acc, tok = os.environ.get('CF_ACCOUNT_ID', '').strip(), os.environ.get('CF_API_TOKEN', '').strip()
     prompt = f'{setting}. {ART_STYLE}'
     if not (acc and tok) or _CF_EMPTY[0]:
-        return pollinations(prompt, path, seed, log)
+        return False
     import requests
     try:
         r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-1-schnell',
@@ -520,50 +520,164 @@ def cf_art(setting, path, seed, log=print):
         log(f'    cloudflare: {r.text[:120]}')
     except Exception as e:
         log(f'    cloudflare failed: {str(e)[:120]}')
-    return pollinations(prompt, path, seed, log)
-
-
-def pollinations(prompt, path, seed, log=print):
-    """Free fallback (no key) when the Cloudflare daily allocation is used up."""
-    import requests, urllib.parse, time as _t
-    url = ('https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:1200]) +
-           f'?width=768&height=1344&seed={seed}&nologo=true&model=flux&private=true')
-    for attempt in range(2):
-        try:
-            r = requests.get(url, timeout=150)
-            if r.status_code == 200 and r.headers.get('content-type', '').startswith('image') and len(r.content) > 30000:
-                raw = path + '.img'
-                open(raw, 'wb').write(r.content)
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf',
-                                f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', path], check=True)
-                return True
-            log(f'    pollinations {r.status_code}')
-        except Exception as e:
-            log(f'    pollinations failed: {str(e)[:100]}')
-        _t.sleep(15)
     return False
 
 
 def flat_bg(path, setting, seed):
-    """Fallback: soft two-tone cartoon backdrop with floor and dots."""
-    h = int(hashlib.md5(setting.encode()).hexdigest()[:6], 16)
-    hue = (h % 360) / 360.0
-    import colorsys
-    top = colorsys.hsv_to_rgb(hue, 0.35, 0.98)
-    floor = colorsys.hsv_to_rgb(hue, 0.45, 0.85)
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
-    ctx = cairo.Context(s)
-    ctx.set_source_rgb(*top)
-    ctx.paint()
-    ctx.set_source_rgba(1, 1, 1, 0.25)
-    for y in range(0, H, 90):
-        for x in range((y // 90 % 2) * 45, W, 90):
-            ctx.arc(x, y, 7, 0, 2 * math.pi)
-            ctx.fill()
-    ctx.rectangle(0, H * 0.70, W, H * 0.30)
-    ctx.set_source_rgb(*floor)
-    ctx.fill()
-    s.write_to_png(path)
+    """Procedural cartoon room/place chosen by keywords in the setting. Free and on-brand."""
+    st = str(setting).lower()
+    night = any(w in st for w in ('night', 'midnight', 'dark', '3am', '3 am', 'late'))
+    kinds = [('bedroom', ('bed', 'bedroom', 'sleep', 'pillow')), ('office', ('office', 'desk', 'work', 'meeting', 'cubicle')),
+             ('kitchen', ('kitchen', 'fridge', 'cook', 'stove')), ('cafe', ('cafe', 'coffee', 'restaurant', 'shop', 'store')),
+             ('class', ('class', 'school', 'exam', 'lecture', 'university')), ('bath', ('bath', 'toilet', 'mirror', 'shower')),
+             ('gym', ('gym', 'workout', 'fitness')),
+             ('street', ('street', 'road', 'bus', 'outside', 'park', 'city', 'sidewalk', 'traffic', 'station'))]
+    kind = next((k for k, keys in kinds if any(w in st for w in keys)), 'living')
+    pal = {'bedroom': ((0.72, 0.80, 0.98), (0.55, 0.42, 0.35)), 'office': ((0.86, 0.90, 0.95), (0.62, 0.66, 0.72)),
+           'kitchen': ((0.98, 0.93, 0.78), (0.85, 0.70, 0.55)), 'cafe': ((0.96, 0.84, 0.70), (0.55, 0.38, 0.28)),
+           'class': ((0.82, 0.93, 0.85), (0.70, 0.55, 0.40)), 'bath': ((0.80, 0.95, 0.97), (0.90, 0.92, 0.95)),
+           'gym': ((0.95, 0.82, 0.82), (0.40, 0.42, 0.48)), 'living': ((0.99, 0.88, 0.80), (0.68, 0.52, 0.42)),
+           'street': ((0.62, 0.84, 1.0), (0.55, 0.57, 0.62))}[kind]
+    wall, floor = pal
+    if night:
+        wall = tuple(c * 0.45 for c in wall)
+        floor = tuple(c * 0.55 for c in floor)
+    srf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    c = cairo.Context(srf)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    lw = 9
+    c.set_source_rgb(*wall)
+    c.paint()
+    fy = H * 0.70
+    if kind == 'street':
+        sky = cairo.LinearGradient(0, 0, 0, fy)
+        top = (0.10, 0.12, 0.30) if night else (0.45, 0.75, 1.0)
+        sky.add_color_stop_rgb(0, *top)
+        sky.add_color_stop_rgb(1, *((0.25, 0.22, 0.45) if night else (0.80, 0.92, 1.0)))
+        c.rectangle(0, 0, W, fy)
+        c.set_source(sky)
+        c.fill()
+        xs = [-40, 190, 420, 640, 860]
+        for i, x in enumerate(xs):
+            bh = 520 + (i * 137) % 300
+            rr(c, x, fy - bh, 210, bh + 20, 10)
+            fill_stroke(c, [(0.95, 0.75, 0.55), (0.70, 0.80, 0.95), (0.95, 0.85, 0.60), (0.80, 0.70, 0.90), (0.65, 0.85, 0.75)][i], lw)
+            for wy in range(int(fy - bh + 50), int(fy - 60), 110):
+                for wx in (x + 35, x + 120):
+                    rr(c, wx, wy, 55, 70, 6)
+                    fill_stroke(c, (1.0, 0.90, 0.45) if night else (0.85, 0.95, 1.0), lw * 0.6)
+        c.rectangle(0, fy, W, H - fy)
+        c.set_source_rgb(*floor)
+        c.fill()
+        c.set_source_rgb(1, 1, 1)
+        for x in range(0, W, 220):
+            c.rectangle(x + 40, fy + 170, 120, 22)
+            c.fill()
+    else:
+        # floor + skirting line
+        c.rectangle(0, fy, W, H - fy)
+        c.set_source_rgb(*floor)
+        c.fill()
+        c.set_source_rgb(*NAVY)
+        c.set_line_width(lw)
+        c.move_to(0, fy)
+        c.line_to(W, fy)
+        c.stroke()
+        if kind == 'bath':  # tiles
+            c.set_source_rgba(1, 1, 1, 0.5)
+            c.set_line_width(3)
+            for x in range(0, W, 90):
+                c.move_to(x, 0); c.line_to(x, fy)
+            for y in range(0, int(fy), 90):
+                c.move_to(0, y); c.line_to(W, y)
+            c.stroke()
+        # window (top-left) unless bath/gym
+        if kind not in ('bath', 'gym'):
+            rr(c, 90, 520, 340, 420, 16)
+            fill_stroke(c, (0.12, 0.15, 0.35) if night else (0.65, 0.86, 1.0), lw)
+            c.set_source_rgb(*NAVY)
+            c.move_to(260, 520); c.line_to(260, 940)
+            c.move_to(90, 730); c.line_to(430, 730)
+            c.stroke()
+            if night:
+                ellipse(c, 360, 610, 38, 38)
+                fill_stroke(c, (1.0, 0.95, 0.70), lw * 0.6)
+            else:
+                ellipse(c, 175, 610, 42, 42)
+                fill_stroke(c, YELLOW, lw * 0.6)
+        if kind == 'bedroom':
+            rr(c, 600, 1140, 520, 230, 30)
+            fill_stroke(c, (0.55, 0.65, 0.95), lw)
+            rr(c, 640, 1090, 200, 90, 40)
+            fill_stroke(c, WHITE, lw)
+        elif kind == 'office':
+            rr(c, 560, 1050, 560, 40, 8)
+            fill_stroke(c, (0.75, 0.55, 0.38), lw)
+            rr(c, 680, 820, 300, 210, 14)
+            fill_stroke(c, (0.25, 0.28, 0.35), lw)
+            rr(c, 700, 840, 260, 170, 8)
+            c.set_source_rgb(*((0.45, 0.75, 1.0) if not night else (0.35, 0.55, 0.85)))
+            c.fill()
+            rr(c, 160, 1010, 120, 120, 14)
+            fill_stroke(c, CORAL, lw)
+            for k in range(3):
+                ellipse(c, 190 + k * 30, 970 - k * 10, 34, 60)
+                fill_stroke(c, (0.35, 0.75, 0.45), lw * 0.6)
+        elif kind == 'kitchen':
+            rr(c, 0, 1010, W, 80, 6)
+            fill_stroke(c, (0.95, 0.95, 0.95), lw)
+            rr(c, 760, 600, 280, 480, 20)
+            fill_stroke(c, (0.88, 0.93, 0.97), lw)
+            c.set_source_rgb(*NAVY)
+            c.move_to(760, 780); c.line_to(1040, 780)
+            c.stroke()
+        elif kind == 'cafe':
+            rr(c, 520, 560, 480, 300, 14)
+            fill_stroke(c, (0.20, 0.25, 0.22), lw)
+            for k in range(4):
+                c.rectangle(560, 610 + k * 55, 260 - k * 30, 14)
+                c.set_source_rgba(1, 1, 1, 0.75)
+                c.fill()
+            rr(c, -20, 1000, W + 40, 90, 10)
+            fill_stroke(c, (0.62, 0.42, 0.30), lw)
+        elif kind == 'class':
+            rr(c, 470, 520, 560, 360, 14)
+            fill_stroke(c, (0.20, 0.38, 0.30), lw)
+            c.set_source_rgba(1, 1, 1, 0.8)
+            c.set_line_width(6)
+            c.move_to(520, 600); c.line_to(760, 600)
+            c.move_to(520, 680); c.line_to(900, 680)
+            c.move_to(520, 760); c.line_to(700, 760)
+            c.stroke()
+        elif kind == 'bath':
+            rr(c, 340, 420, 400, 500, 30)
+            fill_stroke(c, (0.80, 0.92, 1.0), lw)
+            rr(c, 300, 1020, 480, 70, 20)
+            fill_stroke(c, WHITE, lw)
+        elif kind == 'gym':
+            for x in (240, 840):
+                rr(c, x - 110, 980, 220, 22, 10)
+                fill_stroke(c, (0.75, 0.75, 0.80), lw * 0.6)
+                for dx in (-110, 110):
+                    rr(c, x + dx - 22, 930, 44, 120, 10)
+                    fill_stroke(c, NAVY, lw * 0.6)
+        else:  # living room
+            rr(c, 520, 600, 260, 200, 10)
+            fill_stroke(c, (0.95, 0.80, 0.50), lw)
+            rr(c, 545, 625, 210, 150, 6)
+            fill_stroke(c, (0.55, 0.80, 0.65), lw * 0.6)
+            c.set_source_rgb(*NAVY)
+            c.move_to(960, fy); c.line_to(960, 760)
+            c.stroke()
+            c.move_to(900, 760); c.line_to(1020, 760); c.line_to(990, 650); c.line_to(930, 650); c.close_path()
+            fill_stroke(c, (1.0, 0.90, 0.55), lw)
+    # soft dots for texture
+    c.set_source_rgba(1, 1, 1, 0.10 if not night else 0.05)
+    for y in range(40, int(fy), 120):
+        for x in range((y // 120 % 2) * 60 + 30, W, 120):
+            c.arc(x, y, 6, 0, 2 * math.pi)
+            c.fill()
+    srf.write_to_png(path)
 
 
 # ---------------------------------------------------------------- audio
