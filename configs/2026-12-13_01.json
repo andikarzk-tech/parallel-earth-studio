@@ -1692,5 +1692,10 @@
  },
  "min_seconds": 0,
  "yt_id": "nFrlaNW8Bwc",
- "publish_at": "2026-12-13T19:00"
+ "publish_at": "2026-12-13T19:00",
+ "stats": {
+  "views": 0,
+  "published": "2026-12-13T12:00:38",
+  "checked": "2026-12-14T08:05"
+ }
 }
