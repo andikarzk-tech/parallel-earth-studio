@@ -1,73 +1,73 @@
 {
- "title": "Why Does Your Body Fake Fall in Bed?",
- "description": "Ever get violently zapped awake right as you fall asleep? How often does this random fake fall happen to you?",
- "hashtags": "#shorts #relatable #funny #animation #sleep #humor #cartoon",
+ "title": "When You Tap Your Pockets in Public",
+ "description": "That mini heart attack when your pocket feels completely flat hits different. Ever searched for something already in your hand?",
+ "hashtags": "#shorts #relatable #funny #relatablememes #animation #comedy #everydaystruggles",
  "scenes": [
   {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "sleepy",
-   "action": "sleep",
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "smug",
+   "action": "walk",
    "other": "none",
-   "other_expression": "sleepy",
+   "other_expression": "happy",
    "fx": "none",
-   "prop": "bed",
-   "caption": "PEAK PEACEFUL VIBES",
-   "say": "You're finally comfortable, drifting off to sleep, feeling completely at peace."
-  },
-  {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "panic",
-   "action": "jump",
-   "other": "none",
-   "other_expression": "panic",
-   "fx": "impact",
-   "prop": "bed",
-   "caption": "GHOST PUSHED ME",
-   "say": "Then out of nowhere, your entire body violently twitches like you stepped off a fifty-story cliff!"
-  },
-  {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "shock",
-   "action": "facepalm",
-   "other": "none",
-   "other_expression": "shock",
-   "fx": "stars",
-   "prop": "clock",
-   "caption": "SYSTEM REBOOT FAILED",
-   "say": "Heart pounding, brain fully rebooted, wondering who just pushed me into another dimension."
-  },
-  {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "confused",
-   "action": "shrug",
-   "other": "cat",
-   "other_expression": "angry",
-   "fx": "idea",
    "prop": "none",
-   "caption": "BRAIN LOGIC AT NIGHT",
-   "say": "Scientists say your brain thinks your relaxing muscles mean you're literally dying, so it zaps you awake."
+   "caption": "Feeling on top of life",
+   "say": "I was having the best day ever. Strutting down the street feeling completely untouchable."
   },
   {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "cry",
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "shock",
    "action": "shiver",
-   "other": "cat",
-   "other_expression": "smug",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "none",
+   "caption": "The fatal pat down",
+   "say": "Until my hand tapped my right pocket. Flat. Absolutely nothing there."
+  },
+  {
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "panic",
+   "action": "dance",
+   "other": "friend",
+   "other_expression": "confused",
    "fx": "fire",
    "prop": "none",
-   "caption": "JUDGED BY THE WITNESS",
-   "say": "My cat just stares at me like I possessed demonic energy."
+   "caption": "Emergency macarena routine",
+   "say": "Full blown panic. My entire existence is inside that black rectangle. Bank apps, passwords, baby photos!"
   },
   {
-   "setting": "cozy bedroom with moonlight through the window",
-   "expression": "angry",
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "cry",
+   "action": "fall",
+   "other": "friend",
+   "other_expression": "shock",
+   "fx": "rain",
+   "prop": "none",
+   "caption": "Soul leaving the body",
+   "say": "My knees gave out. I was already planning my funeral right there on the concrete."
+  },
+  {
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "confused",
    "action": "point",
    "other": "none",
-   "other_expression": "angry",
-   "fx": "none",
+   "other_expression": "happy",
+   "fx": "idea",
    "prop": "phone",
-   "caption": "GUESS WHO IS AWAKE",
-   "say": "Thanks brain! Now I am wide awake at 3 AM planning my life from scratch."
+   "caption": "Wait a second...",
+   "say": "Then my friend pointed at my other hand. I looked down slowly."
+  },
+  {
+   "setting": "sunny sidewalk with cartoon brick wall",
+   "expression": "happy",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "stars",
+   "prop": "phone",
+   "caption": "Zero braincells remaining",
+   "say": "I was literally using my flashlight to search for my phone. Tag someone this dumb."
   }
  ],
  "voice": "am_puck"

@@ -1,0 +1,74 @@
+{
+ "title": "Waking Up Early Was a Terrible Mistake",
+ "description": "You wake up early once and your brain decides to destroy all your momentum. Do you also fall into the phone scrolling trap?",
+ "hashtags": "#shorts #relatable #funny #morningroutine #cartoon #procrastination #humor",
+ "scenes": [
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "happy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "bed",
+   "caption": "Waking up before alarm",
+   "say": "Woke up at six AM naturally. No alarm. I was genuinely proud of myself."
+  },
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "smug",
+   "action": "idle",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "phone",
+   "caption": "Just checking one notification",
+   "say": "I decided to grab my phone for just two minutes as a tiny victory reward."
+  },
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "confused",
+   "action": "talk",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "none",
+   "prop": "phone",
+   "caption": "Down the rabbit hole",
+   "say": "Suddenly I am watching a forty minute documentary on how medieval castles made cheese."
+  },
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "shock",
+   "action": "point",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "clock",
+   "caption": "Time travel is real",
+   "say": "I glanced at the clock. How is it eight forty-five already?!"
+  },
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "panic",
+   "action": "run",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "speed",
+   "prop": "none",
+   "caption": "Fastest man alive",
+   "say": "Bus arrives in two minutes. Pants on backwards, toothbrush in hair, total disaster!"
+  },
+  {
+   "setting": "bright cozy bedroom with morning sunlight",
+   "expression": "cry",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "rain",
+   "prop": "none",
+   "caption": "Every single morning",
+   "say": "Never waking up early again. Who else falls into this trap daily?"
+  }
+ ],
+ "voice": "am_puck"
+}
