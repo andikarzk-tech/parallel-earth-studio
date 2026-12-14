@@ -1,0 +1,63 @@
+{
+ "title": "MACD Divergence Backtest on Gold",
+ "topic": "MACD divergence: profitable, but not why you think",
+ "yt_title": "Did MACD Divergence Really Beat Gold? 🤯 #shorts",
+ "description": "We backtested MACD divergence on 9.7 years of gold data to see if the setup truly works. The surprising results reveal where the real edge comes from.",
+ "hashtags": "#goldtrading #xauusd #backtesting #technicalanalysis #tradingstrategies #forexeducation #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "MACD DIVERGENCE",
+    "*EXPOSED*"
+   ],
+   "say": "We backtested MACD divergence on 9.7 years of gold data, and it made money. But there is a catch.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "choch",
+   "direction": "bull",
+   "head": [
+    "REVERSAL",
+    "*STRUCTURE*"
+   ],
+   "say": "Traders spot divergence here: gold prints a low, a lower high, and a lower low, before breaking higher for a reversal setup."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "RANDOM ENTRY",
+    "*TEST*"
+   ],
+   "big": "NO EDGE",
+   "label": "PATTERN VS RANDOM ENTRY",
+   "say": "We ran the random entry test. Entering at random times with the exact same trend filter produced the same result."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE REAL",
+    "*TRUTH*"
+   ],
+   "points": [
+    "Trend filter did the work",
+    "Pattern added zero edge",
+    "Always test random entries"
+   ],
+   "say": "The divergence pattern added zero edge. The entire profit came from the trend filter, not the indicator setup."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Follow Golden Pips to see what real data proves. Past performance does not guarantee future results. Not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "sWC6TdAx7WQ"
+}
