@@ -12,5 +12,12 @@
   "fitur": null,
   "hook": "Masih bingung pilih cetak atau digital?",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-14",
+  "format": "pov",
+  "fitur": null,
+  "hook": "POV: Buka undangan WhatsApp dari sahabat",
+  "writer": "gemini"
  }
 ]
