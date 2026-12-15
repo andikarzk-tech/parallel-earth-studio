@@ -24,7 +24,8 @@ W, H, FPS, SR = 1080, 1920, 30, 24000
 MODEL_DIR = os.environ.get('BHL_MODEL_DIR', 'models')
 FONT = os.environ.get('BHL_FONT', 'DejaVu Sans')
 
-NAVY = (0x1B / 255, 0x1F / 255, 0x3B / 255)
+NAVY = (0x1E / 255, 0x19 / 255, 0x1A / 255)   # near-black outline (cut-out paper look)
+UI_NAVY = (0x1B / 255, 0x1F / 255, 0x3B / 255)
 YELLOW = (1.0, 0xD2 / 255, 0x3F / 255)
 SKIN = (1.0, 0xCF / 255, 0xA8 / 255)
 CHEEK = (1.0, 0x8F / 255, 0x8F / 255)
@@ -67,7 +68,7 @@ def fill_stroke(ctx, fill, lw, a=1.0):
     ctx.stroke()
 
 
-def shade(c, k=0.82):
+def shade(c, k=0.88):
     return tuple(max(0.0, x * k) for x in c)
 
 
@@ -83,7 +84,7 @@ def shaded_fill(ctx, col, lw, bx, by, bw, bh, a=1.0, light=(-0.22, -0.24)):
     ctx.set_source_rgba(*col, a)
     ctx.fill()
     ellipse(ctx, bx + bw * -0.42, by + bh * -0.50, bw * 0.30, bh * 0.20)
-    ctx.set_source_rgba(1, 1, 1, 0.28 * a)
+    ctx.set_source_rgba(1, 1, 1, 0.13 * a)
     ctx.fill()
     ctx.restore()
     ctx.new_path()
@@ -434,9 +435,85 @@ CAST = {
     'friend': {'skin': (0.82, 0.60, 0.42), 'shirt': (1.0, 0.55, 0.30), 'pants': (0.30, 0.45, 0.70), 'shoes': (0.95, 0.95, 0.95)},
     'mom': {'skin': (1.0, 0.84, 0.72), 'shirt': (0.85, 0.40, 0.60), 'pants': (0.55, 0.30, 0.50), 'shoes': (0.40, 0.20, 0.30)},
 }
-ACTIONS = ('idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate')
+ACTIONS = ('sit', 'idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate')
 OTHERS = ('none', 'boss', 'friend', 'mom', 'cat')
 FXS = ('none', 'impact', 'speed', 'sparkle', 'rain', 'idea', 'hearts', 'stars', 'fire')
+
+
+LEG = 1.12    # hip height when standing (long stick legs), in head radii
+SEAT = 0.66   # hip height when sitting on an office chair
+
+
+def head_height(action):
+    """Head centre above the floor, in head radii."""
+    return (SEAT if action == 'sit' else LEG) + 0.62 + 0.85
+
+
+def office_chair(ctx, x, hip_y, r, lw):
+    dark, mid = (0.22, 0.24, 0.30), (0.30, 0.33, 0.42)
+    rr(ctx, x - r * 0.52, hip_y - r * 0.95, r * 1.04, r * 0.92, r * 0.14)          # backrest (behind the body)
+    shaded_fill(ctx, mid, lw * 0.8, x, hip_y - r * 0.5, r * 0.52, r * 0.46)
+    rr(ctx, x - r * 0.06, hip_y + r * 0.05, r * 0.12, r * 0.55, r * 0.03)          # stem
+    fill_stroke(ctx, dark, lw * 0.6)
+    for ang in (-0.5, 0.0, 0.5):                                                     # star base + wheels
+        ex_, ey_ = x + math.sin(ang) * r * 0.6, hip_y + r * 0.88
+        ctx.move_to(x, hip_y + r * 0.62)
+        ctx.line_to(ex_, ey_)
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw * 1.1)
+        ctx.stroke()
+        ellipse(ctx, ex_, ey_ + r * 0.03, r * 0.05, r * 0.05)
+        fill_stroke(ctx, dark, lw * 0.4)
+    ellipse(ctx, x, hip_y + r * 0.02, r * 0.55, r * 0.12)                          # seat
+    shaded_fill(ctx, mid, lw * 0.8, x, hip_y, r * 0.55, r * 0.12)
+
+
+def paper_sign(ctx, x, y, s, text, rot=0.0):
+    """A sheet of paper / memo with readable text (like the memos in story-cartoon channels)."""
+    text = str(text or '').strip()[:60]
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    w, h = s * 1.1, s * 1.45
+    ctx.rectangle(-w / 2 + s * 0.04, -h / 2 + s * 0.05, w, h)                     # soft shadow
+    ctx.set_source_rgba(0, 0, 0, 0.18)
+    ctx.fill()
+    ctx.rectangle(-w / 2, -h / 2, w, h)
+    fill_stroke(ctx, (0.99, 0.99, 0.97), s * 0.02)
+    ctx.rectangle(-w / 2 + s * 0.06, -h / 2 + s * 0.08, w - s * 0.12, s * 0.2)      # header band
+    ctx.set_source_rgb(*YELLOW)
+    ctx.fill()
+    words = text.upper().split()
+    lines, cur = [], ''
+    for wd in words:
+        nxt = (cur + ' ' + wd).strip()
+        if len(nxt) <= 11 or not cur:
+            cur = nxt
+        else:
+            lines.append(cur)
+            cur = wd
+    if cur:
+        lines.append(cur)
+    lines = lines[:4] or ['NOTE']
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    size = s * 0.17
+    for i, ln in enumerate(lines):
+        ctx.set_font_size(size)
+        tw = ctx.text_extents(ln)[4]
+        if tw > w * 0.86:
+            ctx.set_font_size(size * w * 0.86 / tw)
+            tw = w * 0.86
+        ctx.move_to(-tw / 2, -h / 2 + s * 0.5 + i * size * 1.3)
+        ctx.set_source_rgb(*(RED if i == len(lines) - 1 and len(lines) > 1 else NAVY))
+        ctx.show_text(ln)
+    for k in range(3):                                                               # filler text lines
+        yy = h / 2 - s * (0.38 - k * 0.1)
+        ctx.move_to(-w / 2 + s * 0.12, yy)
+        ctx.line_to(w / 2 - s * (0.12 + 0.15 * k), yy)
+    ctx.set_source_rgba(*NAVY, 0.25)
+    ctx.set_line_width(s * 0.025)
+    ctx.stroke()
+    ctx.restore()
 
 
 def hair(ctx, cx, cy, r, who, expr, lag, lw):
@@ -538,7 +615,7 @@ GESTURES = {  # hand_l, hand_r, tilt, lean
     'count': ((-0.55, -0.70), (0.55, -0.75), -0.04, 0.0),
     'hips': ((-0.62, 0.02), (0.62, 0.02), 0.08, 0.0),
 }
-HOLD_POSE = {'phone': (0.42, -1.05), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62)}
+HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.42, -1.05), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62)}
 
 
 def plan_gestures(sc):
@@ -581,7 +658,7 @@ def pose(action, t, mouth, expr, sc=None, held=None):
     p['breath'] = math.sin(t * 2.1) * 0.012
     p['lean'] = math.sin(t * 0.9) * 0.012
     p['look'] = kf((t * 0.77) % 3.0, [(0, 0.0), (0.9, 0.0), (1.0, -0.6), (1.7, -0.6), (1.8, 0.4), (2.6, 0.4), (2.7, 0.0)])
-    if sc is not None and action in ('idle', 'talk'):
+    if sc is not None and action in ('idle', 'talk', 'sit'):
         hl, hr, tilt, lean, emph = gesture_at(sc, t)
         p['brow'] = emph
         drift = math.sin(t * 1.7) * 0.03
@@ -711,18 +788,21 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
         ctx.scale(-1, 1)
     ctx.rotate(p['lean'])
     ctx.scale(1 / p['sq'], p['sq'])
-    hip_y = -r * 0.55 - p['bob'] * r
+    sitting = action == 'sit'
+    hip_y = -r * (SEAT if sitting else LEG) - p['bob'] * r
     neck_y = hip_y - r * (0.62 + p['breath'])
-    # legs
+    if sitting:
+        office_chair(ctx, 0, hip_y, r, lw)
+    # legs (thin stick legs, small shoes)
     for fx_, fy_ in (p['foot_l'], p['foot_r']):
         fx, fy = fx_ * r, fy_ * r
-        limb(ctx, fx * 0.45, hip_y, fx, fy - r * 0.06, r * 0.05 * (1 if fx > 0 else -1), c['pants'], r * 0.17)
-        rr(ctx, fx - r * 0.12, fy - r * 0.01, r * 0.38, r * 0.06, r * 0.03)
-        fill_stroke(ctx, (0.95, 0.95, 0.95), lw * 0.5)
-        ellipse(ctx, fx + r * 0.06, fy - r * 0.05, r * 0.18, r * 0.09)
-        shaded_fill(ctx, c['shoes'], lw * 0.7, fx + r * 0.06, fy - r * 0.05, r * 0.18, r * 0.09)
+        if sitting:
+            fx *= 0.8
+        limb(ctx, fx * 0.55, hip_y, fx, fy - r * 0.04, r * 0.03 * (1 if fx > 0 else -1), c['pants'], r * 0.085)
+        ellipse(ctx, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
+        shaded_fill(ctx, c['shoes'], lw * 0.6, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
     # torso
-    bw = r * 0.46
+    bw = r * 0.40
     ctx.move_to(-bw, hip_y + r * 0.05)
     ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.6, neck_y, 0, neck_y)
     ctx.curve_to(bw * 0.6, neck_y, bw * 1.05, neck_y + r * 0.15, bw, hip_y + r * 0.05)
@@ -759,8 +839,8 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     # arms
     for sx, (hx, hy) in ((-1, p['hand_l']), (1, p['hand_r'])):
         sx0, sy0 = sx * bw * 0.8, neck_y + r * 0.14
-        hx_, hy_ = hx * r * 0.62, neck_y + r * 0.14 + (hy + 0.45) * r * 0.62
-        limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.08, c['shirt'], r * 0.15, c['skin'], r * 0.11)
+        hx_, hy_ = hx * r * 0.72, neck_y + r * 0.14 + (hy + 0.45) * r * 0.72
+        limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.06, c['shirt'], r * 0.075, c['skin'], r * 0.068)
         if sx > 0:
             hand_r_pos = (hx_, hy_)
     # head on neck, tilted, spring hair
@@ -785,14 +865,17 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
             ctx.translate(hx_, hy_)
             ctx.scale(-1, 1)
             ctx.translate(-hx_, -hy_)
-        prop(ctx, held, hx_ + r * 0.05, hy_ - r * (0.28 if held == 'phone' else 0.18), r * (0.40 if held == 'phone' else 0.46), t)
+        if held == 'paper':
+            paper_sign(ctx, hx_ + r * 0.22, hy_ - r * 0.42, r * 0.95, (sc or {}).get('sign', ''), -0.06)
+        else:
+            prop(ctx, held, hx_ + r * 0.05, hy_ - r * (0.28 if held == 'phone' else 0.18), r * (0.40 if held == 'phone' else 0.46), t)
         if flip:
             ctx.restore()
         # fingers wrapped over the prop
         ellipse(ctx, hx_, hy_, r * 0.10, r * 0.09)
         fill_stroke(ctx, c['skin'], lw * 0.6)
     if action == 'facepalm':  # hand drawn again in front of the face
-        ellipse(ctx, p['hand_r'][0] * r * 0.62, neck_y + r * 0.14 + (p['hand_r'][1] + 0.45) * r * 0.62, r * 0.14, r * 0.14)
+        ellipse(ctx, p['hand_r'][0] * r * 0.72, neck_y + r * 0.14 + (p['hand_r'][1] + 0.45) * r * 0.72, r * 0.09, r * 0.09)
         fill_stroke(ctx, c['skin'], lw * 0.7)
     ctx.restore()
     return hy - p['jump'] * r  # head centre y (ground coords) for camera focus
@@ -973,10 +1056,11 @@ def camera(sc, t):
                 return 1.5 * (1.0 + 0.04 * (1 - clamp(lt / 0.2))), 'other', 0.0
             if name == 'crash':
                 return 1.0 + 0.75 * (1 - (1 - clamp(lt / 0.18)) ** 3), 'face', 1.0 if lt < 0.35 else 0.0
-            base = 1.0 if sc.get('other', 'none') != 'none' else 1.12
-            z = base * {'wide': 1.0, 'wide2': 1.15, 'mid': 1.22, 'close': 1.45}[name]
-            punch = 1.0 + 0.05 * (1 - clamp(lt / 0.2))  # tiny settle after each cut
-            return z * punch, ('face' if name == 'close' else 'body'), 0.0
+            base = 1.2 if sc.get('other', 'none') != 'none' else 1.3
+            z = base * {'wide': 1.0, 'wide2': 1.1, 'mid': 1.2, 'close': 1.4}[name]
+            punch = 1.0 + 0.04 * (1 - clamp(lt / 0.2))  # tiny settle after each cut
+            dolly = 1.0 + 0.035 * clamp(lt / 2.2)          # slow push-in, like a film camera
+            return z * punch * dolly, ('face' if name == 'close' else 'body'), 0.0
     return 1.0, 'body', 0.0
 
 
@@ -1515,6 +1599,125 @@ def flat_bg(path, setting, seed):
     depth_blur(path)
 
 
+# ---------------------------------------------------------------- v6: 3D background library, extras, word captions
+LIB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backgrounds')
+LOCATIONS = {  # slug: (keywords, prompt for the 3D-render background)
+    'office': (('office', 'desk', 'work', 'cubicle', 'boss', 'coworker'),
+               'modern open-plan office interior with wooden desks, blue office chairs, potted plants, glass walls and a city skyline through big windows'),
+    'meeting': (('meeting', 'conference', 'presentation', 'interview'),
+                'corporate meeting room with a long wooden table, chairs, a whiteboard and a wall screen'),
+    'bedroom': (('bedroom', 'bed', 'sleep', 'pillow', 'alarm'),
+                'cozy bedroom interior with a bed, nightstand with lamp, wardrobe, posters on the wall and a window with curtains'),
+    'living': (('living', 'sofa', 'couch', 'tv', 'home', 'apartment'),
+               'cozy living room with a sofa, coffee table, TV cabinet, plants and framed pictures'),
+    'kitchen': (('kitchen', 'fridge', 'cook', 'stove', 'breakfast', 'dinner'),
+                'home kitchen with cabinets, fridge, stove, a dining table and a window'),
+    'cafe': (('cafe', 'coffee', 'barista', 'coffee shop'),
+             'trendy coffee shop interior with a counter, espresso machine, menu boards, wooden tables and warm lamps'),
+    'restaurant': (('restaurant', 'diner', 'food court', 'date'),
+                   'casual restaurant interior with booths, tables, warm lights and a bar counter'),
+    'class': (('class', 'school', 'exam', 'lecture', 'university', 'teacher'),
+              'school classroom with rows of desks, a big green chalkboard, windows and a teacher desk'),
+    'bath': (('bath', 'toilet', 'mirror', 'shower'),
+             'clean bathroom with white tiles, a mirror, sink and a shower curtain'),
+    'gym': (('gym', 'workout', 'fitness', 'treadmill'),
+            'fitness gym interior with treadmills, dumbbell racks, mirrors and rubber floor'),
+    'store': (('store', 'supermarket', 'shop', 'mall', 'checkout', 'cashier'),
+              'supermarket aisle with colorful shelves full of products and a checkout counter'),
+    'bus': (('bus', 'train', 'subway', 'commute', 'metro'),
+            'inside a city bus with seats, hand rails and windows showing the street'),
+    'park': (('park', 'garden', 'outside', 'picnic'),
+             'sunny city park with trees, benches, a path and lawn'),
+    'street': (('street', 'road', 'city', 'sidewalk', 'traffic', 'station'),
+               'city street sidewalk with shops, trees, street lamps and buildings'),
+}
+NIGHT_WORDS = ('night', 'midnight', 'dark', '3am', '3 am', '2am', '2 am', 'late')
+LIB_STYLE = ('3D animated movie set, stylized semi-realistic cartoon environment like a Pixar film still, '
+             'soft global illumination, cinematic warm lighting, eye-level camera, wide angle, shallow depth of field, '
+             'detailed props, empty scene with no people and no characters, no text, no letters, no logos')
+
+
+def location_of(setting):
+    st = str(setting).lower()
+    for slug, (keys, _) in LOCATIONS.items():
+        if any(k in st for k in keys):
+            return slug, any(w in st for w in NIGHT_WORDS)
+    return 'living', any(w in st for w in NIGHT_WORDS)
+
+
+def library_bg(setting, path, log=print):
+    """Use the pre-made 3D-render background for this kind of place (generated once, stored in the repo)."""
+    slug, night = location_of(setting)
+    for name in ([f'{slug}_night', f'{slug}_day'] if night else [f'{slug}_day', f'{slug}_night']):
+        src = os.path.join(LIB_DIR, name + '.jpg')
+        if os.path.exists(src):
+            vf = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=1.6'
+            if night and name.endswith('_day'):
+                vf += ',eq=brightness=-0.18:saturation=0.8,colorbalance=bs=0.15'
+            r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', vf, path])
+            if r.returncode == 0:
+                return True
+    return False
+
+
+EXTRA_CAST = [
+    {'skin': (0.98, 0.82, 0.68), 'shirt': (0.85, 0.35, 0.35), 'pants': (0.25, 0.25, 0.35), 'shoes': NAVY},
+    {'skin': (0.78, 0.56, 0.40), 'shirt': (0.40, 0.65, 0.45), 'pants': (0.30, 0.30, 0.30), 'shoes': NAVY},
+    {'skin': (1.0, 0.86, 0.74), 'shirt': (0.55, 0.50, 0.85), 'pants': (0.20, 0.25, 0.40), 'shoes': NAVY},
+    {'skin': (0.90, 0.70, 0.55), 'shirt': (0.95, 0.75, 0.35), 'pants': (0.35, 0.28, 0.25), 'shoes': NAVY},
+]
+
+
+def draw_extras(ctx, sc, gt, gy, r):
+    """Out-of-focus background people (blurred by rendering at 1/3 resolution), like a busy office."""
+    slug, _ = location_of(sc.get('setting', ''))
+    if slug in ('bedroom', 'bath', 'living', 'kitchen'):
+        return
+    seed = int(hashlib.md5(str(sc.get('setting', '')).encode()).hexdigest()[:6], 16)
+    spots = [0.10, 0.30, 0.78, 0.93]
+    k = 3
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 3, H // 3)
+    c = cairo.Context(surf)
+    c.scale(1 / 3, 1 / 3)
+    for i in range(k):
+        x = W * spots[(seed + i) % len(spots)]
+        y = gy - r * 1.55
+        CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
+        expr = ['happy', 'confused', 'smug', 'happy'][(seed + i) % 4]
+        act = ['idle', 'sit', 'idle', 'type'][(seed + i * 3) % 4]
+        character(c, x, y, r * 0.42, '_x', expr, 0.0, gt * 0.8 + i * 1.7, act, flip=(i % 2 == 1))
+    pat = cairo.SurfacePattern(surf)
+    pat.set_filter(cairo.FILTER_GOOD)
+    m = cairo.Matrix()
+    m.scale(1 / 3, 1 / 3)
+    pat.set_matrix(m)
+    ctx.save()
+    ctx.set_source(pat)
+    ctx.paint_with_alpha(0.92)
+    ctx.restore()
+
+
+def word_caption(ctx, t, sc, y):
+    """One or two words at a time in the centre of the screen, popping in as they are spoken."""
+    wt = sc.get('_wt') or []
+    for i, (w, a, b) in enumerate(wt):
+        if a - 0.03 <= t < b + 0.06:
+            text = w.strip('"“”')
+            if len(text) <= 4 and i + 1 < len(wt) and len(wt[i + 1][0]) <= 5 and not text.endswith(('.', '!', '?', ',')):
+                text += ' ' + wt[i + 1][0].strip('"“”')
+            text = text.rstrip(',;:')
+            k = ease_back(clamp((t - a) / 0.12), 2.2)
+            size = 96
+            while text_width(ctx, text, size) > W - 160 and size > 50:
+                size -= 4
+            ctx.save()
+            ctx.translate(W / 2, y)
+            ctx.scale(0.75 + 0.25 * k, 0.75 + 0.25 * k)
+            text_outline(ctx, text, 0, 0, size, WHITE, NAVY)
+            ctx.restore()
+            return
+
+
 # ---------------------------------------------------------------- audio
 def music(dur, seed=1):
     """Light bouncy pluck loop so Shorts are not silent between lines."""
@@ -1608,7 +1811,7 @@ def build(cfg, out_dir='out', log=print, tts=None):
         p = os.path.join(work, f'bg{i}.png')
         if not os.path.exists(p):
             setting = str(sc.get('setting') or 'cozy living room')
-            if not cf_art(setting, p, 1000 + i, log):
+            if not library_bg(setting, p, log) and not cf_art(setting, p, 1000 + i, log):
                 flat_bg(p, setting, i)
         sc['_bg'] = cairo.ImageSurface.create_from_png(p)
 
@@ -1660,7 +1863,7 @@ def furniture(ctx, kind, x, gy, r, t, night=False):
     """Scene furniture drawn at character scale. Returns useful anchor points."""
     lw = r * 0.06
     if kind == 'bed':
-        bw = r * 4.0
+        bw = r * 4.6
         ym = gy - r * 0.95
         rr(ctx, x - bw / 2 - r * 0.12, ym - r * 1.05, r * 0.32, r * 1.05 + (gy - ym), r * 0.1)   # headboard
         shaded_fill(ctx, (0.62, 0.42, 0.30), lw, x - bw / 2, ym - r * 0.5, r * 0.2, r * 0.8)
@@ -1741,13 +1944,13 @@ def plate(ctx, x, top, r, t):
 
 
 def frame(ctx, sc, si, t, gt, total, nsc):
-    r = 200
+    r = 185
     gy = 1720
     two = sc.get('other', 'none') in OTHERS and sc.get('other', 'none') != 'none'
     action = sc.get('action', 'idle')
     expr = sc.get('expression', 'happy')
     kind = sc.get('prop', 'none')
-    held = kind if kind in HOLD_POSE else None
+    held = kind if kind in HOLD_POSE else ('paper' if sc.get('sign') and kind == 'none' else None)
     lying = kind == 'bed' and (action == 'sleep' or expr == 'sleepy')
     mx = W * 0.64 if two else W / 2
     ox = W * 0.27
@@ -1758,20 +1961,20 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     vis = vt[min(len(vt) - 1, fi)] if vt else None
     appear = ease_back(clamp(t / 0.32)) if sc.get('_enter') else 1.0
     bed_x = W * 0.62
-    feet_x = bed_x + r * 0.9
+    feet_x = bed_x + r * 1.6
     line_y = gy - r * 0.95 - r * 0.30
-    head = (feet_x - r * 2.02, line_y) if lying else (mx, gy - r * 2.05)
+    head = (feet_x - r * head_height('sleep'), line_y) if lying else (mx, gy - r * head_height(action))
 
     # camera
     z, focus, shake = camera(sc, t)
     if focus == 'other' and two:
-        fx_, fy_ = ox, gy - r * 0.95 * 2.05
+        fx_, fy_ = ox, gy - r * 0.95 * head_height('idle')
     elif focus == 'face':
         fx_, fy_ = head
     elif lying:
         fx_, fy_ = W / 2, gy - r * 1.3
     else:
-        fx_, fy_ = ((mx + ox) / 2 if two and z < 1.2 else mx, gy - r * 1.45)
+        fx_, fy_ = ((mx + ox) / 2 if two and z < 1.2 else mx, gy - r * 1.85)
     k = clamp((z - 1.0) / 0.6)
     ay = fy_ + (1000 - fy_) * k
     ax = fx_ + (W / 2 - fx_) * k
@@ -1823,6 +2026,8 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     if kind == 'bed':
         furniture(ctx, 'bed', bed_x, gy, r, gt)
 
+    draw_extras(ctx, sc, gt, gy, r)
+
     # ground shadows
     shadows = [] if lying else [(mx, True), (ox, two)]
     for x_, on in shadows:
@@ -1854,7 +2059,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         ctx.rotate(-math.pi / 2)
         character(ctx, 0, 0, r, 'me', expr, mouth, t, 'sleep', vis=vis, sc=sc)
         ctx.restore()
-        bx0, bx1 = feet_x - r * 1.30, feet_x + r * 0.40
+        bx0, bx1 = feet_x - r * 1.78, feet_x + r * 0.40
         breathe = math.sin(t * 1.4) * r * 0.03
         ctx.move_to(bx0, line_y - r * 0.55 - breathe)
         ctx.curve_to(bx0 + r * 0.6, line_y - r * 0.75 - breathe, bx1 - r * 0.4, line_y - r * 0.62, bx1, line_y - r * 0.5)
@@ -1909,8 +2114,9 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         ctx.paint()
 
     # UI (not affected by camera)
-    caption_block(ctx, sc.get('caption', ''), 330, 100, W - 120, clamp(t / 0.3))
-    subtitles(ctx, t, sc, 640)
+    if si == 0 and t < 2.6:  # hook title only on the opening shot
+        caption_block(ctx, sc.get('caption', ''), 330, 92, W - 140, clamp(t / 0.3))
+    word_caption(ctx, t, sc, H * 0.78)
     text_outline(ctx, 'BIG HEAD LIFE', W / 2, 110, 34, YELLOW, NAVY)
     p = clamp(gt / max(total, 0.1))
     ctx.rectangle(0, 0, W, 10)
@@ -2022,7 +2228,8 @@ def still(cfg, scene_index, t, path, tts=None):
     plan_gestures(sc)
     if '_bg' not in sc:
         p = path + '.bg.png'
-        flat_bg(p, str(sc.get('setting', 'room')), scene_index)
+        if not library_bg(str(sc.get('setting', 'room')), p):
+            flat_bg(p, str(sc.get('setting', 'room')), scene_index)
         sc['_bg'] = cairo.ImageSurface.create_from_png(p)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     frame(cairo.Context(surf), sc, scene_index, t, t, sc['_dur'] * len(cfg['scenes']), len(cfg['scenes']))

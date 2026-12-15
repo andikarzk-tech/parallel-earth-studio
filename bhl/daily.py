@@ -124,8 +124,9 @@ Rules for every video:
 - "say": first-person narration, casual, short sentences, funny. No profanity, no real people, brands or copyrighted characters.
 - "caption": 2-6 word meme caption shown on screen (ALL different from the narration wording).
 - "expression": one of happy, shock, panic, sleepy, angry, sad, smug, cry, love, confused.
-- "action": what "me" physically does (ACT it out, vary it every scene): one of idle, talk, walk, run, jump, fall,
-  facepalm, shrug, point, dance, sleep, shiver, type, celebrate.
+- "action": what "me" physically does (ACT it out, vary it every scene): one of idle, talk, sit, walk, run, jump, fall,
+  facepalm, shrug, point, dance, sleep, shiver, type, celebrate. "sit" = sitting on an office chair (work, class, cafe,
+  waiting) — use it in 1-2 scenes.
 - "other": second character in the scene or none: one of none, boss, friend, mom, cat. Use it in 2-3 scenes for
   conflict/reaction (the boss staring, mom judging, the cat unimpressed). "other_expression": their face (same list).
 - "fx": visual effect or none: one of none, impact (big shock moment), speed, sparkle, rain (sad), idea, hearts, stars, fire (stress).
@@ -133,6 +134,8 @@ Rules for every video:
   phone/coffee/wallet/money are held in his hand; laptop sits on a desk (pair with action "type"); food is a plate on a
   table; alarm stands on a nightstand; clock hangs on the wall; bed + action "sleep" (or expression "sleepy") = he is
   lying in bed under a blanket, bed with another action = he stands in front of his bed.
+- "sign": OPTIONAL, 1-4 words printed on a paper/note/letter he holds up, used in 1-2 key scenes where a document
+  tells the joke (e.g. "RESIGNATION LETTER", "BILL: $900", "EXAM: 12/100"); only with prop none. Otherwise "".
 - Keep the same "setting" text for consecutive scenes in the same place (only change it when the location changes).
 - "setting": short description of an EMPTY cartoon background place (no people), e.g. "messy bedroom at night with window".
 - "title": under 60 chars, curiosity + relatable (e.g. "When the alarm rings for the 5th time").
@@ -141,7 +144,7 @@ Rules for every video:
 
 Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags": "...",
 "scenes": [{{"setting": "...", "expression": "...", "action": "...", "other": "...", "other_expression": "...",
-"fx": "...", "prop": "...", "caption": "...", "say": "..."}}]}}]}}"""
+"fx": "...", "prop": "...", "sign": "", "caption": "...", "say": "..."}}]}}]}}"""
 
 
 def ask_gemini(report, n, avoid):
@@ -181,6 +184,9 @@ def valid(v):
             s['expression'] = 'happy'
         if str(s.get('prop', '')).lower() not in engine.PROPS:
             s['prop'] = 'none'
+        if str(s.get('action', '')).lower() not in engine.ACTIONS:
+            s['action'] = 'talk'
+        s['sign'] = str(s.get('sign') or '').strip()[:40] if s.get('prop', 'none') == 'none' else ''
     return True
 
 
