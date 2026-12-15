@@ -573,13 +573,7 @@ def daily_run(cid):
             cfg['accent'], cfg['style'] = genes['accent'], genes['style']
             cfg['min_seconds'] = MIN_SECONDS
             cfg['speed'] = float(genes['speed'])
-            cfg['look'] = 'pov'   # winner layout: full-screen realistic scene, question on top, timer, no HUD/mascots until the end
-            m_ = re.search(r'for (?:just )?(\d+(?:\.\d+)?) seconds?', cfg.get('title', '') + ' ' + cfg.get('yt_title', ''), re.I)
-            try:
-                cfg['timer'] = float(cfg.get('timer') or (m_.group(1) if m_ else 0))
-            except Exception:
-                cfg['timer'] = 0
-            cfg['scenes'] = [x for x in cfg['scenes'] if str(x.get('type', '')).lower() != 'cta']   # no CTA card: ending loops back
+            apply_look(cfg)
             os.makedirs(CONF_DIR, exist_ok=True)
             conf_path = os.path.join(CONF_DIR, f'{WIB:%Y-%m-%d}_{i:02d}.json')
             if not MOCK:
@@ -710,6 +704,17 @@ def compile_run(cid):
     return 1
 
 
+def apply_look(cfg):
+    """Winner layout: full-screen realistic scene, question on top, timer, no HUD/mascots until the end, no CTA card."""
+    cfg['look'] = 'pov'
+    m_ = re.search(r'for (?:just )?(\d+(?:\.\d+)?) seconds?', cfg.get('title', '') + ' ' + cfg.get('yt_title', ''), re.I)
+    try:
+        cfg['timer'] = float(cfg.get('timer') or (m_.group(1) if m_ else 0))
+    except Exception:
+        cfg['timer'] = 0
+    cfg['scenes'] = [x for x in cfg['scenes'] if str(x.get('type', '')).lower() != 'cta']
+
+
 def preview_run(cid):
     """One test video: not uploaded to YouTube, topic not used up. A small copy is kept at configs/preview/latest.mp4."""
     models = pick_model()
@@ -721,6 +726,7 @@ def preview_run(cid):
     cfg['accent'], cfg['style'] = genes['accent'], genes['style']
     cfg['min_seconds'] = MIN_SECONDS
     cfg['speed'] = float(genes['speed'])
+    apply_look(cfg)
     log(f'[preview] {cfg["title"]} | genes {genes}')
     path = engine.build(cfg, OUT, workers=2, log=log)
     keep = os.path.join(CONF_DIR, 'preview')
