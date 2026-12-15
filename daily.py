@@ -385,9 +385,14 @@ def try_models(models, user):
 def validate(cfg):
     sc = cfg.get('scenes')
     assert isinstance(sc, list) and 6 <= len(sc) <= 10, 'need 6-10 scenes'
+    for x in sc:   # winner look: every content scene becomes a full-screen moving event scene (Gemini sometimes still uses old types)
+        if str(x.get('type', '')).lower() not in ('brand', 'cta', 'event'):
+            x['type'] = 'event'
+            if not x.get('bg'):
+                x['bg'] = x.get('bg_left') or x.get('bg_right') or ''
+            if not x.get('art'):
+                x['art'] = x.get('art_left') or x.get('art_right') or ''
     assert sc[0].get('type') == 'event', 'scene 1 must be an event (hook visual)'
-    body = [x for x in sc if str(x.get('type', '')).lower() not in ('brand', 'cta')]
-    assert sum(1 for x in body if str(x.get('type', '')).lower() == 'event') >= len(body) - 1, 'winner look: content scenes must be event scenes'
     def scene_text(s):
         ls = s.get('lines') or []
         if ls:
