@@ -5,6 +5,13 @@
 </head><body>
 <script type="module">
 import * as THREE from 'three';
+import { EffectComposer } from './node_modules/three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from './node_modules/three/examples/jsm/postprocessing/RenderPass.js';
+import { GTAOPass } from './node_modules/three/examples/jsm/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from './node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { SMAAPass } from './node_modules/three/examples/jsm/postprocessing/SMAAPass.js';
+import { OutputPass } from './node_modules/three/examples/jsm/postprocessing/OutputPass.js';
+import { RoomEnvironment } from './node_modules/three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from './node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const W = 1080, H = 1920;
@@ -13,11 +20,12 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
+{ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.18; }
 scene.fog = new THREE.Fog(0xbfe3ff, 40, 140);
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 500);
 
@@ -25,7 +33,7 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 500);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 // ---------- sky dome (gradient)
-const skyU = {top: {value: new THREE.Color(0x3d8fe0)}, bot: {value: new THREE.Color(0xd8f0ff)}};
+const skyU = {top: {value: new THREE.Color(0x1f6fd6).convertSRGBToLinear()}, bot: {value: new THREE.Color(0xa8dcff).convertSRGBToLinear()}};   // linear: OutputPass converts to sRGB
 const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
   side: THREE.BackSide, uniforms: skyU, depthWrite: false,
   vertexShader: 'varying vec3 p; void main(){p=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
@@ -34,8 +42,8 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.Shad
 scene.add(sky);
 
 // ---------- lights
-const hemi = new THREE.HemisphereLight(0xffffff, 0x6b8f4e, 1.2); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
+const hemi = new THREE.HemisphereLight(0xdff1ff, 0x5a8a3c, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffeccc, 3.2);
 sun.position.set(25, 40, 15); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.radius = 3;
 Object.assign(sun.shadow.camera, {left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 120});
@@ -44,6 +52,7 @@ const rim = new THREE.DirectionalLight(0xbfe0ff, 0.9); rim.position.set(-20, 15,
 const sunDisk = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 16), new THREE.MeshBasicMaterial({color: 0xfff6c8, fog: false}));
 sunDisk.position.set(120, 150, -220); scene.add(sunDisk);
 
+const sph = (r, c, x, y, z, parent, o = {}) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), M(c, o)); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({color: c, roughness: 0.55, metalness: 0.0, ...o});   // smooth cartoon shading
 function box(w, h, d, c, x, y, z, parent = scene) {
   const r = Math.min(w, h, d) * 0.28;
@@ -70,7 +79,7 @@ box(12, 6, 8, 0xf2e3c6, 0, 3, 0, house);
 const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 7.6, 4, 4, 1), M(0xc0533a));
 roof.rotation.y = Math.PI / 4; roof.scale.set(1.15, 1, 0.8); roof.position.set(0, 8, 0); roof.castShadow = true; house.add(roof);
 box(2, 3.4, 0.2, 0x7a4a2b, 0, 1.7, 4.05, house);
-box(2.2, 1.8, 0.2, 0x9ad4ff, -3.6, 3.6, 4.05, house); box(2.2, 1.8, 0.2, 0x9ad4ff, 3.6, 3.6, 4.05, house);
+for (const x of [-3.6, 3.6]) box(2.2, 1.8, 0.2, 0x9ad4ff, x, 3.6, 4.05, house).material = new THREE.MeshPhysicalMaterial({color: 0xa8dcff, roughness: 0.05, metalness: 0.2, clearcoat: 1, emissive: 0x2a4a66, emissiveIntensity: 0.15});
 // roof tiles that will rip off
 for (let i = 0; i < 14; i++) {
   const tx = (rnd() - .5) * 8, tz = (rnd() - .5) * 5;
@@ -96,8 +105,10 @@ box(42, 0.2, 0.15, 0xffffff, 0, 1.1, 2);
 
 // ---------- car
 const car = new THREE.Group(); scene.add(car); car.position.set(7, 0, 9); car.rotation.y = -0.4;
-box(4.4, 1.2, 2.2, 0xd8322c, 0, 1.0, 0, car); box(2.4, 1, 2, 0xd8322c, -0.2, 2.0, 0, car);
-box(2.2, 0.8, 2.05, 0x9ad4ff, -0.2, 2.05, 0, car);
+for (const m of [box(4.4, 1.2, 2.2, 0xd8322c, 0, 1.0, 0, car), box(2.4, 1, 2, 0xd8322c, -0.2, 2.0, 0, car)]) m.material = new THREE.MeshPhysicalMaterial({color: 0xd8322c, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08});
+for (const [x, z] of [[-2.25, 0.6], [-2.25, -0.6]]) { const hl = sph(0.18, 0xfff6cc, x, 1.15, z, car, {emissive: 0xfff2b0, emissiveIntensity: 1.5}); hl.scale.x = 0.4; }
+for (const [x, z] of [[2.25, 0.65], [2.25, -0.65]]) { const tl = sph(0.15, 0xff2a2a, x, 1.15, z, car, {emissive: 0xff0000, emissiveIntensity: 1.2}); tl.scale.x = 0.4; }
+box(2.2, 0.8, 2.05, 0x9ad4ff, -0.2, 2.05, 0, car).material = new THREE.MeshPhysicalMaterial({color: 0x9fd6ff, roughness: 0.05, metalness: 0.3, clearcoat: 1});
 for (const [x, z] of [[-1.4, 1.1], [1.4, 1.1], [-1.4, -1.1], [1.4, -1.1]]) {
   const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 24), M(0x222222)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.5, z); w.castShadow = true; car.add(w);
 }
@@ -127,16 +138,16 @@ for (let i = 0; i < 14; i++) {
 const guy = new THREE.Group(); scene.add(guy); guy.position.set(-2.2, 0, 10);
 const skin = 0xf4c79a;
 const cap = (r, l, c, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 8, 16), M(c)); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
-const sph = (r, c, x, y, z, parent, o = {}) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), M(c, o)); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
 const headG = new THREE.Group(); headG.position.set(0, 3.15, 0); guy.add(headG);
 sph(0.78, skin, 0, 0, 0, headG);
 const hair = new THREE.Mesh(new THREE.SphereGeometry(0.82, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), M(0x4a2c1a)); hair.position.y = 0.08; hair.rotation.x = -0.25; headG.add(hair);
 const eyeWL = sph(0.2, 0xffffff, -0.27, 0.08, 0.66, headG, {roughness: 0.2}), eyeWR = sph(0.2, 0xffffff, 0.27, 0.08, 0.66, headG, {roughness: 0.2});
 const eyeL = sph(0.1, 0x1b1b1b, -0.27, 0.08, 0.84, headG, {roughness: 0.1}), eyeR = sph(0.1, 0x1b1b1b, 0.27, 0.08, 0.84, headG, {roughness: 0.1});
 sph(0.035, 0xffffff, -0.24, 0.12, 0.93, headG); sph(0.035, 0xffffff, 0.30, 0.12, 0.93, headG);
+const lidL = sph(0.205, skin, -0.27, 0.08, 0.66, headG), lidR = sph(0.205, skin, 0.27, 0.08, 0.66, headG); lidL.scale.y = lidR.scale.y = 0.01;
 const mouth = sph(0.13, 0x8b2e2e, 0, -0.32, 0.7, headG); mouth.scale.set(1.2, 0.35, 0.5);
 sph(0.13, 0xf7a8a0, -0.5, -0.15, 0.55, headG).scale.set(1, 0.6, 0.4); sph(0.13, 0xf7a8a0, 0.5, -0.15, 0.55, headG).scale.set(1, 0.6, 0.4);
-const body = cap(0.5, 0.7, 0x2a9d8f, 0, 1.85, 0, guy);
+const body = cap(0.5, 0.7, 0x2a9d8f, 0, 1.85, 0, guy); body.material = new THREE.MeshPhysicalMaterial({color: 0x2a9d8f, roughness: 0.8, sheen: 1, sheenColor: 0x9ff0e4, sheenRoughness: 0.5});
 { const col = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.07, 10, 24), M(0xffffff)); col.rotation.x = Math.PI / 2; col.position.y = 2.42; guy.add(col); }
 { const belt = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.06, 10, 28), M(0x3b2a20)); belt.rotation.x = Math.PI / 2; belt.position.y = 1.32; guy.add(belt); }
 { const pocket = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.22, 0.06, 2, 0.03), M(0x23867a)); pocket.position.set(0.22, 2.05, 0.47); guy.add(pocket); }
@@ -211,11 +222,12 @@ const drops = [];
 for (let i = 0; i < 26; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.08 + rnd() * 0.12, 14, 10), M(0x6ecff6, {roughness: 0.05, transparent: true, opacity: 0.85})); d.position.set(-6 + (rnd() - .5) * 1.2, 1.45, 6 + (rnd() - .5) * 1.2); d.visible = false; scene.add(d); drops.push({m: d, v: 0.4 + rnd() * 1.6, w: (rnd() - .5) * 0.6}); }
 
 // grass blades + flowers (instanced)
-const GB = 7000, blade = new THREE.ConeGeometry(0.05, 0.42, 3); blade.translate(0, 0.21, 0);
-const grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({roughness: 0.9}), GB); grass.receiveShadow = true;
+const GB = 16000, blade = new THREE.PlaneGeometry(0.07, 0.5, 1, 4); blade.translate(0, 0.25, 0);
+{ const bp = blade.attributes.position; for (let i = 0; i < bp.count; i++) { const y = bp.getY(i), k = y / 0.5; bp.setX(i, bp.getX(i) * (1 - k * 0.9)); bp.setZ(i, k * k * 0.12); } blade.computeVertexNormals(); }
+const grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({roughness: 0.85, side: THREE.DoubleSide}), GB); grass.receiveShadow = true;
 const gInfo = [], tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3(), col = new THREE.Color();
 for (let i = 0; i < GB; i++) {
-  const x = (rnd() - .5) * 34, z = -6 + rnd() * 28;
+  const x = (rnd() - .5) * 38, z = -6 + rnd() * 30;
   if (Math.abs(x) < 1.1 && z > -7) { i--; continue; }
   gInfo.push({x, z, s: 0.7 + rnd() * 0.9, ph: rnd() * 6, lift: rnd() < 0.06});
   col.setHSL(0.27 + rnd() * 0.06, 0.55, 0.32 + rnd() * 0.15); grass.setColorAt(i, col);
@@ -226,6 +238,22 @@ for (let i = 0; i < 160; i++) { const f = sph(0.09, [0xffffff, 0xffd23f, 0xff6b9
 const leaves = [];
 for (let i = 0; i < 70; i++) { const t = trees[i % 4], lf = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 6), M(0x5cb85c)); lf.scale.set(1, 0.25, 0.6);
   lf.position.set(t.position.x + (rnd() - .5) * 3.5, 3 + rnd() * 3, t.position.z + (rnd() - .5) * 3.5); scene.add(lf); floater(lf, 4 + rnd() * 9, 1.1 + rnd() * 2.2, 6); leaves.push(lf); }
+
+// shock ring when gravity switches off, dust cloud when everything lands
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.12, 12, 64), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0}));
+ring.rotation.x = Math.PI / 2; ring.position.set(-1, 0.3, 6); scene.add(ring);
+const puffs = [];
+for (let i = 0; i < 40; i++) { const pf = new THREE.Mesh(new THREE.SphereGeometry(0.8 + rnd() * 1.2, 16, 12), new THREE.MeshStandardMaterial({color: 0xd9c7a3, transparent: true, opacity: 0, roughness: 1, depthWrite: false}));
+  pf.position.set((rnd() - .5) * 26, 0.4, -4 + rnd() * 20); pf.userData = {v: 0.6 + rnd() * 1.4}; scene.add(pf); puffs.push(pf); }
+
+// ---------- post-processing: ambient occlusion, soft bloom, anti-aliasing
+const Q = new URLSearchParams(location.search); const USE_AO = Q.get('ao') === '1', MSAA = +(Q.get('msaa') ?? 4);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, {samples: MSAA, type: THREE.HalfFloatType}));
+composer.addPass(new RenderPass(scene, camera));
+if (USE_AO) { const ao = new GTAOPass(scene, camera, W / 3, H / 3); ao.blendIntensity = 0.9; ao.updateGtaoMaterial({radius: 0.7, distanceFallOff: 1, thickness: 1.5, samples: 8}); composer.addPass(ao); }
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 4, H / 4), 0.15, 0.4, 0.92));
+composer.addPass(new OutputPass());
+composer.addPass(new SMAAPass(W, H));
 
 // ---------- timeline (seconds of video)
 // 0-1.0 calm; 1.0 gravity gone -> everything lifts; 5.6 gravity back -> slam + shake
@@ -254,6 +282,7 @@ window.renderFrame = (t) => {
   guy.rotation.z = flail * Math.sin(t * 1.7) * 0.25; headG.rotation.z = flail * Math.sin(t * 2.9) * 0.15;
   const shock = ease(ga * 3);
   browL.position.y = 0.36 + shock * 0.14; browR.position.y = 0.36 + shock * 0.14; browL.rotation.z = shock * 0.25; browR.rotation.z = -shock * 0.25;
+  const blink = (t > 0.35 && t < 0.5) ? Math.sin((t - 0.35) / 0.15 * Math.PI) : 0; lidL.scale.y = lidR.scale.y = 0.01 + blink;
   eyeL.scale.setScalar(1 - shock * 0.35); eyeR.scale.setScalar(1 - shock * 0.35); eyeWL.scale.setScalar(1 + shock * 0.3); eyeWR.scale.setScalar(1 + shock * 0.3); mouth.scale.set(1.2 - shock * 0.5, 0.35 + shock * 0.9, 0.5);
   // grass sways, loose clumps rise; swing seat drifts up; bird-bath water floats away as droplets; clouds drift
   for (let i = 0; i < GB; i++) {
@@ -268,6 +297,8 @@ window.renderFrame = (t) => {
   waterTop.scale.y = 1; waterTop.visible = !(wg > 0 && back <= 0);
   for (const d of drops) { d.m.visible = wg > 0 && back <= 0; d.m.position.y = 1.45 + wg * d.v; d.m.position.x += 0; d.m.scale.setScalar(1 + Math.sin(t * 6 + d.v * 10) * 0.12); }
   for (const c of clouds) c.position.x += 0.02;
+  const rg = t - T_OFF; ring.scale.setScalar(1 + Math.max(0, rg) * 22); ring.material.opacity = rg > 0 && rg < 0.8 ? 0.7 * (1 - rg / 0.8) : 0;
+  for (const pf of puffs) { const k2 = back > 0 ? Math.min(1, back * 1.6) : 0; pf.material.opacity = back > 0 ? 0.55 * (1 - k2) : 0; pf.scale.setScalar(0.4 + k2 * 2.2 * pf.userData.v); pf.position.y = 0.4 + k2 * 1.2; }
   // dust rises
   const pa = pg.attributes.position;
   for (let i = 0; i < N; i++) { let y = Math.max(0, g) * pv[i] * 0.9; if (back > 0) y *= Math.max(0, 1 - back * 2); pa.setY(i, 0.1 + y); }
@@ -279,7 +310,7 @@ window.renderFrame = (t) => {
   const look = new THREE.Vector3(-1, 2.5 + 4 * ease(g / 4.5), 4);
   if (back > 0 && back < 1.2) { const s = (1.2 - back) * 0.6; camera.position.x += (Math.sin(t * 90) * s); camera.position.y += (Math.cos(t * 77) * s); }
   camera.lookAt(look);
-  renderer.render(scene, camera);
+  camera.updateMatrixWorld(); composer.render();
   return true;
 };
 window.ready = true;
