@@ -100,8 +100,8 @@ def slug(s):
 
 # ---------------------------------------------------------------- mascot
 def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0, vis=None, gaze=0.0,
-         brow_up=0.0, blink_now=False):
-    """Head of a character. r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
+         brow_up=0.0, blink_now=False, side=False):
+    """Head of a character. side=True: profile facing right (the viewer sees his left side). r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
     lw = r * 0.07
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -111,7 +111,7 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         fill_stroke(ctx, (0.35, 0.22, 0.15), lw)
 
     # ears + head
-    for sx in (-1, 1):
+    for sx in (() if side else (-1, 1)):
         ex_ = cx + sx * r * 0.98
         ellipse(ctx, ex_, cy + r * 0.08, r * 0.16, r * 0.22)
         shaded_fill(ctx, skin, lw, ex_, cy + r * 0.08, r * 0.16, r * 0.22)
@@ -122,13 +122,33 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         ctx.stroke()
     ellipse(ctx, cx, cy, r, r * 0.94)
     shaded_fill(ctx, skin, lw * 1.1, cx, cy, r, r * 0.94)
-    hair(ctx, cx, cy, r, who, expr, hair_lag, lw)
-    # nose
-    ctx.move_to(cx - r * 0.03, cy + r * 0.06)
-    ctx.curve_to(cx + r * 0.09, cy + r * 0.08, cx + r * 0.09, cy + r * 0.17, cx - r * 0.02, cy + r * 0.17)
-    ctx.set_source_rgb(*shade(skin, 0.62))
-    ctx.set_line_width(lw * 0.65)
-    ctx.stroke()
+    if side:
+        # one ear in the middle of the head, nose bump on the front edge
+        ex_ = cx - r * 0.12
+        ellipse(ctx, ex_, cy + r * 0.10, r * 0.15, r * 0.21)
+        shaded_fill(ctx, skin, lw * 0.8, ex_, cy + r * 0.10, r * 0.15, r * 0.21)
+        ctx.arc(ex_ + r * 0.02, cy + r * 0.10, r * 0.07, -math.pi * 0.4, math.pi * 0.4)
+        ctx.set_source_rgb(*shade(skin, 0.7))
+        ctx.set_line_width(lw * 0.6)
+        ctx.stroke()
+        hair(ctx, cx - r * 0.12, cy, r, who, expr, hair_lag, lw)
+        nx, ny = cx + r * 0.97, cy + r * 0.08
+        ellipse(ctx, nx, ny, r * 0.13, r * 0.11)
+        ctx.set_source_rgb(*skin)
+        ctx.fill()
+        ctx.arc(nx, ny, r * 0.13, -math.pi * 0.55, math.pi * 0.55)
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw * 1.1)
+        ctx.stroke()
+    else:
+        hair(ctx, cx, cy, r, who, expr, hair_lag, lw)
+        # nose
+        ctx.move_to(cx - r * 0.03, cy + r * 0.06)
+        ctx.curve_to(cx + r * 0.09, cy + r * 0.08, cx + r * 0.09, cy + r * 0.17, cx - r * 0.02, cy + r * 0.17)
+        ctx.set_source_rgb(*shade(skin, 0.62))
+        ctx.set_line_width(lw * 0.65)
+        ctx.stroke()
+    eye_sides = ((1, 0.46),) if side else ((-1, 0.36), (1, 0.36))
 
     # eyebrows
     brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
@@ -137,8 +157,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
     ctx.translate(0, -r * 0.08 * brow_up)
     ctx.set_source_rgb(*NAVY)
     ctx.set_line_width(lw * 1.1)
-    for sx in (-1, 1):
-        ex = cx + sx * r * 0.36
+    for sx, ex_k in eye_sides:
+        ex = cx + sx * r * ex_k
         if expr == 'angry':  # straight brows slanting down toward the nose
             ctx.move_to(ex + sx * r * 0.2, cy - r * 0.55)
             ctx.line_to(ex - sx * r * 0.16, cy - r * 0.38)
@@ -158,8 +178,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
     ctx.restore()
     # eyes
     blink = (t % 3.7) < 0.12 or blink_now
-    for sx in (-1, 1):
-        ex, ey = cx + sx * r * 0.36, cy - r * 0.14
+    for sx, ex_k in eye_sides:
+        ex, ey = cx + sx * r * ex_k, cy - r * 0.14
         if expr == 'sleepy' or blink:
             ctx.move_to(ex - r * 0.2, ey + r * 0.02)
             ctx.curve_to(ex - r * 0.1, ey + r * 0.12, ex + r * 0.1, ey + r * 0.12, ex + r * 0.2, ey + r * 0.02)
@@ -183,6 +203,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         jitter = math.sin(t * 40) * r * 0.02 if expr == 'panic' else 0
         pr = 0.07 if expr in ('shock', 'panic') else 0.11
         look = (0.0 if expr in ('shock', 'panic', 'confused') else 0.07) + gaze * 0.07
+        if side:
+            look = 0.09  # looking where he is going
         ctx.set_source_rgb(*NAVY)
         ellipse(ctx, ex + r * look + jitter, ey + r * 0.02, r * pr, r * (pr + 0.02))
         ctx.fill()
@@ -192,12 +214,17 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
 
     # cheeks
     ctx.set_source_rgba(*CHEEK, 0.75 if expr in ('love', 'smug') else 0.5)
-    for sx in (-1, 1):
-        ellipse(ctx, cx + sx * r * 0.62, cy + r * 0.26, r * 0.13, r * 0.08)
+    for sx in ((0.48,) if side else (-0.62, 0.62)):
+        ellipse(ctx, cx + sx * r, cy + r * 0.26, r * 0.13, r * 0.08)
         ctx.fill()
 
-    # mouth
-    mx, my = cx, cy + r * 0.32
+    # mouth (squeezed and moved to the front in profile)
+    mx, my = (cx + r * 0.62, cy + r * 0.34) if side else (cx, cy + r * 0.32)
+    ctx.save()
+    if side:
+        ctx.translate(mx, my)
+        ctx.scale(0.55, 1)
+        ctx.translate(-mx, -my)
     o = clamp(mouth)
     ctx.set_line_width(lw)
     if vis and vis != 'rest' and expr not in ('sleepy',):
@@ -253,6 +280,7 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         if o > 0.2:
             ellipse(ctx, mx, my + r * 0.12, r * 0.08, r * 0.06 * (1 + o))
             fill_stroke(ctx, NAVY, lw * 0.6)
+    ctx.restore()
 
     # extras per expression
     if expr == 'panic' or expr == 'shock':
@@ -676,6 +704,7 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['hand_r'] = (0.85 + s_ * 0.3, 0.0)
         p['bob'] = abs(math.cos(ph)) * 0.05
         p['scroll'] = t * 0.9
+        p['ph'] = ph
         p['hair_v'] = math.sin(ph * 2) * 0.35
     elif action == 'run':
         ph = t * 13.0
@@ -687,6 +716,7 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['bob'] = abs(math.cos(ph)) * 0.09
         p['lean'] = 0.16
         p['scroll'] = t * 2.8
+        p['ph'] = ph
         p['hair_v'] = -0.9
     elif action == 'jump':  # crouch (anticipation) -> launch -> air -> squash landing -> recover
         u = t % 1.15
@@ -773,6 +803,65 @@ def pose(action, t, mouth, expr, sc=None, held=None):
     return p
 
 
+def side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who):
+    """Body in profile, facing right (his left side towards the camera): legs and arms swing front/back.
+    Far limbs are drawn first and darker. Returns the near hand position."""
+    ph = p.get('ph', 0.0)
+    s_ = math.sin(ph)
+    run = action == 'run'
+    stride, lift = (0.62, 0.30) if run else (0.40, 0.13)
+    sh_x, sh_y = r * 0.04, neck_y + r * 0.17
+    hip_x = 0.0
+
+    def leg(sgn, dark):
+        fx = sgn * s_ * stride * r
+        fy = -max(0.0, sgn * math.cos(ph)) * lift * r      # foot lifts while it swings forward
+        col = shade(c['pants'], 0.8) if dark else c['pants']
+        limb(ctx, hip_x, hip_y, fx, fy - r * 0.04, -r * (0.10 if run else 0.04), col, r * 0.085)
+        ellipse(ctx, fx + r * 0.07, fy - r * 0.035, r * 0.15, r * 0.065)
+        shaded_fill(ctx, shade(c['shoes'], 0.8) if dark else c['shoes'], lw * 0.6, fx + r * 0.07, fy - r * 0.035,
+                    r * 0.15, r * 0.065)
+
+    def arm(sgn, dark):
+        sw = -sgn * s_                                       # arms swing opposite to the leg on the same side
+        if run:
+            hx, hy, bend = sh_x + sw * 0.45 * r, sh_y + r * (0.40 - 0.12 * abs(sw)), r * 0.22
+        else:
+            hx, hy, bend = sh_x + sw * 0.38 * r, sh_y + r * (0.66 - 0.06 * abs(sw)), r * 0.06
+        col = shade(c['shirt'], 0.8) if dark else c['shirt']
+        skin = shade(c['skin'], 0.88) if dark else c['skin']
+        limb(ctx, sh_x, sh_y, hx, hy, bend, col, r * 0.075, skin, r * 0.068)
+        return hx, hy
+
+    arm(-1, True)
+    leg(-1, True)
+    leg(1, False)
+    # torso in profile: narrower, a little belly in front
+    bw = r * 0.27
+    ctx.move_to(-bw, hip_y + r * 0.05)
+    ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.5, neck_y, 0, neck_y)
+    ctx.curve_to(bw * 0.7, neck_y, bw * 1.25, neck_y + r * 0.3, bw * 1.05, hip_y + r * 0.05)
+    ctx.close_path()
+    shaded_fill(ctx, c['shirt'], lw, 0, (hip_y + neck_y) / 2, bw, (hip_y - neck_y) / 2)
+    ctx.move_to(-bw * 0.98, hip_y - r * 0.02)
+    ctx.line_to(bw * 1.02, hip_y - r * 0.02)
+    ctx.set_source_rgb(*shade(c['pants'], 0.7))
+    ctx.set_line_width(r * 0.07)
+    ctx.stroke()
+    ctx.move_to(bw * 0.25, neck_y + r * 0.03)                 # collar tip at the front
+    ctx.line_to(bw * 0.75, neck_y + r * 0.05)
+    ctx.line_to(bw * 0.35, neck_y + r * 0.17)
+    ctx.close_path()
+    fill_stroke(ctx, (1, 1, 1) if who != 'friend' else shade(c['shirt'], 0.85), lw * 0.5)
+    if who == 'boss':
+        ctx.move_to(bw * 0.7, neck_y + r * 0.06)
+        ctx.line_to(bw * 1.05, neck_y + r * 0.38)
+        ctx.line_to(bw * 0.85, neck_y + r * 0.45)
+        ctx.close_path()
+        fill_stroke(ctx, RED, lw * 0.6)
+    return arm(1, False)
+
+
 def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='idle', flip=False, appear=1.0,
               sc=None, held=None, vis=None):
     """Full-body cartoon character standing with feet at (gx, gy). Head radius r."""
@@ -793,56 +882,60 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     neck_y = hip_y - r * (0.62 + p['breath'])
     if sitting:
         office_chair(ctx, 0, hip_y, r, lw)
-    # legs (thin stick legs, small shoes)
-    for fx_, fy_ in (p['foot_l'], p['foot_r']):
-        fx, fy = fx_ * r, fy_ * r
-        if sitting:
-            fx *= 0.8
-        limb(ctx, fx * 0.55, hip_y, fx, fy - r * 0.04, r * 0.03 * (1 if fx > 0 else -1), c['pants'], r * 0.085)
-        ellipse(ctx, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
-        shaded_fill(ctx, c['shoes'], lw * 0.6, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
-    # torso
-    bw = r * 0.40
-    ctx.move_to(-bw, hip_y + r * 0.05)
-    ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.6, neck_y, 0, neck_y)
-    ctx.curve_to(bw * 0.6, neck_y, bw * 1.05, neck_y + r * 0.15, bw, hip_y + r * 0.05)
-    ctx.close_path()
-    shaded_fill(ctx, c['shirt'], lw, 0, (hip_y + neck_y) / 2, bw, (hip_y - neck_y) / 2)
-    # belt
-    ctx.move_to(-bw * 0.98, hip_y - r * 0.02)
-    ctx.line_to(bw * 0.98, hip_y - r * 0.02)
-    ctx.set_source_rgb(*shade(c['pants'], 0.7))
-    ctx.set_line_width(r * 0.07)
-    ctx.stroke()
-    rr(ctx, -r * 0.06, hip_y - r * 0.06, r * 0.12, r * 0.08, r * 0.02)
-    fill_stroke(ctx, (0.95, 0.80, 0.35), lw * 0.4)
-    # collar
-    for sx in (-1, 1):
-        ctx.move_to(0, neck_y + r * 0.03)
-        ctx.line_to(sx * r * 0.20, neck_y + r * 0.02)
-        ctx.line_to(sx * r * 0.12, neck_y + r * 0.17)
+    side = action in ('walk', 'run')
+    if side:
+        hand_r_pos = side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who)
+    else:
+        # legs (thin stick legs, small shoes)
+        for fx_, fy_ in (p['foot_l'], p['foot_r']):
+            fx, fy = fx_ * r, fy_ * r
+            if sitting:
+                fx *= 0.8
+            limb(ctx, fx * 0.55, hip_y, fx, fy - r * 0.04, r * 0.03 * (1 if fx > 0 else -1), c['pants'], r * 0.085)
+            ellipse(ctx, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
+            shaded_fill(ctx, c['shoes'], lw * 0.6, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
+        # torso
+        bw = r * 0.40
+        ctx.move_to(-bw, hip_y + r * 0.05)
+        ctx.curve_to(-bw * 1.05, neck_y + r * 0.15, -bw * 0.6, neck_y, 0, neck_y)
+        ctx.curve_to(bw * 0.6, neck_y, bw * 1.05, neck_y + r * 0.15, bw, hip_y + r * 0.05)
         ctx.close_path()
-        fill_stroke(ctx, (1, 1, 1) if who != 'friend' else shade(c['shirt'], 0.85), lw * 0.5)
-    # pocket
-    if who in ('me', 'friend'):
-        rr(ctx, bw * 0.25, neck_y + r * 0.26, r * 0.17, r * 0.15, r * 0.03)
-        ctx.set_source_rgb(*shade(c['shirt'], 0.75))
-        ctx.set_line_width(lw * 0.45)
+        shaded_fill(ctx, c['shirt'], lw, 0, (hip_y + neck_y) / 2, bw, (hip_y - neck_y) / 2)
+        # belt
+        ctx.move_to(-bw * 0.98, hip_y - r * 0.02)
+        ctx.line_to(bw * 0.98, hip_y - r * 0.02)
+        ctx.set_source_rgb(*shade(c['pants'], 0.7))
+        ctx.set_line_width(r * 0.07)
         ctx.stroke()
-    if who == 'boss':  # tie
-        ctx.move_to(0, neck_y + r * 0.05)
-        ctx.line_to(-r * 0.07, neck_y + r * 0.35)
-        ctx.line_to(0, neck_y + r * 0.50)
-        ctx.line_to(r * 0.07, neck_y + r * 0.35)
-        ctx.close_path()
-        fill_stroke(ctx, RED, lw * 0.6)
-    # arms
-    for sx, (hx, hy) in ((-1, p['hand_l']), (1, p['hand_r'])):
-        sx0, sy0 = sx * bw * 0.8, neck_y + r * 0.14
-        hx_, hy_ = hx * r * 0.72, neck_y + r * 0.14 + (hy + 0.45) * r * 0.72
-        limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.06, c['shirt'], r * 0.075, c['skin'], r * 0.068)
-        if sx > 0:
-            hand_r_pos = (hx_, hy_)
+        rr(ctx, -r * 0.06, hip_y - r * 0.06, r * 0.12, r * 0.08, r * 0.02)
+        fill_stroke(ctx, (0.95, 0.80, 0.35), lw * 0.4)
+        # collar
+        for sx in (-1, 1):
+            ctx.move_to(0, neck_y + r * 0.03)
+            ctx.line_to(sx * r * 0.20, neck_y + r * 0.02)
+            ctx.line_to(sx * r * 0.12, neck_y + r * 0.17)
+            ctx.close_path()
+            fill_stroke(ctx, (1, 1, 1) if who != 'friend' else shade(c['shirt'], 0.85), lw * 0.5)
+        # pocket
+        if who in ('me', 'friend'):
+            rr(ctx, bw * 0.25, neck_y + r * 0.26, r * 0.17, r * 0.15, r * 0.03)
+            ctx.set_source_rgb(*shade(c['shirt'], 0.75))
+            ctx.set_line_width(lw * 0.45)
+            ctx.stroke()
+        if who == 'boss':  # tie
+            ctx.move_to(0, neck_y + r * 0.05)
+            ctx.line_to(-r * 0.07, neck_y + r * 0.35)
+            ctx.line_to(0, neck_y + r * 0.50)
+            ctx.line_to(r * 0.07, neck_y + r * 0.35)
+            ctx.close_path()
+            fill_stroke(ctx, RED, lw * 0.6)
+        # arms
+        for sx, (hx, hy) in ((-1, p['hand_l']), (1, p['hand_r'])):
+            sx0, sy0 = sx * bw * 0.8, neck_y + r * 0.14
+            hx_, hy_ = hx * r * 0.72, neck_y + r * 0.14 + (hy + 0.45) * r * 0.72
+            limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.06, c['shirt'], r * 0.075, c['skin'], r * 0.068)
+            if sx > 0:
+                hand_r_pos = (hx_, hy_)
     # head on neck, tilted, spring hair
     hy = neck_y - r * 0.85
     p0 = pose(action, t - 0.07, mouth, expr, sc, held)
@@ -856,7 +949,7 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     ctx.translate(0, neck_y + lag_y)
     ctx.rotate(p['tilt'] + lag_rot)
     face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'] + lag_y / r * 3 - lag_rot * 2, vis=vis,
-         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now)
+         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now, side=side)
     ctx.restore()
     if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm'):
         hx_, hy_ = hand_r_pos
@@ -1954,6 +2047,9 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     lying = kind == 'bed' and (action == 'sleep' or expr == 'sleepy')
     mx = W * 0.64 if two else W / 2
     ox = W * 0.27
+    # walking/running direction: towards the other character, else alternate per scene (+1 right, -1 left)
+    wdir = -1 if two else (1 if si % 2 == 0 else -1)
+    face_left = (two and action == 'point') or (action in ('walk', 'run') and wdir < 0)
     env = sc['_env']
     fi = min(len(env) - 1, int(t * FPS))
     mouth = float(env[fi])
@@ -1993,7 +2089,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.scale(pz, pz)
     ctx.translate(-fx_ - sx_ * 0.4, -fy_ - sy_ * 0.4)
     bg = sc['_bg']
-    scroll = pose(action, t, mouth, expr)['scroll'] * r
+    scroll = pose(action, t, mouth, expr)['scroll'] * r * wdir
     pat = cairo.SurfacePattern(bg)
     pat.set_extend(cairo.EXTEND_REFLECT)
     m = cairo.Matrix()
@@ -2078,10 +2174,10 @@ def frame(ctx, sc, si, t, gt, total, nsc):
             for k_, a_ in ((3, 0.12), (1.5, 0.22)):
                 ctx.push_group()
                 character(ctx, mx, gy, r, 'me', expr, mouth, t - k_ / FPS * (2 if action == 'run' else 1), action,
-                          flip=two and action == 'point', appear=appear, sc=sc, held=held, vis=vis)
+                          flip=face_left, appear=appear, sc=sc, held=held, vis=vis)
                 ctx.pop_group_to_source()
                 ctx.paint_with_alpha(a_)
-        character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=two and action == 'point', appear=appear,
+        character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=face_left, appear=appear,
                   sc=sc, held=held, vis=vis)
 
     # furniture in front
