@@ -251,6 +251,8 @@ def fade_in(cv, t, dur=0.22):
 
 
 def labels(cv, t, sc, y=1330, start=0.6):
+    if S.get('clean') and S.get('cur_kind') not in ('brand', 'cta'):
+        return   # winner look: only the footage, the question, the timer and one caption line
     k = ease((t - start) / 0.5)
     lab, sub = str(sc.get('label', '') or ''), str(sc.get('sublabel', '') or '')
     if lab:
@@ -654,6 +656,8 @@ def scene_fx(sc):
 
 
 def fx_layer(cv, t, sc, front=False):
+    if S.get('clean') and S.get('cur_kind') not in ('brand', 'cta'):
+        return   # winner look: only the footage, the question, the timer and one caption line
     """Full-screen weather / particle overlay. back layer behind mascots, front layer (rain streaks) above."""
     fx = sc.get('_fx', '')
     if not fx:
