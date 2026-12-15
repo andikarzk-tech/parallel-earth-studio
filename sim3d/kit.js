@@ -286,7 +286,10 @@ export function makeKit(spec, msaa = 4) {
       }
     },
     vanish: {
-      init() { this.poofs = particles(400, 0xffffff, 0.09, {m: {emissive: 0xffffff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9}}); this.list = W_.props.filter(matches); if (!target) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind)); if (target === 'water' && W_.water) this.list.push(W_.water); this.list.forEach((o, i) => o.userData.vt = ON + 0.05 + (i / Math.max(1, this.list.length)) * 0.45); },
+      init() { this.poofs = particles(400, 0xffffff, 0.09, {m: {emissive: 0xffffff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9}}); this.list = W_.props.filter(matches);
+        if (['glass', 'windows', 'window'].includes(target)) { this.list = []; scene.traverse(m => { if (m.isMesh && m.material && (m.material.clearcoat > 0 || m.material.transparent && m.material.roughness < 0.15) && !m.userData.kind) { m.userData = {kind: 'glass', base: m.position.clone(), baseScale: m.scale.clone(), rnd: rnd()}; this.list.push(m); } }); }
+        if (!this.list.length && target && !['water', 'oxygen', 'air'].includes(target)) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind));   // unknown target: everyday things vanish
+        if (!target) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind)); if (target === 'water' && W_.water) this.list.push(W_.water); this.list.forEach((o, i) => o.userData.vt = ON + 0.05 + (i / Math.max(1, this.list.length)) * 0.45); },
       update(p, t) {
         for (const o of this.list) { const k = clamp((p - (o.userData.vt || ON)) / 0.05); const sc = 1 - ease(k); o.visible = sc > 0.01;
           if (o === W_.water) { o.position.y = 0.25 - ease(clamp((p - ON) / 0.5)) * 6; o.visible = true; continue; }
