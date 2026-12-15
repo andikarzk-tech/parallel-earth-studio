@@ -1,28 +1,21 @@
 {
- "title": "CHoCH and FVG Gold Entry Model Strategy Test",
+ "title": "CHoCH + FVG Retest Gold Entry Model",
  "topic": "CHoCH + FVG retest entry",
- "yt_title": "CHoCH + FVG | Gold Entry Model 📉 #shorts",
- "description": "Learn the 3-step CHoCH and FVG retest gold entry model. We report honest backtest results from 9.7 years of XAUUSD data.",
- "hashtags": "#xauusd #goldtrading #priceaction #smc #forextrading #backtesting",
+ "yt_title": "CHoCH + FVG | Gold Entry Model 📈 #shorts",
+ "description": "Learn the 2-step CHoCH and FVG entry model for gold trading. See what 9.7 years of backtest data revealed about FVG limit entries.",
+ "hashtags": "#xauusd #goldtrading #tradingstrategy #forextrading #choch #fvg #smartmoneyconcepts",
  "scenes": [
-  {
-   "type": "hook",
-   "head": [
-    "3-STEP GOLD",
-    "*ENTRY MODEL*"
-   ],
-   "say": "Gold entry model in three simple steps.",
-   "tag": "ENTRY MODEL"
-  },
   {
    "type": "chart",
    "pattern": "choch",
    "direction": "bull",
    "head": [
     "STEP 1",
-    "*FIND CHOCH*"
+    "*CHOCH*"
    ],
-   "say": "Price makes a low, lower high, lower low, then closes above the lower high for a CHoCH."
+   "say": "Gold entry model in two steps. Price makes a low, lower high, lower low, then closes above the lower high for a CHoCH.",
+   "tag": "ENTRY MODEL",
+   "big": true
   },
   {
    "type": "chart",
@@ -32,15 +25,16 @@
     "STEP 2",
     "*FVG RETEST*"
    ],
-   "say": "A three candle impulse leaves a fair value gap. Price retests the gap and continues up."
+   "say": "A three-candle impulse leaves a fair value gap box. Price returns for a retest and continues up.",
+   "big": true
   },
   {
    "type": "cta",
    "head": [
     "FOLLOW FOR",
-    "*REAL DATA*"
+    "*DAILY GOLD*"
    ],
-   "say": "On 9.7 years of gold data, standalone FVG limit entries lost money with a 0.92 profit factor. Follow Golden Pips. Not financial advice."
+   "say": "Backtest: FVG alone lost money, PF 0.92. Golden Pips. Not financial advice."
   }
  ],
  "format": "setup",
