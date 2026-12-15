@@ -1,0 +1,73 @@
+{
+ "format": "lesson",
+ "title": "Progress Update #4",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "topic": "Progress Update #4: backtests vs real data",
+ "yt_title": "Our Bitcoin Backtest Lied — Only 2 Systems Survived | Progress Update #4 #shorts",
+ "description": "Backtest trading strategy results: Bitcoin, 232 crypto coins, a gold EA and a BTC+ETH trend bot, tested on real exchange and broker data.\nEducational research only. Not financial advice.",
+ "hashtags": "#xauusd #gold #bitcoin #crypto #backtesting #algotrading #tradingresearch",
+ "scenes": [
+  {
+   "type": "hook",
+   "tag": "PROGRESS UPDATE #4",
+   "head": [
+    "DO BACKTESTS",
+    "*LIE?*"
+   ],
+   "say": "Most traders think a winning backtest means a winning strategy. Our data proved otherwise."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "BITCOIN",
+    "*STRUCTURE EA*"
+   ],
+   "big": "1.37",
+   "label": "PF on CFD data, lost on Binance",
+   "say": "Our Bitcoin strategy hit a 1.37 profit factor on broker CFD data, then lost money on real Binance data."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "232 COINS",
+    "*ROTATION*"
+   ],
+   "big": "-97%",
+   "label": "Worst version, 2022-2026",
+   "say": "We tested crypto rotation on 232 coins, including dead ones like LUNA. Every version lost 56 to 97 percent since 2022."
+  },
+  {
+   "type": "points",
+   "head": [
+    "MEMECOIN",
+    "*LAB*"
+   ],
+   "points": [
+    "Paper results still negative",
+    "Final test decides its future"
+   ],
+   "say": "Our memecoin lab is still red."
+  },
+  {
+   "type": "points",
+   "head": [
+    "2 SYSTEMS",
+    "*SURVIVED*"
+   ],
+   "points": [
+    "Gold EA: PF 1.39, 9 years broker data",
+    "BTC + ETH trend bot beat buy & hold"
+   ],
+   "say": "Two systems survived: our gold EA, with a 1.39 profit factor on nine years of broker data, and our Bitcoin and Ethereum trend bot, which beat buy and hold."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "MOST EDGES",
+    "*DIE*"
+   ],
+   "say": "Most edges die when data changes. Not financial advice. Subscribe to Golden Pips."
+  }
+ ]
+}
