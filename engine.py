@@ -2297,10 +2297,10 @@ def sfx_track(n, starts, kinds, scenes=None):
     return out
 
 
-def pixabay_pick(key, q, used):
+def pixabay_pick(key, q, used, vtype='film'):
     import requests
     r = requests.get('https://pixabay.com/api/videos/', timeout=30,
-                     params={'key': key, 'q': q[:100], 'per_page': 20, 'safesearch': 'true', 'video_type': 'film'})
+                     params={'key': key, 'q': q[:100], 'per_page': 20, 'safesearch': 'true', 'video_type': vtype})
     hits = [h for h in r.json().get('hits', []) if h['id'] not in used and h.get('duration', 0) >= 4]
     if not hits:
         r = requests.get('https://pixabay.com/api/videos/', timeout=30, params={'key': key, 'q': ' '.join(q.split()[:2]), 'per_page': 20, 'safesearch': 'true'})
@@ -2402,7 +2402,7 @@ def ai_art(prompt, path, seed, log=print):
     return None
 
 
-def fetch_backgrounds(scenes, work, log=print, title=''):
+def fetch_backgrounds(scenes, work, log=print, title='', motion=False):
     """Every scene (except the CTA) gets a picture of what is being explained: first an AI illustration of the event
     (scene 'art'), else real footage, else a photo with slow pan."""
     import requests
@@ -2418,12 +2418,19 @@ def fetch_backgrounds(scenes, work, log=print, title=''):
         return (pth, f'AI art ({src})') if src else (None, None)
 
     def grab(q, base, prompt=''):
-        pth, info = art(prompt, base, int(hashlib.md5((base + prompt).encode()).hexdigest()[:6], 16))
-        if pth:
-            return pth, info
-        if not pkey:
-            return None, None
-        vid, url = pixabay_pick(pkey, q, used)
+        vid = url = None
+        if motion and pkey and q:   # winner look: real moving footage first (films and CGI animation), stills only as fallback
+            try:
+                vid, url = pixabay_pick(pkey, q, used, 'all')
+            except Exception as e:
+                log(f'    pixabay video "{q}" failed: {str(e)[:80]}')
+        if not url:
+            pth, info = art(prompt, base, int(hashlib.md5((base + prompt).encode()).hexdigest()[:6], 16))
+            if pth:
+                return pth, info
+            if not pkey:
+                return None, None
+            vid, url = pixabay_pick(pkey, q, used)
         ext = '.mp4'
         if not url:
             vid, url = pixabay_image(pkey, q, used)
@@ -2545,7 +2552,7 @@ def build(cfg, out_dir=None, workers=2, log=print):
     total = sum(frames)
     vo = np.concatenate(segs)
     vo = np.pad(vo, (0, max(0, int(total * SR) - len(vo))))[:int(total * SR)]
-    fetch_backgrounds(scenes, work, log, str(cfg.get('title', '')))
+    fetch_backgrounds(scenes, work, log, str(cfg.get('title', '')), str(cfg.get('look', '')).lower() == 'pov')
     starts = np.cumsum([0] + frames[:-1])
     for j, sc in enumerate(scenes):
         sc['_idx'] = j

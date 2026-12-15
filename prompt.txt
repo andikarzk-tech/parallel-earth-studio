@@ -22,6 +22,10 @@ WINNER LOOK (these rules WIN over any older rule further below)
 - If the topic has a time limit ("for 5 seconds"), move through it second by second ("Second one: ...", "Second three: ...") and add the
   top-level key "timer" with that number of seconds; otherwise "timer": 0.
 - Order: 6-8 event scenes, then "brand". No "cta" scene.
+- MOTION: every scene is shown with REAL MOVING stock video found by its "bg" query, so "bg" (2-4 words) must name footage that
+  really exists and moves, showing the event happening: e.g. "asteroid explosion space", "meteor shower night", "tsunami wave city",
+  "city fire night", "lightning storm city", "earthquake building collapse", "volcano eruption lava", "people running street",
+  "planet explosion animation", "black hole animation". Never an abstract or impossible query. "art" stays as the backup still.
 
 THE HOSTS
 - TERRA ("terra"): our normal Earth. Curious, a bit nervous, asks the questions and reacts with short funny lines.
