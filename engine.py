@@ -2440,7 +2440,8 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
         a, b = float(starts[j]), float(starts[j] + frames[j])
         spec = {'place': place, 'event': event, 'target': target, 'cam': cam, 'seed': seed,
                 'p0': round(0.1 + 0.9 * (a - t_start) / max(1e-3, t_end - t_start), 4),
-                'p1': round(0.1 + 0.9 * (b - t_start) / max(1e-3, t_end - t_start), 4), 'dur': round(frames[j] + 0.5, 2)}
+                'p1': round(0.1 + 0.9 * (b - t_start) / max(1e-3, t_end - t_start), 4), 'dur': round(frames[j] + 0.5, 2),
+                'scale': float(os.environ.get('PE_SIM_SCALE', '0.75'))}   # render at 75% and upscale: ~1.7x faster, same look
         mp4 = os.path.join(work, f'sim_{j + 1:02d}.mp4')
         t0 = time.time()
         r = subprocess.run(['bash', os.path.join(SIM_DIR, 'clip.sh'), json.dumps(spec), mp4, str(FPS)],
