@@ -238,6 +238,8 @@ def twin_mark(cv, cx, cy, s, a=1.0):
 
 
 def brand_tag(cv, a=1.0):
+    if S.get('clean'):
+        return
     twin_mark(cv, 412, 150, 0.16, a)
     text(cv, 'PARALLEL EARTH', 448, 162, 34, WHITE, 0.85 * a, 'Bold', 'left', 4)
 
@@ -1004,6 +1006,8 @@ def headline(cv, head, t, y0=430, maxsize=108):
     """Kinetic headline on a glass panel: panel springs open, border draws itself, words slam in, accent words send a
     shockwave, then a light sweep passes over the panel."""
     skia = S['skia']
+    if S.get('clean') and S.get('cur_kind') not in ('brand', 'cta'):
+        return   # winner style: one question title on top for the whole video instead of per-scene panels
     lines = parse_head(head)
     if not lines:
         return
@@ -1103,6 +1107,10 @@ def hud(cv, t, D, sc):
     kind = str(sc.get('type', '')).lower()
     acc = S['accent']
     T, t0, n, idx = sc.get('_T'), sc.get('_t0'), sc.get('_n'), int(sc.get('_idx', 0))
+    if S.get('clean'):
+        if kind not in ('brand', 'cta'):
+            pov_hud(cv, t, sc)
+        return
     if T:
         p = clamp((float(t0) + t) / float(T))
         cv.drawRect(skia.Rect(0, 0, W, 12), paint(WHITE, 0.18))
@@ -1127,6 +1135,50 @@ def hud(cv, t, D, sc):
     ky = (t * 0.35) % 1
     yy = y0 + (y1 - y0) * ky
     cv.drawRect(skia.Rect(x0, yy, x1, yy + 3), paint(acc, 0.12))
+
+
+def pov_hud(cv, t, sc):
+    """Winner layout (What-If simulations with millions of views): the question stays on top, a live timer counts the
+    seconds of the scenario, nothing else on screen."""
+    skia = S['skia']
+    q = S.get('qtitle') or ''
+    if q:
+        size, words = 66, q.upper().split()
+        f = font(size, 'Black')
+        lines, cur = [], ''
+        for w in words:
+            tst = (cur + ' ' + w).strip()
+            if f.measureText(tst) > 960 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = tst
+        if cur:
+            lines.append(cur)
+        y = 250
+        stroke = skia.Paint(AntiAlias=True, Color=0xFF05070F, Style=skia.Paint.kStroke_Style, StrokeWidth=12)
+        stroke.setStrokeJoin(skia.Paint.kRound_Join)
+        for ln in lines[:3]:
+            x = 540 - f.measureText(ln) / 2
+            cv.drawString(ln, x, y, f, stroke)
+            cv.drawString(ln, x, y, f, paint(WHITE))
+            y += size * 1.12
+        ty = y + 40
+    else:
+        ty = 330
+    tm = S.get('timer') or 0
+    T, t0 = sc.get('_T'), sc.get('_t0')
+    if tm and T and t0 is not None:
+        end = S.get('t_end') or float(T)
+        sec = tm * clamp((float(t0) + t) / max(end, 1.0))
+        num = f'{sec:.1f}'
+        f2 = font(150, 'Black')
+        x = 540 - f2.measureText(num) / 2
+        stroke = skia.Paint(AntiAlias=True, Color=0xFF05070F, Style=skia.Paint.kStroke_Style, StrokeWidth=16)
+        cv.drawString(num, x, ty + 120, f2, stroke)
+        cv.drawString(num, x, ty + 120, f2, paint(0xFFFF4D4D if sec >= tm * 0.8 else WHITE))
+        lab = f'SECONDS / {tm:g}'
+        f3 = font(34, 'Bold')
+        cv.drawString(lab, 540 - f3.measureText(lab) / 2, ty + 168, f3, paint(WHITE, 0.85))
 
 
 # ---- pictogram icons (drawn in a 100x100 box centred on 0,0)
@@ -1761,6 +1813,8 @@ def mascot_layer(cv, t, sc):
     if not S.get('duo'):
         return
     kind = str(sc.get('type', '')).lower()
+    if S.get('clean') and kind not in ('brand', 'cta'):
+        return
     idx = int(sc.get('_idx', 0))
     tl = sc.get('_tl') or []
     env = sc.get('_env') or []
@@ -1922,19 +1976,20 @@ def captions(cv, t, sc):
         return
     words = [re.sub(r'[^\w%°+\-.\'’$,]', '', w).strip('.,;:') .upper() for w, _, _ in cur]
     words = [w for w in words if w] or ['']
-    if S.get('duo') and cur_who in CHAR:
+    clean = S.get('clean') and str(sc.get('type', '')).lower() not in ('brand', 'cta')
+    if S.get('duo') and cur_who in CHAR and not clean:
         bubble(cv, t, cur, words, cur_who)
         return
-    size = 86
+    size = 100 if clean else 86
     f = font(size, 'Black')
     sp = f.measureText(' ')
     total = sum(f.measureText(w) for w in words) + sp * (len(words) - 1)
-    maxw = 600 if S.get('duo') else 980
+    maxw = 980 if clean else (600 if S.get('duo') else 980)
     while total > maxw and size > 46:
         size -= 6; f = font(size, 'Black'); sp = f.measureText(' ')
         total = sum(f.measureText(w) for w in words) + sp * (len(words) - 1)
     pop = ease((t - cur[0][1]) / 0.12)
-    y = 1585
+    y = 1150 if clean else 1585
     cv.save(); cv.translate(540, y); s_ = 0.85 + 0.15 * pop; cv.scale(s_, s_); cv.translate(-540, -y)
     x = 540 - total / 2
     stroke = skia.Paint(AntiAlias=True, Color=0xFF05070F, Style=skia.Paint.kStroke_Style, StrokeWidth=14)
@@ -1942,7 +1997,7 @@ def captions(cv, t, sc):
     for w, (_, a, b) in zip(words, cur):
         active = a <= t < b + 0.05
         cv.drawString(w, x, y + size * 0.35, f, stroke)
-        hi = CHAR[cur_who]['hi'] if cur_who in CHAR else CAPTION_HI
+        hi = CAPTION_HI if clean else (CHAR[cur_who]['hi'] if cur_who in CHAR else CAPTION_HI)
         cv.drawString(w, x, y + size * 0.35, f, paint(hi if active else WHITE))
         x += f.measureText(w) + sp
     cv.restore()
@@ -2068,6 +2123,15 @@ def setup_state(cfg):
     S['accent'] = ACCENTS.get(str(cfg.get('accent', 'orange')).lower(), ACCENTS['orange'])
     S['style'] = str(cfg.get('style', 'space')).lower()
     S['duo'] = any(isinstance(x, dict) and x.get('lines') for x in cfg.get('scenes', []))
+    S['clean'] = str(cfg.get('look', '')).lower() == 'pov'   # winner-style: full-screen scene, top question, timer, no HUD/mascots
+    S['qtitle'] = re.sub(r'\s*#\w+', '', str(cfg.get('yt_title') or cfg.get('title') or '')).strip()
+    S['qtitle'] = re.sub(r'[^\w\s?!\'’,.:-]', '', S['qtitle']).strip()
+    try:
+        S['timer'] = float(cfg.get('timer') or 0)
+    except Exception:
+        S['timer'] = 0.0
+    ends = [x.get('_t0') for x in cfg.get('scenes', []) if isinstance(x, dict) and str(x.get('type', '')).lower() in ('brand', 'cta') and x.get('_t0') is not None]
+    S['t_end'] = float(min(ends)) if ends else None
     S['spr'] = {}
     sdir = os.environ.get('PE_SPRITE_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sprites')
     if str(cfg.get('hosts', '3d')).lower() != '2d':
@@ -2093,6 +2157,7 @@ def render_scene(args):
            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     kind = str(sc.get('type', 'fact')).lower()
+    S['cur_kind'] = kind
     bgp = open_bg(sc['_bg'], D) if sc.get('_bg') and os.path.exists(sc['_bg']) else None
     bgl = open_bg(sc['_bgL'], D, 540, H) if sc.get('_bgL') and os.path.exists(sc['_bgL']) else None
     bgr = open_bg(sc['_bgR'], D, 540, H) if sc.get('_bgR') and os.path.exists(sc['_bgR']) else None
@@ -2143,6 +2208,7 @@ def still(cfg, i, D, t, path):
     sc = cfg['scenes'][i]
     sc['_fx'] = scene_fx(sc)
     fn = SCENES.get(str(sc.get('type', 'fact')).lower(), sc_fact)
+    S['cur_kind'] = str(sc.get('type', 'fact')).lower()
     surf = skia.Surface(W, H)
     S['bgimg'] = S['bgL'] = S['bgR'] = None
     S['bg_art'] = os.path.basename(str(sc.get('_bg', ''))).startswith('art_')
@@ -2284,9 +2350,13 @@ def scene_query(sc, cfg_title=''):
     return ' '.join(words)
 
 
-ART_STYLE = ('vibrant 3D cartoon illustration, playful animated movie style, dramatic cinematic lighting, saturated colors, '
+ART_STYLE_CARTOON = ('vibrant 3D cartoon illustration, playful animated movie style, dramatic cinematic lighting, saturated colors, '
              'exaggerated epic scale, one clear main subject in the middle of the frame, deep background with atmosphere, '
              'no text, no letters, no words, no logos, no watermark, no close-up human faces')
+ART_STYLE_POV = ('photorealistic cinematic 3D simulation render, realistic physics and lighting, eye-level point of view of a person '
+                 'standing in an ordinary everyday place (backyard, city street, rooftop, beach, kitchen), the disaster clearly happening right now, '
+                 'vertical 9:16 framing, sharp detail, no text, no letters, no words, no logos, no watermark, no close-up human faces')
+ART_STYLE = ART_STYLE_POV if os.environ.get('PE_LOOK', 'pov') == 'pov' else ART_STYLE_CARTOON
 _ART_LAST = [0.0]
 _CF_EMPTY = [False]
 

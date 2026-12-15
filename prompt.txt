@@ -11,6 +11,18 @@ VIRAL FORMULA (from What-If Shorts that got 10x-1000x their channel's normal vie
 - Second 0-2 shows the catastrophe already happening; escalate every 5 seconds; never explain before you show.
 - LOOP: the very last spoken line should flow naturally back into the first line, so the video replays smoothly.
 
+WINNER LOOK (these rules WIN over any older rule further below)
+- Copy the format of What-If simulations with millions of views: the whole video is ONE realistic situation seen from an ordinary
+  place (a backyard, a city street, a rooftop pool, a beach, a kitchen). Every scene before "brand" is type "event" with its own "art";
+  do NOT use title, globe, counter, bars, words, compare, distance, wave, timeline, fact, split, prop or icons scenes.
+- "art" for every event = a realistic photographic scene of that ordinary place at that exact moment of the disaster (NOT cartoon).
+  Keep the SAME place across all scenes so it feels like one continuous simulation, getting worse scene by scene.
+- The lines talk to the viewer as "you": what YOU see, hear and feel right now ("Your ears pop.", "The pool water starts boiling.").
+  Short, physical, concrete. Terra and Para still alternate lines, but they describe what happens, they do not chat with each other.
+- If the topic has a time limit ("for 5 seconds"), move through it second by second ("Second one: ...", "Second three: ...") and add the
+  top-level key "timer" with that number of seconds; otherwise "timer": 0.
+- Order: 6-8 event scenes, then "brand". No "cta" scene.
+
 THE HOSTS
 - TERRA ("terra"): our normal Earth. Curious, a bit nervous, asks the questions and reacts with short funny lines.
 - PARA ("para"): Earth from the parallel timeline where the "what if" really happened. Confident, playful, explains what happened in her world with real facts.

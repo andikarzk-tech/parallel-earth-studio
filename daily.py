@@ -386,6 +386,8 @@ def validate(cfg):
     sc = cfg.get('scenes')
     assert isinstance(sc, list) and 6 <= len(sc) <= 10, 'need 6-10 scenes'
     assert sc[0].get('type') == 'event', 'scene 1 must be an event (hook visual)'
+    body = [x for x in sc if str(x.get('type', '')).lower() not in ('brand', 'cta')]
+    assert sum(1 for x in body if str(x.get('type', '')).lower() == 'event') >= len(body) - 1, 'winner look: content scenes must be event scenes'
     def scene_text(s):
         ls = s.get('lines') or []
         if ls:
@@ -571,6 +573,13 @@ def daily_run(cid):
             cfg['accent'], cfg['style'] = genes['accent'], genes['style']
             cfg['min_seconds'] = MIN_SECONDS
             cfg['speed'] = float(genes['speed'])
+            cfg['look'] = 'pov'   # winner layout: full-screen realistic scene, question on top, timer, no HUD/mascots until the end
+            m_ = re.search(r'for (?:just )?(\d+(?:\.\d+)?) seconds?', cfg.get('title', '') + ' ' + cfg.get('yt_title', ''), re.I)
+            try:
+                cfg['timer'] = float(cfg.get('timer') or (m_.group(1) if m_ else 0))
+            except Exception:
+                cfg['timer'] = 0
+            cfg['scenes'] = [x for x in cfg['scenes'] if str(x.get('type', '')).lower() != 'cta']   # no CTA card: ending loops back
             os.makedirs(CONF_DIR, exist_ok=True)
             conf_path = os.path.join(CONF_DIR, f'{WIB:%Y-%m-%d}_{i:02d}.json')
             if not MOCK:

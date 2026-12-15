@@ -22,7 +22,7 @@ BULL = 0xFF22C55E
 BEAR = 0xFFEF4444
 BLUE = 0xFF60A5FA
 PURPLE = 0xFFA78BFA
-TAGS = {'brief': 'XAUUSD DAILY BRIEF', 'lesson': 'BACKTEST LAB', 'mindset': 'TRADER MINDSET'}
+TAGS = {'setup': 'ENTRY MODEL', 'brief': 'XAUUSD DAILY BRIEF', 'lesson': 'BACKTEST LAB', 'mindset': 'TRADER MINDSET'}
 
 S = {}
 

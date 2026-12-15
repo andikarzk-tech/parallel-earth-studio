@@ -23,7 +23,7 @@ YT_SECRET = os.environ.get('YT_CLIENT_SECRET', '').strip()
 YT_REFRESH = os.environ.get('GP_YT_REFRESH_TOKEN', '').strip()
 PREVIEW = MODE.startswith('preview')   # preview | preview-brief | preview-lesson | preview-mindset
 YT_ON = bool(YT_ID and YT_SECRET and YT_REFRESH) and not PREVIEW
-SLOTS = {'brief': '14:00', 'lesson': '20:00', 'mindset': '02:00', 'lesson2': '08:00'}   # WIB = 07:00, 13:00, 19:00, 01:00 UTC
+SLOTS = {'brief': '14:00', 'lesson': '20:00', 'mindset': '02:00', 'lesson2': '08:00', 'setup': '02:00'}   # WIB = 07:00, 13:00, 19:00, 01:00 UTC
 PROMPT = open(os.path.join(ROOT, 'prompt.txt'), encoding='utf-8').read()
 
 # Backtest Lab: one tested idea per video (facts in method.md). (topic, chart pattern)
@@ -42,6 +42,12 @@ LESSONS = [('Scalping gold on M5: 1,400 variations tested', 'trend'), ('Fair val
            ('Strategy B: the 24-hour breakout explained', 'bos'), ('Why our old SMC method failed the test', 'fvg'),
            ('Optimizing strategy weights: the overfitting trap', 'trend'), ('Risk 1% vs 3% per trade: the drawdown math from our tests', 'trend'),
            ('Most edges are the trend in disguise', 'trend'), ('Prop firm mode: dynamic risk from drawdown room', 'trend')]
+# Winner format (Dec 2026 outliers: "CHoCH + BOS + Golden Zone | SMC Short Entry Strategy" 167K views on a 1.2K channel, 22 s):
+# one animated entry model on the chart, almost no talk, 20-30 seconds.
+SETUPS = [('CHoCH + FVG retest entry', ['choch', 'fvg']), ('Liquidity sweep + CHoCH reversal', ['sweep', 'choch']),
+          ('BOS + order block entry', ['bos', 'ob']), ('Sell-side sweep into fair value gap', ['sweep', 'fvg']),
+          ('Bearish CHoCH + FVG short', ['choch_bear', 'fvg_bear']), ('Order block mitigation entry', ['ob']),
+          ('BOS + FVG continuation', ['bos', 'fvg']), ('Bearish sweep + order block short', ['sweep_bear', 'ob_bear'])]
 MINDSET = ['why most backtests lie (and how to catch it)', 'a 20 percent drawdown is normal for a real system', 'months with zero trades are part of the plan',
            'growing risk slowly: 0.5 to 0.75 to 1 percent', 'why scalping feels productive but loses money', 'two losses and the day is over',
            'trusting a system during a losing streak', 'process over outcome', 'why a 46 percent win rate can still be profitable',
@@ -100,9 +106,13 @@ def pick_models():
     return (good + [n for n in names if n not in good and not any(b in n for b in bad)])[:7]
 
 
+CUR_FMT = ['']
+
+
 def validate(cfg):
     sc = cfg.get('scenes')
-    assert isinstance(sc, list) and 5 <= len(sc) <= 8, 'need 5-8 scenes'
+    setup = (cfg.get('format') or CUR_FMT[0]) == 'setup'
+    assert isinstance(sc, list) and (3 if setup else 5) <= len(sc) <= 8, 'need 5-8 scenes'
     assert sc[0].get('type') == 'hook' and sc[-1].get('type') == 'cta', 'first hook, last cta'
     for s in sc:
         assert s.get('type') in engine.SCENES and str(s.get('say', '')).strip(), 'bad scene'
@@ -111,7 +121,7 @@ def validate(cfg):
             assert p in engine.PATTERNS, f'bad pattern {p}'
             s['pattern'] = p + ('_bear' if str(s.get('direction', 'bull')).lower().startswith('bear') else '')
     words = sum(len(str(s['say']).split()) for s in sc)
-    assert 60 <= words <= 130, f'{words} words'
+    assert (35 if setup else 60) <= words <= (80 if setup else 130), f'{words} words'
     banned = re.compile(r'\b(buy now|sell now|guaranteed|get rich|signal)\b', re.I)
     assert not banned.search(json.dumps(cfg)), 'banned phrase'
     assert cfg.get('yt_title'), 'missing yt_title'
@@ -189,13 +199,25 @@ def script(models, fmt, force=None):
                 f'Suggested flow: hook (the claim or myth), chart (the idea), stat (the tested result, e.g. profit factor or pass count), '
                 f'points (why it passed or failed), cta.')
         name = topic
+    elif fmt == 'setup':
+        name, pats = next_item(SETUPS, key=lambda x: x[0])
+        steps = ', '.join(f'chart (pattern "{p.split("_")[0]}", direction {"bear" if p.endswith("_bear") else "bull"})' for p in pats)
+        task = (f'FORMAT: ENTRY MODEL "{name}" (winner format: 20-30 seconds, the chart does the talking). '
+                f'Exactly these scenes: hook, {steps}, cta. Total spoken words 40-70. '
+                f'hook: max 8 words, names the model as a 3-step recipe (e.g. "Gold entry model in three steps."). '
+                f'Each chart scene: head = the step name (e.g. ["STEP 1","*CHoCH*"]), say = one short sentence per label, in order. '
+                f'If the RESEARCH LOG has a tested result for this idea, say it in one honest line in the cta; otherwise say it is shown for education. '
+                f'yt_title: "<pattern names joined by +> | Gold Entry Model" + one emoji, max 60 chars, ends with #shorts.')
     else:
         name = next_item(MINDSET)
         task = (f'FORMAT: TRADER MINDSET about "{name}". No chart scenes. Suggested flow: hook, quote, stat (simple math), points, cta.')
     base = (PROMPT + '\n\nRESEARCH LOG (GoldenPipsID\'s own tested system and results; call it "the Golden Pips System"; '
             'never contradict it, never add rules or numbers that are not in it):\n' + METHOD + '\n\n' + task + '\nReturn only the JSON.')
+    CUR_FMT[0] = fmt
     cfg = gemini(models, base)
     try:   # second pass: strict editor against the method and the policy rules
+        if fmt == 'setup':
+            raise RuntimeError('entry model stays short (no editor pass)')
         better = gemini(models[:3], EDITOR + '\n\nMETHOD:\n' + METHOD + '\n\nSCRIPT:\n' + json.dumps(cfg, ensure_ascii=False))
         if len(better.get('scenes', [])) == len(cfg['scenes']):
             cfg = better
@@ -245,7 +267,7 @@ def check_channel(tok):
 
 
 # Playlist per format, found by title prefix on the channel (no hard-coded IDs).
-PLAYLISTS = {'brief': 'Gold System Check', 'lesson': 'Backtest Lab', 'mindset': 'Trader Mindset'}
+PLAYLISTS = {'brief': 'Gold System Check', 'lesson': 'Backtest Lab', 'mindset': 'Trader Mindset', 'setup': 'Gold Entry Models'}
 _PL_CACHE = {}
 _PL_WARNED = {}
 
@@ -366,7 +388,8 @@ def tg_video(cid, path, cfg, yt):
 # ---------------- main ----------------
 def plan():
     weekend = WIB.weekday() >= 5
-    order = ['lesson', 'mindset', 'lesson2'] if weekend else ['brief', 'lesson', 'mindset']
+    # entry model first every day (winner format); then brief on weekdays, Backtest Lab on weekends
+    order = ['setup', 'lesson', 'mindset'] if weekend else ['setup', 'brief', 'lesson']
     if PREVIEW:
         return [MODE.split('-', 1)[1]] if '-' in MODE else order[:1]
     return order[:N]

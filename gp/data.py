@@ -169,9 +169,14 @@ def brief_config(d, now_utc):
                    'say': rnd.choice(['This is education, not financial advice. Follow Golden Pips for the system check every trading day.',
                                       'Not financial advice. Follow Golden Pips for tested gold strategies, wins and losses.'])})
     bias = scenes[1]['head'][1].strip('*')
+    try:
+        _sd = datetime.datetime.strptime(str(d.get('date'))[:10], '%Y-%m-%d')   # session date, not run date
+    except Exception:
+        _sd = now_utc
     return {
         'format': 'brief', 'title': f"Gold Daily Brief {now_utc:%Y-%m-%d}", 'voice': 'am_michael', 'speed': 1.05,
-        'yt_title': f"Gold {'Jumped' if up else 'Dropped'} ${usd:,.0f}: Buy, Sell or Wait? {'🚀' if up else '😱'} ({now_utc:%b} {now_utc.day}) #shorts",
+        'yt_title': (f"Gold {'Jumped' if up else 'Dropped'} ${usd:,.0f}: Buy, Sell or Wait? {'🚀' if up else '😱'} ({_sd:%b} {_sd.day}) #shorts" if usd >= 20 else
+                     f"Gold Went Nowhere: Trade or Wait? 🤔 ({_sd:%b} {_sd.day}) #shorts"),
         'description': (f"Gold closed at {c:,.2f} ({chg}). Bias: {bias.lower()}. Previous day high {d['pdh']:,.2f}, low {d['pdl']:,.2f}, "
                         f"5-day range {d['wl']:,.2f} - {d['wh']:,.2f}.\n"
                         f"Analysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\n"
