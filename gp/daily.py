@@ -113,7 +113,9 @@ def validate(cfg):
     sc = cfg.get('scenes')
     setup = (cfg.get('format') or CUR_FMT[0]) == 'setup'
     assert isinstance(sc, list) and (3 if setup else 5) <= len(sc) <= 8, 'need 5-8 scenes'
-    assert sc[0].get('type') == 'hook' and sc[-1].get('type') == 'cta', 'first hook, last cta'
+    assert sc[0].get('type') in (('chart',) if setup else ('hook',)) and sc[-1].get('type') == 'cta', 'first hook (entry model: chart), last cta'
+    if setup:
+        assert len(str(sc[-1].get('say', '')).split()) <= 16, 'entry model cta too long'
     for s in sc:
         assert s.get('type') in engine.SCENES and str(s.get('say', '')).strip(), 'bad scene'
         if s['type'] == 'chart':
@@ -203,11 +205,13 @@ def script(models, fmt, force=None):
         name, pats = next_item(SETUPS, key=lambda x: x[0])
         steps = ', '.join(f'chart (pattern "{p.split("_")[0]}", direction {"bear" if p.endswith("_bear") else "bull"})' for p in pats)
         task = (f'FORMAT: ENTRY MODEL "{name}" (winner format: 20-30 seconds, the chart does the talking). '
-                f'Exactly these scenes: hook, {steps}, cta. Total spoken words 40-70. '
-                f'hook: max 8 words, names the model as a 3-step recipe (e.g. "Gold entry model in three steps."). '
+                f'Exactly these scenes and NO hook scene: {steps}, cta. Total spoken words 35-60. '
+                f'The chart is on screen from the first frame: the first chart say STARTS with a hook of max 8 words that names the '
+                f'model as a {len(pats)}-step recipe (e.g. "Gold entry model in {len(pats)} steps."), then the step. '
                 f'Each chart scene: head = the step name (e.g. ["STEP 1","*CHoCH*"]), say = one short sentence per label, in order. '
-                f'If the RESEARCH LOG has a tested result for this idea, say it in one honest line in the cta; otherwise say it is shown for education. '
-                f'yt_title: "<pattern names joined by +> | Gold Entry Model" + one emoji, max 60 chars, ends with #shorts.')
+                f'cta: max 12 words. If the RESEARCH LOG has a tested result for this idea, give it in a few words '
+                f'(e.g. "Backtest: FVG alone lost money, PF 0.92."), then "Not financial advice." '
+                f'yt_title: "<pattern names joined by +> | Gold Entry Model" + 📈 for a bull model or 📉 for a bear model, max 60 chars, ends with #shorts.')
     else:
         name = next_item(MINDSET)
         task = (f'FORMAT: TRADER MINDSET about "{name}". No chart scenes. Suggested flow: hook, quote, stat (simple math), points, cta.')
@@ -230,8 +234,10 @@ def script(models, fmt, force=None):
     cfg['voice'] = 'am_michael'
     cfg['speed'] = 1.05
     for s in cfg['scenes']:
-        if s['type'] == 'hook':
+        if s['type'] == 'hook' or (fmt == 'setup' and s is cfg['scenes'][0]):
             s['tag'] = engine.TAGS[fmt]
+        if fmt == 'setup' and s['type'] == 'chart':
+            s['big'] = True   # winner layout: chart fills most of the screen
     return cfg
 
 

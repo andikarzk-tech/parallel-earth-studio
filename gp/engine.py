@@ -462,7 +462,7 @@ def sc_chart(cv, t, D, sc):
     else:
         name = str(sc.get('pattern', 'trend')).lower()
         cs, ann, n_ctx = pattern(name, int(hashlib.md5(str(sc.get('head')).encode()).hexdigest()[:4], 16) % 50 + 3)
-        draw_chart(cv, t, D, cs, ann, n_ctx, (70, 640, 1010, 1380))
+        draw_chart(cv, t, D, cs, ann, n_ctx, (30, 560, 1050, 1480) if sc.get('big') else (70, 640, 1010, 1380))
 
 
 def sc_points(cv, t, D, sc):
