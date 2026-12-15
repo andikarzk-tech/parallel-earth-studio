@@ -100,7 +100,7 @@ def slug(s):
 
 # ---------------------------------------------------------------- mascot
 def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0, vis=None, gaze=0.0,
-         brow_up=0.0, blink_now=False, side=False):
+         brow_up=0.0, blink_now=False, side=False, back=False):
     """Head of a character. side=True: profile facing right (the viewer sees his left side). r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
     lw = r * 0.07
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -142,6 +142,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         ctx.stroke()
     else:
         hair(ctx, cx, cy, r, who, expr, hair_lag, lw)
+        if back:
+            return
         # nose
         ctx.move_to(cx - r * 0.03, cy + r * 0.06)
         ctx.curve_to(cx + r * 0.09, cy + r * 0.08, cx + r * 0.09, cy + r * 0.17, cx - r * 0.02, cy + r * 0.17)
@@ -149,6 +151,8 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         ctx.set_line_width(lw * 0.65)
         ctx.stroke()
     eye_sides = ((1, 0.46),) if side else ((-1, 0.36), (1, 0.36))
+    if back:  # seen from behind: just the back of the head and the hair
+        return
 
     # eyebrows
     brow = {'angry': (0.10, -0.10), 'sad': (-0.08, 0.08), 'cry': (-0.08, 0.08), 'shock': (-0.10, 0.0),
@@ -868,7 +872,7 @@ def side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who):
 
 
 def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='idle', flip=False, appear=1.0,
-              sc=None, held=None, vis=None):
+              sc=None, held=None, vis=None, back=False):
     """Full-body cartoon character standing with feet at (gx, gy). Head radius r."""
     if who == 'cat':
         return cat(ctx, gx, gy, r * 0.75, expr, t, appear)
@@ -954,7 +958,7 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     ctx.translate(0, neck_y + lag_y)
     ctx.rotate(p['tilt'] + lag_rot)
     face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'] + lag_y / r * 3 - lag_rot * 2, vis=vis,
-         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now, side=side)
+         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now, side=side, back=back)
     ctx.restore()
     if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm'):
         hx_, hy_ = hand_r_pos
@@ -1754,7 +1758,7 @@ def library_bg(setting, path, log=print):
                 vf += ',eq=brightness=-0.18:saturation=0.8,colorbalance=bs=0.15'
             r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', vf, path])
             if r.returncode == 0:
-                return True
+                return name
     return False
 
 
@@ -1766,78 +1770,95 @@ EXTRA_CAST = [
 ]
 
 
-def draw_extras(ctx, sc, gt, gy, r, avoid=(0.30, 0.78)):
-    """Out-of-focus background people who fit the place: office/class workers sit at desks and type,
-    cafe/restaurant guests sit at tables, street/park/store/gym people walk past in profile.
-    They stay out of the main characters' area and never stare at the camera."""
-    slug, night = location_of(sc.get('setting', ''))
-    if slug in ('bedroom', 'bath', 'living', 'kitchen', 'bus'):
+# Where people can be in each library background, in background pixels (1080x1920 crop).
+# sit  = seated facing the camera behind furniture (clip = top edge of the desk/table/counter that hides the body)
+# back = seated with the back to the camera (students facing the board)
+# stand = standing on the floor; tread = walking on a treadmill (profile); walk = lane people walk along
+EXTRA_SPOTS = {
+    'office_day': [dict(k='sit', x=185, clip=1148, r=88), dict(k='sit', x=372, clip=1150, r=88),
+                   dict(k='sit', x=965, clip=1240, r=100)],
+    'office_night': [dict(k='sit', x=60, clip=1062, r=48), dict(k='sit', x=880, clip=1060, r=48),
+                     dict(k='sit', x=860, clip=1258, r=92)],
+    'meeting_day': [dict(k='sit', x=545, clip=1072, r=42), dict(k='sit', x=175, y=1185, r=52),
+                    dict(k='sit', x=900, y=1190, r=56, flip=True)],
+    'class_day': [dict(k='back', x=100, y=1332, r=62), dict(k='back', x=975, y=1325, r=64),
+                  dict(k='back', x=870, y=1212, r=46), dict(k='back', x=240, y=1180, r=44)],
+    'cafe_day': [dict(k='stand', x=190, y=1370, r=70, clip=1218), dict(k='sit', x=870, y=1294, r=50, flip=True)],
+    'cafe_night': [dict(k='stand', x=300, y=1471, r=80, clip=1300), dict(k='sit', x=190, clip=1385, r=90)],
+    'restaurant_day': [dict(k='sit', x=90, clip=1090, r=60), dict(k='sit', x=760, y=1137, r=40),
+                       dict(k='sit', x=990, clip=1150, r=70, flip=True)],
+    'store_day': [dict(k='stand', x=330, y=1425, r=62, flip=True), dict(k='stand', x=800, y=1385, r=54),
+                  dict(k='walk', y=1470, r=74, d=-1, sp=0.06)],
+    'gym_day': [dict(k='tread', x=225, y=1258, r=50, flip=True), dict(k='stand', x=815, y=1330, r=55)],
+    'park_day': [dict(k='sit', x=470, y=1340, r=44), dict(k='sit', x=170, y=1435, r=58, flip=True),
+                 dict(k='walk', y=1320, r=48, d=1, sp=0.05)],
+    'street_day': [dict(k='walk', y=1385, r=66, d=1, sp=0.07), dict(k='walk', y=1470, r=82, d=-1, sp=0.09),
+                   dict(k='stand', x=150, y=1365, r=60)],
+    'street_night': [dict(k='walk', y=1335, r=54, d=-1, sp=0.06), dict(k='walk', y=1425, r=70, d=1, sp=0.08)],
+}
+EXTRA_PAD = 0.15  # the extras layer covers a bit more than the screen (parallax zoom shows the edges)
+
+
+def draw_extras(ctx, sc, gt, tx, ty, mains, moving):
+    """Background people placed on the background's own furniture and floor, sized for their depth, drawn in the
+    background's coordinates so they stay glued to it. tx/ty = the background offset (scroll + drift).
+    mains = [(x, head_r)] of the main characters: extras behind their heads are left out.
+    moving = the camera follows a walking/running hero: only passers-by then (the room slides away)."""
+    spots = EXTRA_SPOTS.get(sc.get('_bgname', ''))
+    if not spots:
         return
     seed = int(hashlib.md5(str(sc.get('setting', '')).encode()).hexdigest()[:6], 16)
-    er = r * 0.40
-    y = gy - r * 1.55
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 3, H // 3)
+    k3 = 3
+    ox, oy = W * EXTRA_PAD, H * EXTRA_PAD
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * (1 + 2 * EXTRA_PAD) / k3), int(H * (1 + 2 * EXTRA_PAD) / k3))
     c = cairo.Context(surf)
-    c.scale(1 / 3, 1 / 3)
-    exprs = ['happy', 'smug', 'confused', 'happy', 'sleepy']
-    if slug in ('street', 'park', 'store', 'gym'):
-        # 2-3 pedestrians crossing at different speeds and directions
-        for i in range(2 + seed % 2):
-            d = 1 if (seed >> i) % 2 else -1
-            sp = (0.07 + 0.03 * ((seed >> (i + 2)) % 3)) * W
-            x0 = ((seed * (i + 3)) % 997) / 997 * W * 1.4
-            x = (x0 + d * sp * gt) % (W * 1.4) - W * 0.2
-            CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
-            character(c, x, y - r * 0.30 - i * r * 0.08, er * (0.78 - i * 0.06), '_x', exprs[(seed + i) % 5 if (seed + i) % 5 != 4 else 0],
-                      0.0, gt + i * 0.37, 'walk', flip=d < 0)
-    else:
-        # seated people at the sides, each with their own desk / table in front
-        spots = [0.08, 0.92, 0.20] if slug != 'meeting' else [0.10, 0.90]
-        for i, fx in enumerate(spots):
-            if avoid[0] < fx < avoid[1]:
-                continue
-            x = fx * W
-            CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
-            face_in = fx > 0.5          # sit slightly turned towards the centre of the room
-            character(c, x, y - (i == 2) * r * 0.12, er * (0.92 if i == 2 else 1.0), '_x',
-                      ['happy', 'smug', 'confused'][(seed + i) % 3], 0.0, gt * 0.9 + i * 1.3, 'sit', flip=face_in)
-            extra_desk(c, x, y - (i == 2) * r * 0.12, er, slug, gt + i)
+    c.scale(1 / k3, 1 / k3)
+    c.translate(ox, oy)
+    sx = 1.02
+
+    def clear_of_mains(u, er):
+        return all(abs(u - mxh) > hr * 1.05 + er * 0.6 for mxh, hr in mains)
+
+    for i, sp in enumerate(spots):
+        CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
+        er = sp['r'] * sx
+        uy = sp.get('y', 0) * sx - ty
+        if sp['k'] == 'walk':
+            span = W * 1.5
+            x0 = ((seed * (i + 3)) % 997) / 997 * span
+            u = (x0 + sp['d'] * sp['sp'] * W * gt - tx) % span - W * 0.25
+            character(c, u, uy, er, '_x', 'happy', 0.0, gt + i * 0.41, 'walk', flip=sp['d'] < 0)
+            continue
+        if moving:
+            continue
+        u = sp['x'] * sx - tx
+        if 'y' not in sp:  # seated behind furniture: head peeks over the edge given by clip
+            uy = (sp['clip'] + 1.9 * sp['r']) * sx - ty
+        if not clear_of_mains(u, er):
+            continue
+        c.save()
+        if sp.get('clip'):
+            c.rectangle(-ox, -oy, W * 2, sp['clip'] * sx - ty + oy)
+            c.clip()
+        if sp['k'] == 'tread':
+            character(c, u, uy, er, '_x', 'happy', 0.0, gt * 0.8 + i, 'walk', flip=sp.get('flip', False))
+        elif sp['k'] == 'stand':
+            character(c, u, uy, er, '_x', ['happy', 'smug', 'confused'][(seed + i) % 3], 0.0, gt * 0.9 + i * 1.3,
+                      'idle', flip=sp.get('flip', False))
+        else:
+            character(c, u, uy, er, '_x', ['happy', 'smug', 'confused'][(seed + i) % 3], 0.0, gt * 0.9 + i * 1.3,
+                      'sit', flip=sp.get('flip', False), back=sp['k'] == 'back')
+        c.restore()
     pat = cairo.SurfacePattern(surf)
     pat.set_filter(cairo.FILTER_GOOD)
     m = cairo.Matrix()
-    m.scale(1 / 3, 1 / 3)
-    pat.set_matrix(m)
+    m.translate(ox, oy)
+    m.scale(1 / k3, 1 / k3)
+    pat.set_matrix(cairo.Matrix(1 / k3, 0, 0, 1 / k3, ox / k3, oy / k3))
     ctx.save()
     ctx.set_source(pat)
-    ctx.paint_with_alpha(0.88)
+    ctx.paint_with_alpha(0.93)
     ctx.restore()
-
-
-def extra_desk(c, x, y, r, slug, t):
-    """Desk with a monitor (office/class/meeting) or a cafe table with a cup, in front of a seated extra."""
-    lw = r * 0.07
-    top = y - r * 0.62
-    if slug in ('cafe', 'restaurant'):
-        ellipse(c, x, top, r * 0.85, r * 0.16)
-        fill_stroke(c, (0.55, 0.36, 0.22), lw)
-        rr(c, x - r * 0.06, top, r * 0.12, r * 0.62, r * 0.03)
-        fill_stroke(c, (0.25, 0.22, 0.22), lw * 0.6)
-        rr(c, x + r * 0.15, top - r * 0.30, r * 0.22, r * 0.26, r * 0.05)
-        fill_stroke(c, WHITE, lw * 0.6)
-        return
-    rr(c, x - r * 1.0, top, r * 2.0, r * 0.14, r * 0.03)
-    fill_stroke(c, (0.62, 0.45, 0.30), lw)
-    for sx in (-1, 1):
-        rr(c, x + sx * r * 0.85 - r * 0.05, top + r * 0.14, r * 0.10, r * 0.48, r * 0.02)
-        fill_stroke(c, (0.35, 0.30, 0.28), lw * 0.6)
-    if slug in ('office', 'meeting', 'class'):
-        rr(c, x - r * 0.45, top - r * 0.62, r * 0.9, r * 0.56, r * 0.05)          # monitor / laptop screen
-        fill_stroke(c, (0.20, 0.22, 0.28), lw)
-        rr(c, x - r * 0.38, top - r * 0.56, r * 0.76, r * 0.42, r * 0.03)
-        c.set_source_rgb(0.55, 0.75, 0.95)
-        c.fill()
-        rr(c, x - r * 0.05, top - r * 0.08, r * 0.1, r * 0.1, 0)
-        fill_stroke(c, (0.20, 0.22, 0.28), lw * 0.5)
 
 def word_caption(ctx, t, sc, y):
     """One or two words at a time in the centre of the screen, popping in as they are spoken."""
@@ -1953,8 +1974,13 @@ def build(cfg, out_dir='out', log=print, tts=None):
         p = os.path.join(work, f'bg{i}.png')
         if not os.path.exists(p):
             setting = str(sc.get('setting') or 'cozy living room')
-            if not library_bg(setting, p, log) and not cf_art(setting, p, 1000 + i, log):
+            bgname = library_bg(setting, p, log)
+            if bgname:
+                open(p + '.name', 'w').write(bgname)
+            elif not cf_art(setting, p, 1000 + i, log):
                 flat_bg(p, setting, i)
+        if os.path.exists(p + '.name'):
+            sc['_bgname'] = open(p + '.name').read().strip()
         sc['_bg'] = cairo.ImageSurface.create_from_png(p)
 
     # 3) audio mix: voice + music + pop at each scene start
@@ -2143,11 +2169,14 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     pat.set_extend(cairo.EXTEND_REFLECT)
     m = cairo.Matrix()
     m.scale(bg.get_width() / (W * 1.02), bg.get_height() / (H * 1.02))
-    m.translate(scroll + W * 0.01 + math.sin(gt * 0.3) * 8, H * 0.01)
+    btx, bty = scroll + W * 0.01 + math.sin(gt * 0.3) * 8, H * 0.01
+    m.translate(btx, bty)
     pat.set_matrix(m)
     ctx.rectangle(-W, -H, W * 3, H * 3)
     ctx.set_source(pat)
     ctx.fill()
+    mains = [(mx, r)] + ([(ox, r * 0.95)] if two else [])
+    draw_extras(ctx, sc, gt, btx, bty, mains, action in ('walk', 'run'))
     ctx.restore()
     if not any(w in str(sc.get('setting', '')).lower() for w in ('street', 'road', 'park', 'outside', 'city', 'bus')):
         for i in range(26):  # dust motes floating in the room light
@@ -2170,8 +2199,6 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         prop(ctx, 'alarm', nx, top - r * 0.42, r * 0.42, gt)
     if kind == 'bed':
         furniture(ctx, 'bed', bed_x, gy, r, gt)
-
-    draw_extras(ctx, sc, gt, gy, r, (0.12, 0.86) if two else (0.28, 0.74))
 
     # ground shadows
     shadows = [] if lying else [(mx, True), (ox, two)]
@@ -2373,7 +2400,10 @@ def still(cfg, scene_index, t, path, tts=None):
     plan_gestures(sc)
     if '_bg' not in sc:
         p = path + '.bg.png'
-        if not library_bg(str(sc.get('setting', 'room')), p):
+        name = library_bg(str(sc.get('setting', 'room')), p)
+        if name:
+            sc['_bgname'] = name
+        else:
             flat_bg(p, str(sc.get('setting', 'room')), scene_index)
         sc['_bg'] = cairo.ImageSurface.create_from_png(p)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
