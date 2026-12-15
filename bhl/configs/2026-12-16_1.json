@@ -1,0 +1,80 @@
+{
+ "title": "When You Pay With Your Card and Pretend It's Free",
+ "description": "Tapping your card feels like getting free stuff until you open your banking app. Who else's bank balance drops faster than their self-esteem?",
+ "hashtags": "#shorts #relatable #funny #cartoons #memes #shopping #animation",
+ "scenes": [
+  {
+   "setting": "modern supermarket checkout lane",
+   "expression": "smug",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "wallet",
+   "sign": "",
+   "caption": "Tapping card feels like 100 percent discount",
+   "say": "Tapping my card feels like absolute magic. It's basically free money, right?"
+  },
+  {
+   "setting": "sunny city sidewalk outside store",
+   "expression": "happy",
+   "action": "dance",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "stars",
+   "prop": "none",
+   "sign": "",
+   "caption": "Zero regrets walking home",
+   "say": "I did not hand over paper cash, so technically I spent zero dollars today."
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "confused",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Checking bank balance just in case",
+   "say": "Let me just open my banking app real quick to double check my balance."
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "shock",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "shock",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "The instant heart attack",
+   "say": "Wait, where did my savings go? Did someone hack my account?"
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "panic",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "BANK BALANCE: $1.12",
+   "caption": "Reality hits like a truck",
+   "say": "Oh right... I bought five completely useless things at three AM last night."
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "sad",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "food",
+   "sign": "",
+   "caption": "Ice cubes for dinner again",
+   "say": "Now I'm living off ice cubes and vibes until my next paycheck."
+  }
+ ],
+ "voice": "am_fenrir"
+}

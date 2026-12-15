@@ -1,0 +1,80 @@
+{
+ "title": "When You Try Going to Bed Early for Once",
+ "description": "Deciding to sleep early always activates 2 AM main character energy. Do you ever get hit with midnight motivation?",
+ "hashtags": "#shorts #relatable #funny #sleeping #nightowl #animation #comedy",
+ "scenes": [
+  {
+   "setting": "dark bedroom with small nightstand",
+   "expression": "happy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Bedtime at 9 PM feels amazing",
+   "say": "I'm going to bed super early tonight. Tomorrow I wake up productive and fresh!"
+  },
+  {
+   "setting": "dark bedroom with small nightstand",
+   "expression": "confused",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Ten minutes later still wide awake",
+   "say": "Wait... why am I suddenly not sleepy at all? My eyes are wide open."
+  },
+  {
+   "setting": "dark bedroom with small nightstand",
+   "expression": "panic",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "fire",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Brain unlocks cringe 2016 memories",
+   "say": "My brain decides now is the perfect time to remember that awkward handwave in fifth grade."
+  },
+  {
+   "setting": "dark bedroom with small nightstand",
+   "expression": "smug",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "idea",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Sudden urge to change my life",
+   "say": "Suddenly at two AM, I have the urge to start three businesses and learn Japanese!"
+  },
+  {
+   "setting": "dark bedroom with small nightstand",
+   "expression": "sleepy",
+   "action": "type",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Master plan in progress at 3 AM",
+   "say": "I plan my whole future on my laptop while everyone else is fast asleep."
+  },
+  {
+   "setting": "bright bedroom with morning sun window",
+   "expression": "shock",
+   "action": "fall",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "alarm",
+   "sign": "",
+   "caption": "Alarm rings 5 minutes later",
+   "say": "Then the alarm goes off. Guess who's sleeping for twenty minutes tonight!"
+  }
+ ],
+ "voice": "am_puck"
+}
