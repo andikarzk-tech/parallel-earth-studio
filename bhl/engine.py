@@ -768,6 +768,11 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['shake'] = 0.35
         p['hand_l'] = (0.35, -0.2)
         p['hand_r'] = (-0.35, -0.25)
+    elif action == 'sit' and sc is None:  # background extra working at a desk
+        p['hand_l'] = (-0.40, -0.30 + abs(math.sin(t * 15)) * 0.06)
+        p['hand_r'] = (0.40, -0.30 + abs(math.sin(t * 15 + 1.5)) * 0.06)
+        p['look'] = 0.8 + 0.2 * math.sin(t * 0.7)
+        p['tilt'] = 0.08 * math.sin(t * 0.5)
     elif action == 'type':
         p['hand_l'] = (-0.45, -0.25 + abs(math.sin(t * 18)) * 0.08)
         p['hand_r'] = (0.45, -0.25 + abs(math.sin(t * 18 + 1.5)) * 0.08)
@@ -1761,24 +1766,42 @@ EXTRA_CAST = [
 ]
 
 
-def draw_extras(ctx, sc, gt, gy, r):
-    """Out-of-focus background people (blurred by rendering at 1/3 resolution), like a busy office."""
-    slug, _ = location_of(sc.get('setting', ''))
-    if slug in ('bedroom', 'bath', 'living', 'kitchen'):
+def draw_extras(ctx, sc, gt, gy, r, avoid=(0.30, 0.78)):
+    """Out-of-focus background people who fit the place: office/class workers sit at desks and type,
+    cafe/restaurant guests sit at tables, street/park/store/gym people walk past in profile.
+    They stay out of the main characters' area and never stare at the camera."""
+    slug, night = location_of(sc.get('setting', ''))
+    if slug in ('bedroom', 'bath', 'living', 'kitchen', 'bus'):
         return
     seed = int(hashlib.md5(str(sc.get('setting', '')).encode()).hexdigest()[:6], 16)
-    spots = [0.10, 0.30, 0.78, 0.93]
-    k = 3
+    er = r * 0.40
+    y = gy - r * 1.55
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 3, H // 3)
     c = cairo.Context(surf)
     c.scale(1 / 3, 1 / 3)
-    for i in range(k):
-        x = W * spots[(seed + i) % len(spots)]
-        y = gy - r * 1.55
-        CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
-        expr = ['happy', 'confused', 'smug', 'happy'][(seed + i) % 4]
-        act = ['idle', 'sit', 'idle', 'type'][(seed + i * 3) % 4]
-        character(c, x, y, r * 0.42, '_x', expr, 0.0, gt * 0.8 + i * 1.7, act, flip=(i % 2 == 1))
+    exprs = ['happy', 'smug', 'confused', 'happy', 'sleepy']
+    if slug in ('street', 'park', 'store', 'gym'):
+        # 2-3 pedestrians crossing at different speeds and directions
+        for i in range(2 + seed % 2):
+            d = 1 if (seed >> i) % 2 else -1
+            sp = (0.07 + 0.03 * ((seed >> (i + 2)) % 3)) * W
+            x0 = ((seed * (i + 3)) % 997) / 997 * W * 1.4
+            x = (x0 + d * sp * gt) % (W * 1.4) - W * 0.2
+            CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
+            character(c, x, y - r * 0.30 - i * r * 0.08, er * (0.78 - i * 0.06), '_x', exprs[(seed + i) % 5 if (seed + i) % 5 != 4 else 0],
+                      0.0, gt + i * 0.37, 'walk', flip=d < 0)
+    else:
+        # seated people at the sides, each with their own desk / table in front
+        spots = [0.08, 0.92, 0.20] if slug != 'meeting' else [0.10, 0.90]
+        for i, fx in enumerate(spots):
+            if avoid[0] < fx < avoid[1]:
+                continue
+            x = fx * W
+            CAST['_x'] = EXTRA_CAST[(seed + i) % len(EXTRA_CAST)]
+            face_in = fx > 0.5          # sit slightly turned towards the centre of the room
+            character(c, x, y - (i == 2) * r * 0.12, er * (0.92 if i == 2 else 1.0), '_x',
+                      ['happy', 'smug', 'confused'][(seed + i) % 3], 0.0, gt * 0.9 + i * 1.3, 'sit', flip=face_in)
+            extra_desk(c, x, y - (i == 2) * r * 0.12, er, slug, gt + i)
     pat = cairo.SurfacePattern(surf)
     pat.set_filter(cairo.FILTER_GOOD)
     m = cairo.Matrix()
@@ -1786,9 +1809,35 @@ def draw_extras(ctx, sc, gt, gy, r):
     pat.set_matrix(m)
     ctx.save()
     ctx.set_source(pat)
-    ctx.paint_with_alpha(0.92)
+    ctx.paint_with_alpha(0.88)
     ctx.restore()
 
+
+def extra_desk(c, x, y, r, slug, t):
+    """Desk with a monitor (office/class/meeting) or a cafe table with a cup, in front of a seated extra."""
+    lw = r * 0.07
+    top = y - r * 0.62
+    if slug in ('cafe', 'restaurant'):
+        ellipse(c, x, top, r * 0.85, r * 0.16)
+        fill_stroke(c, (0.55, 0.36, 0.22), lw)
+        rr(c, x - r * 0.06, top, r * 0.12, r * 0.62, r * 0.03)
+        fill_stroke(c, (0.25, 0.22, 0.22), lw * 0.6)
+        rr(c, x + r * 0.15, top - r * 0.30, r * 0.22, r * 0.26, r * 0.05)
+        fill_stroke(c, WHITE, lw * 0.6)
+        return
+    rr(c, x - r * 1.0, top, r * 2.0, r * 0.14, r * 0.03)
+    fill_stroke(c, (0.62, 0.45, 0.30), lw)
+    for sx in (-1, 1):
+        rr(c, x + sx * r * 0.85 - r * 0.05, top + r * 0.14, r * 0.10, r * 0.48, r * 0.02)
+        fill_stroke(c, (0.35, 0.30, 0.28), lw * 0.6)
+    if slug in ('office', 'meeting', 'class'):
+        rr(c, x - r * 0.45, top - r * 0.62, r * 0.9, r * 0.56, r * 0.05)          # monitor / laptop screen
+        fill_stroke(c, (0.20, 0.22, 0.28), lw)
+        rr(c, x - r * 0.38, top - r * 0.56, r * 0.76, r * 0.42, r * 0.03)
+        c.set_source_rgb(0.55, 0.75, 0.95)
+        c.fill()
+        rr(c, x - r * 0.05, top - r * 0.08, r * 0.1, r * 0.1, 0)
+        fill_stroke(c, (0.20, 0.22, 0.28), lw * 0.5)
 
 def word_caption(ctx, t, sc, y):
     """One or two words at a time in the centre of the screen, popping in as they are spoken."""
@@ -2122,7 +2171,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     if kind == 'bed':
         furniture(ctx, 'bed', bed_x, gy, r, gt)
 
-    draw_extras(ctx, sc, gt, gy, r)
+    draw_extras(ctx, sc, gt, gy, r, (0.12, 0.86) if two else (0.28, 0.74))
 
     # ground shadows
     shadows = [] if lying else [(mx, True), (ox, two)]
