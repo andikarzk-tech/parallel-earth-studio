@@ -19,5 +19,12 @@
   "fitur": null,
   "hook": "POV: Buka undangan WhatsApp dari sahabat",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-15",
+  "format": "fitur",
+  "fitur": "maps",
+  "hook": "Biar tamu tak bingung cari lokasi",
+  "writer": "gemini"
  }
 ]
