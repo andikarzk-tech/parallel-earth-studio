@@ -22,6 +22,24 @@ WINNER LOOK (these rules WIN over any older rule further below)
 - If the topic has a time limit ("for 5 seconds"), move through it second by second ("Second one: ...", "Second three: ...") and add the
   top-level key "timer" with that number of seconds; otherwise "timer": 0.
 - Order: 6-8 event scenes, then "brand". No "cta" scene.
+- 3D SIMULATION: the scenes are rendered as a 3D cartoon simulation. Add the top-level key "sim3d":
+  {"place": one of "backyard" | "street" | "beach", "event": one of the events below, "target": optional word}.
+  Pick the event that SHOWS the topic best:
+  gravity = things and people float up (gravity gone, weightless, Earth stops spinning);
+  vanish = objects disappear with a pop (something disappears: set "target" to plastic | water | trees | cars | metal | all);
+  flood = water rises over everything (sea level, rain forever, ice melts, tsunami);
+  quake = ground shakes, cracks, things fall (earthquake, Earth's core, tectonic);
+  meteor = fireballs from the sky with explosions (asteroid, meteor, comet, space debris);
+  darkness = the sun goes out, night with stars (Sun disappears, eternal night, eclipse);
+  freeze = everything turns to ice and snow (ice age, cold, Sun dims, ocean freezes);
+  heat = orange sky, fires, drought (Sun gets closer, heatwave, no clouds, global warming);
+  storm = wind, rain, lightning, things blow away (hurricane, wind never stops, weather);
+  moon = a giant Moon fills the sky, tides rise (Moon closer, second moon, Moon bigger);
+  giant = an ordinary creature grows huge (set "target" to ant | cat | dog | duck);
+  shrink = you shrink and the world becomes huge (humans shrink, tiny world).
+  Choose the place that fits (beach for oceans, tides and the Moon; street for cities, cars and people; backyard otherwise).
+  Each event scene may add "cam": one of "hero" | "wide" | "close" | "low" | "orbit" (wide = establishing shot, low = looking up at the sky,
+  close = the face reacting). Start with "wide" or "hero", use "close" for the most shocking moment.
 - MOTION: every scene is shown with REAL MOVING stock video found by its "bg" query, so "bg" (2-4 words) must name footage that
   really exists and moves, showing the event happening: e.g. "asteroid explosion space", "meteor shower night", "tsunami wave city",
   "city fire night", "lightning storm city", "earthquake building collapse", "volcano eruption lava", "people running street",

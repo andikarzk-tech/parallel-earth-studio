@@ -1,10 +1,10 @@
 // Render sim.html frame by frame (stepped clock) and pipe JPEG frames into ffmpeg.
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import { spawn } from 'child_process';
 
 const [,, url, out, secs = '7.5', fps = '30'] = process.argv;
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME || undefined,
+  executablePath: process.env.CHROME || '/usr/bin/google-chrome',
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

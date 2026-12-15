@@ -709,6 +709,15 @@ def compile_run(cid):
     return 1
 
 
+SIM_EVENTS = ['gravity', 'vanish', 'flood', 'quake', 'meteor', 'darkness', 'freeze', 'heat', 'storm', 'moon', 'giant', 'shrink']
+SIM_KEYWORDS = [('moon', ['moon']), ('meteor', ['asteroid', 'meteor', 'comet', 'debris', 'satellite']), ('darkness', ['sun disappeared', 'sun vanished', 'sun went out', 'sun switched off', 'night', 'dark']),
+                ('freeze', ['froze', 'freeze', 'ice age', 'cold', 'snow']), ('heat', ['hot', 'heat', 'fire', 'closer to the sun', 'drought']),
+                ('flood', ['flood', 'sea level', 'tsunami', 'rain', 'ocean', 'water rose', 'melt']), ('quake', ['quake', 'shake', 'core', 'crack']),
+                ('storm', ['wind', 'storm', 'hurricane', 'tornado', 'lightning']), ('shrink', ['shrink', 'tiny', 'smaller']),
+                ('giant', ['giant', 'bigger', 'huge', 'size of']), ('vanish', ['vanish', 'disappear', 'never existed', 'never invented', 'lost all']),
+                ('gravity', ['gravity', 'float', 'spinning', 'weightless'])]
+
+
 def apply_look(cfg):
     """Winner layout: full-screen realistic scene, question on top, timer, no HUD/mascots until the end, no CTA card."""
     cfg['look'] = 'pov'
@@ -718,6 +727,13 @@ def apply_look(cfg):
     except Exception:
         cfg['timer'] = 0
     cfg['scenes'] = [x for x in cfg['scenes'] if str(x.get('type', '')).lower() != 'cta']
+    sim = cfg.get('sim3d') if isinstance(cfg.get('sim3d'), dict) else {}
+    if sim.get('event') not in SIM_EVENTS:   # Gemini forgot or invented an event: map from the title
+        title_l = (cfg.get('title', '') + ' ' + cfg.get('yt_title', '')).lower()
+        sim['event'] = next((ev for ev, words in SIM_KEYWORDS if any(w in title_l for w in words)), 'gravity')
+    if sim.get('place') not in ('backyard', 'street', 'beach'):
+        sim['place'] = 'beach' if sim['event'] in ('moon', 'flood') else 'street' if sim['event'] in ('quake', 'darkness', 'storm') else 'backyard'
+    cfg['sim3d'] = sim
 
 
 def preview_run(cid):

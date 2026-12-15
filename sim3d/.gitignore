@@ -1,2 +1,5 @@
 node_modules/
 *.mp4
+*.wav
+*.jpg
+package-lock.json

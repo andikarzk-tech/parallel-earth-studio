@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import { makeKit } from './kit.js';
+const q = new URLSearchParams(location.search);
+const spec = JSON.parse(atob(q.get('spec') || btoa('{}')));
+const kit = makeKit(spec, +(q.get('msaa') ?? 4));
+window.renderFrame = (t) => { kit.frame(t); return true; };
+window.ready = true;
+</script></body></html>

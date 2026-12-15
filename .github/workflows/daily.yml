@@ -26,7 +26,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330   # 3D cartoon scenes render on CPU (public repo: Actions minutes are free)
     steps:
       - uses: actions/checkout@v4
 
@@ -50,6 +50,9 @@ jobs:
           [ -f models/voices-v1.0.bin ] || wget -q -O models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           [ -f models/inter.zip ] || wget -q -O models/inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -q -o -j models/inter.zip extras/otf/InterDisplay-Black.otf extras/otf/InterDisplay-Bold.otf extras/otf/InterDisplay-SemiBold.otf -d fonts
+
+      - name: Install 3D kit
+        run: npm install --prefix sim3d --no-audit --no-fund --silent
 
       - name: Make videos
         env:

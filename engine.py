@@ -2406,6 +2406,53 @@ def ai_art(prompt, path, seed, log=print):
     return None
 
 
+SIM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sim3d')
+SIM_PLACES = ['backyard', 'street', 'beach']
+SIM_EVENTS = ['gravity', 'vanish', 'flood', 'quake', 'meteor', 'darkness', 'freeze', 'heat', 'storm', 'moon', 'giant', 'shrink']
+SIM_CAMS = ['hero', 'wide', 'close', 'low', 'orbit']
+_SIM_SERVER = [None]
+
+
+def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
+    """Render one 3D cartoon simulation clip per content scene (sim3d/kit.js in headless Chrome) and use it as the
+    scene background. The event runs continuously across the scenes: progress 0.1 at the first frame, 1.0 at the end."""
+    import socket
+    sim = cfg['sim3d']
+    place = sim.get('place') if sim.get('place') in SIM_PLACES else 'backyard'
+    event = sim.get('event') if sim.get('event') in SIM_EVENTS else 'gravity'
+    target = str(sim.get('target', '') or '')
+    if _SIM_SERVER[0] is None:
+        port = 8765
+        with socket.socket() as so:
+            if so.connect_ex(('127.0.0.1', port)) != 0:
+                _SIM_SERVER[0] = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=SIM_DIR,
+                                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                time.sleep(1.5)
+    body = [j for j, sc in enumerate(scenes) if str(sc.get('type', '')).lower() not in ('brand', 'cta')]
+    if not body:
+        return []
+    t_start, t_end = float(starts[body[0]]), float(starts[body[-1]] + frames[body[-1]])
+    seed = int(hashlib.md5(str(cfg.get('title', '')).encode()).hexdigest()[:6], 16) % 997 + 1
+    out = []
+    for n_, j in enumerate(body):
+        sc = scenes[j]
+        cam = sc.get('cam') if sc.get('cam') in SIM_CAMS else SIM_CAMS[n_ % len(SIM_CAMS)]
+        a, b = float(starts[j]), float(starts[j] + frames[j])
+        spec = {'place': place, 'event': event, 'target': target, 'cam': cam, 'seed': seed,
+                'p0': round(0.1 + 0.9 * (a - t_start) / max(1e-3, t_end - t_start), 4),
+                'p1': round(0.1 + 0.9 * (b - t_start) / max(1e-3, t_end - t_start), 4), 'dur': round(frames[j] + 0.5, 2)}
+        mp4 = os.path.join(work, f'sim_{j + 1:02d}.mp4')
+        t0 = time.time()
+        r = subprocess.run(['bash', os.path.join(SIM_DIR, 'clip.sh'), json.dumps(spec), mp4, str(FPS)],
+                           capture_output=True, text=True, timeout=3600)
+        if r.returncode != 0 or not os.path.exists(mp4):
+            raise RuntimeError(f'clip {j + 1}: {(r.stderr or r.stdout)[-300:]}')
+        sc['_bg'] = mp4
+        out.append((a, mp4[:-4] + '_a.wav'))
+        log(f'  3D scene {j + 1}: {place}/{event}/{cam} p {spec["p0"]:.2f}-{spec["p1"]:.2f}  ({time.time() - t0:.0f} s)')
+    return out
+
+
 def fetch_backgrounds(scenes, work, log=print, title='', motion=False):
     """Every scene (except the CTA) gets a picture of what is being explained: first an AI illustration of the event
     (scene 'art'), else real footage, else a photo with slow pan."""
@@ -2556,8 +2603,14 @@ def build(cfg, out_dir=None, workers=2, log=print):
     total = sum(frames)
     vo = np.concatenate(segs)
     vo = np.pad(vo, (0, max(0, int(total * SR) - len(vo))))[:int(total * SR)]
-    fetch_backgrounds(scenes, work, log, str(cfg.get('title', '')), str(cfg.get('look', '')).lower() == 'pov')
     starts = np.cumsum([0] + frames[:-1])
+    sim_sfx = []
+    if isinstance(cfg.get('sim3d'), dict) and os.environ.get('PE_SIM3D', '1') != '0':
+        try:
+            sim_sfx = sim3d_backgrounds(cfg, scenes, frames, starts, work, log)
+        except Exception as e:
+            log(f'3D simulation failed, using footage instead: {str(e)[:200]}')
+    fetch_backgrounds([sc for sc in scenes if not sc.get('_bg')], work, log, str(cfg.get('title', '')), str(cfg.get('look', '')).lower() == 'pov')
     for j, sc in enumerate(scenes):
         sc['_idx'] = j
         sc['_portal'] = S_duo_portal(scenes, j)
@@ -2570,6 +2623,17 @@ def build(cfg, out_dir=None, workers=2, log=print):
     fade = np.minimum(1, np.minimum(tt / 2.0, (total - tt) / 2.5))
     pad = pad / np.abs(pad).max() * 0.06 * fade
     mix = vo / max(1e-6, np.abs(vo).max()) * 0.92 + pad + sfx_track(len(vo), starts, [str(sc.get('type', '')) for sc in scenes], scenes)
+    for st, wav in sim_sfx:   # 3D clip sound design under the voice
+        try:
+            a, sr_ = sf.read(wav, dtype='float32')
+            if a.ndim > 1:
+                a = a.mean(axis=1)
+            if sr_ != SR:
+                a = np.interp(np.arange(int(len(a) * SR / sr_)) * sr_ / SR, np.arange(len(a)), a).astype(np.float32)
+            i0 = int(st * SR); a = a[:max(0, len(mix) - i0)]
+            mix[i0:i0 + len(a)] += a * 0.32
+        except Exception as e:
+            log(f'  sfx skipped: {e}')
     sf.write(os.path.join(work, 'audio.wav'), mix.astype(np.float32), SR)
     log(f'Voice-over: {total:.1f} s  ->  rendering {len(scenes)} scenes...')
     jobs = [(cfg, i, frames[i], os.path.join(work, f'scene_{i+1:02d}.mp4')) for i in range(len(scenes))]
