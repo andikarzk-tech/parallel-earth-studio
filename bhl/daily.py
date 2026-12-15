@@ -103,8 +103,8 @@ def pick_models():
         ver = re.search(r'gemini-(\d+(?:\.\d+)?)', n)
         return (float(ver.group(1)) if ver else 0, 'lite' not in n, 'preview' not in n and 'exp' not in n)
     good.sort(key=score, reverse=True)
-    log('Gemini models to try:', good[:4])
-    return good[:4] or ['models/gemini-3.5-flash-lite']
+    log('Gemini models to try:', good[:8])
+    return good[:8] or ['models/gemini-3.5-flash-lite']
 
 
 PROMPT = """You write daily YouTube Shorts / Instagram Reels for "Big Head Life": funny, relatable caricature animations.
@@ -151,8 +151,9 @@ def ask_gemini(report, n, avoid):
     prompt = PROMPT.format(report=report or '(no report today — use evergreen relatable topics)', n=n,
                            avoid='; '.join(avoid[-60:]) or 'none')
     last = None
-    for model in pick_models():
-        for attempt in range(2):
+    models = pick_models()
+    for model in models + models[:3]:  # second pass over the best ones after the backoffs
+        for attempt in range(3):
             try:
                 r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent',
                                   headers={'x-goog-api-key': GEMINI}, timeout=180,
@@ -169,7 +170,9 @@ def ask_gemini(report, n, avoid):
             except Exception as e:
                 last = err(e)
                 log(f'{model} attempt {attempt + 1}:', last)
-                time.sleep(10)
+                if ' 429' in last or 'quota' in last.lower() or ' 404' in last:
+                    break  # this model's quota is gone: try the next model straight away
+                time.sleep(15 * (attempt + 1))  # 503 high demand: back off and retry
     raise RuntimeError(f'Gemini failed: {last}')
 
 
