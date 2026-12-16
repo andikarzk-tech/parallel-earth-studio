@@ -2286,8 +2286,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         ctx.paint()
 
     # UI (not affected by camera)
-    if si == 0 and t < 2.6:  # hook title only on the opening shot
-        caption_block(ctx, sc.get('caption', ''), 330, 92, W - 140, clamp(t / 0.3))
+    caption_block(ctx, sc.get('caption', ''), 330, 100, W - 120, clamp(t / 0.3))  # hook text, every scene
     word_caption(ctx, t, sc, H * 0.78)
     text_outline(ctx, 'BIG HEAD LIFE', W / 2, 110, 34, YELLOW, NAVY)
     p = clamp(gt / max(total, 0.1))
