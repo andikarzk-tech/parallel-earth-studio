@@ -1,0 +1,125 @@
+{
+ "format": "brief",
+ "title": "Gold Daily Brief 2026-12-16",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_title": "Gold Dropped $96: Buy, Sell or Wait? 😱 (Dec 16) #shorts",
+ "description": "Gold closed at 3,642.50 (-2.56%). Bias: downtrend. Previous day high 3,727.20, low 3,632.70, 5-day range 3,632.70 - 3,867.10.\nAnalysis: the Golden Pips System (trend filters backtested on 9.7 years of XAUUSD by GoldenPipsID), generated automatically from market data and narrated with an AI voice.\nData: Gold futures GC=F (Yahoo) and gold futures H1, session 2026-12-16. News: ForexFactory calendar (UTC).",
+ "hashtags": "#xauusd #gold #goldtrading #backtest #algotrading #trading",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "GOLD",
+    "*DAILY BRIEF*"
+   ],
+   "big": "$3,642.50",
+   "sub": "-2.56% LAST SESSION",
+   "say": "Gold just dropped 96 dollars. Buy, sell, or stay out? Our backtested system answers."
+  },
+  {
+   "type": "chart",
+   "real": "h1",
+   "head": [
+    "SYSTEM VIEW:",
+    "*DOWNTREND*"
+   ],
+   "say": "The six month trend is down, and on the hourly chart the 50 EMA is below the 200 EMA. Both agree, so the Golden Pips System only looks for sell setups today."
+  },
+  {
+   "type": "gates",
+   "head": [
+    "GOLDEN PIPS",
+    "*SYSTEM CHECK*"
+   ],
+   "names": [
+    "TREND FILTER",
+    "MARKET",
+    "NEWS FILTER"
+   ],
+   "gates": [
+    [
+     [
+      "6-MONTH TREND DOWN",
+      true
+     ],
+     [
+      "H1 EMA 50/200 DOWN",
+      true
+     ],
+     [
+      "BOTH AGREE",
+      true
+     ]
+    ],
+    [
+     [
+      "24H RANGE 3,633 - 3,748",
+      true
+     ],
+     [
+      "DAILY MOVE ~111 USD",
+      true
+     ]
+    ],
+    [
+     [
+      "NO HIGH-IMPACT NEWS NEXT 12H",
+      true
+     ]
+    ]
+   ],
+   "verdict": "SELL SIDE ONLY - WAIT FOR A SETUP",
+   "say": "Direction is sell only. The system still needs its own trigger: a pullback, a 24 hour breakout, or a wave three break. No trigger, no trade. This is a system check, not a trade signal."
+  },
+  {
+   "type": "levels",
+   "head": [
+    "KEY LEVELS",
+    "*TODAY*"
+   ],
+   "say": "Key levels: previous day high 3,727, previous day low 3,633. The five day range is 3,633 to 3,867, and gold moves about 111 dollars on an average day.",
+   "rows": [
+    [
+     "LAST CLOSE",
+     "3,642.50",
+     4294309626
+    ],
+    [
+     "PREV DAY HIGH",
+     "3,727.20",
+     4293870660
+    ],
+    [
+     "PREV DAY LOW",
+     "3,632.70",
+     4280468830
+    ],
+    [
+     "5-DAY HIGH",
+     "3,867.10",
+     4293870660
+    ],
+    [
+     "5-DAY LOW",
+     "3,632.70",
+     4280468830
+    ],
+    [
+     "AVG DAILY RANGE",
+     "111.46",
+     4294296898
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "This is education, not financial advice. Follow Golden Pips for the system check every trading day."
+  }
+ ],
+ "yt_id": "EsAoyI5bw54"
+}

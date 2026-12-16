@@ -1,0 +1,44 @@
+{
+ "title": "Liquidity Sweep into CHoCH Gold Entry Model",
+ "topic": "Liquidity sweep + CHoCH reversal",
+ "yt_title": "Sweep + CHoCH | Gold Entry Model 📈 #shorts",
+ "description": "See how a liquidity sweep and change of character form a reversal setup on gold. We backtest trading ideas on 9.7 years of data.",
+ "hashtags": "#xauusd #goldtrading #priceaction #smc #tradingstrategy #forex #shorts",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "sweep",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*SWEEP*"
+   ],
+   "say": "Gold reversal setup in two steps. Equal lows mark clear sell-side liquidity. A wick sweeps below them, and price reverses up.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "choch",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*CHoCH*"
+   ],
+   "say": "In a downtrend, we see a low, lower high, and lower low. Price closes above the lower high for a bullish change of character.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Golden Pips backtested strict SMC: 0.60 profit factor. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "iD_4x5WPwFY"
+}
