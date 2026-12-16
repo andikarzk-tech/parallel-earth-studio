@@ -1,0 +1,44 @@
+{
+ "title": "CHoCH + FVG retest entry",
+ "topic": "CHoCH + FVG retest entry",
+ "yt_title": "CHoCH + FVG | Gold Entry Model 📈 #shorts",
+ "description": "Backtested gold entry model using CHoCH and FVG on XAUUSD data.",
+ "hashtags": "#gold #xauusd #trading #backtest #smartmoney #forex #shorts #education",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "choch",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*CHoCH*"
+   ],
+   "say": "Gold entry model in 2 steps. First, wait for a lower high to break for the CHoCH.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "Next, wait for a fair value gap and a retest. Backtest: FVG alone lost money, PF 0.92.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Golden Pips research. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Lk46Lvq_V6M"
+}
