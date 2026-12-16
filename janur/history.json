@@ -33,5 +33,12 @@
   "fitur": null,
   "hook": "Kamu paling suka tema nomor berapa?",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-17",
+  "format": "tips",
+  "fitur": null,
+  "hook": "Tips sebar undangan biar tamu nyaman",
+  "writer": "gemini"
  }
 ]
