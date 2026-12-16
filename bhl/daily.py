@@ -40,6 +40,7 @@ IG_VER = os.environ.get('IG_API_VERSION', 'v23.0').strip()
 IG_HOST = os.environ.get('IG_GRAPH_HOST', 'graph.facebook.com').strip()
 N = int(os.environ.get('BHL_VIDEOS', '2') or 2)
 SLOTS = [s.strip() for s in os.environ.get('BHL_SLOTS', '07:30,20:30').split(',') if s.strip()]
+VOICE = os.environ.get('BHL_VOICE', 'am_puck').strip() or 'am_puck'  # Big Head Life's signature voice
 MODE = os.environ.get('MODE', 'daily').strip().lower()
 OUT = os.path.join(ROOT, 'out')
 DONE = os.path.join(HERE, 'done.txt')
@@ -314,7 +315,7 @@ def main():
     if IG_TOKEN and IG_USER and MODE != 'preview' and 'instagram' in IG_HOST:
         ig_refresh()
     for i, v in enumerate(vids, 1):
-        v['voice'] = random.choice(['am_puck', 'am_michael', 'am_fenrir'])
+        v['voice'] = VOICE  # one fixed narrator for the whole channel
         log(f'--- Video {i}/{len(vids)}: {v["title"]}')
         path = engine.build(v, OUT, log=log)
         notes = []
