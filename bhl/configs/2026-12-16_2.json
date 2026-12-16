@@ -1,80 +1,80 @@
 {
- "title": "When You Try Going to Bed Early for Once",
- "description": "Deciding to sleep early always activates 2 AM main character energy. Do you ever get hit with midnight motivation?",
- "hashtags": "#shorts #relatable #funny #sleeping #nightowl #animation #comedy",
+ "title": "Saying 'On My Way' While Still in Bed",
+ "description": "We all have that one friend who is always 'five minutes away' while still wearing pajamas. Tag that friend below!",
+ "hashtags": "#shorts #relatable #funny #comedy #animation #relatablememes #friendship",
  "scenes": [
   {
-   "setting": "dark bedroom with small nightstand",
-   "expression": "happy",
-   "action": "sleep",
-   "other": "none",
-   "other_expression": "happy",
-   "fx": "none",
-   "prop": "bed",
-   "sign": "",
-   "caption": "Bedtime at 9 PM feels amazing",
-   "say": "I'm going to bed super early tonight. Tomorrow I wake up productive and fresh!"
-  },
-  {
-   "setting": "dark bedroom with small nightstand",
-   "expression": "confused",
-   "action": "sleep",
-   "other": "none",
-   "other_expression": "happy",
-   "fx": "none",
-   "prop": "bed",
-   "sign": "",
-   "caption": "Ten minutes later still wide awake",
-   "say": "Wait... why am I suddenly not sleepy at all? My eyes are wide open."
-  },
-  {
-   "setting": "dark bedroom with small nightstand",
+   "setting": "messy sunlit bedroom with nightstand",
    "expression": "panic",
    "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "the where are you text",
+   "say": "My friend texts asking where I am since we agreed to meet up ten minutes ago."
+  },
+  {
+   "setting": "messy sunlit bedroom with nightstand",
+   "expression": "smug",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "lying with pure confidence",
+   "say": "Without hesitation, I type 'On my way, hit some traffic' with total confidence."
+  },
+  {
+   "setting": "messy sunlit bedroom with nightstand",
+   "expression": "sleepy",
+   "action": "sleep",
    "other": "cat",
-   "other_expression": "sleepy",
-   "fx": "fire",
+   "other_expression": "smug",
+   "fx": "none",
    "prop": "bed",
    "sign": "",
-   "caption": "Brain unlocks cringe 2016 memories",
-   "say": "My brain decides now is the perfect time to remember that awkward handwave in fifth grade."
+   "caption": "not even moved yet",
+   "say": "The dark reality is that I am still wrapped in my blanket like a burrito."
   },
   {
-   "setting": "dark bedroom with small nightstand",
-   "expression": "smug",
+   "setting": "messy sunlit bedroom with nightstand",
+   "expression": "shock",
    "action": "jump",
    "other": "none",
-   "other_expression": "happy",
-   "fx": "idea",
-   "prop": "laptop",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "clock",
    "sign": "",
-   "caption": "Sudden urge to change my life",
-   "say": "Suddenly at two AM, I have the urge to start three businesses and learn Japanese!"
+   "caption": "speedrun mode activated",
+   "say": "Then panic strikes, giving me four minutes to dress and travel across the entire town."
   },
   {
-   "setting": "dark bedroom with small nightstand",
-   "expression": "sleepy",
-   "action": "type",
+   "setting": "messy sunlit bedroom with nightstand",
+   "expression": "confused",
+   "action": "run",
    "other": "mom",
    "other_expression": "angry",
-   "fx": "none",
-   "prop": "laptop",
+   "fx": "speed",
+   "prop": "none",
    "sign": "",
-   "caption": "Master plan in progress at 3 AM",
-   "say": "I plan my whole future on my laptop while everyone else is fast asleep."
+   "caption": "chaos in full gear",
+   "say": "I sprint out the bedroom putting my shoes on both the wrong feet at once."
   },
   {
-   "setting": "bright bedroom with morning sun window",
-   "expression": "shock",
-   "action": "fall",
-   "other": "none",
-   "other_expression": "happy",
-   "fx": "impact",
-   "prop": "alarm",
+   "setting": "sunny street corner outside coffee shop",
+   "expression": "happy",
+   "action": "celebrate",
+   "other": "friend",
+   "other_expression": "angry",
+   "fx": "sparkle",
+   "prop": "coffee",
    "sign": "",
-   "caption": "Alarm rings 5 minutes later",
-   "say": "Then the alarm goes off. Guess who's sleeping for twenty minutes tonight!"
+   "caption": "arriving in style",
+   "say": "I arrive forty minutes late holding an iced latte like nothing ever happened."
   }
  ],
- "voice": "am_puck"
+ "voice": "am_michael"
 }

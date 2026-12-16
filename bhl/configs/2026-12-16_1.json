@@ -1,80 +1,80 @@
 {
- "title": "When You Pay With Your Card and Pretend It's Free",
- "description": "Tapping your card feels like getting free stuff until you open your banking app. Who else's bank balance drops faster than their self-esteem?",
- "hashtags": "#shorts #relatable #funny #cartoons #memes #shopping #animation",
+ "title": "Searching for a Video While Food Gets Cold",
+ "description": "The absolute struggle of refusing to eat until the perfect video is found. What is your go-to video to watch while eating?",
+ "hashtags": "#shorts #relatable #funny #cartoon #animation #relatablememes #foodie",
  "scenes": [
   {
-   "setting": "modern supermarket checkout lane",
-   "expression": "smug",
-   "action": "walk",
-   "other": "none",
-   "other_expression": "happy",
-   "fx": "sparkle",
-   "prop": "wallet",
-   "sign": "",
-   "caption": "Tapping card feels like 100 percent discount",
-   "say": "Tapping my card feels like absolute magic. It's basically free money, right?"
-  },
-  {
-   "setting": "sunny city sidewalk outside store",
+   "setting": "cozy living room with dining table and television",
    "expression": "happy",
-   "action": "dance",
+   "action": "talk",
    "other": "none",
-   "other_expression": "happy",
-   "fx": "stars",
-   "prop": "none",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "food",
    "sign": "",
-   "caption": "Zero regrets walking home",
-   "say": "I did not hand over paper cash, so technically I spent zero dollars today."
+   "caption": "the sacred dinner ritual",
+   "say": "Rule number one of eating alone: never take a single bite without the perfect video playing."
   },
   {
-   "setting": "cozy living room with sofa",
-   "expression": "confused",
+   "setting": "cozy living room with dining table and television",
+   "expression": "smug",
    "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "just one quick search",
+   "say": "My fresh meal is steaming hot, so I sit down for a quick five-second search."
+  },
+  {
+   "setting": "cozy living room with dining table and television",
+   "expression": "confused",
+   "action": "shrug",
    "other": "cat",
    "other_expression": "sleepy",
    "fx": "none",
    "prop": "phone",
    "sign": "",
-   "caption": "Checking bank balance just in case",
-   "say": "Let me just open my banking app real quick to double check my balance."
+   "caption": "rejecting every masterpiece",
+   "say": "Too long. Too boring. Already watched it. The algorithm is completely useless right now."
   },
   {
-   "setting": "cozy living room with sofa",
-   "expression": "shock",
+   "setting": "cozy living room with dining table and television",
+   "expression": "panic",
+   "action": "point",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "clock",
+   "sign": "",
+   "caption": "where did time go",
+   "say": "Somehow twenty whole minutes evaporate into thin air while I keep endlessly scrolling."
+  },
+  {
+   "setting": "cozy living room with dining table and television",
+   "expression": "cry",
    "action": "facepalm",
    "other": "cat",
-   "other_expression": "shock",
-   "fx": "impact",
-   "prop": "phone",
-   "sign": "",
-   "caption": "The instant heart attack",
-   "say": "Wait, where did my savings go? Did someone hack my account?"
-  },
-  {
-   "setting": "cozy living room with sofa",
-   "expression": "panic",
-   "action": "shrug",
-   "other": "none",
-   "other_expression": "happy",
-   "fx": "fire",
-   "prop": "none",
-   "sign": "BANK BALANCE: $1.12",
-   "caption": "Reality hits like a truck",
-   "say": "Oh right... I bought five completely useless things at three AM last night."
-  },
-  {
-   "setting": "cozy living room with sofa",
-   "expression": "sad",
-   "action": "sit",
-   "other": "friend",
    "other_expression": "smug",
    "fx": "rain",
    "prop": "food",
    "sign": "",
-   "caption": "Ice cubes for dinner again",
-   "say": "Now I'm living off ice cubes and vibes until my next paycheck."
+   "caption": "culinary tragedy strikes",
+   "say": "I finally look down, and my hot dinner has turned into an Antarctic ice sculpture."
+  },
+  {
+   "setting": "cozy living room with dining table and television",
+   "expression": "sad",
+   "action": "idle",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "food",
+   "sign": "",
+   "caption": "twenty minutes for this",
+   "say": "So I chew cold noodles in silence while watching a random duck eat green peas."
   }
  ],
- "voice": "am_fenrir"
+ "voice": "am_michael"
 }
