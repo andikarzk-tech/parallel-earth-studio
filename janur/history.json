@@ -26,5 +26,12 @@
   "fitur": "maps",
   "hook": "Biar tamu tak bingung cari lokasi",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-16",
+  "format": "pilih_tema",
+  "fitur": null,
+  "hook": "Kamu paling suka tema nomor berapa?",
+  "writer": "gemini"
  }
 ]
