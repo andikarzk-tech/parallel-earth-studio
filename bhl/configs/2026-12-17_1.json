@@ -1,0 +1,80 @@
+{
+ "title": "When Someone Calls Instead of Texting",
+ "description": "The pure terror of hearing your ringtone go off in 2026. Do you answer or stare until it stops?",
+ "hashtags": "#shorts #relatable #funny #introvert #phonecall #comedy #animation #relatablememes",
+ "scenes": [
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "shock",
+   "action": "idle",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Unidentified ringtone detected",
+   "say": "My phone just rang. An actual incoming voice call. Not a text, not a video."
+  },
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Assuming the worst",
+   "say": "Who is doing this? Are the police outside? Did I accidentally buy a zoo?"
+  },
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "confused",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "The silent standoff",
+   "say": "I cannot decline it, because then they know I saw it. So I just stare."
+  },
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "sleepy",
+   "action": "walk",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Waiting for peace",
+   "say": "Just stop ringing, bro. Give up. Accept the voicemail and let me breathe."
+  },
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "smug",
+   "action": "point",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "idea",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Flawless emergency protocol",
+   "say": "Boom. Missed call secured. Now I immediately text them: so sorry, zero signal."
+  },
+  {
+   "setting": "cozy living room with yellow couch",
+   "expression": "cry",
+   "action": "fall",
+   "other": "cat",
+   "other_expression": "shock",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "The ultimate nightmare",
+   "say": "And they instantly dialed again! Why are you like this?! What happened to normal texting?!"
+  }
+ ],
+ "voice": "am_puck"
+}

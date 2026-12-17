@@ -1,0 +1,80 @@
+{
+ "title": "Walking Into a Room and Forgetting Everything",
+ "description": "When your brain hits the factory reset button the second you cross the door frame. What is the dumbest thing you forgot?",
+ "hashtags": "#shorts #relatable #funny #comedy #animation #cartoon #everydaystruggles #humor",
+ "scenes": [
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "smug",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "Man with an urgent mission",
+   "say": "I had a master plan. A glorious quest that required me to enter this kitchen."
+  },
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "confused",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "System memory wiped",
+   "say": "And the exact second my foot crossed the doorway, my brain completely erased the file."
+  },
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "panic",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Searching for clues",
+   "say": "Was I thirsty? Was I hungry? Am I supposed to shut down an oven?"
+  },
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "sad",
+   "action": "sit",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "rain",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Existential crisis unlocked",
+   "say": "I am literally holding my mug. Did I already finish coffee, or do I need coffee?"
+  },
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "shock",
+   "action": "run",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "stars",
+   "prop": "none",
+   "sign": "",
+   "caption": "Retracing steps in reverse",
+   "say": "Science says if you retrace your steps backward, the thoughts magically return."
+  },
+  {
+   "setting": "bright cartoon kitchen with blue cabinets",
+   "expression": "angry",
+   "action": "jump",
+   "other": "cat",
+   "other_expression": "shock",
+   "fx": "fire",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Certified clown moment",
+   "say": "Wait! I remember! I walked in here looking for my phone. While staring at my phone."
+  }
+ ],
+ "voice": "am_puck"
+}
