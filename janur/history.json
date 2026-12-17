@@ -40,5 +40,12 @@
   "fitur": null,
   "hook": "Tips sebar undangan biar tamu nyaman",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-18",
+  "format": "bts",
+  "fitur": null,
+  "hook": "Dari isi form langsung jadi undangan!",
+  "writer": "gemini"
  }
 ]
