@@ -407,7 +407,12 @@ export function makeKit(spec, msaa = 4) {
     { const hy = group(7.8, 0.35, -3); cyl(0.22, 0.25, 0.8, 0xe63946, 0, 0.4, 0, hy, {}, 14); sph(0.24, 0xe63946, 0, 0.85, 0, hy); for (const sx_ of [-1, 1]) { const n = cyl(0.08, 0.08, 0.25, 0xe63946, sx_ * 0.25, 0.5, 0, hy, {}, 8); n.rotation.z = Math.PI / 2; } prop(hy, 'hydrant', 0.8); }
     { const mh = cyl(0.7, 0.7, 0.04, 0x2b2b2b, 2.5, 0.04, -10, scene, {metalness: 0.6, roughness: 0.5}, 24); mh.castShadow = false; }
     for (let i = 0; i < 6; i++) bird(-5 + rnd() * 10, 16 + rnd() * 6, -10 + rnd() * 10, 0.8);
-    car(-3.5, -6, Math.PI, 0x1d70b8); car(3.5, -18, 0, 0xffb703); car(-3.5, -34, Math.PI, 0x2a9d8f); car(3.5, 2, 0, 0xe63946); car(-3.5, -52, Math.PI, 0xffffff);
+    // cars run along the road (car length is its local x axis, nose at -x): right-hand traffic,
+    // heading away from camera (-z) on the right side, towards camera (+z) on the left; parked ones parallel to the kerb
+    const AWAY = -Math.PI / 2, TOWARD = Math.PI / 2;
+    car(5.7, -3, AWAY, 0xe63946); car(5.7, -21, AWAY, 0xffb703); car(5.7, -46, AWAY, 0x8338ec);           // parked, right kerb
+    car(-5.7, -11, TOWARD, 0x1d70b8); car(-5.7, -32, TOWARD, 0x2a9d8f);                                     // parked, left kerb
+    car(2.6, -62, AWAY, 0xffffff); car(-2.6, -80, TOWARD, 0xf4a261);                                        // in traffic, far away
     const kinds = [['bin', 0x2e7d32], ['bottle', 0x7fd1ff], ['phone', 0], ['bin', 0x1565c0], ['bucket', 0xff9f1c]];
     for (let i = 0; i < 10; i++) { const [k, c] = kinds[i % kinds.length]; item(k, (rnd() < .5 ? -1 : 1) * (8.5 + rnd() * 2.5), 8 - rnd() * 30, c); }
     person(-1.5, 9, 0.2, 1, true); person(8.6, 4, -1.2, 0.95); person(-9, -2, 1.4, 0.95); person(9.2, -8, -1.7, 0.95); person(2.5, 5.5, -0.4, 0.9);
