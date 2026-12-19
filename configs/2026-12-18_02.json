@@ -1414,5 +1414,10 @@
  "look": "pov",
  "timer": 0.0,
  "yt_id": "MWvbQOYUJiM",
- "publish_at": "2026-12-19T07:00"
+ "publish_at": "2026-12-19T07:00",
+ "stats": {
+  "views": 706,
+  "published": "2026-12-19T00:00:31",
+  "checked": "2026-12-19T21:31"
+ }
 }
