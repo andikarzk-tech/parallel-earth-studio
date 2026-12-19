@@ -622,7 +622,7 @@ export function makeKit(spec, msaa = 4) {
     if (c === 'wide') { camPos.set(cx.x - 12 + 6 * k, 14 - 2 * k, cx.z + 34 - 6 * k); look.set(cx.x, 4 + (spec.event === 'moon' || spec.event === 'meteor' ? 10 : 0), cx.z - 10); }
     else if (c === 'low') { camPos.set(mp.x + 3 - 2 * k, 0.8, mp.z + 7); look.set(mp.x - 1, 9 + 5 * k, mp.z - 20); }
     else if (c === 'orbit') { const a = -0.6 + k * 1.2; camPos.set(mp.x + Math.sin(a) * 14, 5 + mp.y * 0.5, mp.z + Math.cos(a) * 14); look.set(mp.x, 2.2 + mp.y, mp.z - 1); }
-    else if (c === 'close') { main.g.updateMatrixWorld(true); main.headG.getWorldPosition(headW); camPos.set(headW.x + (1.3 - 0.4 * k) * ms, headW.y + 0.45 * ms, headW.z + (3.6 - 0.6 * k) * ms); look.set(headW.x, headW.y - 0.35 * ms, headW.z); }
+    else if (c === 'close') { main.g.updateMatrixWorld(true); main.headG.getWorldPosition(headW); camPos.set(headW.x + (1.6 - 0.5 * k) * ms, headW.y + 0.35 * ms, headW.z + (5.6 - 0.8 * k) * ms); look.set(headW.x, headW.y + 0.75 * ms, headW.z); }   // head + shoulders, face below the title/timer overlay
     else { camPos.set(mp.x + (-3.5 + 2 * k) * ms, (3.4 + mp.y * 0.6) * ms, mp.z + (11 - 3 * k) * ms); look.set(mp.x + 0.5 * ms, (2.6 + mp.y * 0.8) * ms + (spec.event === 'moon' || spec.event === 'meteor' ? 3 : 0), mp.z - 4 * ms); }
     const s = fx.shake; if (s > 0) { camPos.x += Math.sin(t * 90) * s * 0.5; camPos.y += Math.cos(t * 77) * s * 0.5; }
     camPos.y = Math.max(fx.minY || 0.25, camPos.y); if (fx.minY) look.y = Math.max(look.y, fx.minY - 1); camera.position.copy(camPos); camera.lookAt(look);

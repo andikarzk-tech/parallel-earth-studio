@@ -2433,10 +2433,14 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
         return []
     t_start, t_end = float(starts[body[0]]), float(starts[body[-1]] + frames[body[-1]])
     seed = int(hashlib.md5(str(cfg.get('title', '')).encode()).hexdigest()[:6], 16) % 997 + 1
-    out = []
+    out, prev_cam = [], None
     for n_, j in enumerate(body):
         sc = scenes[j]
-        cam = sc.get('cam') if sc.get('cam') in SIM_CAMS else SIM_CAMS[n_ % len(SIM_CAMS)]
+        cam = sc.get('cam') if sc.get('cam') in SIM_CAMS else None
+        if cam is None or (n_ and cam == prev_cam):   # never the same shot twice in a row
+            order = ['hero', 'wide', 'low', 'orbit', 'close']
+            cam = next(c for c in order[n_ % 5:] + order[:n_ % 5] if c != prev_cam)
+        prev_cam = cam
         a, b = float(starts[j]), float(starts[j] + frames[j])
         spec = {'place': place, 'event': event, 'target': target, 'cam': cam, 'seed': seed,
                 'p0': round(0.1 + 0.9 * (a - t_start) / max(1e-3, t_end - t_start), 4),
