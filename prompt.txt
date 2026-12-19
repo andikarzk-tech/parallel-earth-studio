@@ -38,6 +38,12 @@ WINNER LOOK (these rules WIN over any older rule further below)
   giant = an ordinary creature grows huge (set "target" to ant | cat | dog | duck);
   shrink = you shrink and the world becomes huge (humans shrink, tiny world).
   Choose the place that fits (beach for oceans, tides and the Moon; street for cities, cars and people; backyard otherwise).
+  SHOW WHAT YOU SAY: every event scene MUST add "focus" = the thing its line talks about, so the camera films that thing happening:
+  "objects" (small everyday things: phones, bottles, chairs, bins) | "car" | "house" (house or buildings) | "trees" | "sky" (sun, moon,
+  meteors, clouds) | "horizon" (the sea or the whole landscape) | "ground" (cracks, water rising, the road) | "crowd" (other people
+  reacting) | "person" (the main character's face reacting: use it for AT MOST ONE scene, never the first) | "wide" (overview).
+  Write each line about something visible: e.g. "Your car melts into the road." -> focus "car"; "The sky turns red." -> focus "sky".
+  The first scene must show the event itself (never "person").
   Each event scene may add "cam": one of "hero" | "wide" | "close" | "low" | "orbit" (wide = establishing shot, low = looking up at the sky,
   close = the face reacting). Start with "wide" or "hero", use "close" for the most shocking moment.
 - MOTION: every scene is shown with REAL MOVING stock video found by its "bg" query, so "bg" (2-4 words) must name footage that

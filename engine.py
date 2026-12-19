@@ -2410,6 +2410,14 @@ SIM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sim3d')
 SIM_PLACES = ['backyard', 'street', 'beach']
 SIM_EVENTS = ['gravity', 'vanish', 'flood', 'quake', 'meteor', 'darkness', 'freeze', 'heat', 'storm', 'moon', 'giant', 'shrink']
 SIM_CAMS = ['hero', 'wide', 'close', 'low', 'orbit']
+SIM_FOCI = ['objects', 'car', 'house', 'trees', 'sky', 'horizon', 'ground', 'crowd', 'person', 'wide']
+# default shots per event when the script gives none: show the event itself; the panicking person only once
+SIM_SHOTS = {'gravity': ['objects', 'car', 'house', 'person', 'trees', 'sky'], 'vanish': ['objects', 'car', 'house', 'person', 'crowd', 'ground'],
+             'flood': ['ground', 'car', 'house', 'person', 'crowd', 'horizon'], 'quake': ['ground', 'house', 'car', 'person', 'crowd', 'trees'],
+             'meteor': ['sky', 'horizon', 'house', 'person', 'crowd', 'ground'], 'darkness': ['sky', 'horizon', 'house', 'person', 'crowd', 'trees'],
+             'freeze': ['horizon', 'trees', 'car', 'person', 'ground', 'sky'], 'heat': ['sky', 'horizon', 'trees', 'person', 'ground', 'crowd'],
+             'storm': ['sky', 'trees', 'objects', 'person', 'crowd', 'house'], 'moon': ['sky', 'horizon', 'objects', 'person', 'crowd', 'ground'],
+             'giant': ['horizon', 'crowd', 'car', 'person', 'house', 'sky'], 'shrink': ['objects', 'person', 'trees', 'ground', 'sky', 'crowd']}
 _SIM_SERVER = [None]
 
 
@@ -2433,7 +2441,8 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
         return []
     t_start, t_end = float(starts[body[0]]), float(starts[body[-1]] + frames[body[-1]])
     seed = int(hashlib.md5(str(cfg.get('title', '')).encode()).hexdigest()[:6], 16) % 997 + 1
-    out, prev_cam = [], None
+    out, prev_cam, prev_focus, person_used = [], None, None, False
+    shots = SIM_SHOTS.get(event, SIM_SHOTS['gravity'])
     for n_, j in enumerate(body):
         sc = scenes[j]
         cam = sc.get('cam') if sc.get('cam') in SIM_CAMS else None
@@ -2441,8 +2450,12 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
             order = ['hero', 'wide', 'low', 'orbit', 'close']
             cam = next(c for c in order[n_ % 5:] + order[:n_ % 5] if c != prev_cam)
         prev_cam = cam
+        fc = sc.get('focus') if sc.get('focus') in SIM_FOCI else shots[n_ % len(shots)]
+        if (fc == 'person' and person_used) or fc == prev_focus:   # one reaction shot per video, never the same subject twice in a row
+            fc = next(x for x in shots[n_ % len(shots):] + shots[:n_ % len(shots)] if x != 'person' and x != prev_focus)
+        person_used |= fc == 'person'; prev_focus = fc
         a, b = float(starts[j]), float(starts[j] + frames[j])
-        spec = {'place': place, 'event': event, 'target': target, 'cam': cam, 'seed': seed,
+        spec = {'place': place, 'event': event, 'target': target, 'cam': cam, 'focus': fc, 'seed': seed,
                 'p0': round(0.1 + 0.9 * (a - t_start) / max(1e-3, t_end - t_start), 4),
                 'p1': round(0.1 + 0.9 * (b - t_start) / max(1e-3, t_end - t_start), 4), 'dur': round(frames[j] + 0.5, 2),
                 'scale': float(os.environ.get('PE_SIM_SCALE', '0.75'))}   # render at 75% and upscale: ~1.7x faster, same look
@@ -2454,7 +2467,7 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
             raise RuntimeError(f'clip {j + 1}: {(r.stderr or r.stdout)[-300:]}')
         sc['_bg'] = mp4
         out.append((a, mp4[:-4] + '_a.wav'))
-        log(f'  3D scene {j + 1}: {place}/{event}/{cam} p {spec["p0"]:.2f}-{spec["p1"]:.2f}  ({time.time() - t0:.0f} s)')
+        log(f'  3D scene {j + 1}: {place}/{event}/{fc}/{cam} p {spec["p0"]:.2f}-{spec["p1"]:.2f}  ({time.time() - t0:.0f} s)')
     return out
 
 

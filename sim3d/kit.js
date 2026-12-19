@@ -448,6 +448,34 @@ export function makeKit(spec, msaa = 4) {
     return mesh;
   }
 
+  // ---------------------------------------------------------------- shot focus: what this scene's narration is about
+  const SMALL = ['ball', 'pot', 'bucket', 'chair', 'duck', 'bottle', 'bin', 'phone', 'umbrella', 'mailbox', 'shell', 'towel', 'cooler', 'surfboard', 'bench', 'hydrant', 'sandcastle', 'doghouse'];
+  const FOCI = ['objects', 'car', 'house', 'trees', 'sky', 'horizon', 'ground', 'crowd', 'person', 'wide'];
+  const focus = FOCI.includes(spec.focus) ? spec.focus : null;
+  const _ft = {};
+  const nearestTo = (list, from) => { let best = null, bd = 1e9; for (const o of list) { const b = o.userData && o.userData.base ? o.userData.base : o.position; const d = b.distanceTo(from); if (d < bd) { bd = d; best = o; } } return best; };
+  function focusTarget(f) {
+    if (f in _ft) return _ft[f];
+    const c = W_.center; let o = null;
+    if (f === 'car') o = nearestTo(W_.vehicles, new THREE.Vector3(c.x, 0, c.z + 2));
+    else if (f === 'house') o = nearestTo(W_.buildings, new THREE.Vector3(c.x, 0, c.z - 8));
+    else if (f === 'trees') o = nearestTo(W_.trees, c);
+    else if (f === 'objects') o = nearestTo(W_.props.filter(q => SMALL.includes(q.userData.kind)), new THREE.Vector3(c.x, 0, c.z + 4));
+    if (o) { const bb = new THREE.Box3().setFromObject(o), c3 = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+      o.userData.fOff = c3.sub(o.getWorldPosition(new THREE.Vector3())); o.userData.fR = Math.min(10, Math.max(0.9, Math.max(sz.x, sz.y, sz.z) / 2)); }
+    return (_ft[f] = o);
+  }
+  // hide whatever stands between the camera and the subject (people, trees, small props), restored next frame
+  const _seg = new THREE.Vector3(), _ap = new THREE.Vector3(), _q = new THREE.Vector3();
+  function hideOccluders(keep) {
+    _seg.subVectors(look, camPos); const L = _seg.length(); _seg.normalize();
+    const test = (o, rad, yo) => { if (o === keep || !o.visible) return; o.getWorldPosition(_q); _q.y += yo; _ap.subVectors(_q, camPos); const along = _ap.dot(_seg);
+      if (along < 0.3 || along > Math.min(L * 0.92, 40)) return; const d = _ap.addScaledVector(_seg, -along).length(); if (d < rad) { o.visible = false; W_.occl.push(o); } };
+    for (const P of W_.people) if (P.g !== keep) test(P.g, 2.1, 1.8);
+    for (const tr of W_.trees) test(tr, 2.6, 3.5);
+    for (const o of W_.props) if (SMALL.includes(o.userData.kind) || o.userData.kind === 'car' || o.userData.kind === 'lamp' || o.userData.kind === 'tower') test(o, o.userData.kind === 'car' ? 2.4 : 1.1, 0.6);
+  }
+
   // ---------------------------------------------------------------- events
   // each: init() once, update(p, t) per frame. p: 0..1 progress across the video.
   const fx = {shake: 0, wind: 0, tint: null, minY: 0};
@@ -475,7 +503,12 @@ export function makeKit(spec, msaa = 4) {
       init() { this.poofs = particles(400, 0xffffff, 0.09, {m: {emissive: 0xffffff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9}}); this.list = W_.props.filter(matches);
         if (['glass', 'windows', 'window'].includes(target)) { this.list = []; scene.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.b > 0.8 && m.material.color.r < 0.75 && m.material.roughness < 0.2 && !m.userData.kind) { m.userData = {kind: 'glass', base: m.position.clone(), baseScale: m.scale.clone(), rnd: rnd()}; this.list.push(m); } }); }
         if (!this.list.length && target && !['water', 'oxygen', 'air'].includes(target)) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind));   // unknown target: everyday things vanish
-        if (!target) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind)); if (target === 'water' && W_.water) this.list.push(W_.water); this.list.forEach((o, i) => o.userData.vt = ON + 0.05 + (i / Math.max(1, this.list.length)) * 0.45); },
+        if (!target) this.list = W_.props.filter(o => !['building', 'house', 'tree'].includes(o.userData.kind)); if (target === 'water' && W_.water) this.list.push(W_.water); this.list.forEach((o, i) => o.userData.vt = ON + 0.05 + (i / Math.max(1, this.list.length)) * 0.45);
+        const fo = focus && focusTarget(focus); const p0 = spec.p0 ?? 0, p1 = spec.p1 ?? 1;
+        if (fo) {   // what is on screen vanishes on screen: the object itself if it is a target, else its target parts (e.g. a building's windows)
+          if (this.list.includes(fo) || !target || target === 'all') { if (!this.list.includes(fo)) this.list.push(fo); fo.userData.vt = Math.max(ON, p0 + 0.45 * (p1 - p0)); }
+          else { let i = 0; fo.traverse(m => { if (m !== fo && this.list.includes(m)) m.userData.vt = Math.max(ON, p0 + (0.2 + 0.5 * ((i++ * 0.137) % 1)) * (p1 - p0)); }); } }
+        if (focus === 'objects') this.list.filter(o => SMALL.includes(o.userData.kind)).forEach((o, i) => o.userData.vt = Math.max(ON, p0 + (0.25 + 0.12 * (i % 5)) * (p1 - p0))); },
       update(p, t) {
         for (const o of this.list) { const k = clamp((p - (o.userData.vt || ON)) / 0.05); const sc = 1 - ease(k); o.visible = sc > 0.01;
           if (o === W_.water) { o.position.y = 0.25 - ease(clamp((p - ON) / 0.5)) * 6; o.visible = true; continue; }
@@ -617,7 +650,39 @@ export function makeKit(spec, msaa = 4) {
   // ---------------------------------------------------------------- cameras
   const main = W_.people.find(P => P.main) || W_.people[0];
   const look = new THREE.Vector3(), camPos = new THREE.Vector3(), headW = new THREE.Vector3();
+  const ftmp = new THREE.Vector3(), fdir = new THREE.Vector3(); let crowdKeep = null;
+  function focusCam(t, k) {
+    const cx = W_.center, f = focus;
+    const skyTarget = () => spec.event === 'moon' && ev.moon ? ev.moon.position : spec.event === 'meteor' ? ftmp.set(60, 95, -170) : (spec.event === 'heat' || spec.event === 'darkness') ? sunDisk.position : ftmp.set(cx.x + 10, 45, cx.z - 70);
+    if (f === 'sky') { camPos.set(cx.x + 2 - k * 2, 1.0, cx.z + 6); look.copy(skyTarget()); look.y += 70 - k * 15; look.x += Math.sin(t * 0.2) * 4; return true; }   // aim above the subject: ground clutter stays out of frame
+    if (f === 'horizon') { camPos.set(cx.x - 3 + k * 4, 2.4 + k * 0.6, cx.z + 15 - k * 3); look.set(cx.x, 3 + (spec.event === 'moon' || spec.event === 'meteor' ? 12 : 0), cx.z - 60); return true; }
+    if (f === 'ground') { camPos.set(cx.x + 2, 10 - 2.5 * k, cx.z + 9 - k * 2); look.set(cx.x, 0, cx.z - 1); return true; }
+    if (f === 'wide') return false;
+    if (f === 'crowd') { const others = W_.people.filter(P => !P.main); if (!others.length) return false;
+      const P = others.reduce((a, b) => a.base.distanceTo(cx) < b.base.distanceTo(cx) ? a : b); P.g.getWorldPosition(ftmp);   // the nearest bystander, framed like a reaction shot
+      fdir.set(cx.x - ftmp.x, 0, cx.z + 12 - ftmp.z).normalize();
+      camPos.set(ftmp.x + fdir.x * (7 - k * 1.5), 2.6 + ftmp.y * 0.5, ftmp.z + fdir.z * (7 - k * 1.5)); look.set(ftmp.x, 2.2 + ftmp.y * 0.8, ftmp.z); crowdKeep = P.g; return true; }
+    const o = focusTarget(f); if (!o) { focus === f && (camPos.set(cx.x - 3 + k * 4, 2.4, cx.z + 15), look.set(cx.x, 3, cx.z - 60)); return !!0 || true; }
+    if (spec.place === 'street' && f === 'house') {   // street facade: film it from the opposite kerb, looking up a little
+      o.getWorldPosition(ftmp); const sd = Math.sign(ftmp.x) || 1;
+      camPos.set(-sd * 5.5, 1.8 + k * 1.2, ftmp.z + 9 - k * 5); look.set(sd * 9, 6.5 + k * 2, ftmp.z - 1); return true; }
+    o.getWorldPosition(ftmp); if (o.userData.fOff) ftmp.add(o.userData.fOff); const r = Math.max(o.userData.fR || 2, f === 'objects' ? 1.8 : 1);
+    if (f === 'house') ftmp.y = Math.min(ftmp.y, 7);
+    fdir.set(cx.x - ftmp.x, 0, cx.z + 16 - ftmp.z); if (fdir.lengthSq() < 1) fdir.set(0.4, 0, 1); fdir.normalize();
+    const ang = Math.sin(t * 0.15) * 0.15 + (k - 0.5) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang), dx = fdir.x * ca - fdir.z * sa, dz = fdir.x * sa + fdir.z * ca;
+    const dist = r * (2.6 - 0.45 * k) + 2, lift = r * 0.45 + 0.6;
+    camPos.set(ftmp.x + dx * dist, Math.max(0.6, ftmp.y + lift), ftmp.z + dz * dist);
+    if (spec.place === 'street') camPos.x = clamp(camPos.x, -6.3, 6.3);   // stay on the road, never inside the opposite buildings
+    look.set(ftmp.x, ftmp.y + r * 0.1, ftmp.z);
+    if (o.visible === false || (o.scale && o.scale.x < 0.02)) { /* keep framing the empty spot after it vanished */ }
+    return true;
+  }
   function cameraAt(t, p) {
+    if (focus && focus !== 'person' && focusCam(t, ease(t / (spec.dur || 6)))) {
+      if (focus !== 'sky') hideOccluders(focus === 'crowd' ? crowdKeep : focusTarget(focus));
+      const s = fx.shake; if (s > 0) { camPos.x += Math.sin(t * 90) * s * 0.5; camPos.y += Math.cos(t * 77) * s * 0.5; }
+      camPos.y = Math.max(fx.minY || 0.25, camPos.y); if (fx.minY) look.y = Math.max(look.y, fx.minY - 1); camera.position.copy(camPos); camera.lookAt(look); return;
+    }
     const c = spec.cam || 'hero', d = spec.dur || 6, k = ease(t / d), mp = main.g.position, cx = W_.center, ms = Math.max(0.12, main.g.scale.x);
     if (c === 'wide') { camPos.set(cx.x - 12 + 6 * k, 14 - 2 * k, cx.z + 34 - 6 * k); look.set(cx.x, 4 + (spec.event === 'moon' || spec.event === 'meteor' ? 10 : 0), cx.z - 10); }
     else if (c === 'low') { camPos.set(mp.x + 3 - 2 * k, 0.8, mp.z + 7); look.set(mp.x - 1, 9 + 5 * k, mp.z - 20); }
@@ -637,6 +702,7 @@ export function makeKit(spec, msaa = 4) {
   return {
     frame(t) {
       const p = lerp(spec.p0 ?? 0, spec.p1 ?? 1, clamp(t / (spec.dur || 6)));
+      for (const o of W_.occl || []) o.visible = true; W_.occl = [];
       fx.shake = 0; fx.wind = 0; fx.minY = 0;
       ev.update(p, t);
       for (const P of W_.people) animPerson(P, t);
