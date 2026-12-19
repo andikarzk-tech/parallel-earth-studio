@@ -1,0 +1,80 @@
+{
+ "title": "When Your Package Is Out For Delivery",
+ "description": "Waiting all day for a delivery makes you question everything. Have you ever missed a package while sitting right by the door?",
+ "hashtags": "#shorts #relatable #funny #deliveryproblems #animation #comedy #cartoon",
+ "scenes": [
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "smug",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "phone",
+   "sign": "",
+   "caption": "out for delivery status",
+   "say": "My tracking says package arriving by 2 PM. It is currently 1:59."
+  },
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "shock",
+   "action": "jump",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "every little noise",
+   "say": "I heard a truck engine outside. That is definitely my brand new blender."
+  },
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "sad",
+   "action": "walk",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "false alarm again",
+   "say": "Just a random bird. The bird does not have my blender."
+  },
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "panic",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "clock",
+   "sign": "",
+   "caption": "six hours later",
+   "say": "Now it is 8 PM. My whole schedule was frozen for this."
+  },
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "confused",
+   "action": "shrug",
+   "other": "friend",
+   "other_expression": "shock",
+   "fx": "idea",
+   "prop": "phone",
+   "sign": "",
+   "caption": "delivery status updated",
+   "say": "Wait, a notification popped up! Delivery attempted at 2:03 PM?"
+  },
+  {
+   "setting": "bright living room with window and front door",
+   "expression": "angry",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "sad",
+   "fx": "none",
+   "prop": "none",
+   "sign": "WE MISSED YOU",
+   "caption": "i was literally here",
+   "say": "They left a slip on my forehead while I was blinking! Did you even knock?"
+  }
+ ],
+ "voice": "am_puck"
+}

@@ -1,0 +1,80 @@
+{
+ "title": "When You Pretend You Heard What They Said",
+ "description": "Never gamble with a laugh when you have no idea what someone just said. What is your go-to response when you can't hear them?",
+ "hashtags": "#shorts #relatable #funny #awkwardmoments #animation #humor #cartoon",
+ "scenes": [
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "happy",
+   "action": "talk",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "loud cafe background noise",
+   "say": "Having coffee with people is great, until background music gets too loud."
+  },
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "confused",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "pure gibberish sounds",
+   "say": "He said something. I only caught two vowels and a sneeze."
+  },
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "smug",
+   "action": "idle",
+   "other": "friend",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "none",
+   "sign": "",
+   "caption": "the polite nod",
+   "say": "I smiled and nodded. Rule number one: pretend you know the joke."
+  },
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "friend",
+   "other_expression": "angry",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "asking a third time",
+   "say": "He repeats it louder. Still sounds like alien radio waves to me."
+  },
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "happy",
+   "action": "point",
+   "other": "friend",
+   "other_expression": "shock",
+   "fx": "idea",
+   "prop": "none",
+   "sign": "",
+   "caption": "gambling on haha yeah",
+   "say": "I took a gamble. I laughed loud and hit him with: That is so crazy man!"
+  },
+  {
+   "setting": "cozy coffee shop with round tables",
+   "expression": "cry",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "angry",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "FUNERAL INVITATION",
+   "caption": "worst response possible",
+   "say": "He was telling me his goldfish passed away. Never laugh on gamble three."
+  }
+ ],
+ "voice": "am_puck"
+}
