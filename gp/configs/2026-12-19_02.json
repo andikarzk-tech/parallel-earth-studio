@@ -1,0 +1,63 @@
+{
+ "title": "Double Bottom & Head and Shoulders Tested on Gold",
+ "topic": "Double bottom and head and shoulders tested",
+ "yt_title": "Gold Patterns Had 0% Edge Over Random Entries 📉 #shorts",
+ "description": "We tested classic reversal patterns on 9.7 years of gold data against random entries. Here is what really drove the profits.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #priceaction #backtesting #forextrading #tradingstrategy",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "9.7-YEAR TEST",
+    "*ZERO REAL EDGE*"
+   ],
+   "say": "Do double bottoms and head and shoulders actually work on gold? We tested them on 9.7 years of real data.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "choch",
+   "direction": "bull",
+   "head": [
+    "REVERSAL BREAK",
+    "*CHOCH PATTERN*"
+   ],
+   "say": "Traders spot these reversals when price breaks market structure, closing above the previous swing high to trigger a buy."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "RANDOM TEST",
+    "*NO ADDED EDGE*"
+   ],
+   "big": "0% EDGE",
+   "label": "over random entries",
+   "say": "The setups were profitable, but random entries using the exact same trend filter performed just as well."
+  },
+  {
+   "type": "points",
+   "head": [
+    "THE LESSON",
+    "*TREND OVER SHAPE*"
+   ],
+   "points": [
+    "Trend filter drove gains",
+    "Pattern had no edge",
+    "Test against randoms"
+   ],
+   "say": "That means the pattern had zero edge. The profit came entirely from the underlying trend, not the chart shapes."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Subscribe to Golden Pips to see what truly survives strict testing on gold. Past performance does not guarantee future results."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "kRrfdoo7NQ8"
+}

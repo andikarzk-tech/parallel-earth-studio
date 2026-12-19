@@ -1,0 +1,44 @@
+{
+ "title": "BOS + Order Block Entry Model",
+ "topic": "BOS + order block entry",
+ "yt_title": "BOS + Order Block | Gold Entry Model 📈 #shorts",
+ "description": "We break down the classic BOS plus order block entry model on gold. Backtested across 9.7 years of real data, order block limits alone produced a 0.78 profit factor.",
+ "hashtags": "#goldtrading #xauusd #orderblock #smartmoneyconcepts #priceaction #tradingresearch #goldstrategy",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*BOS*"
+   ],
+   "say": "Gold entry model in two steps. Price creates a swing high, forms a higher low, then closes above the high to confirm a BOS.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*ORDER BLOCK*"
+   ],
+   "say": "Mark the last down candle before the impulse as your order block box. Price returns for mitigation and continues up.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Tested order blocks had 0.78 profit factor. Golden Pips. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "nOIo-BGSFzo"
+}
