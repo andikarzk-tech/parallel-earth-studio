@@ -1912,5 +1912,10 @@
  "min_seconds": 0,
  "look": "pov",
  "yt_id": "1KucLp1LR0I",
- "publish_at": "2026-12-18T07:00"
+ "publish_at": "2026-12-18T07:00",
+ "stats": {
+  "views": 236,
+  "published": "2026-12-18T00:00:04",
+  "checked": "2026-12-18T22:13"
+ }
 }
