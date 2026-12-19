@@ -460,7 +460,10 @@ export function makeKit(spec, msaa = 4) {
     if (f === 'car') o = nearestTo(W_.vehicles, new THREE.Vector3(c.x, 0, c.z + 2));
     else if (f === 'house') o = nearestTo(W_.buildings, new THREE.Vector3(c.x, 0, c.z - 8));
     else if (f === 'trees') o = nearestTo(W_.trees, c);
-    else if (f === 'objects') o = nearestTo(W_.props.filter(q => SMALL.includes(q.userData.kind)), new THREE.Vector3(c.x, 0, c.z + 4));
+    else if (f === 'objects') {   // prefer the things the narration is about (glass -> bottles, plastic -> buckets, chairs...)
+      const PREF = {glass: ['bottle'], windows: ['bottle'], plastic: ['bucket', 'chair', 'duck', 'bin', 'ball', 'bottle'], metal: ['mailbox', 'bin', 'bench', 'hydrant'], water: ['bucket', 'bottle']};
+      const all = W_.props.filter(q => SMALL.includes(q.userData.kind)), pref = all.filter(q => (PREF[String(spec.target || '').toLowerCase()] || []).includes(q.userData.kind));
+      o = nearestTo(pref.length ? pref : all, new THREE.Vector3(c.x, 0, c.z + 4)); }
     if (o) { const bb = new THREE.Box3().setFromObject(o), c3 = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
       o.userData.fOff = c3.sub(o.getWorldPosition(new THREE.Vector3())); o.userData.fR = Math.min(10, Math.max(0.9, Math.max(sz.x, sz.y, sz.z) / 2)); }
     return (_ft[f] = o);
