@@ -1,0 +1,80 @@
+{
+ "title": "When You Think You Forgot to Lock the Door",
+ "description": "That mini heart attack when you are already two blocks away from home. Do you always double check your front door?",
+ "hashtags": "#shorts #relatable #funny #relatablememes #humor #cartoon #comedy",
+ "scenes": [
+  {
+   "setting": "sunny cartoon street with sidewalk",
+   "expression": "happy",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Living my best life",
+   "say": "Leaving the house on time feels like you have your entire life together."
+  },
+  {
+   "setting": "sunny cartoon street with sidewalk",
+   "expression": "shock",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "Sudden existential dread",
+   "say": "Until two blocks away, your brain drops a massive panic bomb."
+  },
+  {
+   "setting": "sunny cartoon street with sidewalk",
+   "expression": "confused",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Zero memory of it",
+   "say": "Did I lock the front door? Or did I just aggressively stare at it?"
+  },
+  {
+   "setting": "sunny cartoon street with sidewalk",
+   "expression": "panic",
+   "action": "run",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "Cardio out of nowhere",
+   "say": "Now I am sprinting back like an Olympic athlete to save my cat."
+  },
+  {
+   "setting": "apartment hallway with closed wooden door",
+   "expression": "angry",
+   "action": "point",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "It was locked",
+   "say": "I arrive breathless, and the door is locked. Deadbolted. Impenetrable."
+  },
+  {
+   "setting": "apartment hallway with closed wooden door",
+   "expression": "sad",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "Every single morning",
+   "say": "So now I am late for work, dripping sweat, and judged by my pet."
+  }
+ ],
+ "voice": "am_puck"
+}

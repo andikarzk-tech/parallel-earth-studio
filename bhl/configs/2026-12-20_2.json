@@ -1,0 +1,80 @@
+{
+ "title": "Hearing Your Voice on Video For the First Time",
+ "description": "You never truly recover from hearing your actual voice on a recording. Do you hate the sound of your recorded voice?",
+ "hashtags": "#shorts #relatable #funny #relatablememes #comedy #cartoon #awkward",
+ "scenes": [
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "smug",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Pure main character energy",
+   "say": "In my own head, my voice sounds like a deep, charismatic movie announcer."
+  },
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "happy",
+   "action": "type",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "The moment before disaster",
+   "say": "Then my coworker plays back a video recording from our meeting."
+  },
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "shock",
+   "action": "jump",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "Who let him speak",
+   "say": "Who is that nasally cartoon chipmunk, and why is he ruining my reputation?"
+  },
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "panic",
+   "action": "facepalm",
+   "other": "boss",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Apologies to all ears",
+   "say": "I look at everyone in horror. Is this what you guys have suffered through for years?"
+  },
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "cry",
+   "action": "shrug",
+   "other": "boss",
+   "other_expression": "angry",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "Identity crisis unlocked",
+   "say": "The emotional damage is irreversible. My entire personality was built on a lie."
+  },
+  {
+   "setting": "modern cartoon office with desk",
+   "expression": "sad",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "VOW OF SILENCE",
+   "caption": "Never speaking again",
+   "say": "From now on, I only communicate through handwritten notes and aggressive nodding."
+  }
+ ],
+ "voice": "am_puck"
+}
