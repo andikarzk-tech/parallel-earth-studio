@@ -54,5 +54,12 @@
   "fitur": null,
   "hook": "Intip cantiknya undangan digital paket Premium!",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-20",
+  "format": "cetak_digital",
+  "fitur": null,
+  "hook": "Yakin masih mau repot sebar undangan?",
+  "writer": "gemini"
  }
 ]
