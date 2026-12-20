@@ -160,3 +160,10 @@ Today genes: [{"accent": "purple", "style": "dust", "speed": "1.05", "hook": "co
 🐢 Terlemah: What If Earth's Axis Tilted 90 Degrees? (0.0x)
 🧬 Gen unggul: hook=myth (21.5x), category=space (57.3x), fxlevel=light (20.1x), style=grid (19.0x), accent=yellow (25.2x), speed=1.1 (15.4x)
 Today genes: [{"accent": "yellow", "style": "grid", "speed": "1.05", "hook": "question", "category": "history", "fxlevel": "light"}, {"accent": "yellow", "style": "dust", "speed": "1.05", "hook": "imagine", "category": "space", "fxlevel": "heavy"}]
+
+=== 2026-12-21 ===
+📈 Laporan belajar (85 video dinilai)
+🏆 Terbaik: What if the Sun Swallowed Mars? (231.6x rata-rata)
+🐢 Terlemah: What If Earth's Axis Tilted 90 Degrees? (0.0x)
+🧬 Gen unggul: hook=myth (19.4x), category=space (45.8x), fxlevel=light (17.9x), style=grid (17.4x), accent=yellow (22.1x), speed=1.1 (14.9x)
+Today genes: [{"accent": "yellow", "style": "grid", "speed": "1.1", "hook": "myth", "category": "everyday life", "fxlevel": "light"}, {"accent": "yellow", "style": "dust", "speed": "1.15", "hook": "question", "category": "oceans", "fxlevel": "light"}]
