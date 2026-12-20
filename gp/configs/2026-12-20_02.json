@@ -1,0 +1,63 @@
+{
+ "title": "Why We Rejected H4 Ichimoku",
+ "topic": "Ichimoku on H4: why we rejected it anyway",
+ "yt_title": "Why We Rejected This Winning Gold System 📉 #shorts",
+ "description": "We backtested H4 Ichimoku on gold over 9.7 years of data. Here is why we ultimately rejected it from our system.",
+ "hashtags": "#goldtrading #xauusd #backtesting #ichimoku #tradingstrategy #forexeducation",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "WE REJECTED A",
+    "*WINNING SYSTEM*"
+   ],
+   "say": "Ichimoku on gold's four-hour chart passed most tests, yet we completely rejected it.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "GOLD H4",
+    "*CLEAN UPTREND*"
+   ],
+   "say": "Across nine point seven years of real gold data, it looked profitable riding major trends."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "RANDOM ENTRY",
+    "*TEST RESULTS*"
+   ],
+   "big": "5%",
+   "label": "edge of random test",
+   "say": "However, it sat right at the five percent boundary of our random-entry test."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY ICHIMOKU",
+    "*WAS CUT*"
+   ],
+   "points": [
+    "Edge of random test",
+    "Added more drawdown",
+    "Strategy A was cleaner"
+   ],
+   "say": "Next to our H4 trend pullback strategy, it added more drawdown than profit. The trend did the work, not the indicator."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL RESEARCH*"
+   ],
+   "say": "Follow Golden Pips for real data. Backtest results do not guarantee future performance. Not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Kii9JUTZ2FE"
+}
