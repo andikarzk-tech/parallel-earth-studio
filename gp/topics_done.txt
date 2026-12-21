@@ -50,3 +50,4 @@ Double bottom and head and shoulders tested
 Sell-side sweep into fair value gap
 Ichimoku on H4: why we rejected it anyway
 Bearish CHoCH + FVG short
+Order block mitigation entry

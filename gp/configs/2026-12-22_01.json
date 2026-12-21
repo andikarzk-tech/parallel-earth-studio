@@ -1,0 +1,44 @@
+{
+ "title": "Order block mitigation entry model",
+ "topic": "Order block mitigation entry",
+ "yt_title": "Order Block Mitigation | Gold Entry Model 📈 #shorts",
+ "description": "We tested order block mitigation on 9.7 years of gold data. Here is the result.",
+ "hashtags": "#gold #xauusd #trading #forex #backtest #goldenpips #priceaction",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*ORDER BLOCK*"
+   ],
+   "say": "Gold entry model in one step. First, identify the last bearish candle before a strong upward impulse. Mark this area as your order block.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*MITIGATION*"
+   ],
+   "say": "Wait for price to return and touch this zone. Our 9.7-year backtest shows order block limit entries on H1 and H4 failed, with a median profit factor of 0.78. Not financial advice.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Check the link for more honest gold research by Golden Pips. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "FPxYTjAyIqw"
+}
