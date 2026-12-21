@@ -61,5 +61,12 @@
   "fitur": null,
   "hook": "Yakin masih mau repot sebar undangan?",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-22",
+  "format": "pov",
+  "fitur": null,
+  "hook": "POV: Dapat chat undangan dari sahabat",
+  "writer": "gemini"
  }
 ]
