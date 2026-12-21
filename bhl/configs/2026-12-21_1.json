@@ -1,0 +1,80 @@
+{
+ "title": "When You Say Bye But Walk the Same Way",
+ "description": "The absolute worst social situation known to mankind. Have you ever done this walk of shame?",
+ "hashtags": "#shorts #relatable #funny #awkward #friendship #comedy #animation",
+ "scenes": [
+  {
+   "setting": "bright sunny city sidewalk with storefronts",
+   "expression": "happy",
+   "action": "talk",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "the big emotional goodbye",
+   "say": "Nothing feels better than a solid, energetic goodbye with a friend."
+  },
+  {
+   "setting": "bright sunny city sidewalk with storefronts",
+   "expression": "shock",
+   "action": "walk",
+   "other": "friend",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "heading the same way",
+   "say": "Until you both turn around and start walking in the exact same direction."
+  },
+  {
+   "setting": "bright sunny city sidewalk with storefronts",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "unbearable walking silence",
+   "say": "Now you are trapped in side-by-side silence, staring at your lock screen."
+  },
+  {
+   "setting": "bright sunny city sidewalk with storefronts",
+   "expression": "confused",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "running out of things to say",
+   "say": "Do we restart the conversation? Do we say goodbye a second time?"
+  },
+  {
+   "setting": "bright sunny city sidewalk with storefronts",
+   "expression": "panic",
+   "action": "run",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "fleeing the crime scene",
+   "say": "I panic, fake an urgent call, and sprint into an antique rug store."
+  },
+  {
+   "setting": "cluttered antique store with rolled rugs",
+   "expression": "shock",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "trapped together forever",
+   "say": "I sit down catching my breath, and he walks in to browse rugs too."
+  }
+ ],
+ "voice": "am_puck"
+}

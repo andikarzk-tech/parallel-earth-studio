@@ -1,0 +1,80 @@
+{
+ "title": "When You Forget to Cancel the Free Trial",
+ "description": "Say goodbye to your bank account balance. How many subscriptions are you accidentally paying for right now?",
+ "hashtags": "#shorts #relatable #funny #subscription #money #comedy #animation",
+ "scenes": [
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "smug",
+   "action": "type",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "idea",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "outsmarting the system",
+   "say": "I only need this app once, so I click the seven day free trial."
+  },
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "happy",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "the master plan",
+   "say": "I sip my coffee knowing I will cancel on day six. Master plan."
+  },
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "sleepy",
+   "action": "idle",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "clock",
+   "sign": "",
+   "caption": "zero memory retained",
+   "say": "Naturally, that thought gets immediately wiped from my brain forever."
+  },
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "shock",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "unwelcome bank notification",
+   "say": "Until a random Tuesday when my bank hits me with an alert."
+  },
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "panic",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "BILLED: $120.00",
+   "caption": "accidental annual subscriber",
+   "say": "Congratulations! You are now an annual diamond member for a hundred and twenty bucks."
+  },
+  {
+   "setting": "cozy home office with desk and bookshelf",
+   "expression": "cry",
+   "action": "point",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "paying for ghosts",
+   "say": "And the worst part? I deleted the app three weeks ago."
+  }
+ ],
+ "voice": "am_puck"
+}
