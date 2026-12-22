@@ -68,5 +68,12 @@
   "fitur": null,
   "hook": "POV: Dapat chat undangan dari sahabat",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-23",
+  "format": "fitur",
+  "fitur": "rsvp",
+  "hook": "Konfirmasi hadir tamu langsung masuk WhatsApp!",
+  "writer": "gemini"
  }
 ]
