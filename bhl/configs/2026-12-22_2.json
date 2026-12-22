@@ -1,0 +1,80 @@
+{
+ "title": "Taking a Quick 15 Minute Nap",
+ "description": "Closing your eyes for fifteen minutes only to wake up in a whole new dimension. Has this happened to you?",
+ "hashtags": "#shorts #relatable #funny #animation #cartoon #sleep #bigheadlife",
+ "scenes": [
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "sleepy",
+   "action": "type",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Just a fast power nap",
+   "say": "My eyes were getting heavy while working, so I decided to take a quick fifteen minute nap."
+  },
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "sleepy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "sparkle",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Setting the strict alarm",
+   "say": "I set one alarm, closed my eyes, and felt like a responsible adult."
+  },
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "shock",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "bed",
+   "sign": "",
+   "caption": "What year is it",
+   "say": "I woke up confused, disoriented, and sweating. My mouth felt like a desert."
+  },
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "panic",
+   "action": "point",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "fire",
+   "prop": "alarm",
+   "sign": "",
+   "caption": "Looking at the clock",
+   "say": "I checked the clock. It wasn't 2:15 PM anymore. It was 8:30 PM!"
+  },
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "confused",
+   "action": "shiver",
+   "other": "mom",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "AM or PM unknown",
+   "say": "I didn't even know if it was nighttime or the next day's morning."
+  },
+  {
+   "setting": "cozy bedroom with small nightstand",
+   "expression": "sad",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "MISSED CALLS: 47",
+   "caption": "Waking up in another dimension",
+   "say": "I picked up a paper note from work. Turns out I slept through my whole promotion dinner."
+  }
+ ],
+ "voice": "am_puck"
+}
