@@ -1,0 +1,44 @@
+{
+ "title": "BOS and FVG Bullish Entry Model",
+ "topic": "BOS + FVG continuation",
+ "yt_title": "BOS + FVG | Gold Entry Model 📈 #shorts",
+ "description": "Backtesting BOS and FVG entry models on 9.7 years of XAUUSD data at Golden Pips.",
+ "hashtags": "#gold #xauusd #trading #backtest #forex #smartmoney #strategy",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*BOS*"
+   ],
+   "say": "Gold entry model in 2 steps. First, wait for a break of structure to confirm the trend.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "Next, wait for a price retest into the fair value gap.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Backtest: FVG alone lost money, PF 0.92. Follow Golden Pips. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "d_lF6ciMyMI"
+}
