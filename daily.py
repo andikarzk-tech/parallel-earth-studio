@@ -334,7 +334,10 @@ EDITOR = ('''You are a ruthless YouTube Shorts retention editor and a careful sc
 Improve this Parallel Earth script (JSON below) so more viewers watch to the end:
 - TENSION: the first line (max 15 words) says the event already happened and hints at an unexpected danger WITHOUT naming it; it never starts with "What if" or "Imagine"
 - nothing before the last event scene may give away the answer; around the middle one line opens a second question; the last event scene (right before "brand") answers the first question clearly in one sentence
-- the answer must be true and must really deliver what the first line promised; if it does not, rewrite the first line so that it does
+- if the first line already follows this rule, keep it word for word; a concrete image beats a general phrase
+- never use the words "unexpected danger", "second danger", "chain reaction", "real threat" or "something worse" in the dialogue; speak the answer simply, not like a textbook
+- the answer must be true and must really deliver what the first line promised: if it says "X is not the danger", the answer names the real danger. If it does not, rewrite the first line so that it does
+- time check: light and gravity from the Sun reach Earth about 8 minutes later; never show an instant effect
 - no greeting or intro; every line must make the viewer want the next one
 - cut filler words, use vivid concrete numbers and images, keep Terra and Para's personalities and the running gags
 - FIX any fact that is wrong or exaggerated (real-science parts must be accurate)
@@ -355,6 +358,10 @@ def tension_issues(cfg):
         mid = ' '.join(str(l.get('text', '')) for s in ev[1:-1] for l in s.get('lines') or [])
         if '?' not in mid:
             out.append('no line in the middle opens a second question')
+        said = ' '.join(str(l.get('text', '')) for s in cfg['scenes'] for l in s.get('lines') or []).lower()
+        for w in ('unexpected danger', 'second danger', 'chain reaction', 'real threat', 'something worse'):
+            if w in said:
+                out.append(f'the dialogue uses the empty phrase "{w}": replace it with a concrete image or fact')
         if not (cfg.get('tension') or {}).get('answer'):
             out.append('the key "tension" with "question", "mid_question" and "answer" is missing')
     except Exception as e:

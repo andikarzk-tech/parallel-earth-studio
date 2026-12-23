@@ -25,6 +25,12 @@ The viewer stays because a question is still open in their head. Build the video
 - PAYOFF: the last event scene (right before "brand") answers the first question clearly, in one simple sentence, with real science.
   It replaces the separate "twist" fact. Never skip the answer and never promise something the video does not deliver.
 - The danger must be TRUE and follow from the topic. If the real answer is not surprising, choose another angle on the topic, never invent one.
+- PROMISE = PAYOFF: if the first line says "X is not the danger", the payoff must NAME the real danger and how it hurts you. "Nothing bad happens" is
+  not a payoff: then pick another angle.
+- Say the hint as a concrete image or fact, like a person talking. Never use the words "unexpected danger", "second danger", "chain reaction",
+  "real threat" or "something worse" in the dialogue. The payoff is spoken simply ("The iron in your blood is gone. You can't carry oxygen."), not like a textbook.
+- TIME CHECK: light and gravity from the Sun reach Earth about 8 minutes later, from the Moon about 1.3 seconds later. Never show an instant effect for them.
+  No exaggerated totals ("vaporizes the global grid") unless science supports them.
 - Add the top-level key "tension": {"question": "what the viewer is wondering", "mid_question": "...", "answer": "the payoff in one sentence"}.
   Plan these three first, then write the scenes.
 
