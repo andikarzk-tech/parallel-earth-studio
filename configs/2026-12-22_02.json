@@ -1676,5 +1676,10 @@
  "min_seconds": 0,
  "look": "pov",
  "yt_id": "pvh4-Nh_oeo",
- "publish_at": "2026-12-23T07:00"
+ "publish_at": "2026-12-23T07:00",
+ "stats": {
+  "views": 0,
+  "published": "2026-12-23T00:00:16",
+  "checked": "2026-12-23T01:50"
+ }
 }

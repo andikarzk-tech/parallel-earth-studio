@@ -1,0 +1,574 @@
+[
+ {
+  "title": "What If Glass Vanished for 5 Seconds?",
+  "speed": 1.0,
+  "accent": "cyan",
+  "style": "grid",
+  "timer": 5,
+  "sim3d": {
+   "place": "street",
+   "event": "vanish",
+   "target": "all"
+  },
+  "tension": {
+   "question": "Why would losing glass for five seconds destroy Earth's power grid?",
+   "mid_question": "Wait, why are steel power towers erupting in blue fire?",
+   "answer": "Losing glass insulators shorted transmission lines to metal towers, vaporizing the global power grid."
+  },
+  "next_topic": "What if rubber vanished for 5 seconds?",
+  "yt_title": "What If Glass Vanished for 5 Seconds? 😱 #shorts",
+  "description": "What happens if every piece of glass on Earth disappears for just 5 seconds? The catastrophic hidden side effect will shock you!",
+  "hashtags": "#whatif #science #parallelearth #physics #animation",
+  "scenes": [
+   {
+    "type": "event",
+    "head": [
+     "GLASS VANISHES",
+     "*FOR 5 SECONDS*"
+    ],
+    "label": "SECOND 5",
+    "focus": "house",
+    "cam": "hero",
+    "art": "a modern city street where all glass windows of skyscrapers suddenly vanish leaving empty black openings, people looking up in astonishment",
+    "bg": "skyscrapers glass window cityscape",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "All glass on Earth just vanished, triggering a fatal chain reaction overhead."
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Falling windows aren't our worst problem, Blue!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SMARTPHONES",
+     "*DISSOLVE*"
+    ],
+    "label": "SECOND 4",
+    "focus": "objects",
+    "cam": "close",
+    "art": "a person holding a smartphone as the glass screen vanishes into thin air leaving raw glowing display components exposed to open air",
+    "bg": "person holding broken smartphone",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "Phone displays peel apart in our hands!"
+     },
+     {
+      "who": "para",
+      "mood": "thinking",
+      "text": "Fiber-optic cables snap, cutting ninety percent of global internet!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "prop": "city",
+    "head": [
+     "POWER GRID",
+     "*FAILING*"
+    ],
+    "label": "POWER TOWERS ARC",
+    "focus": "sky",
+    "cam": "low",
+    "art": "massive high-voltage steel power line towers erupting in violent electrical arcs and blinding blue sparks as glass insulators disappear",
+    "bg": "power lines arcing blue sparks night",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Wait, why are steel power towers erupting in blue fire?"
+     },
+     {
+      "who": "para",
+      "mood": "shocked",
+      "text": "Half a million volts are arcing into the ground!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "fx": "wind",
+    "head": [
+     "GALE WINDS",
+     "*INVASION*"
+    ],
+    "label": "SECOND 2",
+    "focus": "car",
+    "cam": "wide",
+    "art": "violent gale winds blasting through high-rise office buildings blowing papers and office chairs out into the city street below",
+    "bg": "city street storm wind debris",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Violent pressure drafts rip through hollow skyscrapers!"
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "High-voltage breakers are exploding worldwide!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "fx": "embers",
+    "head": [
+     "GRID COLLAPSE",
+     "*EXPLOSIONS*"
+    ],
+    "label": "SECOND 1",
+    "focus": "person",
+    "cam": "close",
+    "art": "electrical substations exploding with blinding flashes and sparks across a darkened suburban horizon as power trips",
+    "bg": "substation transformer explosion sparks night",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "Five seconds are up! Glass is back!"
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Too late—every city just went pitch black!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "TOTAL GLOBAL",
+     "*BLACKOUT*"
+    ],
+    "label": "SECOND 0",
+    "focus": "wide",
+    "cam": "wide",
+    "art": "a massive city skyline suddenly turning pitch black as all electric lights go out simultaneously while glass windows reappear on skyscrapers",
+    "bg": "blackout city night skyline",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "Why did the entire world go dark?!"
+     },
+     {
+      "who": "para",
+      "mood": "sad",
+      "text": "Losing glass insulators shorted transmission lines to metal towers, vaporizing the global power grid."
+     }
+    ]
+   },
+   {
+    "type": "brand",
+    "head": [
+     "NEXT TIME",
+     "*RUBBER VANISHES*"
+    ],
+    "art": "cars sliding out of control on a highway as their rubber tires vanish into thin air leaving metal rims sparking on asphalt",
+    "bg": "car tire explosion blowout",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Next, Blue: what if rubber vanished for five seconds?"
+     },
+     {
+      "who": "terra",
+      "mood": "happy",
+      "text": "Welcome to Parallel Earth!"
+     }
+    ]
+   }
+  ],
+  "genes": {
+   "accent": "cyan",
+   "style": "grid",
+   "speed": "1.15",
+   "hook": "countdown",
+   "category": "everyday life",
+   "fxlevel": "light"
+  },
+  "script_rule": "tension-1",
+  "draft_first_line": "Every window just vanished. You have five seconds before total darkness strikes.",
+  "issues": []
+ },
+ {
+  "title": "What If Iron Vanished for 5 Seconds?",
+  "yt_title": "What If Iron Vanished for 5 Seconds? 😱 #shorts",
+  "description": "What happens if every atom of iron on Earth disappears for just five seconds? Watch infrastructure collapse and discover the hidden danger inside your own body.",
+  "hashtags": "#whatif #science #parallelearth #physics #earth",
+  "speed": 1.1,
+  "accent": "yellow",
+  "style": "space",
+  "timer": 5,
+  "sim3d": {
+   "place": "street",
+   "event": "vanish",
+   "target": "metal"
+  },
+  "tension": {
+   "question": "What is the unexpected second danger when iron vanishes for five seconds?",
+   "mid_question": "Why isn't anyone able to run away from the falling city?",
+   "answer": "The real threat is that blood iron vanishes, instantly stopping your red blood cells from transporting oxygen."
+  },
+  "next_topic": "What if the Moon turned into a black hole?",
+  "scenes": [
+   {
+    "type": "event",
+    "head": [
+     "BUILDINGS",
+     "*COLLAPSE*"
+    ],
+    "label": "SECOND 0",
+    "focus": "house",
+    "cam": "wide",
+    "fx": "ash",
+    "art": "modern city street full of tall skyscrapers suddenly buckling and crumbling into dust, cars losing structural frames on the asphalt, panic in daylight",
+    "bg": "building collapse cloud earthquake",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Every skyscraper on Earth just collapsed, but an unexpected danger is already inside you!"
+     },
+     {
+      "who": "para",
+      "mood": "shocked",
+      "text": "All iron on Earth vanished for five seconds!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SECOND ONE",
+     "*STEEL MELTS*"
+    ],
+    "label": "SECOND 1",
+    "focus": "car",
+    "cam": "hero",
+    "art": "city street with cars collapsing into heaps of loose plastic and rubber as their steel frames vanish, suspension bridges snapping into deep rivers",
+    "bg": "car crash damage street",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Steel beams dissolve into dust, sending bridges and cars plunging!"
+     },
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "Wait, why is the rocky ground cracking?"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SECOND THREE",
+     "*CORE FAILS*"
+    ],
+    "prop": "planet_crack",
+    "label": "MAGNETIC COLLAPSE",
+    "fx": "embers",
+    "art": "cross section of planet Earth showing the solid iron inner core vanishing, sending shockwaves through the mantle while solar radiation hits the sky",
+    "bg": "earth core explosion space",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "thinking",
+      "text": "Earth's inner core vanished, collapsing our magnetic shield!"
+     },
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Why isn't anyone able to run away from the falling city?"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SECOND FOUR",
+     "*BLOOD FAILS*"
+    ],
+    "label": "SECOND 4",
+    "focus": "person",
+    "cam": "close",
+    "art": "close up of a person collapsing on the sidewalk as their skin turns pale grey from sudden lack of hemoglobin oxygen bound inside blood vessels",
+    "bg": "medical blood cells animation",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "shocked",
+      "text": "Eight billion people drop to the pavement, suddenly paralyzed!"
+     },
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "My chest is burning, I can't breathe!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SECOND FIVE",
+     "*IRON RETURNS*"
+    ],
+    "label": "SECOND 5",
+    "focus": "horizon",
+    "cam": "low",
+    "art": "destroyed city landscape under a reddish sky at sunset, debris floating briefly as metal rematerializes in distorted chunks among ruined roads",
+    "bg": "destroyed city ruined skyline",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second five: iron returns, but the devastation is permanent!"
+     },
+     {
+      "who": "terra",
+      "mood": "thinking",
+      "text": "The real threat was blood iron vanishing, instantly stopping your red blood cells from transporting oxygen!"
+     }
+    ]
+   },
+   {
+    "type": "brand",
+    "head": [
+     "NEXT TIME",
+     "*BLACK HOLE MOON*"
+    ],
+    "art": "a microscopic pitch black sphere orbiting Earth where the giant Moon used to be, pulling ocean tides into massive swirling spires",
+    "bg": "black hole space animation",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "happy",
+      "text": "Next time, Blue, what if the Moon becomes a black hole?"
+     },
+     {
+      "who": "terra",
+      "mood": "excited",
+      "text": "Subscribe to Parallel Earth!"
+     }
+    ]
+   }
+  ],
+  "genes": {
+   "accent": "yellow",
+   "style": "space",
+   "speed": "1.15",
+   "hook": "countdown",
+   "category": "planet earth",
+   "fxlevel": "light"
+  },
+  "script_rule": "tension-1",
+  "draft_first_line": "Every skyscraper around you is crumbling! You have five seconds before the worst hits.",
+  "issues": []
+ },
+ {
+  "title": "What If the Sun Became a Black Hole for 5 Seconds?",
+  "yt_title": "What If the Sun Became a Black Hole for 5s? 🤯 #shorts",
+  "description": "What would happen if our Sun turned into a black hole for 5 seconds? You might be surprised by how gravity actually works!",
+  "hashtags": "#whatif #space #blackhole #science #parallelearth",
+  "speed": 1.1,
+  "accent": "yellow",
+  "style": "dust",
+  "timer": 5,
+  "sim3d": {
+   "place": "backyard",
+   "event": "darkness"
+  },
+  "tension": {
+   "question": "Why isn't Earth being sucked into the new black hole?",
+   "mid_question": "So why is nobody getting dragged into space?",
+   "answer": "A black hole only has the gravity of its original mass."
+  },
+  "next_topic": "What if Earth grazed a giant comet?",
+  "scenes": [
+   {
+    "type": "event",
+    "head": [
+     "THE SUN",
+     "BECOMES A *BLACK HOLE*"
+    ],
+    "label": "SECOND 1",
+    "focus": "sky",
+    "cam": "wide",
+    "bg": "black hole space animation",
+    "art": "a suburban backyard plunged into sudden absolute darkness under a starry sky where a pitch black sphere with a faint glowing ring replaces the midday sun",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "The Sun just became a black hole. Getting sucked in isn't our danger."
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second one: the sky turns pitch black instantly."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "POWER GRIDS",
+     "*COLLAPSE*"
+    ],
+    "label": "SECOND 2",
+    "focus": "house",
+    "cam": "hero",
+    "fx": "wind",
+    "bg": "city street dark night",
+    "art": "suburban houses plunging into darkness as solar lights flicker out under a pitch dark noon sky",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Wait! Shouldn't a black hole swallow Earth right now?"
+     },
+     {
+      "who": "para",
+      "mood": "thinking",
+      "text": "Second two: solar power fails while global temperatures drop."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "GRAVITY STAYS",
+     "*NORMAL*"
+    ],
+    "label": "SECOND 3",
+    "focus": "ground",
+    "cam": "low",
+    "bg": "grass backyard night",
+    "art": "patio furniture sitting firmly on the backyard grass under a dark sky full of stars",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Streetlights turn on, but my feet stay firmly grounded!"
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second three: oceans stay calm with zero chaos."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "NO GRAVITY",
+     "*CHANGE*"
+    ],
+    "label": "SECOND 4",
+    "focus": "horizon",
+    "cam": "wide",
+    "bg": "satellite earth orbit space",
+    "art": "view of planet Earth orbiting quietly in space next to a small black orb where the sun used to be",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "thinking",
+      "text": "So why is nobody getting dragged into space?"
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second four: orbital sensors detect no extra pull."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SUNLIGHT",
+     "*RETURNS*"
+    ],
+    "label": "SECOND 5",
+    "focus": "sky",
+    "cam": "hero",
+    "bg": "bright sun outburst space",
+    "art": "brilliant golden sunlight bursting out from behind the black orb flooding the backyard lawn",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "happy",
+      "text": "Second five: sunlight flashes back! We made it!"
+     },
+     {
+      "who": "para",
+      "mood": "happy",
+      "text": "Because gravity stayed completely normal, Blue!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SAME MASS",
+     "*SAME GRAVITY*"
+    ],
+    "label": "THE REASON",
+    "focus": "wide",
+    "cam": "orbit",
+    "bg": "black hole physics simulation",
+    "art": "a 3D space simulation showing Earth following its exact normal circular orbit around a compact dark orb",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "A black hole only has the gravity of its original mass."
+     }
+    ]
+   },
+   {
+    "type": "brand",
+    "head": [
+     "NEXT TIME",
+     "*GRAZING A COMET*"
+    ],
+    "bg": "comet passing earth space",
+    "art": "a massive glowing icy comet streaking across the dark sky right above Earth's upper atmosphere",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Next time, Blue, what if Earth grazed a giant comet?"
+     },
+     {
+      "who": "terra",
+      "mood": "happy",
+      "text": "Welcome to Parallel Earth!"
+     }
+    ]
+   }
+  ],
+  "genes": {
+   "accent": "yellow",
+   "style": "dust",
+   "speed": "1.1",
+   "hook": "myth",
+   "category": "space",
+   "fxlevel": "light"
+  },
+  "script_rule": "tension-1",
+  "draft_first_line": "The Sun just became a black hole. Getting sucked in isn't our danger.",
+  "issues": []
+ }
+]
