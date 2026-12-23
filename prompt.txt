@@ -25,13 +25,17 @@ The viewer stays because a question is still open in their head. Build the video
 - PAYOFF: the last event scene (right before "brand") answers the first question clearly, in one simple sentence, with real science.
   It replaces the separate "twist" fact. Never skip the answer and never promise something the video does not deliver.
 - The danger must be TRUE and follow from the topic. If the real answer is not surprising, choose another angle on the topic, never invent one.
-- PROMISE = PAYOFF: if the first line says "X is not the danger", the payoff must NAME the real danger and how it hurts you. "Nothing bad happens" is
-  not a payoff: then pick another angle.
+- PROMISE = PAYOFF: if the first line says "X is not the danger", the payoff must NAME the real danger and how it hurts you. If the honest answer is
+  that almost nothing happens, do not invent a disaster: make the first line a mystery instead of a threat, and let the surprising truth be the payoff.
+- PROOF: before writing, estimate the size of the effect with real numbers and the given time limit (distance, speed, energy, percent).
+  Example: the Sun's gravity gone for 5 seconds moves Earth only about 7 centimeters off its path, so NO climate disaster may be claimed.
+  If the numbers are tiny, the dramatic claim is false: drop it.
 - Say the hint as a concrete image or fact, like a person talking. Never use the words "unexpected danger", "second danger", "chain reaction",
   "real threat" or "something worse" in the dialogue. The payoff is spoken simply ("The iron in your blood is gone. You can't carry oxygen."), not like a textbook.
 - TIME CHECK: light and gravity from the Sun reach Earth about 8 minutes later, from the Moon about 1.3 seconds later. Never show an instant effect for them.
   No exaggerated totals ("vaporizes the global grid") unless science supports them.
-- Add the top-level key "tension": {"question": "what the viewer is wondering", "mid_question": "...", "answer": "the payoff in one sentence"}.
+- Add the top-level key "tension": {"question": "what the viewer is wondering", "mid_question": "...", "answer": "the payoff in one sentence",
+  "proof": "the short calculation or known fact that makes the answer true"}.
   Plan these three first, then write the scenes.
 
 WINNER LOOK (these rules WIN over any older rule further below)

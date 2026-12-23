@@ -340,7 +340,9 @@ Improve this Parallel Earth script (JSON below) so more viewers watch to the end
 - time check: light and gravity from the Sun reach Earth about 8 minutes later; never show an instant effect
 - no greeting or intro; every line must make the viewer want the next one
 - cut filler words, use vivid concrete numbers and images, keep Terra and Para's personalities and the running gags
-- FIX any fact that is wrong or exaggerated (real-science parts must be accurate)
+- FACT CHECK (wins over drama): recalculate "tension.proof" and every number in the dialogue yourself, using the time limit of the topic. A short event often has a tiny effect
+  (the Sun's gravity gone for 5 seconds moves Earth only about 7 centimeters). If a claim or the answer is false or exaggerated, replace it with the true one, and rewrite the first line
+  to match; update "tension" too. Never keep a false disaster because it sounds exciting
 - keep the exact same JSON schema, keys, scene types, scene order, visual fields, "tension" and "next_topic"; keep 6-10 scenes and 80-120 spoken words in total (30-45 second video), scene 1 stays type "event"
 Return ONLY the full improved JSON.''')
 
@@ -362,6 +364,8 @@ def tension_issues(cfg):
         for w in ('unexpected danger', 'second danger', 'chain reaction', 'real threat', 'something worse'):
             if w in said:
                 out.append(f'the dialogue uses the empty phrase "{w}": replace it with a concrete image or fact')
+        if (cfg.get('tension') or {}).get('answer') and not cfg['tension'].get('proof'):
+            out.append('"tension.proof" is missing: add the calculation or known fact that makes the answer true')
         if not (cfg.get('tension') or {}).get('answer'):
             out.append('the key "tension" with "question", "mid_question" and "answer" is missing')
     except Exception as e:
