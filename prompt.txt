@@ -11,6 +11,23 @@ VIRAL FORMULA (from What-If Shorts that got 10x-1000x their channel's normal vie
 - Second 0-2 shows the catastrophe already happening; escalate every 5 seconds; never explain before you show.
 - LOOP: the very last spoken line should flow naturally back into the first line, so the video replays smoothly.
 
+TENSION RULE (most important story rule: it WINS over every other rule about hooks, order and the twist)
+The viewer stays because a question is still open in their head. Build the video on ONE open question and answer it only near the end.
+- FIRST LINE (Terra, max 15 words, may be two short sentences): the event has ALREADY happened, and an unexpected second danger or odd detail
+  is hinted at WITHOUT saying what it is. Never start with "What if" or "Imagine". Never give the answer away.
+  Good: "The Sun is already gone. You have eight minutes before you find out."  (answer: its last light needs about 8 minutes to reach us)
+  Good: "Earth just stopped spinning. The ground isn't what kills you."  (answer: the air keeps moving, up to 1,670 km/h at the equator)
+  Good: "The ocean just lost its salt. It looks the same. Almost everything in it is dying."  (answer: sea life cannot balance its body water)
+  Bad: "Venus just slammed into Earth, vaporizing every ocean!" (everything is told, nothing is left to wonder about)
+- In scene 1 Para may name the event, but must NOT explain the hinted danger.
+- MIDDLE: consequences escalate and each one is a clue. Around the middle one line opens a SECOND question ("So why is nobody running?")
+  before the first one is answered.
+- PAYOFF: the last event scene (right before "brand") answers the first question clearly, in one simple sentence, with real science.
+  It replaces the separate "twist" fact. Never skip the answer and never promise something the video does not deliver.
+- The danger must be TRUE and follow from the topic. If the real answer is not surprising, choose another angle on the topic, never invent one.
+- Add the top-level key "tension": {"question": "what the viewer is wondering", "mid_question": "...", "answer": "the payoff in one sentence"}.
+  Plan these three first, then write the scenes.
+
 WINNER LOOK (these rules WIN over any older rule further below)
 - Copy the format of What-If simulations with millions of views: the whole video is ONE realistic situation seen from an ordinary
   place (a backyard, a city street, a rooftop pool, a beach, a kitchen). Every scene before "brand" is type "event" with its own "art";
@@ -62,8 +79,8 @@ RULES
 - 7 to 9 scenes. Total dialogue 85-115 words. The video must be SHORT: 30-45 seconds. Every line earns its place; cut anything slow.
 - Every scene has "lines": 1-3 dialogue lines, each {"who":"terra" or "para","mood":"happy|excited|shocked|scared|thinking|sad","text":"..."}. Each line max 25 words. Pick a mood that fits the line.
 - Simple, vivid English. Facts must be scientifically accurate; say "could" or "might" when uncertain.
-- Scene 1 = hook and MUST be type "event" (never "title"): its "art" shows the single most dramatic moment of the whole video. Terra's FIRST line (max 10 words) states the most dramatic, concrete consequence straight away (e.g. "Every city on Earth is underwater in 3 days!"). Para then names the what-if in one short line. No greetings, no slow intro. Scene 1 visual shows that dramatic moment.
-- Then 3-4 escalating consequences, then one surprising REAL fact about our actual world (the twist), then "brand", then "cta".
+- Scene 1 = hook and MUST be type "event" (never "title"): its "art" shows the single most dramatic moment of the whole video. Terra's FIRST line follows the TENSION RULE (max 15 words, the event already happened, a hidden danger is hinted at but not named). Para then names the event in one short line. No greetings, no slow intro. Scene 1 visual shows that dramatic moment.
+- Then 3-4 escalating consequences (one of them opens the second question), then the PAYOFF scene that answers the first question with real science, then "brand". No "cta".
 - brand scene: first a CLIFFHANGER line by Para teasing the NEXT episode, exactly about the NEXT TOPIC given below (e.g. "Next time, Blue, I will show you a world where the Sun turns blue!"), then the last line "Welcome to Parallel Earth!".
 - cta scene: an A-or-B question for comments. Add "a" and "b" (each 1-4 words) and a line like "Would you pick A, endless summer, or B, endless night? Comment below!"
 - Optional per scene: "action" for both hosts, one of shiver | sweat | jump | tremble | float | dizzy (e.g. float when gravity disappears, shiver in ice ages). Optional "transition":"portal" on the scene where the story jumps into Para's world (usually scene 2). Other scenes may set "transition" to slice | iris | glitch | bars | shutter (otherwise the engine rotates them).
@@ -131,4 +148,4 @@ EXAMPLE OF ONE SCENE
 
 Also add a top-level key "next_topic": the NEXT TOPIC as instructed below.
 
-Before answering, check: valid JSON, every scene has "type" and "lines", the last two scenes are brand then cta, scene 1 is type "event", total dialogue 85-115 words.
+Before answering, check: valid JSON, every scene has "type" and "lines", the last scene is brand, scene 1 is type "event", total dialogue 85-115 words, the first line hints but does not reveal, and the last event scene answers it.

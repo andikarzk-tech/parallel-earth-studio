@@ -55,13 +55,14 @@ GENES = {
 }
 FXLEVEL = {'light': 'VISUALS: exactly 1 "prop" scene and 1-2 scenes with "fx".',
            'heavy': 'VISUALS: exactly 2 "prop" scenes and 3-4 scenes with "fx" (weather/particles) so the screen is always moving.'}
-HOOKS = {
-    'shock': 'Terra\'s FIRST line states one shocking, concrete consequence with a number (e.g. "In 3 seconds every ocean would leave its bed!").',
-    'question': 'Terra\'s FIRST line is a direct question to the viewer that creates instant curiosity (e.g. "Would you survive one day here?").',
-    'countdown': 'Tell the story as a timeline: Terra\'s FIRST line starts a countdown ("Second 1...", "Day 1...") and later scenes jump forward in time.',
-    'imagine': 'Terra\'s FIRST line puts the viewer inside it: "Imagine you wake up and ...".',
-    'myth': 'Terra\'s FIRST line breaks a common belief: "Everyone thinks ... They are wrong."',
+HOOKS = {   # semua gaya tetap menahan jawabannya (lihat TENSION RULE di prompt.txt)
+    'shock': 'Terra\'s FIRST line states the event with one shocking number, then hints that something else is worse (do not say what).',
+    'question': 'Terra\'s FIRST line says the event just happened, then asks the viewer one short question the video answers only at the end.',
+    'countdown': 'Terra\'s FIRST line starts a clock ("You have eight minutes..."), scenes jump forward in time, and the payoff comes when it reaches zero.',
+    'imagine': 'Terra\'s FIRST line puts the viewer inside it, second person, already happening ("You wake up. The sky is black. It is noon.").',
+    'myth': 'Terra\'s FIRST line says the danger everyone expects is the wrong one ("The Moon is gone. The tides are not your problem.").',
 }
+TENSION_VER = 'tension-1'   # penanda di configs/*.json: video dengan aturan ketegangan (mulai 24 Des 2026)
 EXPLORE = 0.3     # share of choices spent on trying new things
 FOCUS_CATS = ['planet earth', 'space', 'everyday life']   # outlier viral What-If Des 2026: fisika skala planet + 'X hilang 5 detik'
 FOCUS_SHARE = 0.6  # 60% topik dari kategori terbukti viral, sisanya eksperimen
@@ -310,9 +311,9 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space', banned
             '\nBANNED SUBJECTS (used in the last 14 days, do NOT build the topic or next topic around any of them): '
             + (', '.join(sorted(banned)) or '(none)') +
             f'\n\nHOOK STYLE: {HOOKS[genes["hook"]]}'
-            '\nOPENING RULE (most important): the very first spoken line (max 12 words) must already show the most '
-            'dramatic, concrete consequence of the what-if, with a number or a strong image. No greeting, no intro, no '
-            '"I live in that world". Scene 1 visual must show that same dramatic moment.'
+            '\nOPENING RULE (most important): follow the TENSION RULE. The very first spoken line (max 15 words) shows the '
+            'event already happening and hints at an unexpected danger WITHOUT naming it. The last event scene answers it. '
+            'No greeting, no intro, no "I live in that world". Scene 1 visual must show the event itself.'
             f'\nUse accent "{genes["accent"]}", style "{genes["style"]}".'
             f'\n{FXLEVEL.get(genes.get("fxlevel"), FXLEVEL["light"])}'
             f'\n\n{brief}'
@@ -331,25 +332,52 @@ def ask_gemini(models, avoid, genes, brief, topic=None, next_cat='space', banned
 
 EDITOR = ('''You are a ruthless YouTube Shorts retention editor and a careful science fact-checker.
 Improve this Parallel Earth script (JSON below) so more viewers watch to the end:
-- the first line must hook in under 2 seconds: max 10 words, the most dramatic concrete consequence, no greeting or intro; every line must make the viewer want the next one
+- TENSION: the first line (max 15 words) says the event already happened and hints at an unexpected danger WITHOUT naming it; it never starts with "What if" or "Imagine"
+- nothing before the last event scene may give away the answer; around the middle one line opens a second question; the last event scene (right before "brand") answers the first question clearly in one sentence
+- the answer must be true and must really deliver what the first line promised; if it does not, rewrite the first line so that it does
+- no greeting or intro; every line must make the viewer want the next one
 - cut filler words, use vivid concrete numbers and images, keep Terra and Para's personalities and the running gags
 - FIX any fact that is wrong or exaggerated (real-science parts must be accurate)
-- keep the exact same JSON schema, keys, scene types, scene order, visual fields and "next_topic"; keep 6-10 scenes and 80-120 spoken words in total (30-45 second video), scene 1 stays type "event"
+- keep the exact same JSON schema, keys, scene types, scene order, visual fields, "tension" and "next_topic"; keep 6-10 scenes and 80-120 spoken words in total (30-45 second video), scene 1 stays type "event"
 Return ONLY the full improved JSON.''')
+
+
+def tension_issues(cfg):
+    """Soft check of the TENSION RULE. Only reports: it never stops the daily video."""
+    out = []
+    try:
+        ev = [s for s in cfg['scenes'] if s.get('type') == 'event']
+        first = str((ev[0].get('lines') or [{}])[0].get('text', '')).strip()
+        if len(first.split()) > 15:
+            out.append(f'the first line has {len(first.split())} words, the maximum is 15')
+        if re.match(r'(what if|imagine)\b', first, re.I):
+            out.append('the first line must not start with "What if" or "Imagine"')
+        mid = ' '.join(str(l.get('text', '')) for s in ev[1:-1] for l in s.get('lines') or [])
+        if '?' not in mid:
+            out.append('no line in the middle opens a second question')
+        if not (cfg.get('tension') or {}).get('answer'):
+            out.append('the key "tension" with "question", "mid_question" and "answer" is missing')
+    except Exception as e:
+        out.append(f'tension check failed: {str(e)[:80]}')
+    return out
 
 
 def polish(models, cfg):
     """Second Gemini pass: retention + fact check. Falls back to the original on any problem."""
     keep = {k: cfg.get(k) for k in ('next_topic', 'accent', 'style')}
+    issues = tension_issues(cfg)
+    fix = ('\nFIX THESE PROBLEMS FIRST:\n- ' + '\n- '.join(issues)) if issues else ''
     try:
-        better = try_models(models[:3], EDITOR + '\n\n' + json.dumps(cfg, ensure_ascii=False))
+        better = try_models(models[:3], EDITOR + fix + '\n\n' + json.dumps(cfg, ensure_ascii=False))
         if better and len(better.get('scenes', [])) == len(cfg['scenes']):
             better.update({k: v for k, v in keep.items() if v})
             for a, b in zip(cfg['scenes'], better['scenes']):   # never lose the visual fields
                 for k in ('art', 'art_left', 'art_right', 'bg', 'bg_left', 'bg_right', 'prop', 'fx'):
                     if a.get(k) and not b.get(k):
                         b[k] = a[k]
-            log('polish: improved script accepted')
+            if cfg.get('tension') and not better.get('tension'):
+                better['tension'] = cfg['tension']
+            log('polish: improved script accepted | tension:', tension_issues(better) or 'ok')
             return better
     except Exception as e:
         log('polish failed:', str(e)[:200])
@@ -575,6 +603,7 @@ def daily_run(cid):
                     set_next(nt, plan[i]['category'])
             log(f'[{i}/{N}] {cfg["title"]} | genes {genes}')
             cfg['genes'] = genes
+            cfg['script_rule'] = TENSION_VER
             cfg['accent'], cfg['style'] = genes['accent'], genes['style']
             cfg['min_seconds'] = MIN_SECONDS
             cfg['speed'] = float(genes['speed'])
@@ -736,6 +765,25 @@ def apply_look(cfg):
     cfg['sim3d'] = sim
 
 
+def script_run():
+    """Script test only: no video, no upload, topics not used up. Results in configs/preview/scripts.json."""
+    models = pick_model()
+    state, brief, _ = learn_from_data(CONF_DIR)
+    out = []
+    for i in range(max(1, min(5, int(os.environ.get('VIDEOS') or 2)))):
+        genes = pick_genes(state, avoid_cats=[g['genes']['category'] for g in out])
+        cfg = ask_gemini(models, done_topics() + [c['title'] for c in out], genes, brief, None, genes['category'])
+        raw = json.loads(json.dumps(cfg))
+        cfg = polish(models, cfg)
+        cfg['genes'], cfg['script_rule'] = genes, TENSION_VER
+        cfg['draft_first_line'], cfg['issues'] = _first_line(raw), tension_issues(cfg)
+        out.append(cfg)
+    keep = os.path.join(CONF_DIR, 'preview')
+    os.makedirs(keep, exist_ok=True)
+    json.dump(out, open(os.path.join(keep, 'scripts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return len(out)
+
+
 def preview_run(cid):
     """One test video: not uploaded to YouTube, topic not used up. A small copy is kept at configs/preview/latest.mp4."""
     models = pick_model()
@@ -744,6 +792,7 @@ def preview_run(cid):
     cfg = ask_gemini(models, done_topics(), genes, brief, None, genes['category'])
     cfg = polish(models, cfg)
     cfg['genes'] = genes
+    cfg['script_rule'] = TENSION_VER
     cfg['accent'], cfg['style'] = genes['accent'], genes['style']
     cfg['min_seconds'] = MIN_SECONDS
     cfg['speed'] = float(genes['speed'])
@@ -764,6 +813,8 @@ def main():
     cid = chat_id() if TG else ''
     log('telegram chat:', 'found' if cid else 'not set', '| mode:', MODE, '| WIB', f'{WIB:%A %Y-%m-%d}', '| youtube:', 'on' if YT_ON else 'off')
     made = 0
+    if MODE == 'script':
+        made += script_run()
     if MODE == 'preview':
         made += preview_run(cid)
     if MODE in ('auto', 'daily', 'both'):
