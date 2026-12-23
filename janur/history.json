@@ -75,5 +75,12 @@
   "fitur": "rsvp",
   "hook": "Konfirmasi hadir tamu langsung masuk WhatsApp!",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-24",
+  "format": "pilih_tema",
+  "fitur": null,
+  "hook": "Pilih tema impianmu, nomor berapa nih?",
+  "writer": "gemini"
  }
 ]
