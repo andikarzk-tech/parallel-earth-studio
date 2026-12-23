@@ -1,0 +1,80 @@
+{
+ "title": "When You Snooze Your Alarm Just Once",
+ "description": "That five minute snooze nap feels like five seconds in real life. Tag someone who snoozes their alarm ten times every morning!",
+ "hashtags": "#shorts #relatable #funny #comedy #animation #morningroutine #memes #bigheadlife",
+ "scenes": [
+  {
+   "setting": "cozy bedroom with nightstand",
+   "expression": "happy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "stars",
+   "prop": "bed",
+   "sign": "",
+   "caption": "BIG PLANS FOR TOMORROW",
+   "say": "I set five different alarms so I can wake up early and fix my whole entire life."
+  },
+  {
+   "setting": "cozy bedroom with nightstand",
+   "expression": "angry",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "alarm",
+   "sign": "",
+   "caption": "AUTOMATIC REFLEX ENGAGED",
+   "say": "But when the first alarm goes off, my thumb hits snooze at supersonic speed."
+  },
+  {
+   "setting": "cozy bedroom with nightstand",
+   "expression": "sleepy",
+   "action": "sleep",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "FIVE MORE MINUTES PLEASE",
+   "say": "I tell myself five more minutes of sleep won't ruin my morning schedule at all."
+  },
+  {
+   "setting": "cozy bedroom with office chair",
+   "expression": "confused",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "EXISTENTIAL MORNING CRISIS",
+   "say": "I sit on the edge of my bed staring at the wall questioning my existence."
+  },
+  {
+   "setting": "sunny bedroom with clock on wall",
+   "expression": "panic",
+   "action": "talk",
+   "other": "boss",
+   "other_expression": "angry",
+   "fx": "fire",
+   "prop": "phone",
+   "sign": "",
+   "caption": "THE ANGRY BOSS CALL",
+   "say": "Then my boss calls asking why I missed the big morning staff meeting."
+  },
+  {
+   "setting": "city street sidewalk in the morning",
+   "expression": "cry",
+   "action": "run",
+   "other": "friend",
+   "other_expression": "shock",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "FINAL WARNING NOTICE",
+   "caption": "RUNNING FOR MY LIFE",
+   "say": "So I sprint out the door wearing my pajama pants and two different shoes."
+  }
+ ],
+ "voice": "am_puck"
+}

@@ -1,0 +1,80 @@
+{
+ "title": "Opening the Fridge for the 10th Time",
+ "description": "Why do we expect fresh groceries to magically appear out of thin air? How many times do you check your fridge per day?",
+ "hashtags": "#shorts #relatable #funny #cartoons #animation #humor #comedy #bigheadlife",
+ "scenes": [
+  {
+   "setting": "bright cartoon kitchen with open fridge",
+   "expression": "confused",
+   "action": "idle",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "MAGIC FOOD PORTAL",
+   "say": "I am standing in front of an empty fridge expecting gourmet food to magically appear."
+  },
+  {
+   "setting": "bright cartoon kitchen with open fridge",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "CHECKING AGAIN FIVE MINUTES LATER",
+   "say": "Nothing changed since five minutes ago, yet here I am inspecting the top shelf again."
+  },
+  {
+   "setting": "home office with wooden desk",
+   "expression": "sleepy",
+   "action": "type",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "PRETENDING TO BE PRODUCTIVE",
+   "say": "Then I sit at my desk pretending to work, but my stomach is still dreaming of snacks."
+  },
+  {
+   "setting": "bright cartoon kitchen with open fridge",
+   "expression": "shock",
+   "action": "talk",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "CAUGHT IN THE ACT",
+   "say": "My mom catches me staring into the light of the fridge like it is a sacred portal."
+  },
+  {
+   "setting": "bright cartoon kitchen with dining chair",
+   "expression": "sad",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "EXPIRATION DATE 2019",
+   "caption": "DESPERATE TIMES DESPERATE MEASURES",
+   "say": "My standards drop so fast that expired mayonnaise is starting to look delicious."
+  },
+  {
+   "setting": "bright cartoon kitchen with open fridge",
+   "expression": "smug",
+   "action": "dance",
+   "other": "cat",
+   "other_expression": "shock",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "MIDNIGHT CHEESE FEAST",
+   "say": "I finally lower my expectations and eat a single slice of plain craft cheese."
+  }
+ ],
+ "voice": "am_puck"
+}
