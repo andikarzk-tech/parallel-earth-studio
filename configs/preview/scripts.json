@@ -2,67 +2,71 @@
  {
   "title": "What If Plastic Vanished for 5 Seconds?",
   "speed": 1.1,
-  "accent": "cyan",
+  "accent": "yellow",
   "style": "grid",
+  "yt_title": "What If Plastic Vanished for 5 Seconds? 😱 #shorts",
+  "description": "Every plastic object disappears for five seconds. Here is the unexpected electrical disaster that follows.",
+  "hashtags": "#whatif #parallelearth #science #physics #shorts",
+  "tension": {
+   "question": "What is the true hidden threat when plastic vanishes for 5 seconds?",
+   "mid_question": "Why is nobody running before the power lines spark?",
+   "answer": "Bare copper wires touch conductive metal frames, igniting global electrical short circuits.",
+   "proof": "Polymer insulation separates live electrical wiring from grounding metal in 60 percent of modern systems."
+  },
   "timer": 5,
   "sim3d": {
    "place": "street",
    "event": "vanish",
    "target": "plastic"
   },
-  "tension": {
-   "question": "Why does vanishing plastic instantly threaten to set your home on fire?",
-   "mid_question": "If plastic reappears in 5 seconds, why won't the disaster stop?",
-   "answer": "Plastic insulates all electrical wiring, so removing it causes instant, massive wire short circuits globally."
-  },
-  "next_topic": "What If All Glass Vanished for 5 Seconds?",
-  "yt_title": "What If Plastic Vanished for 5 Seconds? 😱 #shorts",
-  "description": "What happens if every piece of plastic disappears for just 5 seconds? Watch how instant electrical short circuits ignite global fires.",
-  "hashtags": "#whatif #science #disaster #simulation #parallelearth",
+  "next_topic": "What If Glue Vanished for 5 Seconds?",
   "scenes": [
    {
     "type": "event",
     "focus": "objects",
-    "cam": "wide",
+    "cam": "hero",
     "head": [
-     "PLASTIC IS",
-     "*GONE*"
+     "PLASTIC",
+     "*VANISHES*"
     ],
-    "art": "a busy suburban street where plastic trash cans, car bumpers, and water bottles vanish instantly with small smoke clouds",
-    "bg": "city street everyday view",
+    "label": "SECOND 1",
+    "art": "A busy city street where plastic bottles, bags, and synthetic jackets vanish into thin air, leaving people shocked.",
+    "bg": "city street panic",
     "lines": [
      {
       "who": "terra",
       "mood": "scared",
-      "text": "Every piece of plastic just vanished, and your house has five seconds before it ignites."
+      "text": "Every piece of plastic just vanished! Falling clothes aren't what hurts you."
      },
      {
       "who": "para",
       "mood": "excited",
-      "text": "Second one! Water bottles, phone cases, and steering wheels dissolve instantly."
+      "text": "Second one! Synthetic fibers vanish instantly!"
      }
     ]
    },
    {
     "type": "event",
-    "focus": "car",
-    "cam": "hero",
+    "focus": "crowd",
+    "cam": "wide",
+    "fx": "wind",
     "head": [
-     "CARS AND",
-     "*CLOTHES*"
+     "SYNTHETIC",
+     "*FABRICS GONE*"
     ],
-    "art": "parked cars missing headlights and interior dashboards, people looking shocked on a sidewalk as synthetic clothes disappear",
-    "bg": "traffic city street daytime",
+    "label": "CLOTHES VANISH",
+    "art": "People on a sidewalk surprised as their polyester jackets and backpacks instantly vanish into thin air.",
+    "bg": "crowd running street",
     "lines": [
      {
       "who": "para",
-      "mood": "confident",
-      "text": "Second two! Synthetic clothes vanish, leaving billions naked in traffic gridlock."
+      "mood": "playful",
+      "text": "Polyester and nylon go poof, leaving millions in cotton socks!"
      },
      {
       "who": "terra",
-      "mood": "shocked",
-      "text": "My pants! But missing trash cans won't set rooms ablaze."
+      "mood": "thinking",
+      "text": "Embarrassing, but why is the street sparking?"
      }
     ]
    },
@@ -70,219 +74,82 @@
     "type": "event",
     "prop": "city",
     "head": [
-     "CHAOS",
-     "*SPREADS*"
+     "WIRE",
+     "*INSULATION GONE*"
     ],
-    "art": "cutaway shot of hospital equipment shutting off and car dashboards crumbling into empty shells",
-    "bg": "hospital room dark smoke",
+    "label": "BARE WIRES",
+    "art": "Cutaway visualization of bare copper wires exposed inside street power poles without their plastic casing.",
+    "bg": "electrical grid sparks",
     "lines": [
      {
       "who": "para",
-      "mood": "playful",
-      "text": "Second three! Hospital gear freezes and car dashboards collapse!"
+      "mood": "shocked",
+      "text": "Second three! Plastic wire insulation just disappeared."
      },
      {
       "who": "terra",
-      "mood": "thinking",
-      "text": "If plastic returns in five seconds, why won't the inferno stop?"
+      "mood": "scared",
+      "text": "Wait, so why is nobody running yet?"
      }
     ]
    },
    {
     "type": "event",
     "focus": "house",
-    "cam": "low",
-    "head": [
-     "WALLS",
-     "*SPARK*"
-    ],
-    "art": "a row of city houses shooting sparks and orange flames from electric meter boxes simultaneously under a dark sky",
-    "bg": "house electrical fire sparks",
-    "lines": [
-     {
-      "who": "para",
-      "mood": "excited",
-      "text": "Second four! Blue sparks blast from every electrical outlet."
-     },
-     {
-      "who": "terra",
-      "mood": "scared",
-      "text": "Breakers are popping and walls are bursting into flames!"
-     }
-    ]
-   },
-   {
-    "type": "event",
-    "focus": "wide",
-    "cam": "wide",
+    "cam": "close",
     "fx": "embers",
     "head": [
-     "THE INSULATION",
-     "*SECRET*"
+     "POWER GRIDS",
+     "*SHORTING OUT*"
     ],
-    "art": "a wide cinematic shot of a city skyline with hundreds of roof fires burning brightly as plastic objects reappear in mid-air",
-    "bg": "city skyline smoke fire night",
-    "lines": [
-     {
-      "who": "para",
-      "mood": "confident",
-      "text": "Plastic insulates all electric wiring, so bare copper instantly short-circuited globally."
-     },
-     {
-      "who": "terra",
-      "mood": "shocked",
-      "text": "When it reappears, it seals the raging fires inside!"
-     }
-    ]
-   },
-   {
-    "type": "brand",
-    "head": [
-     "NEXT TIME",
-     "*GLASS VANISHES*"
-    ],
-    "art": "a towering glass skyscraper where all window panes instantly shatter into shimmering dust particles floating in the sun",
-    "bg": "glass window breaking high speed",
-    "lines": [
-     {
-      "who": "para",
-      "mood": "excited",
-      "text": "Next time, Blue, what if glass vanished for five seconds?"
-     },
-     {
-      "who": "terra",
-      "mood": "happy",
-      "text": "Welcome to Parallel Earth!"
-     }
-    ]
-   }
-  ],
-  "genes": {
-   "accent": "cyan",
-   "style": "grid",
-   "speed": "1.15",
-   "hook": "countdown",
-   "category": "everyday life",
-   "fxlevel": "light"
-  },
-  "script_rule": "tension-1",
-  "draft_first_line": "Every piece of plastic just vanished. You have five seconds before your house catches fire!",
-  "issues": []
- },
- {
-  "title": "What If the Sun's Gravity Vanished for 5 Seconds?",
-  "timer": 5,
-  "speed": 1.0,
-  "accent": "orange",
-  "style": "space",
-  "next_topic": "What if a rogue planet swept past Earth?",
-  "yt_title": "What If Sun Gravity Vanished 5 Seconds? 😱 #shorts",
-  "description": "What would happen if the Sun stopped pulling Earth for just 5 seconds? Discover how a short cosmic drift alters our orbit forever.",
-  "hashtags": "#whatif #space #astronomy #science #parallelearth",
-  "sim3d": {
-   "place": "backyard",
-   "event": "gravity",
-   "target": "all"
-  },
-  "tension": {
-   "question": "What happens to Earth if the Sun stops pulling for 5 seconds?",
-   "mid_question": "Why isn't Earth returning to its safe circle?",
-   "answer": "That tiny drift stretches our orbit into an oval, creating deadly extreme seasons!"
-  },
-  "scenes": [
-   {
-    "type": "event",
-    "focus": "sky",
-    "cam": "wide",
-    "head": [
-     "SUN GRAVITY",
-     "*VANISHED*"
-    ],
-    "label": "8 MIN DELAY",
-    "art": "a bright suburban backyard under afternoon sunshine, subtle yellow trajectory lines in the sky bending outward as earth drifts into deep space",
-    "bg": "sun space solar atmosphere",
+    "label": "SPARKS FLYING",
+    "art": "Sparking electric poles along a suburban street, sending orange sparks flying onto building roofs.",
+    "bg": "city power outage sparks",
     "lines": [
      {
       "who": "terra",
       "mood": "shocked",
-      "text": "The Sun lost its pull eight minutes ago, and freezing isn't what kills us."
-     },
-     {
-      "who": "para",
-      "mood": "excited",
-      "text": "Right now, gravity completely vanished for five seconds!"
+      "text": "Power lines are touching bare metal everywhere!"
      }
     ]
    },
    {
     "type": "event",
-    "focus": "horizon",
-    "cam": "hero",
+    "icon": "bolt",
+    "total": 10,
+    "highlight": 8,
+    "big": "8 OUT OF 10",
+    "label": "POWER GRIDS FAILED",
     "head": [
-     "SECOND ONE",
-     "*FLYING STRAIGHT*"
+     "MASSIVE",
+     "*GRID FAILURE*"
     ],
-    "label": "30 KM/S",
-    "art": "the backyard view with a subtle motion blur on the horizon as the planet hurtles forward along a tangent path into deep space",
-    "bg": "earth orbit space simulation",
+    "art": "An infographic overlay of power bolt icons lighting up bright red across a darkened city skyline.",
+    "bg": "power grid failure",
     "lines": [
      {
       "who": "para",
-      "mood": "thinking",
-      "text": "Without gravity's tug, Earth shoots sideways at thirty kilometers per second!"
-     },
-     {
-      "who": "terra",
-      "mood": "scared",
-      "text": "Are we flying into the dark void?!"
+      "mood": "excited",
+      "text": "Eight out of ten power grids instantly short-circuit!"
      }
     ]
    },
    {
     "type": "event",
     "prop": "clock",
-    "label": "90 KM DRIFT",
+    "fx": "storm",
     "head": [
-     "SECOND THREE",
-     "*NO TURNING BACK*"
+     "THE 5-SECOND",
+     "*SNAPBACK*"
     ],
-    "bg": "space satellite earth orbit",
-    "art": "a giant digital countdown clock floating over a neighborhood street showing speed and orbital distance changing rapidly",
+    "label": "COUNTDOWN",
+    "art": "A glowing digital timer reaching zero over a dark stormy city skyline as electric discharges rain down.",
+    "bg": "lightning storm city night",
     "lines": [
      {
-      "who": "para",
+      "who": "terra",
       "mood": "excited",
-      "text": "Three seconds in, we've drifted ninety kilometers off our normal path!"
-     },
-     {
-      "who": "terra",
-      "mood": "thinking",
-      "text": "Wait, why isn't Earth returning to its safe circle?"
-     }
-    ]
-   },
-   {
-    "type": "event",
-    "focus": "trees",
-    "cam": "low",
-    "fx": "wind",
-    "head": [
-     "SECOND FIVE",
-     "*GRAVITY RETURNS*"
-    ],
-    "label": "SNAP BACK",
-    "art": "trees in the backyard swaying violently under a distorted orange sun, atmospheric pressure shifting as orbital dynamics snap back",
-    "bg": "sun sky daytime",
-    "lines": [
-     {
-      "who": "para",
-      "mood": "shocked",
-      "text": "Five seconds! Gravity snaps back, instantly grabbing our planet again!"
-     },
-     {
-      "who": "terra",
-      "mood": "scared",
-      "text": "My stomach feels like a roller coaster drop!"
+      "text": "Second five! The plastic is returning right now!"
      }
     ]
    },
@@ -291,37 +158,22 @@
     "focus": "ground",
     "cam": "orbit",
     "head": [
-     "THE NEW",
-     "*ORBIT*"
+     "PERMANENT",
+     "*FUSED DAMAGE*"
     ],
-    "label": "ELLIPTICAL PATH",
-    "art": "a view from space showing Earth's orbit transformed into a long stretched oval around the Sun",
-    "bg": "earth atmosphere space view",
+    "label": "THE PAYOFF",
+    "art": "City street at night where melted plastic insulation traps shorted electrical wires inside burnt engine bays.",
+    "bg": "city blackout night fire",
     "lines": [
      {
       "who": "para",
       "mood": "thinking",
-      "text": "We didn't escape the solar system, but our speed changed forever."
-     }
-    ]
-   },
-   {
-    "type": "event",
-    "focus": "sky",
-    "cam": "close",
-    "fx": "embers",
-    "head": [
-     "EXTREME",
-     "*SEASONS*"
-    ],
-    "label": "OVAL ORBIT",
-    "art": "the suburban backyard during a blistering summer, huge sun filling half the sky and scorching lawns",
-    "bg": "scorching sun desert sky",
-    "lines": [
+      "text": "Bare copper wires touched conductive steel, igniting global short circuits!"
+     },
      {
-      "who": "para",
-      "mood": "excited",
-      "text": "That tiny drift stretches our orbit into an oval, creating deadly extreme seasons!"
+      "who": "terra",
+      "mood": "shocked",
+      "text": "The returning plastic trapped molten copper inside fried transformers!"
      }
     ]
    },
@@ -329,15 +181,15 @@
     "type": "brand",
     "head": [
      "NEXT TIME",
-     "*ROGUE PLANET*"
+     "*GLUE VANISHES*"
     ],
-    "art": "a massive dark rogue planet passing close to Earth in a starry night sky, oceans glowing under cosmic dust",
-    "bg": "rogue planet deep space sky",
+    "art": "Wooden bridges, shoes, and furniture falling apart into pieces as all glue suddenly vanishes.",
+    "bg": "bridge collapse animation",
     "lines": [
      {
       "who": "para",
-      "mood": "excited",
-      "text": "Next time, what if a rogue planet swept past Earth?"
+      "mood": "playful",
+      "text": "Next time, Blue, we explore a world where glue vanishes!"
      },
      {
       "who": "terra",
@@ -348,15 +200,207 @@
    }
   ],
   "genes": {
-   "accent": "orange",
-   "style": "space",
+   "accent": "yellow",
+   "style": "grid",
    "speed": "1.1",
-   "hook": "myth",
-   "category": "space",
+   "hook": "question",
+   "category": "everyday life",
+   "fxlevel": "heavy"
+  },
+  "script_rule": "tension-1",
+  "draft_first_line": "Every piece of plastic just vanished! Falling clothes aren't what hurts you.",
+  "issues": []
+ },
+ {
+  "title": "What If Copper Vanished for 5 Seconds?",
+  "yt_title": "What If Copper Vanished for 5 Seconds? ⚡ #shorts",
+  "description": "What would happen if all copper wire vanished from Earth for just five seconds? The initial blackout isn't what destroys our modern civilization.",
+  "hashtags": "#whatif #technology #science #parallelearth #education",
+  "speed": 1.1,
+  "accent": "cyan",
+  "style": "grid",
+  "timer": 5,
+  "sim3d": {
+   "place": "street",
+   "event": "vanish",
+   "target": "metal"
+  },
+  "tension": {
+   "question": "Why does a 5-second copper disappearance ruin Earth's electrical grid forever?",
+   "mid_question": "Why are power substations sparking if the copper returns?",
+   "answer": "The sudden electrical surge instantly blew up every transformer on Earth.",
+   "proof": "Abrupt total load loss and instant reconnection creates massive voltage spikes that rupture transformer insulation."
+  },
+  "next_topic": "What if every electric motor reversed direction?",
+  "scenes": [
+   {
+    "type": "event",
+    "head": [
+     "COPPER VANISHES",
+     "*FOR 5 SECONDS*"
+    ],
+    "label": "5 SECOND TIMER",
+    "focus": "sky",
+    "cam": "wide",
+    "art": "a busy city street at twilight where utility poles lose their overhead wires in a flash, streetlight tops sparking and going completely dark",
+    "bg": "city power grid dark",
+    "lines": [
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "Every copper wire just vanished for five seconds. The dark isn't what destroys us."
+     },
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second one: your phone dies and the power grid drops dead."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "transition": "portal",
+    "head": [
+     "SECOND THREE",
+     "*GRID FAILURE*"
+    ],
+    "label": "BLACKOUT",
+    "focus": "car",
+    "cam": "hero",
+    "art": "a suburban road where electric cars abruptly stall out, power lines hanging hollow and empty above dark houses",
+    "bg": "electric car traffic stop",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "thinking",
+      "text": "Second three: electric cars freeze and hospital backup systems fail instantly."
+     },
+     {
+      "who": "terra",
+      "mood": "shocked",
+      "text": "My neighborhood is completely dead!"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "fx": "storm",
+    "head": [
+     "SECOND FOUR",
+     "*CIRCUIT ARCS*"
+    ],
+    "label": "VOLTAGE SPIKE",
+    "focus": "house",
+    "cam": "low",
+    "art": "bright blue electrical sparks jumping across broken gaps inside outdoor breaker boxes on a house under a stormy sky",
+    "bg": "electrical sparks breaker box",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "excited",
+      "text": "Second four: millions of microchips overheat as raw voltage arcs across empty gaps."
+     },
+     {
+      "who": "terra",
+      "mood": "thinking",
+      "text": "So why are power substations sparking if the copper returns?"
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "SECOND FIVE",
+     "*THE RETURN*"
+    ],
+    "label": "REAPPEARANCE",
+    "focus": "horizon",
+    "cam": "orbit",
+    "art": "a wide shot of a city sky line as shiny copper cables instantly materialize back onto metal utility towers",
+    "bg": "power grid lines sky",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "happy",
+      "text": "Second five: snap! Every copper wire reappears back in place."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "fx": "embers",
+    "head": [
+     "THE SURGE",
+     "*TOTAL BLOWOUT*"
+    ],
+    "prop": "city",
+    "label": "GLOBAL SURGE",
+    "bg": "power station fire night",
+    "art": "an electric power substation exploding with yellow flames and smoke towers rising over a darkened metropolis",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "shocked",
+      "text": "The metal is back, but the damage is already done."
+     }
+    ]
+   },
+   {
+    "type": "event",
+    "head": [
+     "THE TRUTH",
+     "*PERMANENT DARK*"
+    ],
+    "label": "GRID DESTROYED",
+    "focus": "ground",
+    "cam": "close",
+    "art": "a smoking fractured electrical transformer on the pavement leaking black oil near a dark residential alley",
+    "bg": "blown transformer smoke",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "shocked",
+      "text": "Without copper resistance, the massive power surge instantly blew up every transformer on Earth."
+     },
+     {
+      "who": "terra",
+      "mood": "scared",
+      "text": "We're trapped in the dark ages!"
+     }
+    ]
+   },
+   {
+    "type": "brand",
+    "head": [
+     "NEXT TIME",
+     "*MOTORS REVERSE*"
+    ],
+    "art": "a factory assembly line with robotic arms furiously turning in reverse and throwing gears across the floor",
+    "bg": "factory robot malfunction",
+    "lines": [
+     {
+      "who": "para",
+      "mood": "happy",
+      "text": "Next time, Blue, what if every electric motor reversed direction?"
+     },
+     {
+      "who": "terra",
+      "mood": "excited",
+      "text": "Welcome to Parallel Earth!"
+     }
+    ]
+   }
+  ],
+  "genes": {
+   "accent": "cyan",
+   "style": "grid",
+   "speed": "1.05",
+   "hook": "question",
+   "category": "technology",
    "fxlevel": "light"
   },
   "script_rule": "tension-1",
-  "draft_first_line": "The Sun's gravity just vanished. Freezing to death isn't what kills you.",
+  "draft_first_line": "Every copper wire just vanished for five seconds. The dark isn't what destroys us.",
   "issues": []
  }
 ]
