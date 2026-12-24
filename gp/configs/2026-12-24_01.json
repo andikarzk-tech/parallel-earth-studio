@@ -1,0 +1,44 @@
+{
+ "title": "Bearish Sweep + Order Block Gold Strategy",
+ "topic": "Bearish sweep + order block short",
+ "yt_title": "Sweep + Order Block | Gold Entry Model 📉 #shorts",
+ "description": "Learn the two-step bearish sweep and order block entry model for XAUUSD gold trading. Backtested on 9.7 years of real gold data by Golden Pips.",
+ "hashtags": "#xauusd #goldtrading #priceaction #orderblock #smartmoneyconcepts #forextrading #tradingstrategy #shorts",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "sweep_bear",
+   "direction": "bear",
+   "head": [
+    "STEP 1",
+    "*LIQUIDITY SWEEP*"
+   ],
+   "say": "Bearish two-step entry model. Equal highs build buy-side liquidity. A wick sweeps above, then price reverses down.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "ob_bear",
+   "direction": "bear",
+   "head": [
+    "STEP 2",
+    "*ORDER BLOCK*"
+   ],
+   "say": "The last up candle before the drop forms an order block box. Price returns for mitigation and continues down.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "GOLDEN PIPS",
+    "*DATA FIRST*"
+   ],
+   "say": "Order blocks alone failed backtests, P-F zero point seventy-eight. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "FGQxU1SzjBg"
+}

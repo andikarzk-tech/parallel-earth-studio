@@ -52,3 +52,4 @@ Ichimoku on H4: why we rejected it anyway
 Bearish CHoCH + FVG short
 Order block mitigation entry
 BOS + FVG continuation
+Bearish sweep + order block short
