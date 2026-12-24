@@ -1,0 +1,22 @@
+name: Golden Pips Privatize
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'ID video yang dijadikan privat, pisahkan dengan koma'
+        required: true
+
+jobs:
+  privatize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Set private
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GP_YT_REFRESH_TOKEN: ${{ secrets.GP_YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.ids }}
+        run: python gp/privatize.py
