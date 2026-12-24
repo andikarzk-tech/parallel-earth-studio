@@ -1,0 +1,80 @@
+{
+ "title": "When You Pretend to Work From Home",
+ "description": "Keeping that chat status green is an Olympic sport. Share this with someone who is definitely 'working hard' right now!",
+ "hashtags": "#shorts #relatable #funny #wfh #worklife #animation #bigheadlife #comedy",
+ "scenes": [
+  {
+   "setting": "home office desk with monitor",
+   "expression": "sleepy",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Peak productivity hours",
+   "say": "Working from home is all about balance. Nine hours of nap, one minute of work."
+  },
+  {
+   "setting": "home office desk with monitor",
+   "expression": "panic",
+   "action": "type",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "speed",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Status turned yellow",
+   "say": "Oh step back, the chat app marked me away! Quick, touch the mouse!"
+  },
+  {
+   "setting": "home office desk with monitor",
+   "expression": "shock",
+   "action": "jump",
+   "other": "boss",
+   "other_expression": "angry",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Incoming surprise camera call",
+   "say": "Boss is calling with camera ON! I am in superhero pajama pants!"
+  },
+  {
+   "setting": "home office desk with monitor",
+   "expression": "smug",
+   "action": "sit",
+   "other": "boss",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Professional above the waist",
+   "say": "Threw on a dress shirt over my pajamas in point two seconds. Flawless execution."
+  },
+  {
+   "setting": "home office desk with monitor",
+   "expression": "panic",
+   "action": "talk",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Cat chose violence today",
+   "say": "Suddenly my cat leaps onto the keyboard and sends an email to the entire company!"
+  },
+  {
+   "setting": "home office desk with monitor",
+   "expression": "sad",
+   "action": "facepalm",
+   "other": "boss",
+   "other_expression": "shock",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "SUBJECT: meow meow meow",
+   "caption": "Promotion incoming",
+   "say": "My boss loved the email. He thinks it was high level corporate strategy."
+  }
+ ],
+ "voice": "am_puck"
+}

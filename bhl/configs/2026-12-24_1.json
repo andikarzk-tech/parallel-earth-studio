@@ -1,0 +1,80 @@
+{
+ "title": "When You Try Cooking a Masterpiece at Home",
+ "description": "Cooking at home is supposed to save money and keep you healthy. So why does the kitchen always turn into a crime scene? What is your go-to lazy meal when cooking fails?",
+ "hashtags": "#shorts #relatable #funny #cooking #kitchenfail #animation #bigheadlife #humor",
+ "scenes": [
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "smug",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "Master chef mode unlocked",
+   "say": "Today I am NOT ordering takeaway. I am making a gourmet restaurant meal right here."
+  },
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "cry",
+   "action": "shiver",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "The onion won the fight",
+   "say": "Step one: chop an onion. Why am I weeping like my whole family moved away?"
+  },
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "panic",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "It was not a low flame",
+   "say": "The video said simmer on low flame. So why is my pan summoning a portal to hell?"
+  },
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "sad",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "angry",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Cat is deeply unimpressed",
+   "say": "My cat is looking at me like I just ruined his property value."
+  },
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "shock",
+   "action": "type",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Emergency delivery protocol",
+   "say": "Plan B activated. Emergency fast food ordering speedrun."
+  },
+  {
+   "setting": "cozy modern kitchen with counter",
+   "expression": "confused",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "none",
+   "sign": "TOTAL: $85.00",
+   "caption": "Saved five dollars total",
+   "say": "I spent eighty dollars on delivery to save ten dollars on groceries. Genius."
+  }
+ ],
+ "voice": "am_puck"
+}
