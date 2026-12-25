@@ -266,6 +266,9 @@ def pollinations(prompt, path, seed):
         r = requests.get(url, timeout=150)
         if r.ok and r.headers.get('content-type', '').startswith('image'):
             open(path, 'wb').write(r.content)
+            from PIL import Image
+            im = Image.open(path).convert('RGB')   # cut the small watermark in the bottom-right corner
+            im.crop((0, 0, int(im.width * 0.94), int(im.height * 0.93))).save(path, quality=95)
             return path
     except Exception as e:
         log('pollinations failed:', e)
