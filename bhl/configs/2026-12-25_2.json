@@ -1,0 +1,80 @@
+{
+ "title": "When a Quick Call Turns Into a Hostage Situation",
+ "description": "Why do people say 'got a quick sec?' and then talk for two hours? Who is that one talkative friend for you?",
+ "hashtags": "#shorts #relatable #funny #phonecall #friends #animation #comedy #humor",
+ "scenes": [
+  {
+   "setting": "cozy living room with couch",
+   "expression": "happy",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "JUST A QUICK SEC",
+   "say": "My phone rings. My buddy says he has a quick one-minute question."
+  },
+  {
+   "setting": "cozy living room with couch",
+   "expression": "sleepy",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "45 MINUTES LATER",
+   "say": "Forty-five minutes pass, and he is now explaining his entire life story from kindergarten."
+  },
+  {
+   "setting": "cozy living room with couch",
+   "expression": "panic",
+   "action": "type",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "TRYING TO ESCAPE",
+   "say": "I fake a loud cough and pretend my battery is dying."
+  },
+  {
+   "setting": "cozy living room with couch",
+   "expression": "shock",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "HE DOESNT CARE",
+   "say": "He ignores my fake goodbye and starts talking about his favorite conspiracy theories."
+  },
+  {
+   "setting": "cozy living room with couch",
+   "expression": "cry",
+   "action": "sleep",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "rain",
+   "prop": "phone",
+   "sign": "",
+   "caption": "TRAPPED FOREVER",
+   "say": "The sun goes down. My legs are completely numb. I am a captive hostage."
+  },
+  {
+   "setting": "cozy living room with couch",
+   "expression": "angry",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "HE HUNG UP",
+   "caption": "THE FINAL TWIST",
+   "say": "Then he says 'anyway gotta go' and hangs up on ME! Tag that talkative friend!"
+  }
+ ],
+ "voice": "am_puck"
+}

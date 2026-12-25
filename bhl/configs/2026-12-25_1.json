@@ -1,0 +1,80 @@
+{
+ "title": "When You Go to the Store for ONE Thing",
+ "description": "I literally went into the grocery store for bread and ended up broke. Does this happen to you every single time?",
+ "hashtags": "#shorts #relatable #funny #shopping #money #animation #comedy #humor",
+ "scenes": [
+  {
+   "setting": "bright supermarket aisle",
+   "expression": "smug",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "wallet",
+   "sign": "",
+   "caption": "JUST NEED BREAD",
+   "say": "I enter the store for one single item. Pure focus. No distractions."
+  },
+  {
+   "setting": "bright supermarket aisle",
+   "expression": "happy",
+   "action": "point",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "OOH LOOK A SALE",
+   "say": "Then I spot snacks on sale. It would be financially irresponsible to ignore this discount."
+  },
+  {
+   "setting": "bright supermarket aisle",
+   "expression": "panic",
+   "action": "run",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "speed",
+   "prop": "phone",
+   "sign": "",
+   "caption": "CART IS OVERFLOWING",
+   "say": "Suddenly my brain unlocks ultimate shopping mode. Everything goes in the basket."
+  },
+  {
+   "setting": "checkout counter in supermarket",
+   "expression": "shock",
+   "action": "facepalm",
+   "other": "boss",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "TOTAL: $340.00",
+   "caption": "THAT WASNT THE PLAN",
+   "say": "I reach the register confident until the total pops up."
+  },
+  {
+   "setting": "messy bedroom at night with window",
+   "expression": "sad",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "angry",
+   "fx": "rain",
+   "prop": "food",
+   "sign": "",
+   "caption": "EATING MY REGRETS",
+   "say": "Now I am broke, eating gourmet cheese in total silence."
+  },
+  {
+   "setting": "messy bedroom at night with window",
+   "expression": "confused",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "idea",
+   "prop": "none",
+   "sign": "FORGOT THE BREAD",
+   "caption": "MISSION FAILED",
+   "say": "And the worst part? I forgot the bread! Tag a friend who spends too much!"
+  }
+ ],
+ "voice": "am_puck"
+}
