@@ -1,0 +1,362 @@
+{
+ "title": "I Followed an Ibuprofen Pill Through Your Entire Body",
+ "thumb_text": "PAIN PILL INSIDE YOU",
+ "thumb_prompt": "A glowing red human pain enzyme lock being blocked by a glowing white crystalline pill molecule inside a microscopic cellular environment.",
+ "description": "Ever wonder how a tiny pill swallowed for a headache knows how to fix your aching foot? We track an ibuprofen molecule live from your stomach acid to your bloodstream and into the exact enzyme causing your pain. Discover the surprising collateral damage and secret chemistry happening inside you right now.",
+ "tags": [
+  "how ibuprofen works",
+  "inside the human body",
+  "human anatomy live report",
+  "how painkillers work",
+  "digestive system animation",
+  "what happens when you swallow a pill",
+  "prostaglandins explained",
+  "tiny news human body",
+  "biology documentary",
+  "stomach acid pill breakdown"
+ ],
+ "sources": [
+  "NIH National Library of Medicine",
+  "Mayo Clinic",
+  "Harvard Health Publishing"
+ ],
+ "chapters": [
+  {
+   "title": "The Acid Pit",
+   "beats": [
+    {
+     "say": "How does a single white pill swallowed for a headache know that your swollen ankle is the exact spot pulsing in pain? The wild truth is... it doesn't know at all.",
+     "visual": {
+      "type": "art",
+      "prompt": "A giant smooth white painkiller tablet falling downward through a dark organic esophagus tube towards a glowing pool of yellow acid."
+     }
+    },
+    {
+     "say": "I am standing on the mucosal wall of your stomach right now, and a massive white boulder just crashed through the esophagus directly into a lake of acid!",
+     "visual": {
+      "type": "art",
+      "prompt": "A massive white capsule splashing into a bubbling lake of yellow fluid inside a cavernous organ with thick folded wall textures."
+     }
+    },
+    {
+     "say": "This stomach acid pool sits at a burning pH level between 1.5 and 3.5. It is strong enough to melt soft metal!",
+     "visual": {
+      "type": "card",
+      "big": "pH 1.5 - 3.5",
+      "small": "Stomach Acid Hydrochloric Concentration"
+     }
+    },
+    {
+     "say": "The outer protective shell of the pill is already disintegrating right in front of me, releasing millions of tiny active particles into the swirling yellow fluid.",
+     "visual": {
+      "type": "art",
+      "prompt": "A white pill crumbling apart underwater into thousands of tiny glowing crystalline dots suspended in clear liquid."
+     }
+    },
+    {
+     "say": "These tiny particles are ibuprofen molecules, but right now they are totally trapped inside this acidic chamber. They cannot enter your bloodstream yet.",
+     "visual": {
+      "type": "art",
+      "prompt": "Microscopic view of hexagonal drug molecules tumbling amidst giant stomach digestive acid droplets."
+     }
+    },
+    {
+     "say": "The muscular walls around me contract violently, churning the dissolved pill into a thick sludge called chyme. The heat and pressure here are insane!",
+     "visual": {
+      "type": "art",
+      "prompt": "Massive tissue walls flexing and compressing a thick milky fluid inside a warm dark anatomical stomach cavity."
+     }
+    },
+    {
+     "say": "Suddenly, a massive muscular ring below me opens up. Where is this chemical flood getting dumped next?",
+     "visual": {
+      "type": "art",
+      "prompt": "A circular muscular valve opening up to reveal a bright narrow glowing tunnel beyond."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Breaking Into the Bloodstream",
+   "beats": [
+    {
+     "say": "We just shot through the pyloric sphincter into the small intestine, and the scene here is completely different.",
+     "visual": {
+      "type": "art",
+      "prompt": "A wet tube filled with thousands of tiny finger-like pink projections waving underwater."
+     }
+    },
+    {
+     "say": "Millions of finger-like carpet fibers called villi stretch out in every direction, absorbing nutrients and chemicals from the passing flood.",
+     "visual": {
+      "type": "art",
+      "prompt": "Close up view of plush pink intestinal villi absorbing glowing white particles through their cellular skin."
+     }
+    },
+    {
+     "say": "The small intestine boasts a surface area of nearly 250 square feet—roughly the size of a standard single-car garage!",
+     "visual": {
+      "type": "card",
+      "big": "250 SQ FT",
+      "small": "Total Intestinal Absorption Surface Area"
+     }
+    },
+    {
+     "say": "Watch closely! The ibuprofen molecules are soaking right through the cellular walls of these villi like water through a sponge.",
+     "visual": {
+      "type": "art",
+      "prompt": "Glowing white drug particles passing directly through a wall of microscopic translucent epithelial cells."
+     }
+    },
+    {
+     "say": "On the other side of these thin cells lies a dense network of microscopic red capillaries. The molecules are diving straight into the bloodstream!",
+     "visual": {
+      "type": "art",
+      "prompt": "Tiny glowing molecules entering red translucent capillary tubes filled with rushing red disc-shaped cells."
+     }
+    },
+    {
+     "say": "Look at microscopic blood cells rushing past! The blood is zooming past like a frantic microscopic superhighway, sweeping our ibuprofen molecules away at high speed.",
+     "visual": {
+      "type": "footage",
+      "query": "red blood cells fluid"
+     }
+    },
+    {
+     "say": "But every single drop of blood coming from your gut has to pass through a high-security checkpoint before reaching the rest of your body...",
+     "visual": {
+      "type": "art",
+      "prompt": "A vast branching red blood vessel leading directly into a giant dark red organ wall."
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Liver Security Check",
+   "beats": [
+    {
+     "say": "We have just swept into the giant red fortress of the liver via the portal vein!",
+     "visual": {
+      "type": "art",
+      "prompt": "Inside a massive cavernous dark red liver lobe with complex cross-hatching vascular channels."
+     }
+    },
+    {
+     "say": "The liver acts as your body's master chemical filter. It treats every single drug you swallow as an invading foreign toxin that must be destroyed.",
+     "visual": {
+      "type": "art",
+      "prompt": "Microscopic liver lobule structures surrounding blood channels acting like giant cellular filters."
+     }
+    },
+    {
+     "say": "Special liver enzymes called cytochrome P450 are swarming the ibuprofen molecules right now, grabbing them and breaking their atomic bonds!",
+     "visual": {
+      "type": "art",
+      "prompt": "Complex molecular proteins attacking and dismantling white chemical structures in a fluid environment."
+     }
+    },
+    {
+     "say": "Up to 30 percent of the original pill dose is destroyed right here in the liver before it ever gets a chance to stop your pain!",
+     "visual": {
+      "type": "card",
+      "big": "30% DESTROYED",
+      "small": "First-Pass Liver Metabolism Clearance"
+     }
+    },
+    {
+     "say": "This initial destruction process is known in medicine as the first-pass effect. It is why drug companies put extra active ingredients into every pill!",
+     "visual": {
+      "type": "footage",
+      "query": "pharmaceutical factory lab"
+     }
+    },
+    {
+     "say": "The surviving 70 percent of our ibuprofen horde explodes out of the liver and surges into the main heart pumps.",
+     "visual": {
+      "type": "art",
+      "prompt": "A huge surge of bright red oxygenated blood shooting out of hepatic veins into a massive glowing cardiovascular chamber."
+     }
+    },
+    {
+     "say": "Now these survival molecules are riding through your entire cardiac loop, but how will they actually locate your throbbing ankle?",
+     "visual": {
+      "type": "art",
+      "prompt": "A branching network of glowing red vessels fanning out across a full human silhouette."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Hunting Down Pain",
+   "beats": [
+    {
+     "say": "The blood pressure plunges as we spread into thousands of branching blood vessels across your whole body—from your brain down to your toes.",
+     "visual": {
+      "type": "footage",
+      "query": "human vascular system"
+     }
+    },
+    {
+     "say": "The pill molecules do not have GPS. They flood every organ equally, bouncing harmlessly off healthy cells that don't need help.",
+     "visual": {
+      "type": "art",
+      "prompt": "Glowing white drug crystals drifting harmlessly past smooth blue healthy organ cell membranes."
+     }
+    },
+    {
+     "say": "But up ahead in your injured ankle tissue, damaged cells are panicking! They are pumping out distress signals called prostaglandins.",
+     "visual": {
+      "type": "art",
+      "prompt": "Inflamed reddish-purple tissue shooting out tiny glowing orange warning flare molecules into surrounding fluid."
+     }
+    },
+    {
+     "say": "These distress signals make nerve endings super sensitive, turning what should be a light touch into a sharp, burning agony!",
+     "visual": {
+      "type": "art",
+      "prompt": "A yellow nerve fiber branching through tissue, pulsing with bright lightning bolts of electrical pain energy."
+     }
+    },
+    {
+     "say": "Pain signals travel along your sensory nerves at speeds up to 260 miles per hour straight into your central nervous system!",
+     "visual": {
+      "type": "card",
+      "big": "260 MPH",
+      "small": "Speed of Sensory Nerve Pain Transmission"
+     }
+    },
+    {
+     "say": "The factory making these pain signals is a specialized enzyme called COX-2. It looks like a massive glowing chemical engine!",
+     "visual": {
+      "type": "art",
+      "prompt": "A giant 3D ribbon structure of a COX-2 enzyme glowing bright orange inside cellular fluid."
+     }
+    },
+    {
+     "say": "Look at that! Our ibuprofen molecule floats right up to the COX-2 enzyme and wedges itself inside like a broken key jammed in a lock!",
+     "visual": {
+      "type": "art",
+      "prompt": "A white ibuprofen molecule plugging the specific binding pocket of a large orange enzyme protein."
+     }
+    },
+    {
+     "say": "With COX-2 jammed, pain production stops instantly! But while our hero is blocking pain here, what damage is it secretly doing back in your stomach?",
+     "visual": {
+      "type": "art",
+      "prompt": "An orange enzyme turning dim and powering down as nerve electrical flashes fade to dark blue calm."
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Dark Side of Relief",
+   "beats": [
+    {
+     "say": "I have zoomed back up to the stomach, and there is a serious problem developing on the stomach lining!",
+     "visual": {
+      "type": "art",
+      "prompt": "A close up view of a pink stomach mucosal lining looking dry and unprotected against nearby green digestive acid."
+     }
+    },
+    {
+     "say": "You see, ibuprofen does not just jam the COX-2 pain enzyme. It also blocks COX-1, a twin enzyme responsible for protecting your organs.",
+     "visual": {
+      "type": "art",
+      "prompt": "Two identical twin protein molecules side by side, both locked up and deactivated by white drug particles."
+     }
+    },
+    {
+     "say": "COX-1 normally commands your stomach to produce a thick, slimy layer of protective mucus to stop stomach acid from digesting your own tissue!",
+     "visual": {
+      "type": "art",
+      "prompt": "A thick translucent protective jelly shield coating a wall of pink stomach cells against surrounding acid."
+     }
+    },
+    {
+     "say": "Without COX-1 working, this protective slime layer is thinning out rapidly, exposing raw stomach cells to harsh acid.",
+     "visual": {
+      "type": "art",
+      "prompt": "A layer of protective tissue mucus dissolving away, leaving sensitive pink cells exposed to bubbling liquid."
+     }
+    },
+    {
+     "say": "Taking high doses of pain relievers repeatedly can cause painful stomach ulcers for this exact reason!",
+     "visual": {
+      "type": "footage",
+      "query": "stomach health endoscopy"
+     }
+    },
+    {
+     "say": "Meanwhile, over in your kidneys, ibuprofen is constricting small blood vessels, temporarily reducing how fast your kidneys can filter fluid.",
+     "visual": {
+      "type": "art",
+      "prompt": "Microscopic kidney arterial tubes narrowing tightly, restricting the flow of red blood cells through them."
+     }
+    },
+    {
+     "say": "Over 29 million adults in the US use nonsteroidal anti-inflammatory drugs like ibuprofen every single day!",
+     "visual": {
+      "type": "card",
+      "big": "29 MILLION",
+      "small": "Daily American NSAID Painkiller Users"
+     }
+    },
+    {
+     "say": "But how does your body finally wash this powerful chemical out of your system when its job is finished?",
+     "visual": {
+      "type": "art",
+      "prompt": "A tiny worn-out ibuprofen particle floating slowly down a dark blue fluid channel inside an organ."
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Final Escape",
+   "beats": [
+    {
+     "say": "We are standing inside a microscopic nephron unit inside your kidney, surrounded by thousands of tiny filtering sieves!",
+     "visual": {
+      "type": "art",
+      "prompt": "Inside a kidney nephron tube surrounded by tiny glowing mesh-like capillary spheres filtering clear fluid."
+     }
+    },
+    {
+     "say": "As blood flows through these filtering glomeruli under high pressure, the modified ibuprofen particles are squeezed out of the bloodstream.",
+     "visual": {
+      "type": "art",
+      "prompt": "Waste molecules passing through a microscopic biological filter membrane out of blood and into urinary filtrate."
+     }
+    },
+    {
+     "say": "The typical half-life of ibuprofen in your body is only about two hours. Your liver and kidneys clear half of it out fast!",
+     "visual": {
+      "type": "card",
+      "big": "2 HOURS",
+      "small": "Average Ibuprofen Biological Elimination Half-Life"
+     }
+    },
+    {
+     "say": "The remaining inactive chemical waste drains into microscopic collecting tubules, mixing into liquid waste bound directly for the urinary bladder.",
+     "visual": {
+      "type": "art",
+      "prompt": "Yellowish fluid flowing smoothly down a transparent microscopic collection tube toward a distant light."
+     }
+    },
+    {
+     "say": "The single tiny pill you swallowed has flooded your entire biology, shut down pain factories everywhere, and is now exiting through your urine!",
+     "visual": {
+      "type": "footage",
+      "query": "liquid stream drop laboratory"
+     }
+    },
+    {
+     "say": "Next time you take a pill for a headache, remember the wild journey happening inside you—and drop a comment below telling me which drug journey I should jump into next!",
+     "visual": {
+      "type": "art",
+      "prompt": "A wide cinematic view of a glowing human body silhouette showing active colorful organ networks working in harmony."
+     }
+    }
+   ]
+  }
+ ]
+}
