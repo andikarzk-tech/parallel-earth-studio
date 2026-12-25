@@ -1,0 +1,439 @@
+{
+ "title": "We Tested Elliott Wave 3 on 9.7 Years of Gold",
+ "thumb_text": "WAVE 3 TESTED",
+ "thumb_prompt": "A massive golden wave crashing over a dark navy blue ocean, with a sharp glowing geometric line marking the crest of the wave",
+ "description": "Elliott Wave theory is a staple of technical analysis, but does it actually hold up under rigorous testing? We backtested the Wave 3 entry model on 9.7 years of XAUUSD data to find the truth.",
+ "tags": [
+  "gold trading strategy",
+  "elliott wave backtest",
+  "xauusd strategy",
+  "elliott wave 3 entry",
+  "trading research",
+  "backtesting gold",
+  "elliott wave theory",
+  "algorithmic trading",
+  "gold price analysis"
+ ],
+ "sources": [],
+ "chapters": [
+  {
+   "title": "The Pattern Hunt",
+   "beats": [
+    {
+     "say": "Most traders look at an XAUUSD gold chart and see a confusing mess of candles moving up and down without a plan.",
+     "visual": {
+      "type": "footage",
+      "query": "chaotic price chart"
+     }
+    },
+    {
+     "say": "Elliott Wave theorists see something different: a theoretical rhythm of five impulse waves and three corrective waves that repeat across timeframes.",
+     "visual": {
+      "type": "art",
+      "prompt": "Five glowing golden segments forming a stair-step pattern against a dark navy grid"
+     }
+    },
+    {
+     "say": "In this theory, traders believe Wave 3 is often the strongest move, marking the point of maximum directional momentum.",
+     "visual": {
+      "type": "card",
+      "big": "WAVE 3",
+      "small": "THE STRONGEST MOVE"
+     }
+    },
+    {
+     "say": "It sounds like an ideal map of future price, but chart readers are famous for seeing patterns where none exist.",
+     "visual": {
+      "type": "footage",
+      "query": "person looking telescope"
+     }
+    },
+    {
+     "say": "To find out if this theory offers a real edge or just a compelling story, we stripped away all subjective human interpretation.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden skeleton of a trading chart being measured by precise digital calipers"
+     }
+    },
+    {
+     "say": "We turned the Elliott Wave 3 entry into a strict set of rules and tested it on 9.7 years of gold data. But first, we had to define exactly what a wave looks like to a computer.",
+     "visual": {
+      "type": "card",
+      "big": "9.7 YEARS",
+      "small": "OF GOLD DATA TESTED"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Coding the Chaos",
+   "beats": [
+    {
+     "say": "Computers cannot trade on subjective feelings; they require precise math. We used an Average True Range Zigzag indicator to identify market swings.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden geometric line zig-zagging through a series of dark 3D price candles"
+     }
+    },
+    {
+     "say": "Average True Range, or ATR, measures how much gold typically moves over a set lookback period, adjusting dynamically to changing market volatility.",
+     "visual": {
+      "type": "card",
+      "big": "ATR",
+      "small": "AVERAGE TRUE RANGE"
+     }
+    },
+    {
+     "say": "Our rules for Strategy C are specific. First, we identify Wave 1 as a clear directional move based on our ATR threshold.",
+     "visual": {
+      "type": "art",
+      "prompt": "A single golden arrow pointing upward on a dark technical background"
+     }
+    },
+    {
+     "say": "Then we wait for Wave 2, requiring this pullback to retrace between 50 percent and 78.6 percent of Wave 1.",
+     "visual": {
+      "type": "card",
+      "big": "50% - 78.6%",
+      "small": "THE RETRACEMENT ZONE"
+     }
+    },
+    {
+     "say": "Crucially, Wave 2 must never drop below the origin point of Wave 1, or the entire structural setup is invalidated.",
+     "visual": {
+      "type": "footage",
+      "query": "crumbling stone wall"
+     }
+    },
+    {
+     "say": "If those conditions are satisfied, we place a pending buy stop order at the exact high peak of Wave 1.",
+     "visual": {
+      "type": "art",
+      "prompt": "A glowing horizontal line acting as a trigger above a price peak"
+     }
+    },
+    {
+     "say": "The moment price breaks that peak, our order fills, entering long to capture the dynamic momentum of Wave 3.",
+     "visual": {
+      "type": "footage",
+      "query": "rocket launch night"
+     }
+    },
+    {
+     "say": "But an entry rule is only half the system. Without a trend filter, this pattern triggers far too often in bad market environments.",
+     "visual": {
+      "type": "card",
+      "big": "THE FILTER",
+      "small": "PROTECTING THE CAPITAL"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Trend Filter",
+   "beats": [
+    {
+     "say": "The most dangerous time to trade Elliott Waves is when the macro market trend is moving directly against your trade.",
+     "visual": {
+      "type": "footage",
+      "query": "salmon swimming upstream"
+     }
+    },
+    {
+     "say": "We applied a strict trend filter: today's daily close must be higher than the close 126 trading days ago, defining a 6-month trend.",
+     "visual": {
+      "type": "card",
+      "big": "126 DAYS",
+      "small": "6-MONTH TREND DIRECTION"
+     }
+    },
+    {
+     "say": "If gold is trading lower than it was six months ago, the algorithm ignores every bullish Elliott Wave pattern.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden shield blocking a series of red downward arrows"
+     }
+    },
+    {
+     "say": "We also add the H1 timeframe 50-period and 200-period Exponential Moving Averages to evaluate medium-term trend alignment.",
+     "visual": {
+      "type": "art",
+      "prompt": "Two glowing blue and gold ribbons flowing smoothly across a dark chart"
+     }
+    },
+    {
+     "say": "We only enter long trades if the market price is above both EMAs and the 50 EMA is above the 200 EMA.",
+     "visual": {
+      "type": "card",
+      "big": "EMA 50 > 200",
+      "small": "TREND ALIGNMENT"
+     }
+    },
+    {
+     "say": "This filter ensures we only take Elliott Wave 3 setups when major market trends and medium-term momentum are fully aligned.",
+     "visual": {
+      "type": "footage",
+      "query": "large ship moving through water"
+     }
+    },
+    {
+     "say": "With our rules established, it was time to introduce the unavoidable operational costs of live trading.",
+     "visual": {
+      "type": "card",
+      "big": "$0.30 COST",
+      "small": "PER SINGLE TRADE"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The $0.30 Reality",
+   "beats": [
+    {
+     "say": "Many trading backtests published online look impressive because they falsely assume you can trade in live markets without transaction costs.",
+     "visual": {
+      "type": "footage",
+      "query": "stack of money burning"
+     }
+    },
+    {
+     "say": "In live trading, you always pay the spread, which is the exact price difference between the bid and ask quotes.",
+     "visual": {
+      "type": "art",
+      "prompt": "Two parallel gold lines with a dark void in between them"
+     }
+    },
+    {
+     "say": "You also face execution slippage, where your filled order price is slightly worse than the theoretical order trigger level.",
+     "visual": {
+      "type": "card",
+      "big": "SLIPPAGE",
+      "small": "THE HIDDEN PROFIT KILLER"
+     }
+    },
+    {
+     "say": "We apply a strict transaction cost of 0.30 dollars to every single trade across our 9.7-year backtesting log.",
+     "visual": {
+      "type": "card",
+      "big": "$0.30",
+      "small": "SPREAD AND SLIPPAGE"
+     }
+    },
+    {
+     "say": "While 0.30 dollars per trade seems small, over hundreds of trades it is enough to turn marginal systems into net losses.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden coin being slowly dissolved by dark liquid"
+     }
+    },
+    {
+     "say": "We even ran an extra stress test where we doubled execution friction to 0.60 dollars per trade.",
+     "visual": {
+      "type": "card",
+      "big": "$0.60",
+      "small": "STRESS TEST COST"
+     }
+    },
+    {
+     "say": "If a trading strategy cannot maintain profitability under doubled transaction costs, it will not survive real live market execution.",
+     "visual": {
+      "type": "footage",
+      "query": "stormy sea at night"
+     }
+    },
+    {
+     "say": "With costs included, we evaluated the Strategy C Elliott Wave 3 system across gold data from 2017 to 2026.",
+     "visual": {
+      "type": "art",
+      "prompt": "A glowing start button being pressed by a robotic finger"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Out-of-Sample Reveal",
+   "beats": [
+    {
+     "say": "To prevent curve-fitting rules to past price noise, we split our 9.7 years of XAUUSD data into two separate testing periods.",
+     "visual": {
+      "type": "art",
+      "prompt": "A massive block of gold being sliced perfectly in half by a laser"
+     }
+    },
+    {
+     "say": "We established our strategy rules using data from 2017 to 2022, then tested those fixed rules on unseen data from 2023 to 2026.",
+     "visual": {
+      "type": "card",
+      "big": "OUT-OF-SAMPLE",
+      "small": "TESTING ON UNSEEN DATA"
+     }
+    },
+    {
+     "say": "This process is called out-of-sample testing. If performance collapses on unseen data, the theoretical edge was just random noise.",
+     "visual": {
+      "type": "footage",
+      "query": "car driving off cliff"
+     }
+    },
+    {
+     "say": "On unseen out-of-sample data, the Elliott Wave 3 entry survived, achieving a Profit Factor of 1.67 across the full backtest period.",
+     "visual": {
+      "type": "card",
+      "big": "1.67",
+      "small": "PROFIT FACTOR"
+     }
+    },
+    {
+     "say": "A Profit Factor of 1.67 means that for every dollar lost across all trades, the strategy generated one dollar and sixty-seven cents back.",
+     "visual": {
+      "type": "art",
+      "prompt": "A balance scale with a small dark weight and a much larger gold weight"
+     }
+    },
+    {
+     "say": "The historical win rate was 46 percent. Because winning trades were larger than losses, high total win rates were unnecessary for overall profitability.",
+     "visual": {
+      "type": "card",
+      "big": "46%",
+      "small": "WIN RATE"
+     }
+    },
+    {
+     "say": "The fixed profit target was set at the Wave 2 low plus 2.618 times the length of Wave 1.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden ruler measuring a long vertical distance on a dark chart"
+     }
+    },
+    {
+     "say": "Strategy C generated approximately two trades per month on the H1 chart, making it a selective, low-frequency model.",
+     "visual": {
+      "type": "footage",
+      "query": "clock ticking slowly"
+     }
+    },
+    {
+     "say": "But we still had to test whether a random entry with the exact same trend filters could achieve identical results.",
+     "visual": {
+      "type": "art",
+      "prompt": "A digital brain with golden circuits glowing against a dark background"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Luck vs. Edge",
+   "beats": [
+    {
+     "say": "To confirm if our setup provided true edge, we ran our standard Random Entry Test in the Backtest Lab.",
+     "visual": {
+      "type": "card",
+      "big": "RANDOM TEST",
+      "small": "IS IT LUCK OR SKILL?"
+     }
+    },
+    {
+     "say": "We kept the exact same 6-month trend filter, H1 EMA rules, stop loss placement, and 2.618 target calculation.",
+     "visual": {
+      "type": "footage",
+      "query": "industrial filter working"
+     }
+    },
+    {
+     "say": "But instead of entering on the Elliott Wave 3 pattern, the computer entered trades at completely random timestamps whenever filters aligned.",
+     "visual": {
+      "type": "art",
+      "prompt": "A shower of random glowing golden dots falling onto a dark grid"
+     }
+    },
+    {
+     "say": "We executed 300 random-entry simulations across the exact 9.7-year dataset to measure baseline performance generated by trend alone.",
+     "visual": {
+      "type": "card",
+      "big": "300 SIMS",
+      "small": "RANDOM ENTRY COMPARISON"
+     }
+    },
+    {
+     "say": "Out of 300 random-entry simulations, exactly zero percent matched or beat the Profit Factor of our Strategy C Wave 3 entry.",
+     "visual": {
+      "type": "card",
+      "big": "0%",
+      "small": "RANDOM SUCCESS RATE"
+     }
+    },
+    {
+     "say": "This proves that the specific structural timing of the Wave 3 pattern provides a genuine quantitative edge over market noise.",
+     "visual": {
+      "type": "footage",
+      "query": "radio signal wave"
+     }
+    },
+    {
+     "say": "The trend filter provided direction, but the Wave 3 entry pattern added measurable value to the overall entry execution.",
+     "visual": {
+      "type": "art",
+      "prompt": "A golden key fitting perfectly into a complex dark lock"
+     }
+    },
+    {
+     "say": "However, before evaluating live deployment, traders must examine the strategy's drawdowns and risk metrics.",
+     "visual": {
+      "type": "footage",
+      "query": "warning sign flashing"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Verdict",
+   "beats": [
+    {
+     "say": "When Strategy C is combined with our other tested models—Strategies A, B, and D—the portfolio performance improves significantly.",
+     "visual": {
+      "type": "art",
+      "prompt": "Four golden gears interlocking and spinning together"
+     }
+    },
+    {
+     "say": "Starting with 1,000 dollars and compounding at 1 percent risk per strategy, the combined system grew to about 26,200 dollars from 2017 to 2026.",
+     "visual": {
+      "type": "card",
+      "big": "$26,200",
+      "small": "FINAL BACKTEST BALANCE"
+     }
+    },
+    {
+     "say": "Across that full 9.7-year backtest, the combined system experienced a maximum account drawdown of negative 20 percent.",
+     "visual": {
+      "type": "card",
+      "big": "-20%",
+      "small": "MAX DRAWDOWN"
+     }
+    },
+    {
+     "say": "All backtesting statistics and strategy rules shown here are for educational purposes only and do not constitute financial advice.",
+     "visual": {
+      "type": "footage",
+      "query": "person thinking deeply"
+     }
+    },
+    {
+     "say": "The Elliott Wave 3 setup is one of the few patterns that passed our lab, but only when paired with strict trend filters.",
+     "visual": {
+      "type": "art",
+      "prompt": "A single golden laurel wreath on a dark marble pedestal"
+     }
+    },
+    {
+     "say": "Tell us in the comments which classic trading strategy or technical indicator we should test in the Backtest Lab next.",
+     "visual": {
+      "type": "card",
+      "big": "YOUR TURN",
+      "small": "COMMENT YOUR STRATEGY"
+     }
+    }
+   ]
+  }
+ ]
+}
