@@ -1,0 +1,346 @@
+{
+ "title": "What If Jupiter Ignited Into a Second Sun?",
+ "thumb_text": "TWO SUNS RISE",
+ "thumb_prompt": "Photorealistic cinematic view of Earth from space illuminated by two suns, one bright yellow solar star and one glowing crimson red dwarf gas giant",
+ "description": "What if Jupiter suddenly gained enough mass to trigger nuclear fusion and ignite into a second sun? Follow this minute-by-minute timeline of how a binary star system would rewrite Earth's climate, shatter planetary orbits, and change humanity forever.",
+ "tags": [
+  "what if",
+  "jupiter second sun",
+  "space documentary",
+  "solar system",
+  "astronomy",
+  "parallel earth",
+  "what if jupiter ignited",
+  "binary star system",
+  "space physics",
+  "earth survival timeline"
+ ],
+ "sources": [
+  "NASA Solar System Exploration",
+  "European Space Agency",
+  "The Astrophysical Journal",
+  "Britannica Astronomy"
+ ],
+ "chapters": [
+  {
+   "title": "The Ignition (0 to 43 Minutes)",
+   "beats": [
+    {
+     "say": "Look up into the quiet night sky. In a single fraction of a second, the faint, distant dot of Jupiter suddenly flares into a blinding beacon brighter than a thousand full moons.",
+     "visual": {
+      "type": "art",
+      "prompt": "Night sky over a serene landscape where a tiny point of light instantly bursts into a massive glowing red stellar fireball"
+     }
+    },
+    {
+     "say": "Forty-three light minutes later, the intense glow reaches Earth, instantly transforming the midnight sky into a dramatic crimson twilight across an entire hemisphere.",
+     "visual": {
+      "type": "footage",
+      "query": "red glowing sky horizon"
+     }
+    },
+    {
+     "say": "Millions of people pour onto city streets worldwide, staring up in disbelief as two separate suns shine in the sky at the exact same time.",
+     "visual": {
+      "type": "footage",
+      "query": "crowd looking up sky"
+     }
+    },
+    {
+     "say": "Scientists instantly confirm the impossible truth: Jupiter has gained mass and triggered core nuclear fusion, transforming into a low-mass red dwarf star.",
+     "visual": {
+      "type": "card",
+      "big": "2 SUNS IN SKY",
+      "small": "Jupiter ignites nuclear hydrogen fusion"
+     }
+    },
+    {
+     "say": "A violent blast of intense solar wind and high-energy ultraviolet radiation surges outward from the newborn star, traveling at millions of miles per hour directly toward Earth.",
+     "visual": {
+      "type": "footage",
+      "query": "solar flare space sun"
+     }
+    },
+    {
+     "say": "High in Earth's atmosphere, energetic solar particles collide violently with atmospheric gas molecules, creating shimmering global auroras that light up the sky from pole to equator.",
+     "visual": {
+      "type": "footage",
+      "query": "aurora borealis night sky"
+     }
+    },
+    {
+     "say": "Electrical grids across continents experience severe power surges as a massive geomagnetic storm sweeps across the globe, instantly knocking out satellite communications and internet connections.",
+     "visual": {
+      "type": "art",
+      "prompt": "Modern city skyline going dark during a power outage while bright crimson auroras dance across the sky"
+     }
+    },
+    {
+     "say": "For a few fleeting hours, humanity stares in awe at the stunning double sunrise, completely unaware that the delicate gravitational balance of our solar system has just been shattered. What happens when two suns fight over Earth?",
+     "visual": {
+      "type": "art",
+      "prompt": "Wide cinematic shot of Earth in space situated between a bright yellow sun and a burning red gas giant star"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Day 1 to Month 1 — The End of Darkness",
+   "beats": [
+    {
+     "say": "As Earth completes its daily rotation, true nighttime completely vanishes from the world. When our main Sun sets, the glowing red light of star Jupiter takes over the night sky.",
+     "visual": {
+      "type": "footage",
+      "query": "red sunset light city"
+     }
+    },
+    {
+     "say": "Nocturnal wildlife is thrown into total evolutionary confusion. Owls and bats refuse to leave their nests, while songbirds sing continuously for twenty-four hours straight until dying of sheer exhaustion.",
+     "visual": {
+      "type": "sim",
+      "event": "darkness",
+      "place": "backyard",
+      "focus": "trees"
+     }
+    },
+    {
+     "say": "Across global agricultural belts, crops initially experience an explosive growth surge under continuous daylight, but vital soil moisture begins to evaporate at alarming, irreversible rates.",
+     "visual": {
+      "type": "footage",
+      "query": "dry cracked farm field"
+     }
+    },
+    {
+     "say": "Within thirty days, Earth's average global surface temperature rises by four degrees Celsius, sparking unprecedented heatwaves across the equator and accelerating polar ice melt.",
+     "visual": {
+      "type": "card",
+      "big": "+4 °C IN 30 DAYS",
+      "small": "Global surface temperature soaring rapidly"
+     }
+    },
+    {
+     "say": "Yet thermal radiation changes are only the beginning of our nightmare. Jupiter did not just ignite into light—it gained colossal gravitational mass to initiate nuclear fusion.",
+     "visual": {
+      "type": "art",
+      "prompt": "Diagram showing massive gravitational distortion grid bending space around glowing red Jupiter"
+     }
+    },
+    {
+     "say": "To ignite into a star, Jupiter needed roughly eighty times its original mass, making it a heavy gravitational monster in our outer solar system.",
+     "visual": {
+      "type": "art",
+      "prompt": "Heavy red dwarf star drawing smaller cosmic particles and gas into its burning gravitational gravity well"
+     }
+    },
+    {
+     "say": "Earth's oceans begin to bulge violently under the competing gravitational pulls of two massive stars, causing extraordinary tidal shifts and severe coastal flooding worldwide.",
+     "visual": {
+      "type": "footage",
+      "query": "huge ocean waves crashing"
+     }
+    },
+    {
+     "say": "As Earth's stable orbit starts to warp under Jupiter's pull, a dangerous cosmic chain reaction begins in the neighboring asteroid belt. Will space rocks destroy us before the heat does?",
+     "visual": {
+      "type": "art",
+      "prompt": "View from space showing asteroid belt fragments being yanked violently out of orbit by a huge red star"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Month 3 to Year 1 — The Rain of Fire",
+   "beats": [
+    {
+     "say": "Sitting directly between Mars and Jupiter lies the main asteroid belt, containing millions of ancient rocky fragments left over from the formation of our solar system.",
+     "visual": {
+      "type": "footage",
+      "query": "asteroids space orbit"
+     }
+    },
+    {
+     "say": "Jupiter's colossal new gravitational force acts like a giant cosmic vacuum, pulling millions of asteroids out of their stable orbits all at once.",
+     "visual": {
+      "type": "art",
+      "prompt": "Swarm of glowing meteors speeding out of the asteroid belt toward the inner solar system planets"
+     }
+    },
+    {
+     "say": "Trillions of tons of rock and iron are flung inward toward the Sun, directly crossing the orbital paths of Mars, Earth, and Venus.",
+     "visual": {
+      "type": "art",
+      "prompt": "Multiple giant meteor trails burning hot red across the darkness of space near blue planet Earth"
+     }
+    },
+    {
+     "say": "In month six, a two-mile-wide asteroid pierces Earth's atmosphere at fifty thousand miles per hour, impacting the Pacific Ocean with explosive force.",
+     "visual": {
+      "type": "sim",
+      "event": "meteor",
+      "place": "beach",
+      "focus": "horizon"
+     }
+    },
+    {
+     "say": "A towering tsunami wave hundreds of meters high sweeps across the ocean basin, obliterating coastal cities and flooding inland communities for hundreds of miles.",
+     "visual": {
+      "type": "footage",
+      "query": "flooding city storm surge"
+     }
+    },
+    {
+     "say": "Enormous clouds of soot, dust, and vaporized rock shoot high into the stratosphere, blocking out direct sunlight from our primary Sun for months.",
+     "visual": {
+      "type": "footage",
+      "query": "volcano ash cloud sky"
+     }
+    },
+    {
+     "say": "While global ash clouds cool one side of the planet into artificial winter, continuous thermal energy from red star Jupiter bakes the opposite side in extreme heat.",
+     "visual": {
+      "type": "card",
+      "big": "DUAL CLIMATE DISASTER",
+      "small": "Freezing ash clouds versus scorching star radiation"
+     }
+    },
+    {
+     "say": "Humanity finds itself trapped between freezing darkness and lethal heat storms. Can human technology adapt before Earth's orbital path collapses completely?",
+     "visual": {
+      "type": "art",
+      "prompt": "Ruined city landscape half covered in snow and half scorched by intense red atmospheric light"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Year 5 to Year 50 — The Chaotic Orbit",
+   "beats": [
+    {
+     "say": "By year five, Earth's comfortable circular orbit around the Sun is completely destroyed, stretched into an extreme, highly unpredictable oval ellipse.",
+     "visual": {
+      "type": "art",
+      "prompt": "Orbital diagram showing Earth's wild, stretched out figure-eight path between two burning suns"
+     }
+    },
+    {
+     "say": "During closest approach to our main Sun, global surface temperatures skyrocket past sixty degrees Celsius, causing lakes to dry up completely.",
+     "visual": {
+      "type": "sim",
+      "event": "heat",
+      "place": "street",
+      "target": "car",
+      "focus": "ground"
+     }
+    },
+    {
+     "say": "Months later, as Earth swings out to the cold outer edges of its wild orbit near Jupiter, temperatures plunge to minus fifty degrees, freezing entire oceans solid.",
+     "visual": {
+      "type": "sim",
+      "event": "freeze",
+      "place": "backyard",
+      "target": "house",
+      "focus": "objects"
+     }
+    },
+    {
+     "say": "Surviving human populations retreat deep underground into massive subterranean shelters built near natural geothermal heat sources to escape the unlivable surface conditions.",
+     "visual": {
+      "type": "footage",
+      "query": "underground bunker tunnel"
+     }
+    },
+    {
+     "say": "On the surface, Earth's vital atmosphere begins to strip away into space as dual solar winds continuously batter our planet's weakening magnetic shield.",
+     "visual": {
+      "type": "footage",
+      "query": "atmospheric aurora space view"
+     }
+    },
+    {
+     "say": "Meanwhile, inner solar system planets meet catastrophic fates. Mars is yanked completely off course and collides directly with glowing star Jupiter in a blinding cosmic explosion.",
+     "visual": {
+      "type": "art",
+      "prompt": "Massive collision in space as planet Mars impacts the surface of a burning red dwarf star with blinding fire"
+     }
+    },
+    {
+     "say": "The chaotic gravitational dance between our twin stars grows more unstable with every passing decade, threatening to destroy every remaining planet in the system.",
+     "visual": {
+      "type": "card",
+      "big": "ORBITAL CHAOS",
+      "small": "Planetary collisions destabilize the solar system"
+     }
+    },
+    {
+     "say": "As Earth prepares for another dangerous close encounter with the glowing red giant, will our planet be swallowed by fire or thrown out into the void?",
+     "visual": {
+      "type": "art",
+      "prompt": "Earth glowing red as it passes dangerously close to the turbulent surface of a red giant star"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Year 100 to Year 100,000 — The Rogue Planet",
+   "beats": [
+    {
+     "say": "One hundred years after Jupiter's ignition, Earth has transformed into a scarred, frozen world, entirely devoid of surface animal and plant life.",
+     "visual": {
+      "type": "art",
+      "prompt": "Desolate frozen Earth covered in thick glaciers under a dim red double sky with empty cities"
+     }
+    },
+    {
+     "say": "Advanced computer models show that three-body gravitational interactions between two massive stars and a light planet cannot stay stable forever.",
+     "visual": {
+      "type": "footage",
+      "query": "computer simulation galaxy space"
+     }
+    },
+    {
+     "say": "In year five hundred, Earth makes a final, razor-thin flyby past Jupiter's scorching red star surface.",
+     "visual": {
+      "type": "art",
+      "prompt": "Earth soaring extremely close over a sea of red nuclear plasma solar flares on Jupiter star"
+     }
+    },
+    {
+     "say": "Instead of destroying Earth, Jupiter acts as a colossal gravity slingshot, catapulting our planet out of the solar system at over thirty kilometers per second.",
+     "visual": {
+      "type": "card",
+      "big": "SYSTEM EJECTION",
+      "small": "Earth flung out of solar system at 30 km/s"
+     }
+    },
+    {
+     "say": "Earth breaks completely free from the gravitational hold of both suns, embarking on an endless journey into dark interstellar space as a rogue planet.",
+     "visual": {
+      "type": "footage",
+      "query": "lonely planet dark space"
+     }
+    },
+    {
+     "say": "Deep beneath miles of thick surface ice, hydrothermal ocean vents remain warm, allowing microscopic bacterial life to survive in total darkness for thousands of years.",
+     "visual": {
+      "type": "art",
+      "prompt": "Deep underwater ocean vent bubbling warm mineral fluid with microscopic glowing bacterial colonies in dark ocean"
+     }
+    },
+    {
+     "say": "For millions of years, planet Earth drifts silently through the cold vacuum of the Milky Way galaxy, a frozen, quiet monument to a lost solar system.",
+     "visual": {
+      "type": "art",
+      "prompt": "Wide cinematic view of a frozen white Earth drifting alone through the vast dark galaxy full of distant stars"
+     }
+    },
+    {
+     "say": "If you had twenty-four hours of warning before Jupiter ignited into a second sun, what would be the first thing you would do? Let us know in the comments below.",
+     "visual": {
+      "type": "footage",
+      "query": "sunset silhouette peaceful sky"
+     }
+    }
+   ]
+  }
+ ]
+}
