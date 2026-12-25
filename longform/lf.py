@@ -411,6 +411,11 @@ def sim_clip(v, dur, out, seed, sim_dir):
             'target': str(v.get('target', '') or ''), 'cam': random.Random(seed).choice(['hero', 'wide']), 'focus': focus,
             'seed': seed, 'p0': 0.15, 'p1': 1.0, 'dur': round(dur + 0.4, 2), 'scale': float(os.environ.get('LF_SIM_SCALE', '0.6')), 'wide': 1}
     tmp = out[:-4] + '_sim.mp4'
+    import socket
+    with socket.socket() as so:   # the 3D kit is served over http (ES modules)
+        if so.connect_ex(('127.0.0.1', 8765)) != 0:
+            subprocess.Popen([sys.executable, '-m', 'http.server', '8765'], cwd=sim_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(1.5)
     env = dict(os.environ, SIM_W=str(W), SIM_H=str(H))
     run(['bash', os.path.join(sim_dir, 'clip.sh'), json.dumps(spec), tmp, str(FPS)], timeout=2400, env=env)
     return tmp
