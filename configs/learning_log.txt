@@ -188,3 +188,10 @@ Today genes: [{"accent": "purple", "style": "grid", "speed": "1.15", "hook": "my
 🐢 Terlemah: What if the Wheel Was Never Invented? (0.0x)
 🧬 Gen unggul: hook=myth (18.6x), category=space (33.0x), fxlevel=light (16.3x), style=grid (16.9x), accent=yellow (19.8x), speed=1.1 (16.0x)
 Today genes: [{"accent": "cyan", "style": "grid", "speed": "1.1", "hook": "countdown", "category": "everyday life", "fxlevel": "light"}, {"accent": "red", "style": "grid", "speed": "1.05", "hook": "shock", "category": "space", "fxlevel": "light"}]
+
+=== 2026-12-25 ===
+📈 Laporan belajar (92 video dinilai)
+🏆 Terbaik: What If Paper Was Never Invented? (221.7x rata-rata)
+🐢 Terlemah: What if the Wheel Was Never Invented? (0.0x)
+🧬 Gen unggul: hook=myth (25.0x), category=space (31.9x), fxlevel=light (19.6x), style=grid (21.1x), accent=purple (26.7x), speed=1.15 (17.1x)
+Today genes: [{"accent": "cyan", "style": "grid", "speed": "1.15", "hook": "myth", "category": "oceans", "fxlevel": "light"}, {"accent": "yellow", "style": "grid", "speed": "1.15", "hook": "question", "category": "animals", "fxlevel": "light"}]
