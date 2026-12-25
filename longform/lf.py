@@ -635,6 +635,20 @@ def thumbnail(s, p, work, path):
     return path
 
 
+def contact_sheet(video, thumb, total, path):
+    """8 frames across the video + the thumbnail, for a quick visual check (committed by preview runs)."""
+    from PIL import Image
+    tw, th = 640, 360
+    sheet = Image.new('RGB', (tw * 3, th * 3), (0, 0, 0))
+    for k, f in enumerate([0.03, 0.14, 0.26, 0.38, 0.5, 0.62, 0.75, 0.9]):
+        fp = path[:-4] + f'_{k}.jpg'
+        run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{total * f:.2f}', '-i', video, '-frames:v', '1', '-vf', f'scale={tw}:{th}', fp])
+        sheet.paste(Image.open(fp), ((k % 3) * tw, (k // 3) * th))
+        os.remove(fp)
+    sheet.paste(Image.open(thumb).convert('RGB').resize((tw, th)), (2 * tw, 2 * th))
+    sheet.save(path, quality=80)
+
+
 # ---------------------------------------------------------------- YouTube + Telegram
 def publish_time(weekday, hhmm):
     """Next WIB weekday (0=Mon) at HH:MM at least 2 h away -> (utc, wib)."""
@@ -758,6 +772,10 @@ def produce(p, upload=True, topic=None, script=None):
     video = os.path.join(out_dir, re.sub(r'[^a-z0-9]+', '_', s['title'].lower()).strip('_')[:60] + '.mp4')
     assemble(beats, voice_wav, music, ass, video)
     thumb = thumbnail(s, p, work, os.path.join(out_dir, 'thumbnail.jpg'))
+    try:
+        contact_sheet(video, thumb, total, os.path.join(out_dir, 'sheet.jpg'))
+    except Exception as e:
+        log('contact sheet failed:', e)
     chapters = []
     for ci, ch in enumerate(s['chapters']):
         b0 = next(b for b in beats if b['ci'] == ci)

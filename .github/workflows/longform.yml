@@ -89,6 +89,12 @@ jobs:
           git config user.name "longform-bot"
           git config user.email "bot@users.noreply.github.com"
           git add longform/state 2>/dev/null || true
+          if [ "${{ github.event_name }}" != "schedule" ] && [ -f out/longform/${{ matrix.channel }}/sheet.jpg ]; then
+            mkdir -p longform/previews
+            cp out/longform/${{ matrix.channel }}/sheet.jpg longform/previews/${{ matrix.channel }}.jpg
+            cp out/longform/${{ matrix.channel }}/script.json longform/previews/${{ matrix.channel }}.json 2>/dev/null || true
+            git add longform/previews
+          fi
           git commit -m "longform: ${{ matrix.channel }} done" || echo "nothing to commit"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 10)); done || true
 
