@@ -70,7 +70,8 @@ PROFILES = {
         facts_rule='Every statistic must come from the RESEARCH LOG or be pure math. Never invent results. Never tell viewers to buy or sell now, never promise profits. '
                    'Near the end say once that this is education, not financial advice.',
         title_rule='Name the strategy and the test, e.g. "We Tested ... on 9.7 Years of Gold".',
-        visuals=['footage', 'art', 'card'], mix={'card': 35, 'footage': 35, 'art': 30}, max_sims=0,
+        visuals=['footage', 'art', 'card'], mix={'card': 40, 'art': 35, 'footage': 25}, max_sims=0,
+        footage_rule='Footage queries may only show finance: "trading screen", "candlestick chart", "gold bars", "stock market", "trader computer", "coins money".',
         facts_doc=read(os.path.join(ROOT, 'gp', 'method.md')),
         art_style='clean modern 3D illustration of trading concepts, gold and dark navy colour palette, soft studio light, ' + NO_TEXT,
         voice='am_michael', accent=(242, 190, 40), music='calm', category='27', slot=(6, '19:00'),
@@ -91,7 +92,8 @@ PROFILES = {
         narrator='warm, funny friend who teases the viewer kindly ("You know the feeling..."), then explains the science simply.',
         facts_rule='Sleep science only from solid sources (sleep foundations, universities). No medical advice beyond common, safe tips; suggest a doctor for real sleep problems.',
         title_rule='Relatable and curious, e.g. "Why You ... (The Science)".',
-        visuals=['art', 'card', 'footage'], mix={'art': 70, 'card': 15, 'footage': 15}, max_sims=0,
+        visuals=['art', 'card', 'footage'], mix={'art': 75, 'card': 15, 'footage': 10}, max_sims=0,
+        footage_rule='Footage only for real everyday things (alarm clock ringing, coffee pouring, city morning); never for feelings or the brain.',
         art_style=('funny cartoon scene of a person with an oversized big head and small body, Pixar-like 3D animated movie style, expressive face, '
                    'cosy bedroom or everyday home setting, warm colours, ' + NO_TEXT),
         voice='am_puck', accent=(255, 210, 60), music='bright', category='27', slot=(5, '21:00'),
@@ -110,7 +112,7 @@ PROFILES = {
         narrator='excited tiny field reporter speaking live in first person ("I\'m standing on your tongue right now..."), with short sign-offs between stops.',
         facts_rule='Biology only from solid sources (NIH, Mayo Clinic, university pages, Britannica). One clear checkable fact per stop. No medical advice.',
         title_rule='Live-report format, e.g. "I Followed a Chili Pepper Through Your Entire Body".',
-        visuals=['art', 'card', 'footage'], mix={'art': 75, 'card': 15, 'footage': 10}, max_sims=0,
+        visuals=['art', 'card'], mix={'art': 85, 'card': 15}, max_sims=0,   # no stock footage: the inside of the body is not on stock sites
         art_style=('a tiny ant-sized news reporter in a yellow raincoat with a red microphone, standing inside a giant glowing world of the human body, '
                    'Pixar-like 3D animated movie still, colourful, cinematic light, sense of huge scale, ' + NO_TEXT),
         voice='bm_george', speed=1.05, accent=(255, 205, 0), music='bright', category='27', slot=(6, '07:30'),

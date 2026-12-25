@@ -116,7 +116,9 @@ def check_script(p):
 
 def make_script(p, topic, done_titles):
     vt = {
-        'footage': '"footage": real moving stock footage, give "query" = 2-4 plain English words a stock site would have (e.g. "solar flare sun", "city traffic night")',
+        'footage': '"footage": real moving stock footage, give "query" = 2-4 plain English words a stock site would have (e.g. "solar flare sun", "city traffic night"). '
+                   'Use footage ONLY when real camera footage can literally show what the words say; abstract ideas, the future, the inside of things -> art or card. '
+                   + p.get('footage_rule', ''),
         'art': f'"art": an illustration made for this beat, give "prompt" = one concrete scene description (who/what, action, setting). Style is added automatically: {p["art_style"][:120]}',
         'card': '"card": a big number or short phrase on screen, give "big" (max 18 characters, e.g. "9.7 YEARS", "-273 °C") and "small" (max 50 characters)',
         'sim': '"sim": a 3D cartoon simulation of a physical event on Earth, give "event" (one of: gravity, vanish, flood, quake, meteor, darkness, freeze, heat, storm, moon, giant, shrink), '
