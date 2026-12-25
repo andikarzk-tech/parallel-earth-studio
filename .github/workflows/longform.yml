@@ -1,11 +1,15 @@
 name: Long Form Weekly
 
 # Satu video panjang 16:9 (7-9 menit) per channel per minggu, satu tema per channel (lihat longform/profiles.py).
-# Dibuat Jumat sore, tayang publik terjadwal: Parallel Earth Sabtu 20:00, Big Head Life Sabtu 21:00, Tiny News Minggu 07:30, Golden Pips Minggu 19:00 WIB.
+# Tayang publik terjadwal: Parallel Earth Sabtu 20:00, Big Head Life Sabtu 21:00, Tiny News Minggu 07:30, Golden Pips Minggu 19:00 WIB.
 # Tiny News perlu izin upload sekali lewat workflow "Long Form Auth" (channel tn).
 on:
   schedule:
-    - cron: '13 9 * * 5'   # Jumat 16:13 WIB
+    # satu channel per hari supaya kuota gambar gratis Cloudflare cukup (pukul 16:13 WIB)
+    - cron: '13 9 * * 2'   # Selasa: Golden Pips (tayang Minggu 19:00)
+    - cron: '13 9 * * 3'   # Rabu: Tiny News (tayang Minggu 07:30)
+    - cron: '13 9 * * 4'   # Kamis: Big Head Life (tayang Sabtu 21:00)
+    - cron: '13 9 * * 5'   # Jumat: Parallel Earth (tayang Sabtu 20:00)
   workflow_dispatch:
     inputs:
       channel:
@@ -26,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        channel: ${{ fromJSON((github.event_name == 'schedule' || inputs.channel == 'all') && '["pe","gp","bhl","tn"]' || format('["{0}"]', inputs.channel)) }}
+        channel: ${{ fromJSON(github.event_name == 'schedule' && format('["{0}"]', github.event.schedule == '13 9 * * 2' && 'gp' || github.event.schedule == '13 9 * * 3' && 'tn' || github.event.schedule == '13 9 * * 4' && 'bhl' || 'pe') || inputs.channel == 'all' && '["pe","gp","bhl","tn"]' || format('["{0}"]', inputs.channel)) }}
     concurrency:
       group: longform-${{ matrix.channel }}
       cancel-in-progress: false

@@ -37,7 +37,7 @@ def read(path):
         return ''
 
 
-COMMON = {'minutes': '7-9', 'min_words': 1000, 'max_words': 1450, 'speed': 1.0, 'fact_check': True}
+COMMON = {'minutes': '7-9', 'min_words': 900, 'max_words': 1250, 'speed': 1.0, 'fact_check': True}   # ~7-9.5 min with Kokoro
 
 PROFILES = {
     'pe': dict(COMMON,

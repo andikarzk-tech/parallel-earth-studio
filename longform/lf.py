@@ -68,7 +68,7 @@ def gemini_json(prompt, check, temperature=0.9):
     for model in gemini_models():
         for attempt in range(3):
             try:
-                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', timeout=240,
+                r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/{model}:generateContent', timeout=170,
                                   headers={'x-goog-api-key': KEY},
                                   json={'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                                         'generationConfig': {'temperature': temperature, 'responseMimeType': 'application/json'}})
@@ -80,6 +80,10 @@ def gemini_json(prompt, check, temperature=0.9):
                 check(obj)
                 log(f'script from {model}')
                 return obj
+            except requests.exceptions.Timeout as e:
+                last = e
+                log(f'{model} timed out, next model')
+                break
             except Exception as e:
                 last = e
                 log(f'{model} attempt {attempt + 1}: {str(e)[:240]}')
@@ -232,18 +236,24 @@ def pixabay_video(q, used):
     return None
 
 
+_CF_OFF = [False]
+
+
 def cf_image(prompt, path, seed):
-    if not (CF_ACC and CF_TOK):
+    if not (CF_ACC and CF_TOK) or _CF_OFF[0]:
         return None
-    for model, extra in (('@cf/black-forest-labs/flux-1-schnell', {'steps': 6}),):
+    for model, extra in (('@cf/black-forest-labs/flux-1-schnell', {'steps': 4}),):
         try:
             r = requests.post(f'https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/run/{model}', timeout=120,
-                              headers={'Authorization': f'Bearer {CF_TOK}'}, json={'prompt': prompt[:2000], 'seed': seed, **extra})
+                              headers={'Authorization': f'Bearer {CF_TOK}'}, json={'prompt': prompt[:2000], **extra})   # no seed: flux-schnell rejects it
             img = (r.json().get('result') or {}).get('image')
             if img:
                 open(path, 'wb').write(base64.b64decode(img))
                 return path
-            log('cloudflare image:', str(r.json().get('errors'))[:200])
+            err = str(r.json().get('errors'))
+            log('cloudflare image:', err[:200])
+            if 'neurons' in err.lower() or 'quota' in err.lower() or r.status_code == 429:
+                _CF_OFF[0] = True
         except Exception as e:
             log('cloudflare image failed:', e)
     return None
