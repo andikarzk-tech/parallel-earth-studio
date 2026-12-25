@@ -1,0 +1,44 @@
+name: Long Form Auth
+
+# Sekali saja per channel yang belum punya izin upload (tn = Tiny News, pj = Papibel's jurnal).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'tn (Tiny News) atau pj (Papibel''s jurnal)'
+        required: true
+        default: 'tn'
+      code:
+        description: 'Kosongkan untuk minta link izin. Isi dengan kode dari Google untuk menyelesaikan.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests cryptography
+      - name: Authorise
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL: ${{ inputs.channel }}
+          CODE: ${{ inputs.code }}
+        run: python longform/auth.py
+      - name: Save encrypted token
+        if: inputs.code != ''
+        run: |
+          git config user.name "longform-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add longform/tokens
+          git commit -m "longform: youtube authorised for ${{ inputs.channel }}" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done

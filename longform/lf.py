@@ -774,6 +774,8 @@ def produce(p, upload=True, topic=None, script=None):
             cap += f'\n⚠️ Thumbnail tidak terpasang ({yt[2][:80]}). Pasang manual dari gambar ini.'
     elif yt:
         cap += f'\n⚠️ Upload gagal: {yt[1][:200]}\nVideo ada di GitHub → Actions → artifact.'
+        if 'credentials missing' in yt[1]:
+            cap += f'\nChannel ini belum diberi izin upload: jalankan workflow "Long Form Auth" (channel {p["key"]}).'
     else:
         cap += '\n🧪 Mode uji: tidak diunggah. Video ada di GitHub → Actions → artifact.'
     tg_photo(thumb, cap)

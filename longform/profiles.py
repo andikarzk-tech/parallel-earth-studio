@@ -21,6 +21,15 @@ def bhl_token():
         return os.environ.get('BHL_YT_REFRESH_TOKEN', '').strip()
 
 
+def stored_token(key):
+    def f():
+        import sys
+        sys.path.insert(0, HERE)
+        from auth import load
+        return load(key)
+    return f
+
+
 def read(path):
     try:
         return open(path, encoding='utf-8').read()
@@ -90,4 +99,23 @@ PROFILES = {
         tags=['sleep', 'morning', 'relatable', 'why do we', 'Big Head Life', 'funny', 'sleep science'],
         hashtags=['#relatable', '#sleep', '#bigheadlife'],
         desc_footer='Big Head Life - relatable everyday moments, one long story every week. Visuals are AI illustrations; narration is an AI voice.'),
+
+    'tn': dict(COMMON,
+        key='tn', name='Tiny News', channel_check='@tinynewslive',
+        about='An ant-sized reporter (yellow raincoat, PRESS badge, red microphone) reports LIVE from places too small for cameras, mostly inside the human body.',
+        theme='INSIDE THE HUMAN BODY: one full journey per video, following one thing through the body from start to end '
+              '(a spicy bite, a cup of coffee, a sip of water, a cold virus, a sugar rush...), stop by stop, with the reporter describing what happens at each organ.',
+        proof='"I\'m LIVE Inside Your Stomach After You Ate a Chili" (1.3k views) and "I Interviewed a Caffeine Molecule" (410) are the top Shorts, '
+              'and 56% of viewers keep watching: people love the live-report angle on what happens inside them.',
+        narrator='excited tiny field reporter speaking live in first person ("I\'m standing on your tongue right now..."), with short sign-offs between stops.',
+        facts_rule='Biology only from solid sources (NIH, Mayo Clinic, university pages, Britannica). One clear checkable fact per stop. No medical advice.',
+        title_rule='Live-report format, e.g. "I Followed a Chili Pepper Through Your Entire Body".',
+        visuals=['art', 'card', 'footage'], mix={'art': 75, 'card': 15, 'footage': 10}, max_sims=0,
+        art_style=('a tiny ant-sized news reporter in a yellow raincoat with a red microphone, standing inside a giant glowing world of the human body, '
+                   'Pixar-like 3D animated movie still, colourful, cinematic light, sense of huge scale, ' + NO_TEXT),
+        voice='bm_george', speed=1.05, accent=(255, 205, 0), music='bright', category='27', slot=(6, '07:30'),
+        refresh_token=stored_token('tn'),
+        tags=['human body', 'what happens inside your body', 'biology', 'Tiny News', 'science', 'digestion'],
+        hashtags=['#humanbody', '#science', '#tinynews'],
+        desc_footer='Tiny News - live reports from places too small for cameras. One long journey every week. Illustrations are AI-made; narration is an AI voice.'),
 }
