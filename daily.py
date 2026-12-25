@@ -830,7 +830,8 @@ def main():
         made += preview_run(cid)
     if MODE in ('auto', 'daily', 'both'):
         made += daily_run(cid)
-    if MODE in ('compile', 'both') or (MODE == 'auto' and WIB.weekday() == 6):
+    # the weekly long video is now made by longform/ (16:9, one theme); the old Sunday compilation runs only on request
+    if MODE in ('compile', 'both'):
         try:
             made += compile_run(cid)
         except Exception as e:

@@ -20,7 +20,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 
 export function makeKit(spec, msaa = 4) {
-  const SC = Math.min(1, Math.max(0.4, +(spec.scale || 1))); W = Math.round(1080 * SC / 2) * 2; H = Math.round(1920 * SC / 2) * 2;
+  const SC = Math.min(1, Math.max(0.4, +(spec.scale || 1))); const WIDE = !!spec.wide; W = Math.round((WIDE ? 1920 : 1080) * SC / 2) * 2; H = Math.round((WIDE ? 1080 : 1920) * SC / 2) * 2;  // wide = 16:9 long-form
   // ---------------------------------------------------------------- renderer + scene
   const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true});
   renderer.setPixelRatio(1); renderer.setSize(W, H);
@@ -31,7 +31,7 @@ export function makeKit(spec, msaa = 4) {
   const scene = new THREE.Scene();
   { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.18; }
   scene.fog = new THREE.Fog(0xbfe3ff, 45, 160);
-  const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 600);
+  const camera = new THREE.PerspectiveCamera(WIDE ? 34 : 50, W / H, 0.1, 600);
 
   let seed = (spec.seed || 7) * 7919 % 2147483647 || 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

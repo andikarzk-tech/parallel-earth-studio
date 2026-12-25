@@ -13,7 +13,7 @@ on:
         description: 'Jumlah video Shorts'
         default: '2'
       mode:
-        description: 'auto = harian (+ video panjang tiap Minggu), daily, compile, both, preview (tanpa upload), script (uji naskah saja)'
+        description: 'auto = harian, daily, compile (kompilasi lama, manual), both, preview (tanpa upload), script (uji naskah saja). Video panjang: workflow Long Form Weekly'
         default: 'auto'
 
 permissions:
@@ -77,12 +77,6 @@ jobs:
           git fetch -q origin main && git reset -q --hard origin/main
           TODAY=$(TZ=Asia/Jakarta date +%F)
           if [ "${{ github.event_name }}" = "schedule" ] && ls configs/${TODAY}_*.json >/dev/null 2>&1; then
-            # Hari Minggu: kalau video panjang mingguan belum jadi (run pertama terpotong), run cadangan membuatnya.
-            if [ "$(TZ=Asia/Jakarta date +%u)" = "7" ] && ! grep -q "^#week ${TODAY}" compiled.txt 2>/dev/null; then
-              echo "Stok ${TODAY} ada, kompilasi mingguan belum: buat kompilasi."
-              MODE=compile python daily.py
-              exit 0
-            fi
             echo "Stok ${TODAY} sudah dibuat, run cadangan dilewati."
             exit 0
           fi

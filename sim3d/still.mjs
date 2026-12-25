@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core';
 const [,, spec, times, prefix] = process.argv;
 const browser = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
-const page = await browser.newPage({viewport: {width: 1080, height: 1920}});
+const page = await browser.newPage({viewport: {width: +(process.env.SIM_W || 1080), height: +(process.env.SIM_H || 1920)}});
 page.on('pageerror', e => console.log('pageerror:', e.message));
 await page.goto('http://localhost:8765/render.html?msaa=0&spec=' + Buffer.from(spec).toString('base64'));
 await page.waitForFunction(() => window.ready === true, null, {timeout: 60000});
