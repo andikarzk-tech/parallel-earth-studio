@@ -261,19 +261,35 @@ def cf_image(prompt, path, seed):
     return None
 
 
+_POLL_LAST = [0.0]
+
+
 def pollinations(prompt, path, seed):
+    """Free, no daily quota (one request at a time, so requests are paced). Long-form uses it FIRST to keep the shared
+    Cloudflare quota (10k neurons/day) for the daily Shorts pipelines."""
     import urllib.parse
-    try:
-        url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:900]) + f'?width=1344&height=768&seed={seed}&nologo=true&model=flux'
-        r = requests.get(url, timeout=150)
+    url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:900]) + f'?width=1344&height=768&seed={seed}&nologo=true&model=flux'
+    for attempt in range(3):
+        wait = 6 - (time.time() - _POLL_LAST[0])
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            r = requests.get(url, timeout=150)
+            _POLL_LAST[0] = time.time()
+        except Exception as e:
+            log('pollinations failed:', e)
+            _POLL_LAST[0] = time.time()
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(15 * (attempt + 1))
+            continue
         if r.ok and r.headers.get('content-type', '').startswith('image'):
             open(path, 'wb').write(r.content)
             from PIL import Image
             im = Image.open(path).convert('RGB')   # cut the small watermark in the bottom-right corner
             im.crop((0, 0, int(im.width * 0.94), int(im.height * 0.93))).save(path, quality=95)
             return path
-    except Exception as e:
-        log('pollinations failed:', e)
+        log('pollinations', r.status_code, r.headers.get('content-type', ''))
     return None
 
 
@@ -458,7 +474,7 @@ def make_visuals(beats, p, work, s):
                 elif k == 'art':
                     pr = f"{str(v.get('prompt') or v.get('query') or b['say']).strip().rstrip('.')}. {p['art_style']}"
                     img = out[:-4] + '.jpg'
-                    if not (cf_image(pr, img, seeds + i) or pollinations(pr, img, seeds + i)):
+                    if not (pollinations(pr, img, seeds + i) or cf_image(pr, img, seeds + i)):
                         continue
                     last_img = img
                     clip_still(img, dur, out, fi, fo, seeds + i)
@@ -606,7 +622,7 @@ def thumbnail(s, p, work, path):
     seed = int(hashlib.md5(s['title'].encode()).hexdigest()[:6], 16)
     img = os.path.join(work, 'thumb_art.jpg')
     pr = f"{s.get('thumb_prompt') or s['title']}. {p['art_style']}, dramatic close-up composition, strong contrast"
-    if not (cf_image(pr, img, seed) or pollinations(pr, img, seed)):
+    if not (pollinations(pr, img, seed) or cf_image(pr, img, seed)):
         arts = sorted(f for f in os.listdir(work) if re.match(r'v\d{3}\.jpg$', f))
         img = os.path.join(work, arts[len(arts) // 3]) if arts else None
     tw, th = 1280, 720
@@ -687,7 +703,9 @@ def yt_upload(p, path, thumb, title, desc, tags):
     me = requests.get('https://www.googleapis.com/youtube/v3/channels', params={'part': 'snippet', 'mine': 'true'},
                       headers={'Authorization': f'Bearer {tok}'}, timeout=30).json()
     got = ((me.get('items') or [{}])[0].get('snippet') or {})
-    if p.get('channel_check') and p['channel_check'].lower() not in (str(got.get('customUrl', '')).lower(), str(got.get('title', '')).lower()):
+    if not got:   # upload-only tokens cannot read the channel: nothing to compare, the token secret is per channel anyway
+        log('channel check skipped (token has no read scope)')
+    elif p.get('channel_check') and p['channel_check'].lower() not in (str(got.get('customUrl', '')).lower(), str(got.get('title', '')).lower()):
         raise RuntimeError(f'token belongs to {got.get("title")} ({got.get("customUrl")}), not {p["channel_check"]}: upload blocked')
     body = {'snippet': {'title': title[:100], 'description': desc[:4900], 'tags': tags[:15], 'categoryId': p.get('category', '27'),
                         'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
