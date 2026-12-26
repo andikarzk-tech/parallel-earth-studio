@@ -1,0 +1,68 @@
+{
+ "title": "When You Start Reading Product Reviews",
+ "description": "I just wanted to buy a basic toaster. Now I am reading a thesis on quantum heating elements. Tag a compulsive researcher!",
+ "hashtags": "#shorts #relatable #funny #shopping #amazon #reviews #humor #everyday",
+ "scenes": [
+  {
+   "setting": "bright cozy living room with a sofa",
+   "expression": "happy",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Easy online shopping",
+   "say": "I only need a simple toaster. Let me check the reviews fast."
+  },
+  {
+   "setting": "bright cozy living room with a sofa",
+   "expression": "confused",
+   "action": "type",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Reading page forty",
+   "say": "Why does reviewer Dave hate the crumb tray so much?"
+  },
+  {
+   "setting": "bright cozy living room with a sofa",
+   "expression": "panic",
+   "action": "point",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Plot twist found",
+   "say": "Sarah says it smells like blue cheese after three months of use."
+  },
+  {
+   "setting": "bright cozy living room with a sofa",
+   "expression": "sad",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "Trust issues activated",
+   "say": "Now I cannot trust any appliance corporation ever again."
+  },
+  {
+   "setting": "bright cozy living room with a sofa",
+   "expression": "sleepy",
+   "action": "fall",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Three hours later",
+   "say": "Guess I will just eat raw bread forever."
+  }
+ ],
+ "voice": "am_puck"
+}

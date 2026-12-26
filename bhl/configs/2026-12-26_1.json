@@ -1,0 +1,68 @@
+{
+ "title": "When You Try To Fix One Minor Bug",
+ "description": "I just wanted to change the background color. Now my computer speaks ancient Greek. Tag someone who codes!",
+ "hashtags": "#shorts #relatable #funny #coding #tech #programmer #humor #dayinthelife",
+ "scenes": [
+  {
+   "setting": "messy desk with glowing monitor in a dark room",
+   "expression": "happy",
+   "action": "type",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Just one quick fix",
+   "say": "I will just change this one tiny line of code. Super easy."
+  },
+  {
+   "setting": "messy desk with glowing monitor in a dark room",
+   "expression": "confused",
+   "action": "type",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Wait, why is it red?",
+   "say": "Suddenly my entire project is on fire and error logs are crying."
+  },
+  {
+   "setting": "messy desk with glowing monitor in a dark room",
+   "expression": "panic",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "Total system failure",
+   "say": "Even my cat is judging my logic skills right now."
+  },
+  {
+   "setting": "messy desk with glowing monitor in a dark room",
+   "expression": "shock",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "Rewriting everything",
+   "say": "I have no idea why this works, but I am not touching it again."
+  },
+  {
+   "setting": "messy desk with glowing monitor in a dark room",
+   "expression": "sleepy",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "none",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Sun is coming up",
+   "say": "And now it is four in the morning. Time for sleep."
+  }
+ ],
+ "voice": "am_puck"
+}
