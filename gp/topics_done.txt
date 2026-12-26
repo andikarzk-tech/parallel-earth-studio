@@ -53,3 +53,5 @@ Bearish CHoCH + FVG short
 Order block mitigation entry
 BOS + FVG continuation
 Bearish sweep + order block short
+CHoCH + FVG retest entry
+Squeeze breakouts: tighter ranges did worse

@@ -1,0 +1,63 @@
+{
+ "title": "Do Tight Range Squeezes Work on Gold?",
+ "topic": "Squeeze breakouts: tighter ranges did worse",
+ "yt_title": "Tight Squeeze Breakouts Lost Money 😱 #shorts",
+ "description": "We backtested 510 range breakout variations on 9.7 years of gold data. Discover why tighter squeeze ranges performed worse after real costs.",
+ "hashtags": "#xauusd #goldtrading #backtest #tradingresearch #daytrading #forex #tradingstrategy",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "DO TIGHT RANGES",
+    "*LOSE MONEY?*"
+   ],
+   "say": "Think tight range squeezes lead to massive gold breakouts? We backtested five hundred ten variations across nine point seven years of data.",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "BREAKOUT OF THE",
+    "*SWING HIGH*"
+   ],
+   "say": "Traders often buy when price breaks a swing high, expecting explosive continuation out of a tight range."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "MEDIAN PROFIT",
+    "*FACTOR RESULT*"
+   ],
+   "big": "0.63",
+   "label": "Tighter Squeeze Median PF",
+   "say": "But tighter squeezes actually performed worse, falling to a median profit factor of zero point six three after costs."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY NARROW",
+    "*RANGES FAIL*"
+   ],
+   "points": [
+    "Noise hits tight stops",
+    "Costs consume small moves",
+    "Only 1 variation passed"
+   ],
+   "say": "Market noise repeatedly hits tight stops, while real trading costs destroy profits on smaller moves. Only one variation passed."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Follow Golden Pips for honest backtesting research and real gold data."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "oe5OGlDyb6s"
+}

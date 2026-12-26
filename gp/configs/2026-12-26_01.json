@@ -1,0 +1,44 @@
+{
+ "title": "CHoCH + FVG Retest Entry Model",
+ "topic": "CHoCH + FVG retest entry",
+ "yt_title": "CHoCH + FVG | Gold Entry Model 📈 #shorts",
+ "description": "Learn the 2-step CHoCH and FVG retest entry model on gold. Backtested on 9.7 years of data by Golden Pips.",
+ "hashtags": "#xauusd #goldtrading #forex #tradingstrategy #choch #fvg #smartmoneyconcepts #shorts",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "choch",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*CHOCH SHIFT*"
+   ],
+   "say": "Gold entry model in two steps. Price forms a low, lower high, lower low, then closes above the lower high for a CHoCH.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*FVG RETEST*"
+   ],
+   "say": "The three-candle impulse leaves a gap. Price retests the Fair Value Gap box and continues up.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Golden Pips backtest: FVG limit entries lost money, median PF 0.92. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Lq95G8az4RM"
+}
