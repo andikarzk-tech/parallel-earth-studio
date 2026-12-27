@@ -1,0 +1,68 @@
+{
+ "title": "When You Try To Look Cool Walking Past Crutches 🧑‍🦽",
+ "description": "Why does the urge to act normal ruin everything? Let me know in the comments!",
+ "hashtags": "#shorts #relatable #funny #animation #comedy #humor #cartoon",
+ "scenes": [
+  {
+   "setting": "busy hallway with lockers and tiled floor",
+   "expression": "smug",
+   "action": "walk",
+   "other": "friend",
+   "other_expression": "shock",
+   "fx": "sparkle",
+   "prop": "none",
+   "sign": "",
+   "caption": "acting completely normal",
+   "say": "Walking down the hall, feeling super cool and confident."
+  },
+  {
+   "setting": "busy hallway with lockers and tiled floor",
+   "expression": "shock",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "someone with crutches ahead",
+   "say": "Then I see someone walking past me on crutches."
+  },
+  {
+   "setting": "busy hallway with lockers and tiled floor",
+   "expression": "confused",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "brain emergency protocol",
+   "say": "Suddenly my brain forgets how normal human legs are supposed to work."
+  },
+  {
+   "setting": "busy hallway with lockers and tiled floor",
+   "expression": "panic",
+   "action": "jump",
+   "other": "friend",
+   "other_expression": "confused",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "glitching in real time",
+   "say": "Do I limp? Do I march? I end up doing a weird robot dance."
+  },
+  {
+   "setting": "busy hallway with lockers and tiled floor",
+   "expression": "cry",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "social interaction failed",
+   "say": "They stare at me. I want to sink into the floor forever."
+  }
+ ],
+ "voice": "am_puck"
+}

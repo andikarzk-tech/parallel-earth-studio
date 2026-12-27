@@ -1,0 +1,68 @@
+{
+ "title": "When You Touch a Wet Spot on the Kitchen Floor 🤢",
+ "description": "Literally the worst feeling in human history. Tag someone who hates bare floors!",
+ "hashtags": "#shorts #relatable #funny #cartoon #animation #comedy #fail",
+ "scenes": [
+  {
+   "setting": "kitchen with checkered floor and refrigerator",
+   "expression": "happy",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "walking barefoot at night",
+   "say": "Just walking happily in my own kitchen barefoot."
+  },
+  {
+   "setting": "kitchen with checkered floor and refrigerator",
+   "expression": "shock",
+   "action": "fall",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "wait... what was that",
+   "say": "My bare foot steps on something wet and mysterious."
+  },
+  {
+   "setting": "kitchen with checkered floor and refrigerator",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "pure terror unlocked",
+   "say": "My brain instantly panics. Is it water? Is it juice? Or worse?"
+  },
+  {
+   "setting": "kitchen with checkered floor and refrigerator",
+   "expression": "confused",
+   "action": "facepalm",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "the culprit watches",
+   "say": "I look down and my cat is just staring at me judgingly."
+  },
+  {
+   "setting": "kitchen with checkered floor and refrigerator",
+   "expression": "cry",
+   "action": "run",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "time to amputate the foot",
+   "say": "Guess I have to cut my whole foot off now."
+  }
+ ],
+ "voice": "am_puck"
+}
