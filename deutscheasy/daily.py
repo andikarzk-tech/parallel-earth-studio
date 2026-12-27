@@ -6,17 +6,19 @@ import engine as e
 HERE=e.HERE;RIW=os.path.join(HERE,'riwayat.json');ENV=lambda k:os.environ.get(k,'').strip()
 KEY,TG=ENV('GEMINI_API_KEY'),ENV('TELEGRAM_BOT_TOKEN');UJI=ENV('MODE').startswith('preview');HARI=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime('%Y-%m-%d')
 log=lambda *a:print(*[str(x).replace(KEY or '\0','***').replace(TG or '\0','***') for x in a],flush=True)
+BATAS=time.time()+420   # paling lama 7 menit untuk Gemini, setelah itu pakai naskah lama
 def gemini(prompt,suhu):
-    if not KEY: return None
+    if not KEY or time.time()>BATAS: return None
     H={'x-goog-api-key':KEY};U='https://generativelanguage.googleapis.com/v1beta/'
     try: N=[m['name'] for m in requests.get(U+'models',params={'pageSize':200},headers=H,timeout=30).json().get('models',[]) if 'generateContent' in m.get('supportedGenerationMethods',[])]
     except Exception as x: log('daftar model gagal',x);N=[]
     N=[n for n in N if 'flash' in n and not any(b in n for b in('image','tts','audio','live','embedding','vision','robotics','computer'))];N.sort(key=lambda n:(float((re.findall(r'(\d+(?:\.\d+)?)',n) or [0])[0]),'lite' not in n,'preview' not in n),reverse=True)
     for m in (N or ['models/gemini-2.5-flash'])[:4]:
         for _ in range(2):
+            if time.time()>BATAS: return None
             try:
-                q=requests.post(U+m+':generateContent',headers=H,timeout=120,json={'contents':[{'role':'user','parts':[{'text':prompt}]}],'generationConfig':{'temperature':suhu}})
-                if q.status_code==429: time.sleep(30);continue
+                q=requests.post(U+m+':generateContent',headers=H,timeout=90,json={'contents':[{'role':'user','parts':[{'text':prompt}]}],'generationConfig':{'temperature':suhu}})
+                if q.status_code==429: log(m,'jatah habis (429)');time.sleep(12);continue
                 q.raise_for_status();return ''.join(p.get('text','') for p in q.json()['candidates'][0]['content']['parts'])
             except Exception as x: log(m,'gagal',str(x)[:150]);time.sleep(5)
 LARANG=re.compile(r'dijamin|pasti (lolos|lulus|diterima)|gaji|gratis|nomor satu|terbaik|testimoni|\d+ ?(siswa|orang) sudah|visa',re.I)
