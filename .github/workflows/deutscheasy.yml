@@ -1,0 +1,84 @@
+name: Deutscheasy Harian
+
+on:
+  schedule:
+    # 1 video Doni per hari ke Telegram, sebelum jam posting malam. Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
+    - cron: '13 8 * * *'    # 15:13 WIB
+    - cron: '21 9 * * *'    # 16:21 WIB (cadangan)
+    - cron: '29 10 * * *'   # 17:29 WIB (cadangan)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto = dicatat di riwayat, preview = uji coba (tidak dicatat)'
+        default: 'auto'
+      episode:
+        description: 'Kosong = giliran berikutnya. Atau isi id dari bank.txt, misalnya: kopi'
+        default: ''
+      teks:
+        description: 'ya = ada teks di layar, tidak = polos (teks ditambah sendiri di TikTok)'
+        default: 'ya'
+      naskah_baru:
+        description: 'Isi 1 untuk memaksa naskah baru dari Gemini'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deutscheasy
+  cancel-in-progress: false
+
+jobs:
+  buat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/suara
+          key: supertonic-3-int8-2026-05-11
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q sherpa-onnx cairocffi numpy scipy soundfile requests
+          if [ ! -f ~/suara/voice.bin ]; then
+            mkdir -p ~/suara
+            curl -sSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C ~/suara --strip-components=1
+          fi
+      - name: Buat dan kirim video
+        working-directory: deutscheasy
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+          EPISODE: ${{ github.event.inputs.episode || '' }}
+          TEKS: ${{ github.event.inputs.teks || 'ya' }}
+          NASKAH_BARU: ${{ github.event.inputs.naskah_baru || '' }}
+        run: |
+          export SUARA_DIR="$HOME/suara"
+          git fetch -q origin main && git reset -q --hard origin/main
+          HARI=$(TZ=Asia/Jakarta date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"tanggal\": \"${HARI}\"" riwayat.json 2>/dev/null; then
+            echo "Video ${HARI} sudah terkirim, jadwal cadangan dilewati."; exit 0
+          fi
+          python daily.py --cek
+          python daily.py
+      - name: Simpan riwayat
+        if: always()
+        run: |
+          git config user.name "deutscheasy-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -e deutscheasy/riwayat.json ] && git add deutscheasy/riwayat.json
+          git commit -m "deutscheasy: catat riwayat" || echo "tidak ada perubahan"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deutscheasy-video
+          path: deutscheasy/out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

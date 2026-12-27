@@ -1,0 +1,98 @@
+"""Deutscheasy harian: ambil naskah berikutnya -> buat video Doni -> kirim ke Telegram dengan caption siap salin.
+Bank naskah dulu (sudah diperiksa); kalau habis, Gemini menulis naskah baru dan memeriksanya sekali lagi."""
+import datetime,html,json,os,random,re,sys,time
+import requests
+import engine as e
+HERE=e.HERE;RIW=os.path.join(HERE,'riwayat.json');ENV=lambda k:os.environ.get(k,'').strip()
+KEY,TG=ENV('GEMINI_API_KEY'),ENV('TELEGRAM_BOT_TOKEN');UJI=ENV('MODE').startswith('preview');HARI=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime('%Y-%m-%d')
+log=lambda *a:print(*[str(x).replace(KEY or '\0','***').replace(TG or '\0','***') for x in a],flush=True)
+def gemini(prompt,suhu):
+    if not KEY: return None
+    H={'x-goog-api-key':KEY};U='https://generativelanguage.googleapis.com/v1beta/'
+    try: N=[m['name'] for m in requests.get(U+'models',params={'pageSize':200},headers=H,timeout=30).json().get('models',[]) if 'generateContent' in m.get('supportedGenerationMethods',[])]
+    except Exception as x: log('daftar model gagal',x);N=[]
+    N=[n for n in N if 'flash' in n and not any(b in n for b in('image','tts','audio','live','embedding','vision','robotics','computer'))];N.sort(key=lambda n:(float((re.findall(r'(\d+(?:\.\d+)?)',n) or [0])[0]),'lite' not in n,'preview' not in n),reverse=True)
+    for m in (N or ['models/gemini-2.5-flash'])[:4]:
+        for _ in range(2):
+            try:
+                q=requests.post(U+m+':generateContent',headers=H,timeout=120,json={'contents':[{'role':'user','parts':[{'text':prompt}]}],'generationConfig':{'temperature':suhu}})
+                if q.status_code==429: time.sleep(30);continue
+                q.raise_for_status();return ''.join(p.get('text','') for p in q.json()['candidates'][0]['content']['parts'])
+            except Exception as x: log(m,'gagal',str(x)[:150]);time.sleep(5)
+LARANG=re.compile(r'dijamin|pasti (lolos|lulus|diterima)|gaji|gratis|nomor satu|terbaik|testimoni|\d+ ?(siswa|orang) sudah|visa',re.I)
+def periksa(ep):
+    """-> daftar masalah (kosong = lolos)"""
+    X=[];B=ep['baris'];J=[b['jenis'] for b in B]
+    if ep['seri'] not in e.SERI: X.append('seri tidak dikenal')
+    if not J or J[0]!='h' or J.count('h')!=1 or J[-1]!='u' or J.count('u')!=1: X.append('susunan harus h ... u')
+    if not 1<=sum(b['jenis']=='d' and not b['salah'] for b in B)<=3: X.append('butuh 1-3 kalimat Jerman yang benar')
+    if not 4<=len(B)<=7: X.append('jumlah baris 4-7')
+    for b in B:
+        if b['jenis']=='u': continue
+        if b['pose'] not in e.doni.POSE: X.append('pose '+b['pose'])
+        if len(b['teks'])>(75 if b['jenis']=='d' else 110): X.append('terlalu panjang: '+b['teks'])
+        if b['teks'].count('*')%2: X.append('bintang ganjil')
+        if b['jenis']=='h' and len(b['layar'])>38: X.append('teks hook kepanjangan')
+    if any(e.ikon(n) is None for n in ep['ikon']): X.append('ikon tidak ada')
+    if len(ep.get('tagar',[]))!=5 or '#deutscheasy' not in ep['tagar']: X.append('harus 5 tagar termasuk #deutscheasy')
+    if not 20<len(ep.get('caption',''))<260: X.append('caption')
+    if LARANG.search(json.dumps(ep,ensure_ascii=False)): X.append('ada klaim terlarang')
+    return X
+def naskah_baru(bank,riw):
+    contoh=open(os.path.join(HERE,'bank.txt'),encoding='utf8').read();lama=sorted({x for r in riw for x in r.get('de',[])}|{b['teks'] for p in bank for b in p['baris'] if b['jenis']=='d'});seri=random.choice([s for s in e.SERI if not riw or s!=riw[-1]['seri']]);salah=''
+    for n in range(4):
+        t=gemini(f"""Kamu guru bahasa Jerman level A1-A2 untuk orang Indonesia yang mau Ausbildung, kuliah, atau kerja di Jerman.
+Tulis SATU naskah video pendek baru untuk seri "{seri}", dibawakan tokoh kartun Doni. Ikuti persis format dan gaya contoh ini:
+
+{contoh[:5200]}
+
+ATURAN: hanya format itu, tanpa penjelasan. id = satu kata unik huruf kecil. Bahasa Indonesia santai dan jelas. Kalimat Jerman harus benar 100% dan dipakai penutur asli. Kata Jerman di baris i dan h diapit *bintang*.
+Angka ditulis dengan huruf di kalimat yang diucapkan. Susunan: h, lalu 2-5 baris i/d, lalu u, c, t. Tepat 5 tagar termasuk #deutscheasy. Teks hook maksimal 34 huruf.
+Pose: {', '.join(e.doni.POSE)}. Ikon: {', '.join(sorted(f[:-4] for f in os.listdir(os.path.join(HERE,'ikon'))))}.
+Jangan memberi janji (lulus, diterima, gaji, visa) dan jangan mengarang fakta hukum atau angka tentang Jerman.
+JANGAN mengulang kalimat ini: {' / '.join(lama)[-5000:]}
+{salah}""",.9)
+        if not t: break
+        try:
+            f='/tmp/baru.txt';open(f,'w',encoding='utf8').write(re.sub(r'```\w*','',t));ep=e.baca_bank(f)[0];X=periksa(ep)
+            if any(p['id']==ep['id'] for p in bank): ep['id']+=HARI
+            if any(b['jenis']=='d' and b['teks'] in lama for b in ep['baris']): X.append('kalimat sudah pernah dipakai')
+        except Exception as x: X=['format rusak '+str(x)[:80]]
+        if not X:
+            c=gemini('Kamu penguji bahasa Jerman (penutur asli) yang sangat teliti. Periksa naskah ini: ejaan, tata bahasa, arti Indonesia, dan kebenaran penjelasannya. Baris "d!" memang sengaja salah, periksa apakah benar-benar salah atau janggal. Jawab baris pertama hanya LOLOS atau GAGAL, baris kedua alasannya.\n\n'+t,.1) or 'GAGAL tidak terperiksa'
+            if c.strip().upper().startswith('LOLOS'): return ep
+            X=[c[:300]]
+        log('naskah ditolak',X);salah='Percobaan sebelumnya ditolak karena: '+'; '.join(X)
+    return None
+def pilih(bank,riw):
+    if ENV('EPISODE'):
+        ep=next((p for p in bank if p['id']==ENV('EPISODE')),None)
+        if ep: return ep,'bank'
+    pakai=[r['id'] for r in riw];sisa=[p for p in bank if p['id'] not in pakai]
+    if sisa and not ENV('NASKAH_BARU'): return next((p for p in sisa if not riw or p['seri']!=riw[-1]['seri']),sisa[0]),'bank'
+    ep=naskah_baru(bank,riw)
+    if ep: return ep,'baru'
+    return min(bank,key=lambda p:max([i for i,x in enumerate(pakai) if x==p['id']] or [-1])),'ulang'
+def kirim(ep,out,T,asal,sisa):
+    cid=ENV('TELEGRAM_CHAT_ID');f=os.path.join(HERE,'..','telegram_chat_id.txt')
+    if not cid and os.path.exists(f): cid=open(f).read().strip()
+    if not(TG and cid): log('Telegram belum diatur');return False
+    A=f'https://api.telegram.org/bot{TG}/';de=[f"• {b['teks']} = {b['arti']}" for b in ep['baris'] if b['jenis']=='d' and not b['salah']]
+    cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+'\n\nPosting ke TikTok & fanspage Facebook. Nyalakan label "konten buatan AI".'
+    with open(out,'rb') as v: q=requests.post(A+'sendVideo',timeout=300,data=dict(chat_id=cid,caption=cap[:1024],parse_mode='HTML',supports_streaming='true',width=1080,height=1920),files={'video':(f"deutscheasy_{ep['id']}.mp4",v,'video/mp4')})
+    log('telegram',q.status_code,'' if q.ok else q.text[:200])
+    if q.ok: requests.post(A+'sendMessage',timeout=60,data=dict(chat_id=cid,parse_mode='HTML',text='<pre>'+html.escape(ep['caption']+'\nSuara & animasi: AI\n\n'+' '.join(ep['tagar']))+'</pre>'))
+    return q.ok
+def main():
+    bank=e.baca_bank();riw=json.load(open(RIW)) if os.path.exists(RIW) else []
+    if '--cek' in sys.argv:
+        for p in bank:
+            if periksa(p): print(p['id'],periksa(p))
+        assert len({p['id'] for p in bank})==len(bank);print(len(bank),'naskah');return
+    ep,asal=pilih(bank,riw);log(HARI,ep['id'],ep['seri'],asal);os.makedirs('out',exist_ok=True);out=f"out/{HARI}_{ep['id']}.mp4"
+    T,_=e.buat(ep,out,no=len(riw),teks=ENV('TEKS')!='tidak');log('video',round(T,1),'detik',round(os.path.getsize(out)/1e6,1),'MB')
+    ok=kirim(ep,out,T,asal,len([p for p in bank if p['id'] not in [r['id'] for r in riw]])-1)
+    if ok and not UJI:
+        riw.append(dict(tanggal=HARI,id=ep['id'],seri=ep['seri'],asal=asal,de=[b['teks'] for b in ep['baris'] if b['jenis']=='d']));json.dump(riw,open(RIW,'w'),ensure_ascii=False,indent=1)
+    if TG and not ok: sys.exit(1)
+if __name__=='__main__': main()

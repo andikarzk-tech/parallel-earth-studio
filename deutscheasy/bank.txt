@@ -1,0 +1,341 @@
+# Bank materi Deutscheasy. Format tiap episode:
+# @ id | seri | ikon1, ikon2            (nama ikon ada di folder ikon/)
+# h pose | kalimat hook | TEKS HOOK
+# i pose | kalimat Indonesia (kata Jerman diapit *bintang* supaya dilafalkan Jerman)
+# d pose | kalimat Jerman | arti         (d! = contoh yang salah)
+# u                                      (penonton diajak mengulang kalimat Jerman terakhir)
+# c caption / t tagar
+
+@ umur | Salah Kaprah | birthday-cake, thinking-face
+h bingung | Umur dua puluh lima, bilangnya gini? | BILANG UMUR, SERING SALAH!
+d! salah | Ich habe fünfundzwanzig Jahre. | Saya punya 25 tahun
+i jelas | Salah! Di bahasa Jerman, umur itu bukan dipunyai. Kita pakai *bin*, artinya adalah.
+d tunjuk | Ich bin fünfundzwanzig Jahre alt. | Umur saya 25 tahun
+u
+c Masih suka bilang "Ich habe 25 Jahre"? 😅 Tulis umurmu pakai bahasa Jerman di komentar!
+t #belajarbahasajerman #bahasajerman #ausbildung #jermanpemula #deutscheasy
+
+@ kenalan | Siap Interview | briefcase, handshake
+h semangat | Mau Ausbildung ke Jerman? Ini kalimat pertama yang wajib kamu kuasai! | KALIMAT PERTAMA SAAT INTERVIEW
+d jelas | Ich heiße Doni und ich möchte eine Ausbildung in Deutschland machen. | Nama saya Doni, saya ingin Ausbildung di Jerman
+i aha | Ganti namanya dengan namamu. Ucapkan pelan, jelas, dan sambil senyum.
+u
+c Kalimat pertama wawancara Ausbildung 🇩🇪 Coba tulis versimu sendiri di komentar!
+t #ausbildung #ausbildungjerman #interviewkerja #kerjadijerman #deutscheasy
+
+@ panas | Salah Kaprah | hot-face, sun
+h kaget | Lagi kepanasan di Jerman? Jangan sampai bilang ini! | JANGAN BILANG INI SAAT KEPANASAN
+d! salah | Ich bin heiß. | Bisa diartikan: saya seksi
+i bingung | Aduh, itu bisa bikin orang salah paham. Yang benar begini.
+d tunjuk | Mir ist heiß. | Saya kepanasan
+i jelas | Kalau kedinginan, polanya sama.
+d jelas | Mir ist kalt. | Saya kedinginan
+u
+c Beda satu kata, beda jauh artinya 🥵 Kamu tim *Mir ist heiß* atau *Mir ist kalt* hari ini?
+t #belajarbahasajerman #salahkaprah #bahasajerman #tinggaldijerman #deutscheasy
+
+@ bekommen | Salah Kaprah | hot-beverage, thinking-face
+h bingung | Kata Jerman ini mirip bahasa Inggris, tapi artinya beda jauh! | BEKOMMEN BUKAN BECOME!
+i jelas | *bekommen* itu bukan menjadi, tapi mendapat.
+d tunjuk | Ich bekomme einen Kaffee. | Saya mendapat (memesan) kopi
+i aha | Kalau mau bilang menjadi, pakai *werden*.
+d jelas | Ich möchte Koch werden. | Saya ingin menjadi koki
+u
+c False friend Jerman dan Inggris 👀 Kata apa lagi yang pernah menjebak kamu?
+t #belajarbahasajerman #bahasajerman #falsefriends #kosakatajerman #deutscheasy
+
+@ gift | Salah Kaprah | wrapped-gift, skull
+h kaget | Di Jerman, jangan pernah bilang kamu bawa *Gift*! | GIFT = HADIAH? BAHAYA!
+i salah | Di bahasa Jerman, kata itu artinya racun!
+d kaget | Das ist Gift! | Itu racun!
+i aha | Hadiah dalam bahasa Jerman itu *Geschenk*.
+d jelas | Das ist ein Geschenk für dich. | Ini hadiah untukmu
+u
+c Niatnya kasih kado, malah bilang racun 😱 Tag temanmu yang mau ke Jerman!
+t #belajarbahasajerman #bahasajerman #faktajerman #kosakatajerman #deutscheasy
+
+@ jam | Fakta Jerman | alarm-clock, light-bulb
+h aha | Kabar baik! Baca jam di Jerman itu mirip Indonesia! | BACA JAM ITU GAMPANG!
+d tunjuk | Es ist halb drei. | Sekarang jam setengah tiga (02.30)
+i jelas | Artinya jam dua lewat tiga puluh. Persis seperti setengah tiga di Indonesia.
+d jelas | Der Kurs beginnt um halb acht. | Kursnya mulai jam setengah delapan (07.30)
+u
+c Jadi *halb neun* itu jam berapa? Jawab di komentar ⏰
+t #belajarbahasajerman #bahasajerman #jermanpemula #kosakatajerman #deutscheasy
+
+@ angka | Fakta Jerman | input-numbers, exploding-head
+h kaget | Angka di bahasa Jerman itu dibaca terbalik! | ANGKA JERMAN DIBACA TERBALIK?
+i jelas | Dua puluh satu, dibacanya satu dan dua puluh.
+d tunjuk | einundzwanzig | 21 = satu + dan + dua puluh
+i aha | Tiga puluh lima? Lima dan tiga puluh.
+d tunjuk | fünfunddreißig | 35 = lima + dan + tiga puluh
+u
+c Coba tulis angka 42 dalam bahasa Jerman di komentar 👇
+t #belajarbahasajerman #angkajerman #bahasajerman #faktajerman #deutscheasy
+
+@ sopan | Salah Kaprah | man-in-tuxedo, speech-balloon
+h kaget | Jangan pakai kata ini ke bos kamu di Jerman! | DU ATAU SIE?
+d! salah | Wie heißt du? | Siapa namamu? (santai)
+i jelas | Itu untuk teman. Ke bos atau orang yang baru dikenal, mulai dengan bentuk sopan.
+d tunjuk | Wie heißen Sie? | Siapa nama Anda?
+u
+c Du untuk teman, Sie untuk yang resmi. Sudah hafal bedanya? 🎩
+t #belajarbahasajerman #kerjadijerman #bahasajerman #ausbildung #deutscheasy
+
+@ huruf | Fakta Jerman | dog-face, open-book
+h aha | Kenapa tulisan Jerman banyak huruf besarnya? | KENAPA BANYAK HURUF BESAR?
+i jelas | Karena semua kata benda wajib diawali huruf besar, walaupun di tengah kalimat.
+d tunjuk | Ich habe einen Hund. | Saya punya seekor anjing
+i pinggang | *Hund* artinya anjing. Kata benda, jadi huruf besar!
+u
+c Di kalimat "Ich trinke gern Tee", mana kata bendanya? Jawab di komentar 📝
+t #belajarbahasajerman #grammarjerman #bahasajerman #jermanpemula #deutscheasy
+
+@ maedchen | Fakta Jerman | girl, thinking-face
+h bingung | Gadis di bahasa Jerman kok bukan perempuan? | GADIS TAPI BUKAN "DIE"?
+d mikir | das Mädchen | gadis (netral)
+i aha | Rahasianya di akhiran *chen*, artinya si kecil. Kalau dipakai untuk mengecilkan kata, pasti pakai *das*.
+d tunjuk | das Brötchen | roti kecil (netral)
+u
+c Hafal satu akhiran, hafal ratusan kata 🔥 Simpan dulu biar tidak lupa!
+t #derdiedas #belajarbahasajerman #grammarjerman #bahasajerman #deutscheasy
+
+@ panjang | Fakta Jerman | identification-card, exploding-head
+h kaget | Kata Jerman sepanjang ini, cuma satu kata! | INI CUMA SATU KATA!
+d bingung | Krankenversicherungskarte | kartu asuransi kesehatan
+i jelas | Tenang, potong saja satu-satu.
+d tunjuk | Kranken, Versicherung, Karte | orang sakit + asuransi + kartu
+i semangat | Tinggal digabung. Ternyata gampang, kan?
+d jelas | die Krankenversicherungskarte | kartu asuransi kesehatan
+u
+c Kata Jerman terpanjang yang kamu tahu apa? Tulis di komentar 🤯
+t #belajarbahasajerman #kosakatajerman #faktajerman #tinggaldijerman #deutscheasy
+
+@ kelebihan | Siap Interview | briefcase, star
+h semangat | Ditanya kelebihanmu saat interview? Jawab begini! | "APA KELEBIHAN ANDA?"
+d jelas | Ich bin pünktlich und teamfähig. | Saya tepat waktu dan bisa bekerja dalam tim
+i aha | Dua kata ini sering dicari perusahaan. Tapi siapkan contoh nyatanya, ya!
+u
+c Kalau kamu, apa kelebihanmu? Tulis dalam bahasa Jerman 💪
+t #interviewkerja #ausbildung #kerjadijerman #belajarbahasajerman #deutscheasy
+
+@ alasan | Siap Interview | airplane, briefcase
+h mikir | Kenapa mau ke Jerman? Jangan cuma diam saat ditanya! | "KENAPA MAU KE JERMAN?"
+d jelas | Ich möchte in Deutschland arbeiten und viel lernen. | Saya ingin bekerja di Jerman dan banyak belajar
+i jelas | Pendek, jelas, dan gampang diingat. Setelah itu, tambahkan alasanmu sendiri.
+u
+c Alasan kamu mau ke Jerman apa? Cerita di komentar ✈️
+t #ausbildungjerman #interviewkerja #kerjadijerman #kuliahdijerman #deutscheasy
+
+@ ulangi | Siap Interview | ear, speech-balloon
+h bingung | Pewawancaranya bicara terlalu cepat? Jangan panik! | PEWAWANCARA TERLALU CEPAT?
+i aha | Minta diulang dengan sopan pakai kalimat ini.
+d dengar | Können Sie das bitte wiederholen? | Bisakah Anda mengulanginya?
+i jelas | Mau lebih pelan? Tambahkan ini.
+d jelas | Bitte etwas langsamer. | Tolong agak lebih pelan
+u
+c Simpan kalimat ini sebelum hari interview 📌
+t #interviewkerja #ausbildung #belajarbahasajerman #kerjadijerman #deutscheasy
+
+@ taktahu | Kalimat Penyelamat | ear, exploding-head
+h bingung | Tidak paham orang Jerman ngomong apa? Jangan cuma senyum! | JANGAN CUMA SENYUM!
+i aha | Ucapkan kalimat penyelamat ini.
+d jelas | Entschuldigung, ich habe das nicht verstanden. | Maaf, saya tidak mengerti
+i pinggang | Jujur itu jauh lebih baik daripada pura-pura paham.
+u
+c Siapa yang kalau tidak paham cuma bilang "ja, ja"? 😅
+t #belajarbahasajerman #kerjadijerman #tinggaldijerman #bahasajerman #deutscheasy
+
+@ kopi | Sehari di Jerman | hot-beverage, croissant
+h jelas | Pesan kopi di Jerman, jangan bilang saya mau! | PESAN KOPI YANG SOPAN
+d! salah | Ich will einen Kaffee. | Saya mau kopi (terdengar kasar)
+i jelas | Benar sih, tapi terdengar memaksa. Ini versi sopannya.
+d tunjuk | Ich hätte gern einen Kaffee, bitte. | Saya ingin satu kopi, tolong
+u
+c Kamu tim Kaffee atau Tee? Pesan pakai bahasa Jerman di komentar ☕
+t #belajarbahasajerman #tinggaldijerman #bahasajerman #jermanpemula #deutscheasy
+
+@ bayar | Sehari di Jerman | money-bag, fork-and-knife-with-plate
+h bingung | Makan bareng teman di Jerman, pelayannya pasti tanya ini. | PELAYAN PASTI TANYA INI
+d jelas | Zusammen oder getrennt? | Bayar bareng atau sendiri-sendiri?
+i aha | Mau bayar masing-masing? Jawab begini.
+d tunjuk | Getrennt, bitte. | Sendiri-sendiri, tolong
+i jelas | Di Jerman, bayar masing-masing itu biasa saja.
+u
+c Kamu tim zusammen atau getrennt? 💶
+t #belajarbahasajerman #budayajerman #tinggaldijerman #bahasajerman #deutscheasy
+
+@ peron | Sehari di Jerman | high-speed-train, station
+h bingung | Nyasar di stasiun Jerman? Tanya pakai kalimat ini! | NYASAR DI STASIUN?
+d jelas | Von welchem Gleis fährt der Zug? | Keretanya berangkat dari peron berapa?
+i aha | *Gleis* artinya jalur atau peron. Kata ini sering muncul di papan stasiun.
+u
+c Simpan buat bekal naik kereta di Jerman 🚆
+t #belajarbahasajerman #tinggaldijerman #kosakatajerman #kuliahdijerman #deutscheasy
+
+@ telat | Sehari di Jerman | high-speed-train, alarm-clock
+h kaget | Kereta telat, kamu ikut telat kerja. Bilang apa ke bos? | TELAT KERJA? BILANG INI
+d jelas | Entschuldigung, mein Zug hat Verspätung. | Maaf, kereta saya terlambat
+i aha | Ingat, kabari sebelum jam kerja mulai, bukan sesudahnya!
+u
+c Pernah telat gara-gara apa? Tulis di komentar ⏱️
+t #kerjadijerman #ausbildung #belajarbahasajerman #budayajerman #deutscheasy
+
+@ izin | Sehari di Jerman | face-with-thermometer, telephone
+h bingung | Sakit waktu kerja di Jerman? Jangan langsung bolos! | SAKIT? JANGAN LANGSUNG BOLOS
+i jelas | Telepon tempat kerjamu pagi-pagi, lalu bilang begini.
+d jelas | Ich bin krank und kann heute nicht arbeiten. | Saya sakit dan tidak bisa bekerja hari ini
+u
+c Kalimat wajib untuk yang mau kerja di Jerman 🤒 Simpan dulu!
+t #kerjadijerman #ausbildung #belajarbahasajerman #bahasajerman #deutscheasy
+
+@ dokter | Sehari di Jerman | man-health-worker, face-with-thermometer
+h mikir | Sakit kepala di Jerman, bilang apa ke dokter? | BILANG APA KE DOKTER?
+d jelas | Ich habe Kopfschmerzen. | Saya sakit kepala
+i aha | *Kopf* itu kepala, *Schmerzen* itu rasa sakit. Tinggal ganti bagian depannya!
+d tunjuk | Ich habe Bauchschmerzen. | Saya sakit perut
+u
+c *Zahn* artinya gigi. Jadi, sakit gigi bahasa Jermannya apa? 🦷
+t #belajarbahasajerman #kosakatajerman #tinggaldijerman #bahasajerman #deutscheasy
+
+@ kamar | Sehari di Jerman | house, key
+h semangat | Lagi cari kamar di Jerman? Mulai dari kalimat ini! | CARI KAMAR DI JERMAN
+d jelas | Ist das Zimmer noch frei? | Apakah kamarnya masih kosong?
+i jelas | Kalau masih kosong, langsung tanya harganya.
+d tunjuk | Wie hoch ist die Miete? | Berapa harga sewanya?
+u
+c Simpan untuk persiapan cari tempat tinggal 🏠
+t #tinggaldijerman #kuliahdijerman #ausbildung #belajarbahasajerman #deutscheasy
+
+@ doch | Kata Ajaib | sparkles, speech-balloon
+h aha | Bahasa Jerman punya satu kata yang tidak ada di Indonesia! | KATA INI TIDAK ADA DI INDONESIA
+d dengar | Magst du keinen Kaffee? | Kamu tidak suka kopi?
+i bingung | Kalau sebenarnya suka, jawabnya bukan *ja*, tapi ini.
+d semangat | Doch! | Siapa bilang? Suka, kok!
+i jelas | Kata ini dipakai untuk membantah kalimat yang isinya tidak.
+u
+c "Kamu tidak mau ke Jerman, ya?" Jawab pakai satu kata Jerman 😎
+t #belajarbahasajerman #bahasajerman #kosakatajerman #faktajerman #deutscheasy
+
+@ feierabend | Kata Ajaib | party-popper, briefcase
+h semangat | Kata favorit semua orang yang kerja di Jerman! | KATA FAVORIT PARA PEKERJA
+d jempol2 | Feierabend! | Waktu bebas setelah jam kerja selesai
+i jelas | Begitu jam kerja selesai, orang Jerman saling bilang begini.
+d lambai | Schönen Feierabend! | Selamat menikmati waktu pulang kerja!
+u
+c Jam berapa Feierabend kamu hari ini? 🎉
+t #kerjadijerman #budayajerman #belajarbahasajerman #kosakatajerman #deutscheasy
+
+@ genau | Kata Ajaib | bullseye, speech-balloon
+h aha | Mau terdengar seperti orang Jerman asli? Pakai kata ini! | BIAR TERDENGAR SEPERTI ORANG JERMAN
+d tunjuk | Genau! | Tepat! Betul!
+i jelas | Orang Jerman sering sekali mengucapkannya, waktu setuju dengan lawan bicara.
+d jelas | Genau, das stimmt. | Betul, itu benar
+u
+c Belajar bahasa Jerman itu seru. Setuju? Jawab pakai kata hari ini 🎯
+t #belajarbahasajerman #bahasajerman #kosakatajerman #jermanpemula #deutscheasy
+
+@ pasien | Siap Kerja | hospital, stethoscope
+h semangat | Mau jadi perawat di Jerman? Sapa pasienmu begini! | CALON PERAWAT WAJIB TAHU
+d jelas | Wie geht es Ihnen heute? | Bagaimana keadaan Anda hari ini?
+i jelas | Pakai *Ihnen*, bukan *dir*, karena ke pasien kita pakai bentuk sopan.
+d dengar | Haben Sie Schmerzen? | Apakah Anda merasa sakit?
+u
+c Siapa di sini yang mau Ausbildung perawat? 🏥 Absen di komentar!
+t #perawatjerman #ausbildung #ausbildungperawat #belajarbahasajerman #deutscheasy
+
+@ mahlzeit | Kata Ajaib | fork-and-knife-with-plate, waving-hand
+h bingung | Jam makan siang di kantor Jerman, orang-orang bilang ini. | SAPAAN ANEH DI JAM MAKAN SIANG
+d lambai | Mahlzeit! | Harfiah: waktu makan
+i aha | Artinya bukan ayo makan. Ini sapaan antar rekan kerja di siang hari!
+i jelas | Balasnya gampang, ucapkan kata yang sama.
+u
+c Coba sapa temanmu siang ini pakai kata ini 🍽️
+t #kerjadijerman #budayajerman #belajarbahasajerman #faktajerman #deutscheasy
+
+@ kein | Salah Kaprah | money-bag, thinking-face
+h bingung | Tidak punya uang. Pakai *nicht* atau *kein*? | NICHT ATAU KEIN?
+d! salah | Ich habe nicht Geld. | (tata bahasanya salah)
+i jelas | Untuk kata benda tanpa *der*, *die*, *das*, pakai *kein*.
+d tunjuk | Ich habe kein Geld. | Saya tidak punya uang
+i aha | Untuk kata kerja, baru pakai *nicht*.
+d jelas | Ich schlafe nicht. | Saya tidak tidur
+u
+c "Saya tidak punya waktu". Zeit artinya waktu. Coba terjemahkan 👇
+t #grammarjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ posisi | Salah Kaprah | light-bulb, open-book
+h kaget | Kesalahan yang sering terjadi saat bikin kalimat Jerman! | KATA KERJA SELALU NOMOR 2
+d! salah | Heute ich lerne Deutsch. | (urutannya salah)
+i jelas | Kata kerja harus selalu di posisi kedua. Jadi, tukar tempatnya.
+d tunjuk | Heute lerne ich Deutsch. | Hari ini saya belajar bahasa Jerman
+u
+c Coba buat kalimat yang diawali *Morgen* (besok) ✍️
+t #grammarjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ schon | Pelafalan | sparkles, ear
+h dengar | Beda dua titik di atas huruf, beda artinya! | DUA TITIK, BEDA ARTI
+d jelas | Ich bin schon da. | Saya sudah di sini
+i aha | Tanpa titik, artinya sudah. Dengan titik, artinya indah.
+d tunjuk | Das ist sehr schön. | Itu sangat indah
+i jelas | Caranya, bilang e, tapi bibirnya dibulatkan.
+u
+c Sudah bisa ucapkan ö? Latih 3 kali, lalu tag temanmu 😆
+t #belajarbahasajerman #pelafalanjerman #bahasajerman #jermanpemula #deutscheasy
+
+@ hurufw | Pelafalan | droplet, speech-balloon
+h bingung | Huruf W di Jerman tidak dibaca W! | W DIBACA APA?
+i aha | Dibacanya seperti V pada kata Inggris very.
+d jelas | Wo ist das Wasser? | Di mana airnya?
+i jelas | Gigi atas menyentuh bibir bawah, lalu getarkan.
+d jelas | Wir wohnen in Wien. | Kami tinggal di Wina
+u
+c Berani rekam suaramu? Duet video ini 🎤
+t #pelafalanjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ hurufv | Pelafalan | busts-in-silhouette, speech-balloon
+h bingung | Kalau huruf V di Jerman, dibacanya malah begini! | V DIBACA F?
+i aha | Di banyak kata Jerman, V dibaca F.
+d jelas | Mein Vater hat vier Brüder. | Ayah saya punya empat saudara laki-laki
+i jelas | Dengar bunyi F-nya di *Vater* dan *vier*.
+u
+c Ada berapa saudaramu? Jawab dalam bahasa Jerman 👨‍👩‍👧‍👦
+t #pelafalanjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ hurufz | Pelafalan | high-speed-train, speech-balloon
+h dengar | Huruf Z di Jerman bukan dibaca Z! | Z DIBACA TS!
+i jelas | Bunyinya seperti ts di akhir kata Inggris cats.
+d jelas | Der Zug kommt um zehn. | Keretanya datang jam sepuluh
+i aha | Dengar lagi, *Zug*, *zehn*.
+u
+c Coba ucapkan *zehn Züge* tiga kali cepat 🚄
+t #pelafalanjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ eiie | Pelafalan | soft-ice-cream, light-bulb
+h bingung | Tertukar terus baca E I dan I E? Ini triknya! | EI ATAU IE?
+i aha | E I dibaca *ai*. Kalau I E, dibaca i panjang.
+d jelas | mein, drei, Eis | dibaca: ai
+d jelas | die, sie, Wien | dibaca: i panjang
+i semangat | Sekarang gabungkan!
+d tunjuk | Mein Zug nach Wien fährt um drei. | Kereta saya ke Wina berangkat jam tiga
+u
+c Trik mana yang paling membantu? Simpan sebelum lupa 📌
+t #pelafalanjerman #belajarbahasajerman #bahasajerman #jermanpemula #deutscheasy
+
+@ minggu | Fakta Jerman | shopping-cart, calendar
+h kaget | Baru sampai Jerman, jangan belanja di hari Minggu! | JANGAN BELANJA HARI MINGGU!
+i jelas | Kebanyakan toko dan supermarket di Jerman tutup.
+d tunjuk | Am Sonntag sind die Geschäfte geschlossen. | Hari Minggu toko-toko tutup
+i aha | Jadi, belanja di hari Sabtu, ya!
+u
+c Bayangkan supermarket tutup setiap Minggu 😱 Kamu sanggup?
+t #budayajerman #tinggaldijerman #faktajerman #belajarbahasajerman #deutscheasy
+
+@ warten | Siap Kerja | telephone, briefcase
+h bingung | Terima telepon kantor di Jerman, jangan langsung panik! | ANGKAT TELEPON KANTOR
+i aha | Minta penelepon menunggu dengan kalimat sopan ini.
+d jelas | Einen Moment, bitte. | Mohon tunggu sebentar
+i jelas | Lalu panggil rekan kerjamu. Pendek, sopan, aman!
+u
+c Siapa yang paling takut angkat telepon? 🙋 Ngaku di komentar!
+t #kerjadijerman #ausbildung #belajarbahasajerman #bahasajerman #deutscheasy
