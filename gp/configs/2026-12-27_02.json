@@ -1,0 +1,63 @@
+{
+ "title": "Seasonality Backtest: Best Hour to Trade Gold",
+ "topic": "Seasonality: is there a best hour to trade gold?",
+ "yt_title": "Is There a Best Hour to Trade Gold? 😱 #shorts",
+ "description": "We backtested 9.7 years of intraday gold data to see if trading specific hours works. Here are the honest backtest results after real market costs.",
+ "hashtags": "#xauusd #goldtrading #tradingresearch #forextrading #backtesting #tradingstrategy #shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "head": [
+    "BEST HOUR TO",
+    "*TRADE GOLD?*"
+   ],
+   "say": "Many traders claim certain hours print money on gold, but does hourly seasonality actually hold up?",
+   "tag": "BACKTEST LAB"
+  },
+  {
+   "type": "chart",
+   "pattern": "trend",
+   "direction": "bull",
+   "head": [
+    "TESTING HOURLY",
+    "*SEASONALITY*"
+   ],
+   "say": "We tested 9.7 years of XAUUSD data across all twenty-four hours to check for an hourly edge."
+  },
+  {
+   "type": "stat",
+   "head": [
+    "AFTER REAL COSTS",
+    "*PROFITABLE HOURS*"
+   ],
+   "big": "0 / 24",
+   "label": "Profitable hours after costs",
+   "say": "The result? Exactly zero hours were profitable once we included our standard thirty-cent spread and slippage cost."
+  },
+  {
+   "type": "points",
+   "head": [
+    "WHY HOURLY",
+    "*EDGES FAIL*"
+   ],
+   "points": [
+    "Zero hours survived",
+    "Costs erase edges",
+    "Noise dominates time"
+   ],
+   "say": "Intraday seasonality patterns look convincing on zero-cost charts, but realistic execution costs wipe them out completely."
+  },
+  {
+   "type": "cta",
+   "head": [
+    "DATA-BACKED",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "Follow Golden Pips to see what real data proves on gold. Backtests do not guarantee future results, not financial advice."
+  }
+ ],
+ "format": "lesson",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "iR1AGn_nqYI"
+}
