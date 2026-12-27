@@ -96,5 +96,12 @@
   "fitur": null,
   "hook": "Lihat proses seru bikin undangan digital",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-27",
+  "format": "demo",
+  "fitur": null,
+  "hook": "Detail anggun undangan digital di layar HP",
+  "writer": "gemini"
  }
 ]
