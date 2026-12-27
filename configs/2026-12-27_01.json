@@ -1722,5 +1722,10 @@
  "min_seconds": 0,
  "look": "pov",
  "yt_id": "FyikBGN_91A",
- "publish_at": "2026-12-27T19:00"
+ "publish_at": "2026-12-27T19:00",
+ "stats": {
+  "views": 11,
+  "published": "2026-12-27T12:00:30",
+  "checked": "2026-12-27T22:30"
+ }
 }

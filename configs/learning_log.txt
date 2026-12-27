@@ -209,3 +209,10 @@ Today genes: [{"accent": "yellow", "style": "dust", "speed": "1.15", "hook": "my
 🐢 Terlemah: What if the Wheel Was Never Invented? (0.0x)
 🧬 Gen unggul: hook=question (24.3x), category=animals (32.5x), fxlevel=light (21.0x), style=grid (23.0x), accent=yellow (27.1x), speed=1.15 (21.6x)
 Today genes: [{"accent": "purple", "style": "grid", "speed": "1.15", "hook": "myth", "category": "planet earth", "fxlevel": "light"}, {"accent": "cyan", "style": "grid", "speed": "1.05", "hook": "countdown", "category": "history", "fxlevel": "light"}]
+
+=== 2026-12-28 ===
+📈 Laporan belajar (98 video dinilai)
+🏆 Terbaik: What If Sharks Could Breathe Air? (227.7x rata-rata)
+🐢 Terlemah: What if the Wheel Was Never Invented? (0.0x)
+🧬 Gen unggul: hook=question (21.5x), category=animals (27.8x), fxlevel=light (19.4x), style=grid (21.1x), accent=yellow (23.6x), speed=1.15 (19.0x)
+Today genes: [{"accent": "yellow", "style": "grid", "speed": "1.1", "hook": "question", "category": "planet earth", "fxlevel": "heavy"}, {"accent": "yellow", "style": "dust", "speed": "1.15", "hook": "myth", "category": "space", "fxlevel": "light"}]
