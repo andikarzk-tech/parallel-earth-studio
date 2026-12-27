@@ -103,5 +103,12 @@
   "fitur": null,
   "hook": "Detail anggun undangan digital di layar HP",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-28",
+  "format": "cetak_digital",
+  "fitur": null,
+  "hook": "Beda repotnya undangan cetak vs digital!",
+  "writer": "gemini"
  }
 ]
