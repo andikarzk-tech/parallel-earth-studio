@@ -6,7 +6,7 @@ FPS=24
 def siapkan(ep,out,no=0):
     import soundfile as sf
     e.FPS=FPS;os.makedirs(out,exist_ok=True);L,a,T=e.susun(ep,no);sf.write(out+'/suara.wav',a,e.SR)
-    json.dump(dict(id=ep['id'],seri=ep['seri'],ikon=ep['ikon'],no=no,fps=FPS,durasi=T,frame=int(T*FPS),baris=L),open(out+'/garis.json','w'),ensure_ascii=False,default=float);return T
+    json.dump(dict(id=ep['id'],seri=ep['seri'],ikon=ep['ikon'],no=no,latar='kota' if ep['seri']=='Sehari di Jerman' else 'kelas',fps=FPS,durasi=T,frame=int(T*FPS),baris=L),open(out+'/garis.json','w'),ensure_ascii=False,default=float);return T
 def ikon3d(n):
     p=os.path.join(e.HERE,'ikon3d',n+'.png')
     if os.path.exists(p): e._f[n]=e.cairo.ImageSurface.create_from_png(p)

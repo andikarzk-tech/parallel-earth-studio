@@ -77,26 +77,40 @@ def pilih(bank,riw):
     ep=naskah_baru(bank,riw)
     if ep: return ep,'baru'
     return min(bank,key=lambda p:max([i for i,x in enumerate(pakai) if x==p['id']] or [-1])),'ulang'
-def kirim(ep,out,T,asal,sisa,no=0):
+def kirim(ep,out,T,asal,sisa,no=0,pesan=''):
     cid=ENV('TELEGRAM_CHAT_ID');f=os.path.join(HERE,'..','telegram_chat_id.txt')
     if not cid and os.path.exists(f): cid=open(f).read().strip()
     if not(TG and cid): log('Telegram belum diatur');return False
     A=f'https://api.telegram.org/bot{TG}/';de=[f"• {b['teks']} = {b['arti']}" for b in ep['baris'] if b['jenis']=='d' and not b['salah']]
-    cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+'\n\nPosting ke TikTok & fanspage Facebook. Nyalakan label "konten buatan AI".'
+    cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+pesan+'\n\nPosting ke TikTok & fanspage Facebook. Nyalakan label "konten buatan AI".'
     with open(out,'rb') as v: q=requests.post(A+'sendVideo',timeout=300,data=dict(chat_id=cid,caption=cap[:1024],parse_mode='HTML',supports_streaming='true',width=1080,height=1920),files={'video':(f"deutscheasy_{ep['id']}.mp4",v,'video/mp4')})
     log('telegram',q.status_code,'' if q.ok else q.text[:200])
     if q.ok: requests.post(A+'sendMessage',timeout=60,data=dict(chat_id=cid,parse_mode='HTML',text='<pre>'+html.escape(ep['caption']+'\n\n'+PROMO[no%len(PROMO)]+'\nSuara & animasi: AI\n\n'+' '.join(ep['tagar']))+'</pre>'))
     return q.ok
-def main():
-    bank=e.baca_bank();riw=json.load(open(RIW)) if os.path.exists(RIW) else []
-    if '--cek' in sys.argv:
-        for p in bank:
-            if periksa(p): print(p['id'],periksa(p))
-        assert len({p['id'] for p in bank})==len(bank);print(len(bank),'naskah');return
-    ep,asal=pilih(bank,riw);log(HARI,ep['id'],ep['seri'],asal);os.makedirs('out',exist_ok=True);out=f"out/{HARI}_{ep['id']}.mp4"
-    T,_=e.buat(ep,out,no=len(riw),teks=ENV('TEKS')!='tidak');log('video',round(T,1),'detik',round(os.path.getsize(out)/1e6,1),'MB')
-    ok=kirim(ep,out,T,asal,len([p for p in bank if p['id'] not in [r['id'] for r in riw]])-1,len(riw))
+def tunggal(): return json.load(open(RIW)) if os.path.exists(RIW) else []
+def cek(bank):
+    for p in bank:
+        if periksa(p): print(p['id'],periksa(p))
+    assert len({p['id'] for p in bank})==len(bank);print(len(bank),'naskah')
+def siapkan(out):
+    """tahap 1: pilih naskah, buat suara dan garis waktu untuk Blender"""
+    import tiga_d
+    bank=e.baca_bank();riw=tunggal();ep,asal=pilih(bank,riw);pakai=[r['id'] for r in riw];log(HARI,ep['id'],ep['seri'],asal)
+    T=tiga_d.siapkan(ep,out,len(riw));json.dump(dict(ep=ep,asal=asal,no=len(riw),tanggal=HARI,durasi=T,sisa=len([p for p in bank if p['id'] not in pakai])-1),open(out+'/ep.json','w'),ensure_ascii=False)
+def selesai(out,frames):
+    """tahap 3: rakit video 3D (atau 2D kalau gambar 3D tidak lengkap), kirim ke Telegram, catat"""
+    global HARI
+    import tiga_d
+    D=json.load(open(out+'/ep.json'));ep,no,HARI=D['ep'],D['no'],D['tanggal'];G=json.load(open(out+'/garis.json'));video=f"{out}/{HARI}_{ep['id']}.mp4";T=D['durasi'];teks=ENV('TEKS')!='tidak'
+    kurang=[f for f in range(G['frame']) if not os.path.exists(f'{frames}/{f:04d}.png')];tiga=not kurang
+    if tiga: tiga_d.rakit(out,frames,video,teks=teks)
+    else: log('gambar 3D kurang',len(kurang),'-> pakai versi 2D');e.FPS=30;T,_=e.buat(ep,video,no=no,teks=teks)
+    log('video','3D' if tiga else '2D',round(T,1),'detik',round(os.path.getsize(video)/1e6,1),'MB')
+    ok=kirim(ep,video,T,D['asal'],D['sisa'],no,'' if tiga else '\n\n⚠️ Render 3D gagal hari ini, jadi ini versi 2D.')
     if ok and not UJI:
-        riw.append(dict(tanggal=HARI,id=ep['id'],seri=ep['seri'],asal=asal,de=[b['teks'] for b in ep['baris'] if b['jenis']=='d']));json.dump(riw,open(RIW,'w'),ensure_ascii=False,indent=1)
+        riw=tunggal();riw.append(dict(tanggal=HARI,id=ep['id'],seri=ep['seri'],asal=D['asal'],de=[b['teks'] for b in ep['baris'] if b['jenis']=='d']));json.dump(riw,open(RIW,'w'),ensure_ascii=False,indent=1)
     if TG and not ok: sys.exit(1)
-if __name__=='__main__': main()
+if __name__=='__main__':
+    if '--cek' in sys.argv: cek(e.baca_bank())
+    elif sys.argv[1]=='siapkan': siapkan(sys.argv[2])
+    else: selesai(sys.argv[2],sys.argv[3])

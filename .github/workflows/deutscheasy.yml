@@ -2,7 +2,7 @@ name: Deutscheasy Harian
 
 on:
   schedule:
-    # 1 video Doni per hari ke Telegram, sebelum jam posting malam. Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
+    # 1 video Doni 3D per hari ke Telegram (render sekitar 25 menit). Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
     - cron: '13 8 * * *'    # 15:13 WIB
     - cron: '21 9 * * *'    # 16:21 WIB (cadangan)
     - cron: '29 10 * * *'   # 17:29 WIB (cadangan)
@@ -15,70 +15,142 @@ on:
         description: 'Kosong = giliran berikutnya. Atau isi id dari bank.txt, misalnya: kopi'
         default: ''
       teks:
-        description: 'ya = ada teks di layar, tidak = polos (teks ditambah sendiri di TikTok)'
+        description: 'ya = ada teks di layar, tidak = polos'
         default: 'ya'
       naskah_baru:
         description: 'Isi 1 untuk memaksa naskah baru dari Gemini'
         default: ''
+      mesin:
+        description: 'Jumlah mesin render (maks 18)'
+        default: '16'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deutscheasy
   cancel-in-progress: false
 
+env:
+  KIT: doni-v1   # versi kit 3D yang dikunci, supaya latihan Lakon Nusa tidak mengubah Doni
+
 jobs:
-  buat:
+  siapkan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
+    outputs:
+      lanjut: ${{ steps.p.outputs.lanjut }}
+      potongan: ${{ steps.p.outputs.potongan }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/cache@v4
-        with:
-          path: ~/suara
-          key: supertonic-3-int8-2026-05-11
-      - name: Pasang alat
+        with: {ref: main}
+      - id: cek
+        env: {ACARA: "${{ github.event_name }}"}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          HARI=$(TZ=Asia/Jakarta date +%F)
+          if [ "$ACARA" = "schedule" ] && grep -q "\"tanggal\": \"${HARI}\"" deutscheasy/riwayat.json 2>/dev/null; then echo "Video ${HARI} sudah terkirim, dilewati."; echo "lewati=ya" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.cek.outputs.lewati != 'ya'
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        if: steps.cek.outputs.lewati != 'ya'
+        with: {path: ~/suara, key: supertonic-3-int8-2026-05-11}
+      - name: Naskah, suara, dan garis waktu
+        if: steps.cek.outputs.lewati != 'ya'
+        working-directory: deutscheasy
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+          EPISODE: ${{ github.event.inputs.episode || '' }}
+          NASKAH_BARU: ${{ github.event.inputs.naskah_baru || '' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2 fontconfig > /dev/null
           pip install -q sherpa-onnx cairocffi numpy scipy soundfile requests
           if [ ! -f ~/suara/voice.bin ]; then
             mkdir -p ~/suara
             curl -sSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C ~/suara --strip-components=1
           fi
-      - name: Buat dan kirim video
+          export SUARA_DIR="$HOME/suara"
+          python daily.py --cek
+          python daily.py siapkan "$GITHUB_WORKSPACE/hasil"
+      - id: p
+        if: steps.cek.outputs.lewati != 'ya'
+        env: {MESIN: "${{ github.event.inputs.mesin || '16' }}"}
+        run: |
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import os,json
+          b=json.load(open('hasil/garis.json'))['frame'];n=max(1,min(18,int(os.environ['MESIN'])));c=[b*i//n for i in range(n+1)]
+          print('lanjut=ya');print('potongan='+json.dumps([f'{x}-{y}' for x,y in zip(c,c[1:])]))
+          P
+      - uses: actions/upload-artifact@v4
+        if: steps.cek.outputs.lewati != 'ya'
+        with: {name: garis, path: hasil/, retention-days: 3}
+
+  render:
+    needs: siapkan
+    if: needs.siapkan.outputs.lanjut == 'ya'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        potongan: ${{ fromJson(needs.siapkan.outputs.potongan || '["0-0"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: andikarzk-tech/kit-3d-nusantara, ref: "${{ env.KIT }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip, cache-dependency-path: requirements.txt}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: garis, path: hasil}
+      - env: {POTONGAN: "${{ matrix.potongan }}"}
+        run: |
+          set -o pipefail
+          python doni_gerak.py hasil/garis.json 1080 1920 8 "$POTONGAN" f 2>&1 | grep -E "^F |Error|Traceback|  File"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frame-${{ matrix.potongan }}", path: f/*.png, retention-days: 1, compression-level: 0}
+
+  kirim:
+    needs: [siapkan, render]
+    if: ${{ !cancelled() && needs.siapkan.outputs.lanjut == 'ya' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with: {path: ~/suara, key: supertonic-3-int8-2026-05-11}
+      - uses: actions/download-artifact@v4
+        with: {name: garis, path: hasil}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: frame-*, path: f, merge-multiple: true}
+      - name: Rakit dan kirim ke Telegram
         working-directory: deutscheasy
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           MODE: ${{ github.event.inputs.mode || 'auto' }}
-          EPISODE: ${{ github.event.inputs.episode || '' }}
           TEKS: ${{ github.event.inputs.teks || 'ya' }}
-          NASKAH_BARU: ${{ github.event.inputs.naskah_baru || '' }}
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q sherpa-onnx cairocffi numpy scipy soundfile requests opencv-python-headless
           export SUARA_DIR="$HOME/suara"
-          git fetch -q origin main && git reset -q --hard origin/main
-          HARI=$(TZ=Asia/Jakarta date +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"tanggal\": \"${HARI}\"" riwayat.json 2>/dev/null; then
-            echo "Video ${HARI} sudah terkirim, jadwal cadangan dilewati."; exit 0
-          fi
-          python daily.py --cek
-          python daily.py
+          python daily.py selesai "$GITHUB_WORKSPACE/hasil" "$GITHUB_WORKSPACE/f"
       - name: Simpan riwayat
-        if: always()
         run: |
           git config user.name "deutscheasy-bot"
           git config user.email "bot@users.noreply.github.com"
-          [ -e deutscheasy/riwayat.json ] && git add deutscheasy/riwayat.json
-          git commit -m "deutscheasy: catat riwayat" || echo "tidak ada perubahan"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
+          git add deutscheasy/riwayat.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
+          git commit -qm "deutscheasy: catat riwayat"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: deutscheasy-video
-          path: deutscheasy/out/*.mp4
-          retention-days: 7
-          if-no-files-found: ignore
+        with: {name: deutscheasy-video, path: hasil/*.mp4, retention-days: 7, if-no-files-found: ignore}
