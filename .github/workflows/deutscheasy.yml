@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KIT: doni-v1   # versi kit 3D yang dikunci, supaya latihan Lakon Nusa tidak mengubah Doni
+  KIT: a0ea5253813d4ce4c175e02111c106b26763997e   # versi kit 3D yang dikunci, supaya latihan Lakon Nusa tidak mengubah Doni
 
 jobs:
   siapkan:

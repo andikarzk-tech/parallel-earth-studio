@@ -4,7 +4,7 @@ Setiap hari sekitar 15:13 WIB, GitHub Actions (`.github/workflows/deutscheasy.ym
 
 - `bank.txt`: naskah siap pakai. Tambah atau ubah langsung di sini, formatnya dijelaskan di baris paling atas.
 - Kalau bank habis, Gemini menulis naskah baru, memeriksanya sekali lagi, dan pesannya diberi tanda supaya tutor mengecek kalimat Jermannya.
-- Doni 3D: model, pose, latar, dan gerak ada di repo `kit-3d-nusantara` (`doni.py`, `latar_de.py`, `doni_gerak.py`), dikunci di tag `doni-v1`. Untuk memakai versi baru, buat tag baru lalu ganti `KIT` di file workflow. `tiga_d.py` membuat garis waktu dan menempelkan kartu teks.
+- Doni 3D: model, pose, latar, dan gerak ada di repo `kit-3d-nusantara` (`doni.py`, `latar_de.py`, `doni_gerak.py`), dikunci ke satu nomor commit. Untuk memakai versi baru, ganti `KIT` di file workflow dengan nomor commit baru. `tiga_d.py` membuat garis waktu dan menempelkan kartu teks.
 - Latar: seri "Sehari di Jerman" memakai kota Jerman, seri lain ruang kelas.
 - Kalau render 3D gagal, video hari itu otomatis memakai versi 2D.
 - `doni.py` (2D, cadangan): gambar dan gerakan Doni. `engine.py`: suara, lip-sync, kartu teks, efek bunyi. `daily.py`: pilih naskah dan kirim ke Telegram.
