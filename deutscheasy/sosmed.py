@@ -29,7 +29,13 @@ def _segar():
 def kabari(t):
     cid=ENV('TELEGRAM_CHAT_ID');f=os.path.join(HERE,'..','telegram_chat_id.txt')
     if not cid and os.path.exists(f): cid=open(f).read().strip()
-    if TG and cid: requests.post(f'https://api.telegram.org/bot{TG}/sendMessage',timeout=30,data=dict(chat_id=cid,text=t,disable_web_page_preview='true'))
+    for i in range(4 if TG and cid else 0):  # gangguan Telegram tidak boleh menggagalkan posting
+        try:
+            r=requests.post(f'https://api.telegram.org/bot{TG}/sendMessage',timeout=30,data=dict(chat_id=cid,text=t,disable_web_page_preview='true'))
+            if r.ok: return
+            log('telegram',r.status_code)
+        except requests.RequestException as x: log('telegram',type(x).__name__)
+        time.sleep(5*(i+1))
 # ---------- YouTube
 def yt_token(segar=None):
     r=requests.post('https://oauth2.googleapis.com/token',timeout=30,data=dict(client_id=YT_ID,client_secret=YT_RAHASIA,refresh_token=segar or _segar(),grant_type='refresh_token'))
@@ -105,7 +111,10 @@ def terbitkan(paksa=False):
     if time.time()-q['dibuat']>23*3600: os.remove(ANTRE);kabari('⚠️ Reels Deutscheasy tidak jadi tayang: antreannya kedaluwarsa. Unggah manual dari Telegram.');return
     r=requests.post(f"{G}/{q['akun']}/media_publish",timeout=90,data=dict(creation_id=q['wadah'],access_token=IG))
     if not r.ok: log('gagal terbit',r.text[:300]);kabari('⚠️ Reels Deutscheasy gagal tayang: '+bersih(r.json().get('error',{}).get('message',''))[:200]);sys.exit(1)
-    os.remove(ANTRE);l=_get(r.json()['id'],fields='permalink').get('permalink','');print('Reels tayang',l);kabari('📸 Reels Deutscheasy sudah tayang\n'+l)
+    os.remove(ANTRE);l=''
+    try: l=_get(r.json()['id'],fields='permalink').get('permalink','')
+    except Exception as x: log('tautan',type(x).__name__)
+    print('Reels tayang',l);kabari('📸 Reels Deutscheasy sudah tayang\n'+l)
 def unggah(video,ep,no):
     """-> catatan untuk Telegram, jumlah yang berhasil"""
     C=[];n=0;H=ENV('HANYA')
