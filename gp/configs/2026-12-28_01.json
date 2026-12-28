@@ -1,0 +1,45 @@
+{
+ "title": "BOS + Order Block Entry Model",
+ "topic": "BOS + order block entry",
+ "yt_title": "BOS + Order Block | Gold Entry Model 📈 #shorts",
+ "description": "Learn how the BOS and Order Block entry model works on XAUUSD. We test every pattern on 9.7 years of real gold data.",
+ "hashtags": "#goldtrading #xauusd #orderblock #smartmoneyconcepts #priceaction #daytrading #forex #shorts",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*BREAK OF*",
+    "STRUCTURE"
+   ],
+   "say": "Gold entry model in two steps. Price forms a swing high, a higher low, and closes above for a break of structure.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*ORDER BLOCK*"
+   ],
+   "say": "Mark the last down candle before the impulse as the order block. Price returns for mitigation and continues up.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLDEN PIPS*"
+   ],
+   "say": "Follow Golden Pips. Order block limits alone failed, PF 0.78. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Q8TNNlkiEJE"
+}

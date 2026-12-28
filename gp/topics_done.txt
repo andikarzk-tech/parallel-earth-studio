@@ -57,3 +57,4 @@ CHoCH + FVG retest entry
 Squeeze breakouts: tighter ranges did worse
 Liquidity sweep + CHoCH reversal
 Seasonality: is there a best hour to trade gold?
+BOS + order block entry
