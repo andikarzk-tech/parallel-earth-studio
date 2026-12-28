@@ -15,6 +15,7 @@ import re
 import sys
 import time
 
+import subprocess
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -264,12 +265,33 @@ def yt_upload(path, v, slot):
 
 
 # ---------------- Instagram Reels (Instagram API with Instagram Login) ----------------
+IG_TAGS = '#relatable #funny #comedy #relatablememes #reels #cartoon #everydaylife'
+
+
+def ig_caption(v):
+    """Instagram-native caption: no YouTube tags (#shorts reads as a repost), a follow reason and a question for comments."""
+    title = re.sub(r'\s*#\w+', '', v['title']).strip()
+    tags = [t for t in re.split(r'\s+', v.get('hashtags', '')) if t.startswith('#') and t.lower() not in ('#shorts', '#youtubeshorts', '#short', '#ytshorts')]
+    tags = ' '.join(dict.fromkeys(tags + IG_TAGS.split()))
+    return (f"{title} 😅\n\n{v.get('description', '').strip()}\n\nHas this ever happened to you? Tell me below 👇\n"
+            f"Follow @big.head.life for a new relatable moment every day.\n\n{tags}")[:2100]
+
+
+def ig_cover_ms(path):
+    """Cover frame at ~35% of the Reel: character on screen and mid-reaction (the first frame is the entry animation)."""
+    try:
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                                 capture_output=True, text=True).stdout.strip())
+        return int(d * 0.35 * 1000)
+    except Exception:
+        return 4000
+
+
 def ig_upload(path, v):
     base = f'https://{IG_HOST}/{IG_VER}'
-    caption = f"{v['title']}\n\n{v.get('description', '')}\n\n{v.get('hashtags', '')}"[:2100]
     r = requests.post(f'{base}/{IG_USER}/media', timeout=60,
-                      data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
-                            'share_to_feed': 'true', 'access_token': IG_TOKEN})
+                      data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': ig_caption(v),
+                            'share_to_feed': 'true', 'thumb_offset': str(ig_cover_ms(path)), 'access_token': IG_TOKEN})
     r.raise_for_status()
     j = r.json()
     cid, uri = j['id'], j.get('uri') or f'https://rupload.facebook.com/ig-api-upload/{IG_VER}/{j["id"]}'
