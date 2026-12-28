@@ -82,7 +82,7 @@ def kirim(ep,out,T,asal,sisa,no=0,pesan=''):
     if not cid and os.path.exists(f): cid=open(f).read().strip()
     if not(TG and cid): log('Telegram belum diatur');return False
     A=f'https://api.telegram.org/bot{TG}/';de=[f"• {b['teks']} = {b['arti']}" for b in ep['baris'] if b['jenis']=='d' and not b['salah']]
-    cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+pesan+'\n\nPosting ke TikTok & fanspage Facebook. Nyalakan label "konten buatan AI".'
+    cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+pesan+'\n\nTikTok & fanspage Facebook: posting manual. Nyalakan label "konten buatan AI".'
     with open(out,'rb') as v: q=requests.post(A+'sendVideo',timeout=300,data=dict(chat_id=cid,caption=cap[:1024],parse_mode='HTML',supports_streaming='true',width=1080,height=1920),files={'video':(f"deutscheasy_{ep['id']}.mp4",v,'video/mp4')})
     log('telegram',q.status_code,'' if q.ok else q.text[:200])
     if q.ok: requests.post(A+'sendMessage',timeout=60,data=dict(chat_id=cid,parse_mode='HTML',text='<pre>'+html.escape(ep['caption']+'\n\n'+PROMO[no%len(PROMO)]+'\nSuara & animasi: AI\n\n'+' '.join(ep['tagar']))+'</pre>'))
@@ -106,8 +106,14 @@ def selesai(out,frames):
     if tiga: tiga_d.rakit(out,frames,video,teks=teks)
     else: log('gambar 3D kurang',len(kurang),'-> pakai versi 2D');e.FPS=30;T,_=e.buat(ep,video,no=no,teks=teks)
     log('video','3D' if tiga else '2D',round(T,1),'detik',round(os.path.getsize(video)/1e6,1),'MB')
-    ok=kirim(ep,video,T,D['asal'],D['sisa'],no,'' if tiga else '\n\n⚠️ Render 3D gagal hari ini, jadi ini versi 2D.')
-    if ok and not UJI:
+    # hanya naskah dari bank (sudah diperiksa) yang diposting otomatis; naskah baru buatan AI dan ulangan menunggu Andika
+    catatan,terposting='',0
+    if not UJI and teks and D['asal']=='bank':
+        import sosmed
+        catatan,terposting=sosmed.unggah(video,ep,no)
+    elif not UJI: catatan='Tidak diposting otomatis. Cek dulu, lalu unggah manual.'
+    ok=kirim(ep,video,T,D['asal'],D['sisa'],no,('' if tiga else '\n\n⚠️ Render 3D gagal hari ini, jadi ini versi 2D.')+('\n\n'+html.escape(catatan) if catatan else ''))
+    if (ok or terposting) and not UJI:
         riw=tunggal();riw.append(dict(tanggal=HARI,id=ep['id'],seri=ep['seri'],asal=D['asal'],de=[b['teks'] for b in ep['baris'] if b['jenis']=='d']));json.dump(riw,open(RIW,'w'),ensure_ascii=False,indent=1)
     if TG and not ok: sys.exit(1)
 if __name__=='__main__':

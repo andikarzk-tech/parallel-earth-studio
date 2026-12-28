@@ -9,6 +9,7 @@ Setiap hari sekitar 15:13 WIB, GitHub Actions (`.github/workflows/deutscheasy.ym
 - Kalau render 3D gagal, video hari itu otomatis memakai versi 2D.
 - `doni.py` (2D, cadangan): gambar dan gerakan Doni. `engine.py`: suara, lip-sync, kartu teks, efek bunyi. `daily.py`: pilih naskah dan kirim ke Telegram.
 - Video berisi materi saja, tanpa promosi dan tanpa musik latar. Kalimat promosi (`PROMO` di `daily.py`) disisipkan di caption.
+- `sosmed.py`: posting otomatis pukul 19:00 WIB ke YouTube (@deutscheasyid) dan Instagram (@deutscheasy_). Hanya naskah dari `bank.txt`. Membatalkan Reels: workflow "Deutscheasy Sosmed", aksi `batal`. Membatalkan YouTube: hapus di YouTube Studio sebelum jam tayang.
 - `riwayat.json`: daftar yang sudah terkirim, supaya tidak berulang.
 - Uji satu naskah: tab Actions → Deutscheasy Harian → Run workflow, mode `preview`, isi `episode` (misalnya `kopi`).
 

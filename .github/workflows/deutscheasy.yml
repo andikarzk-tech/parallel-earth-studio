@@ -136,18 +136,23 @@ jobs:
         working-directory: deutscheasy
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           TEKS: ${{ github.event.inputs.teks || 'ya' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
-          pip install -q sherpa-onnx cairocffi numpy scipy soundfile requests opencv-python-headless
+          pip install -q sherpa-onnx cairocffi numpy scipy soundfile requests cryptography opencv-python-headless
           export SUARA_DIR="$HOME/suara"
           python daily.py selesai "$GITHUB_WORKSPACE/hasil" "$GITHUB_WORKSPACE/f"
       - name: Simpan riwayat
+        if: always()
         run: |
           git config user.name "deutscheasy-bot"
           git config user.email "bot@users.noreply.github.com"
           git add deutscheasy/riwayat.json 2>/dev/null || true
+          git add deutscheasy/ig_antre.json 2>/dev/null || true
           git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
           git commit -qm "deutscheasy: catat riwayat"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1
