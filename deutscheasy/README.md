@@ -1,6 +1,6 @@
 # Deutscheasy: video Doni harian
 
-Setiap hari sekitar 15:13 WIB, GitHub Actions (`.github/workflows/deutscheasy.yml`) membuat 1 video Doni 3D 1080x1920 (16 mesin, sekitar 25 menit) dan mengirimnya ke Telegram bersama caption dan 5 tagar siap salin. Tidak memakai kuota Claude dan tidak memakai kredit AI video.
+Setiap hari sekitar 15:13 WIB, GitHub Actions (`.github/workflows/deutscheasy.yml`) membuat 1 video Doni 3D 1080x1920 (16 mesin, sekitar 20 menit) dan mengirimnya ke Telegram bersama caption dan 5 tagar siap salin. Tidak memakai kuota Claude dan tidak memakai kredit AI video.
 
 - `bank.txt`: naskah siap pakai. Tambah atau ubah langsung di sini, formatnya dijelaskan di baris paling atas.
 - Kalau bank habis, Gemini menulis naskah baru, memeriksanya sekali lagi, dan pesannya diberi tanda supaya tutor mengecek kalimat Jermannya.

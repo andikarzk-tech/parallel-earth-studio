@@ -2,7 +2,7 @@ name: Deutscheasy Harian
 
 on:
   schedule:
-    # 1 video Doni 3D per hari ke Telegram (render sekitar 25 menit). Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
+    # 1 video Doni 3D per hari ke Telegram (render sekitar 20 menit). Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
     - cron: '13 8 * * *'    # 15:13 WIB
     - cron: '21 9 * * *'    # 16:21 WIB (cadangan)
     - cron: '29 10 * * *'   # 17:29 WIB (cadangan)
@@ -109,7 +109,7 @@ jobs:
       - env: {POTONGAN: "${{ matrix.potongan }}"}
         run: |
           set -o pipefail
-          python doni_gerak.py hasil/garis.json 1080 1920 8 "$POTONGAN" f 2>&1 | grep -E "^F |Error|Traceback|  File"
+          python doni_gerak.py hasil/garis.json 810 1440 8 "$POTONGAN" f 2>&1 | grep -E "^F |Error|Traceback|  File"
       - uses: actions/upload-artifact@v4
         with: {name: "frame-${{ matrix.potongan }}", path: f/*.png, retention-days: 1, compression-level: 0}
 
