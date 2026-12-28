@@ -49,7 +49,7 @@ eja=lambda q:' '.join(EJA.get(k.rstrip('.,!?'),k.rstrip('.,!?'))+k[len(k.rstrip(
 VOK=dict(a='A',e='E',i='E',o='O',u='U',ä='E',ö='O',ü='U',y='U',m='M',b='M',p='M',f='M',v='M',w='M')
 def baris_suara(b,seg=None):
     """-> audio, daftar kata [(mulai, selesai, kata, bahasa)], jalur mulut per frame [(buka, bentuk)]"""
-    seg=seg or [(b['teks'],'de')] if b['jenis']=='d' else [(q,'de' if i%2 else 'id') for i,q in enumerate(re.sub(r'\*([,.!?]+)',r'\1*',b['teks']).split('*')) if re.search(r'\w',q)]
+    if not seg: seg=[(b['teks'],'de')] if b['jenis']=='d' else [(q,'de' if i%2 else 'id') for i,q in enumerate(re.sub(r'\*([,.!?]+)',r'\1*',b['teks']).split('*')) if re.search(r'\w',q)]
     A=[];K=[];t=0
     for q,bh in seg:
         q=q.strip();x=ucap((q if bh=='de' else eja(q))+('' if q[-1] in '.!?,' else '.' if bh=='de' else ','),bh,.88 if bh=='de' else 1.07)
@@ -104,7 +104,7 @@ def susun(ep,no=0):
             if not b['salah']: akhir_de=b;b['centang']=wr;wr=False
             else: wr=True
             efek.append((t+d+.05 if b['salah'] else max(0,t-.05),'salah' if b['salah'] else 'benar' if b['centang'] else 'pop'))
-            if b['salah']: jeda=.62
+            if b['salah']: jeda=.85
         elif b['jenis']!='i': efek.append((max(0,t-.08),'pop'))
         L.append(dict(b,a=t,z=t+d+jeda,bicara_z=t+d,kata=[(t+p,t+q,k,h) for p,q,k,h in K],mulut=M));suara.append((t,x));t+=d+jeda
     n=int(t*SR);v=np.zeros(n+SR)
