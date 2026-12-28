@@ -108,12 +108,13 @@ def terbitkan(paksa=False):
     os.remove(ANTRE);l=_get(r.json()['id'],fields='permalink').get('permalink','');print('Reels tayang',l);kabari('📸 Reels Deutscheasy sudah tayang\n'+l)
 def unggah(video,ep,no):
     """-> catatan untuk Telegram, jumlah yang berhasil"""
-    C=[];n=0
-    if _segar():
+    C=[];n=0;H=ENV('HANYA')
+    if H=='ig': pass
+    elif _segar():
         try: v,t=yt_unggah(video,ep,no);C.append(f'▶️ YouTube: tayang otomatis {t:%d/%m %H:%M} WIB\nhttps://studio.youtube.com/video/{v}/edit');n+=1
         except Exception as x: log('youtube',x);C.append('⚠️ YouTube gagal: '+bersih(x)[:160])
     else: C.append('⚠️ YouTube: izin belum ada, unggah manual')
-    if IG:
+    if IG and H!='yt':
         try: t=ig_antre(video,ep,no);C.append(f'📸 Instagram: tayang otomatis sekitar {t:%d/%m %H:%M} WIB');n+=1
         except Exception as x: log('instagram',x);C.append('⚠️ Instagram gagal: '+bersih(x)[:160])
     return '\n'.join(C),n

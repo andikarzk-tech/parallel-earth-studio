@@ -17,6 +17,9 @@ on:
       run:
         description: 'untuk aksi unggah: nomor run Deutscheasy Harian yang videonya mau diunggah'
         default: ''
+      hanya:
+        description: 'untuk aksi unggah: kosong = semua, yt = YouTube saja, ig = Instagram saja'
+        default: ''
 
 permissions:
   contents: write
@@ -41,6 +44,7 @@ jobs:
           AKSI: ${{ inputs.aksi || 'terbitkan' }}
           CODE: ${{ inputs.code }}
           RUN: ${{ inputs.run }}
+          HANYA: ${{ inputs.hanya }}
           GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
