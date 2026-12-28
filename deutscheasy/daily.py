@@ -21,6 +21,8 @@ def gemini(prompt,suhu):
                 if q.status_code==429: log(m,'jatah habis (429)');time.sleep(12);continue
                 q.raise_for_status();return ''.join(p.get('text','') for p in q.json()['candidates'][0]['content']['parts'])
             except Exception as x: log(m,'gagal',str(x)[:150]);time.sleep(5)
+PROMO=['Mau belajar bareng tutor dari nol? Chat Deutscheasy, lesnya online.','Materi di sini gratis. Kalau mau lebih terarah, ada les privat online di Deutscheasy. Chat aja, ya.',
+ 'Lagi persiapan Ausbildung, kuliah, atau kerja di Jerman? Belajar bareng tutor di Deutscheasy, online dari mana saja.','Butuh teman latihan bicara? Tutor Deutscheasy siap bantu lewat les online. Chat dulu juga boleh.']
 LARANG=re.compile(r'dijamin|pasti (lolos|lulus|diterima)|gaji|gratis|nomor satu|terbaik|testimoni|\d+ ?(siswa|orang) sudah|visa',re.I)
 def periksa(ep):
     """-> daftar masalah (kosong = lolos)"""
@@ -75,7 +77,7 @@ def pilih(bank,riw):
     ep=naskah_baru(bank,riw)
     if ep: return ep,'baru'
     return min(bank,key=lambda p:max([i for i,x in enumerate(pakai) if x==p['id']] or [-1])),'ulang'
-def kirim(ep,out,T,asal,sisa):
+def kirim(ep,out,T,asal,sisa,no=0):
     cid=ENV('TELEGRAM_CHAT_ID');f=os.path.join(HERE,'..','telegram_chat_id.txt')
     if not cid and os.path.exists(f): cid=open(f).read().strip()
     if not(TG and cid): log('Telegram belum diatur');return False
@@ -83,7 +85,7 @@ def kirim(ep,out,T,asal,sisa):
     cap=f"🇩🇪 <b>DEUTSCHEASY</b> · {ep['seri']}{' · UJI COBA' if UJI else ''}\n{HARI} · {T:.0f} detik\n\n"+html.escape('\n'.join(de))+('\n\n⚠️ Naskah baru buatan AI. Minta tutor mengecek kalimat Jermannya sebelum diposting.' if asal=='baru' else '')+(f'\n\nSisa naskah siap pakai: {sisa}' if asal=='bank' and sisa<=7 else '')+'\n\nPosting ke TikTok & fanspage Facebook. Nyalakan label "konten buatan AI".'
     with open(out,'rb') as v: q=requests.post(A+'sendVideo',timeout=300,data=dict(chat_id=cid,caption=cap[:1024],parse_mode='HTML',supports_streaming='true',width=1080,height=1920),files={'video':(f"deutscheasy_{ep['id']}.mp4",v,'video/mp4')})
     log('telegram',q.status_code,'' if q.ok else q.text[:200])
-    if q.ok: requests.post(A+'sendMessage',timeout=60,data=dict(chat_id=cid,parse_mode='HTML',text='<pre>'+html.escape(ep['caption']+'\nSuara & animasi: AI\n\n'+' '.join(ep['tagar']))+'</pre>'))
+    if q.ok: requests.post(A+'sendMessage',timeout=60,data=dict(chat_id=cid,parse_mode='HTML',text='<pre>'+html.escape(ep['caption']+'\n\n'+PROMO[no%len(PROMO)]+'\nSuara & animasi: AI\n\n'+' '.join(ep['tagar']))+'</pre>'))
     return q.ok
 def main():
     bank=e.baca_bank();riw=json.load(open(RIW)) if os.path.exists(RIW) else []
@@ -93,7 +95,7 @@ def main():
         assert len({p['id'] for p in bank})==len(bank);print(len(bank),'naskah');return
     ep,asal=pilih(bank,riw);log(HARI,ep['id'],ep['seri'],asal);os.makedirs('out',exist_ok=True);out=f"out/{HARI}_{ep['id']}.mp4"
     T,_=e.buat(ep,out,no=len(riw),teks=ENV('TEKS')!='tidak');log('video',round(T,1),'detik',round(os.path.getsize(out)/1e6,1),'MB')
-    ok=kirim(ep,out,T,asal,len([p for p in bank if p['id'] not in [r['id'] for r in riw]])-1)
+    ok=kirim(ep,out,T,asal,len([p for p in bank if p['id'] not in [r['id'] for r in riw]])-1,len(riw))
     if ok and not UJI:
         riw.append(dict(tanggal=HARI,id=ep['id'],seri=ep['seri'],asal=asal,de=[b['teks'] for b in ep['baris'] if b['jenis']=='d']));json.dump(riw,open(RIW,'w'),ensure_ascii=False,indent=1)
     if TG and not ok: sys.exit(1)

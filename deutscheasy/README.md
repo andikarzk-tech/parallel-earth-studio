@@ -4,7 +4,8 @@ Setiap hari sekitar 15:13 WIB, GitHub Actions (`.github/workflows/deutscheasy.ym
 
 - `bank.txt`: naskah siap pakai. Tambah atau ubah langsung di sini, formatnya dijelaskan di baris paling atas.
 - Kalau bank habis, Gemini menulis naskah baru, memeriksanya sekali lagi, dan pesannya diberi tanda supaya tutor mengecek kalimat Jermannya.
-- `doni.py`: gambar dan gerakan Doni. `engine.py`: suara, lip-sync, kartu teks, musik. `daily.py`: pilih naskah dan kirim ke Telegram.
+- `doni.py`: gambar dan gerakan Doni. `engine.py`: suara, lip-sync, kartu teks, efek bunyi. `daily.py`: pilih naskah dan kirim ke Telegram.
+- Video berisi materi saja, tanpa promosi dan tanpa musik latar. Kalimat promosi (`PROMO` di `daily.py`) disisipkan di caption.
 - `riwayat.json`: daftar yang sudah terkirim, supaya tidak berulang.
 - Uji satu naskah: tab Actions → Deutscheasy Harian → Run workflow, mode `preview`, isi `episode` (misalnya `kopi`).
 

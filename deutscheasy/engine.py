@@ -1,4 +1,4 @@
-"""Mesin video Deutscheasy: satu episode -> video 1080x1920 (Doni bicara, kartu teks, musik). Semua gratis, tanpa kredit AI."""
+"""Mesin video Deutscheasy: satu episode -> video 1080x1920 (Doni bicara, kartu teks, efek bunyi). Semua gratis, tanpa kredit AI."""
 import math,os,re,subprocess,random
 import numpy as np,cairocffi as cairo
 from scipy.signal import lfilter,resample_poly
@@ -12,8 +12,9 @@ TUA=rgb('3a2420');ABU=rgb('7a6258');MERAH=rgb('d93a32');HIJAU=rgb('2f9e5b')
 SERI={'Salah Kaprah':('e2502f','fff1cf','ffdf9a'),'Siap Interview':('2467b3','fff4d6','ffe2a0'),'Siap Kerja':('12857c','fdf3d2','f9e09a'),'Fakta Jerman':('7a48b5','fff3d8','ffe0a6'),
  'Kata Ajaib':('c93a78','fff2d9','ffddab'),'Pelafalan':('2f8f4e','fbf4cf','f3e294'),'Sehari di Jerman':('d2691a','fff3d3','ffdc94'),'Kalimat Penyelamat':('12857c','fff3d3','ffe09c')}
 AJAK=['Sekarang giliran kamu!','Ayo ulangi bareng Doni!','Coba kamu ucapkan!','Giliran kamu, ulangi!']
-TUTUP=[('Mau lancar dari nol? Chat Deutscheasy sekarang!','Mau lancar dari nol?'),('Belajar bareng tutor, online dari mana saja. Chat Deutscheasy!','Belajar online dari mana saja'),
- ('Mau persiapan Ausbildung? Mulai dari bahasanya. Chat Deutscheasy!','Mau persiapan Ausbildung?'),('Mau dibimbing dari A satu? Chat Deutscheasy sekarang!','Mau dibimbing dari A1?')]
+# penutup video: materi saja, tanpa promosi (promosi ada di caption, lihat PROMO di daily.py)
+TUTUP=['Mantap! Simpan kalimat ini, biar tidak lupa.','Hebat! Ulangi tiga kali, biar makin lancar.','Keren! Coba pakai kalimat ini hari ini.','Bagus! Sampai ketemu di kalimat berikutnya.']
+JUDUL=['SIMPAN KALIMAT INI','ULANGI 3 KALI','COBA PAKAI HARI INI','SUDAH BISA!']
 
 def baca_bank(fn=os.path.join(HERE,'bank.txt')):
     E=[]
@@ -65,23 +66,6 @@ def baris_suara(b,seg=None):
                 k=re.sub(r'[^\wäöüß]','',k.lower()) or 'a';j=min(len(k)-1,int((t-a)/(z-a)*len(k)));s=VOK.get(k[j]) or next((VOK[y] for y in k[j:]+k[::-1] if VOK.get(y,'M')!='M'),'A');break
         M.append((float(e[i])*(.35 if s=='M' else 1) if e[i]>.13 else 0,s))
     return x,K,M
-def petik(f,dur,r):
-    n=int(dur*SR);p=int(SR/f);b=np.zeros(n);b[:p]=r.uniform(-1,1,p);b=lfilter([.5,.5],[1],b);a=np.zeros(p+2);a[0]=1;a[p]=-.498;a[p+1]=-.498;return lfilter([1],a,b)*np.exp(-np.arange(n)/SR*2.2)
-def musik(dur,seed):
-    r=np.random.default_rng(seed);n=int(dur*SR);o=np.zeros(n+SR*2);bt=60/r.integers(100,112);akor=[[0,4,7,12],[7,11,14,19],[9,12,16,21],[5,9,12,17]];ak=[akor[i] for i in ([0,1,2,3],[0,2,3,1],[0,3,2,1])[r.integers(3)]];rt=196*2**(r.integers(0,5)/12);C={}
-    pola=[[0,2,1,3,2,1,3,2],[0,1,2,3,2,3,1,2]][r.integers(2)];i=0
-    while i*bt/2<dur:
-        c=ak[(i//8)%4];f=rt*2**(c[pola[i%8]]/12)
-        if f not in C: C[f]=petik(f,1.1,r)
-        a=int(i*bt/2*SR);x=C[f]*(.9 if i%2==0 else .6);o[a:a+len(x)]+=x[:len(o)-a]
-        if i%8==0:
-            g=rt/2*2**(c[0]/12)
-            if g not in C:C[g]=petik(g,1.6,r)
-            x=C[g];o[a:a+len(x)]+=x[:len(o)-a]
-        if i%2==1:
-            x=r.standard_normal(1800)*np.exp(-np.arange(1800)/260)*.12;o[a:a+1800]+=x[:len(o)-a]
-        i+=1
-    o=o[:n];o/=np.abs(o).max();return o*np.minimum(1,np.arange(n)[::-1]/(SR*1.2))
 def bunyi(k):
     t=np.arange(int(.5*SR))/SR
     if k=='pop': return np.sin(2*np.pi*(500+2400*t)*t)*np.exp(-t*38)*.22
@@ -92,13 +76,14 @@ def bunyi(k):
 def susun(ep,no=0):
     """-> garis waktu & audio"""
     L=[];suara=[];efek=[];t=.12;akhir_de=None;wr=False;B=list(ep['baris'])
-    tu=TUTUP[no%len(TUTUP)];B.append(dict(jenis='z',pose='jempol' if no%2 else 'lambai',teks=tu[0],layar=tu[1]))
+    B.append(dict(jenis='z',pose='jempol' if no%2 else 'jempol2',teks=TUTUP[no%4],layar=JUDUL[no%4]))
     for b in B:
         b=dict(b)
         if b['jenis']=='u':
             b.update(pose='dengar',teks=AJAK[no%len(AJAK)],de=akhir_de['teks'],arti=akhir_de['arti'])
             x,K,M=baris_suara(b,[(b['teks'],'id'),(b['de'],'de')]);diam=max(1.8,akhir_de['pjg']+.5);L.append(dict(b,a=t,z=t+len(x)/SR+diam,ucap=t+len(x)/SR,kata=[(t+p,t+q,k,h) for p,q,k,h in K],mulut=M));suara.append((t,x));efek.append((t+len(x)/SR+.05,'ding'));t+=len(x)/SR+diam;continue
-        x,K,M=baris_suara(b);d=len(x)/SR;jeda=dict(h=.22,d=.42,i=.16,z=.9)[b['jenis']]
+        if b['jenis']=='z': b.update(de=akhir_de['teks'],arti=akhir_de['arti'])
+        x,K,M=baris_suara(b);d=len(x)/SR;jeda=dict(h=.22,d=.42,i=.16,z=1.1)[b['jenis']]
         if b['jenis']=='d':
             b['pjg']=d
             if not b['salah']: akhir_de=b;b['centang']=wr;wr=False
@@ -109,7 +94,7 @@ def susun(ep,no=0):
         L.append(dict(b,a=t,z=t+d+jeda,bicara_z=t+d,kata=[(t+p,t+q,k,h) for p,q,k,h in K],mulut=M));suara.append((t,x));t+=d+jeda
     n=int(t*SR);v=np.zeros(n+SR)
     for a,x in suara: i=int(a*SR);v[i:i+len(x)]+=x
-    g=np.convolve(np.abs(v),np.ones(4000)/4000,'same');duck=1-.55*np.clip(g/.05,0,1);m=musik(t,no+7);v=v[:n]+m*.085*duck[:n]
+    v=v[:n]
     for a,k in efek: x=bunyi(k);i=int(a*SR);x=x[:n-i];v[i:i+len(x)]+=x*.8
     return L,v/max(1,np.abs(v).max()/.96),t
 
@@ -182,29 +167,25 @@ def kartu(c,l,t,ak):
         K=[k for _,_,k,_ in l['kata']];h=tinggi(c,K,840,F1,70,5,1.12)+74;y=470-h/2
         kotak(c,70,y,940,h,46);c.set_source_rgb(*ak);c.fill();c.move_to(560,y+h-2);c.line_to(640,y+h-2);c.line_to(606,y+h+46);c.close_path();c.fill()
         blok(c,K,cx,y+34,840,F1,70,5,lambda i:(rgb('ffd84d') if l['kata'][i][3]=='de' else (1,1,1)) if aktif(i) else tuple(.62*a+.38 for a in ak),1.12)
-    elif j in 'du':
+    elif j in 'duz':
         teks=(l['teks'] if j=='d' else l['de']).split();arti=l['arti'].split();uk=112 if len(teks)<3 else 92
-        h1=tinggi(c,teks,870,F1,uk,3);h2=tinggi(c,arti,820,F2,50,2);h=h1+h2+100+(64 if j=='u' else 0);y=470-h/2;sl=l.get('salah');tp=MERAH if sl else ak;sel=sl and t>l['bicara_z']
+        h1=tinggi(c,teks,870,F1,uk,3);h2=tinggi(c,arti,820,F2,50,2);h=h1+h2+100+(64 if j in 'uz' else 0);y=470-h/2;sl=l.get('salah');tp=MERAH if sl else HIJAU if j=='z' else ak;sel=sl and t>l['bicara_z']
         gx=9*math.sin(u*55)*max(0,1-(t-l['bicara_z'])/.35) if sel else 0;c.translate(gx,0)
         kotak(c,60,y+12,960,h,50);c.set_source_rgba(.4,.22,.05,.16);c.fill();kotak(c,60,y,960,h,50);c.set_source_rgb(1,1,1);c.fill_preserve();c.set_source_rgb(*tp);c.set_line_width(9);c.stroke();yy=y+38
         if j=='u':
             g=max(0,min(1,(t-l['ucap'])/(l['z']-l['ucap']-.1)));pilih(c,F1,46);s='GILIRAN KAMU!' if t>l['ucap'] else 'DENGAR DULU...';w=lebar(c,s);c.set_source_rgb(*ak);c.move_to(cx-w/2+34,yy+42);c.show_text(s);tempel(c,'microphone',cx-w/2-16,yy+26,62*(1+.1*math.sin(t*10)),-.2)
             yy+=64;m=850;kotak(c,115,y+h-30,m,12,6);c.set_source_rgba(*ak,.2);c.fill()
             if g>.015: kotak(c,115,y+h-30,max(12,m*g),12,6);c.set_source_rgb(*ak);c.fill()
+        if j=='z': pilih(c,F1,46);w=lebar(c,l['layar']);c.set_source_rgb(*HIJAU);c.move_to(cx-w/2,yy+42);c.show_text(l['layar']);yy+=64
         KD=[k for k in l['kata'] if k[3]=='de'];ak2=l.get('bicara_z',l.get('ucap'))
         fw=lambda i:(tp if t<ak2+.1 and i<len(KD) and KD[i][0]<=t and (i+1>=len(KD) or KD[i+1][0]>t) else TUA)
         y2=blok(c,teks,cx,yy,870,F1,uk,3,fw)
         c.set_source_rgba(*tp,.35);c.set_line_width(4);c.move_to(cx-70,y2+10);c.line_to(cx+70,y2+10);c.stroke();blok(c,arti,cx,y2+14,820,F2,50,2,lambda i:ABU)
         if sel: tempel(c,'cross-mark',945,y+10,150*pegas((t-l['bicara_z'])/.35),.1)
-        if l.get('centang'): tempel(c,'check-mark-button',945,y+10,130*pegas((u-.15)/.4),.08)
-    elif j=='z':
-        K=l['layar'].split();h=tinggi(c,K,860,F1,100,3);y=400-h/2;blok(c,K,cx,y,860,F1,100,3,lambda i:TUA);s=1+.035*math.sin(t*6);c.save();c.translate(cx,y+h+110);c.scale(s,s)
-        kotak(c,-400,-62,800,134,67);c.set_source_rgba(.3,.2,0,.18);c.fill();kotak(c,-400,-72,800,134,67);c.set_source_rgb(*HIJAU);c.fill();pilih(c,F1,66);q='Chat Deutscheasy';w=lebar(c,q);c.set_source_rgb(1,1,1);c.move_to(-w/2,18);c.show_text(q);c.restore()
+        if l.get('centang') or j=='z': tempel(c,'check-mark-button',945,y+10,130*pegas((u-.15)/.4),.08)
     c.restore()
 def kepala_layar(c,ep,ak):
-    c.save();c.translate(0,150);y=0;kotak(c,64,y,20,54,5);c.save();c.clip()
-    for i,k in enumerate(('1b1b1b','d8232a','f6c21c')): c.set_source_rgb(*rgb(k));c.rectangle(64,y+i*18,20,18);c.fill()
-    c.restore();pilih(c,F1,44);c.set_source_rgb(*TUA);c.move_to(98,y+42);c.show_text('Deutscheasy');pilih(c,F1,34);w=lebar(c,ep['seri']);kotak(c,W-64-w-48,y,w+48,54,27);c.set_source_rgb(*ak);c.fill();c.set_source_rgb(1,1,1);c.move_to(W-64-w-24,y+38);c.show_text(ep['seri']);c.restore()
+    c.save();c.translate(0,146);pilih(c,F1,40);w=lebar(c,ep['seri']);x=W/2-(w+60)/2;kotak(c,x,0,w+60,64,32);c.set_source_rgb(*ak);c.fill();c.set_source_rgb(1,1,1);c.move_to(x+30,45);c.show_text(ep['seri']);c.restore()
 PX=[122,150,134,160];
 def bingkai(c,ep,L,t,bg,w,teks=True):
     ak=rgb(w[0]);c.set_source_surface(bg,0,0);c.paint();hiasan(c,t,ak);i=max([n for n,l in enumerate(L) if l['a']<=t] or [0]);l=L[i];p=L[i-1] if i else l;u=max(0,t-l['a'])
