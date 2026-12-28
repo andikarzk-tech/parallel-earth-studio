@@ -1,0 +1,80 @@
+{
+ "title": "Finding the Long Side of the Blanket 😴",
+ "description": "Why is it mathematically impossible to figure out which side of the blanket is longer in the dark? Have you ever lost this fight at 3 AM?",
+ "hashtags": "#shorts #relatable #funny #animation #sleepy #night #humor #cartoons",
+ "scenes": [
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "sleepy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "THE COLD FEET NIGHTMARE",
+   "say": "It is three in the morning, and my feet are suddenly freezing."
+  },
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "confused",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "bed",
+   "sign": "",
+   "caption": "SOMETHING IS NOT RIGHT HERE",
+   "say": "I grab my blanket to pull it up, but my shoulders are totally exposed."
+  },
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "angry",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "angry",
+   "fx": "fire",
+   "prop": "bed",
+   "sign": "",
+   "caption": "THE INFINITE BLANKET ROTATION",
+   "say": "I spin the blanket ninety degrees. Now my feet are sticking out again."
+  },
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "panic",
+   "action": "talk",
+   "other": "none",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "MATH IS NOT MATHING TONIGHT",
+   "say": "Why is a square blanket mathematically impossible to orient in the dark?"
+  },
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "shock",
+   "action": "jump",
+   "other": "cat",
+   "other_expression": "panic",
+   "fx": "speed",
+   "prop": "bed",
+   "sign": "",
+   "caption": "DESPERATE ROTATION INTENSIFIES",
+   "say": "I start spinning it violently like a helicopter blade just guessing."
+  },
+  {
+   "setting": "dark cozy bedroom late at night",
+   "expression": "happy",
+   "action": "point",
+   "other": "mom",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "WRONG BLANKET THE ENTIRE TIME",
+   "say": "I turn on the light... I was holding my fitted sheet the whole time."
+  }
+ ],
+ "voice": "am_puck"
+}
