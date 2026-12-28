@@ -1,0 +1,44 @@
+{
+ "title": "Sweep to FVG Gold Entry Model Tested",
+ "topic": "Sell-side sweep into fair value gap",
+ "yt_title": "Sweep + FVG | Gold Entry Model 📈 #shorts",
+ "description": "We analyze the sweep into Fair Value Gap entry model on XAUUSD. See the mechanical pattern breakdown and backtest reality.",
+ "hashtags": "#gold #xauusd #trading #daytrading #forex #backtest #smartmoneyconcepts #goldenpips",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "sweep",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*LIQUIDITY SWEEP*"
+   ],
+   "say": "Gold entry model in two steps. First, equal lows build sell-side liquidity, then a wick sweeps below and price reverses up.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "Second, a three-candle impulse leaves a fair value gap box. Price retests the gap and continues higher.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*REAL DATA*"
+   ],
+   "say": "Backtest: FVG alone lost money, PF 0.92. Golden Pips. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "Eb-7BIdaVIE"
+}

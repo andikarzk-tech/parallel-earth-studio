@@ -58,3 +58,4 @@ Squeeze breakouts: tighter ranges did worse
 Liquidity sweep + CHoCH reversal
 Seasonality: is there a best hour to trade gold?
 BOS + order block entry
+Sell-side sweep into fair value gap
