@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       aksi:
-        description: 'cek, izin, terbitkan, batal, atau unggah'
+        description: 'cek, izin, terbitkan, batal, unggah, atau gambar'
         default: 'cek'
       code:
         description: 'untuk aksi izin: kode dari Google (kosong = minta link)'
@@ -71,6 +71,7 @@ jobs:
           git config user.name "deutscheasy-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A deutscheasy/yt_izin.enc deutscheasy/ig_antre.json 2>/dev/null || { git add -A deutscheasy/yt_izin.enc 2>/dev/null || true; git add -A deutscheasy/ig_antre.json 2>/dev/null || true; }
+          git add deutscheasy/ig_gambar.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "deutscheasy: status sosmed"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1

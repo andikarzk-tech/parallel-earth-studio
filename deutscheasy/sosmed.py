@@ -137,6 +137,24 @@ def terbitkan(paksa=False):
     if not siap: print('belum waktunya');return
     gagal=[q for q in siap if not terbit_satu(q)];simpan([q for q in Q if q not in siap]+gagal)
     if gagal: sys.exit(1)
+def gambar():
+    """posting gambar di ig_gambar.json yang belum punya tautan, berurutan; berhenti di kegagalan pertama supaya tidak dobel"""
+    F=os.path.join(HERE,'ig_gambar.json');D=json.load(open(F));i,_=ig_id()
+    if not i: raise RuntimeError('akun belum terhubung')
+    for d in D:
+        if d['tautan']: continue
+        r=requests.post(f'{G}/{i}/media',timeout=60,data=dict(image_url=d['url'],caption=d['caption'],access_token=IG))
+        if not r.ok: log('wadah gagal',d['id'],r.text[:300]);sys.exit(1)
+        w=r.json()['id']
+        for _ in range(20):
+            s=_get(w,fields='status_code').get('status_code')
+            if s in('FINISHED','ERROR'): break
+            time.sleep(4)
+        if s!='FINISHED': log('gambar gagal diproses',d['id'],s);sys.exit(1)
+        d['tautan']='sedang diterbitkan';json.dump(D,open(F,'w'),ensure_ascii=False,indent=1)
+        r=requests.post(f'{G}/{i}/media_publish',timeout=90,data=dict(creation_id=w,access_token=IG))
+        if not r.ok: log('terbit gagal',d['id'],r.text[:300]);d['tautan']='';json.dump(D,open(F,'w'),ensure_ascii=False,indent=1);sys.exit(1)
+        d['tautan']=_get(r.json()['id'],fields='permalink').get('permalink') or r.json()['id'];json.dump(D,open(F,'w'),ensure_ascii=False,indent=1);print('gambar tayang',d['id'],d['tautan'],flush=True);time.sleep(8)
 def unggah(video,ep,no):
     """-> catatan untuk Telegram, jumlah yang berhasil"""
     C=[];n=0;H=ENV('HANYA')
@@ -160,5 +178,6 @@ if __name__=='__main__':
     if a=='cek': cek()
     elif a=='izin': izin()
     elif a=='terbitkan': terbitkan(len(sys.argv)>2)
+    elif a=='gambar': gambar()
     elif a=='batal': os.path.exists(ANTRE) and os.remove(ANTRE);print('antrean dikosongkan')
     elif a=='unggah': D=json.load(open(sys.argv[3]));c,n=unggah(sys.argv[2],D['ep'],D['no']);print(c);kabari('Deutscheasy: '+D['ep']['id']+'\n\n'+c);sys.exit(0 if n else 1)
