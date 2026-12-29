@@ -1,0 +1,80 @@
+{
+ "title": "When You Decide to Eat Healthy for One Day",
+ "description": "Surviving a strict diet for more than two hours is physically impossible. How long do you last when eating healthy?",
+ "hashtags": "#shorts #relatable #funny #diet #healthy #animation #bigheadlife #comedy",
+ "scenes": [
+  {
+   "setting": "bright clean kitchen counter",
+   "expression": "smug",
+   "action": "point",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "Day one of new diet",
+   "say": "Today I finally decided to change my lifestyle and eat clean."
+  },
+  {
+   "setting": "bright clean kitchen counter",
+   "expression": "sad",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "rain",
+   "prop": "food",
+   "sign": "",
+   "caption": "Five minutes later",
+   "say": "I chewed on one piece of lettuce and instantly lost all my will to live."
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "Severe hunger kicks in",
+   "say": "My stomach started making loud demonic noises after twenty minutes."
+  },
+  {
+   "setting": "cozy living room with sofa",
+   "expression": "shock",
+   "action": "jump",
+   "other": "mom",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Temptation arrives",
+   "say": "Then my mom asked if I wanted to order fresh warm pizza."
+  },
+  {
+   "setting": "messy bedroom at night with bed",
+   "expression": "sleepy",
+   "action": "sleep",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Diet completely failed",
+   "say": "Now I am lying under my blanket surrounded by three empty pizza boxes."
+  },
+  {
+   "setting": "messy bedroom at night with bed",
+   "expression": "cry",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "WEIGHT GAINED 5 LBS",
+   "caption": "Starting again tomorrow",
+   "say": "I somehow gained five pounds in a single afternoon of healthy living."
+  }
+ ],
+ "voice": "am_puck"
+}

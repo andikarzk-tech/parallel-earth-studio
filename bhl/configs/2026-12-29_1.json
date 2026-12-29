@@ -1,0 +1,80 @@
+{
+ "title": "When You Offer to Help a Coworker Once",
+ "description": "Never try to be the nice guy at work or you will regret it instantly. Tag that one coworker who always dumps their work on you!",
+ "hashtags": "#shorts #relatable #funny #worklife #animation #officehumor #bigheadlife",
+ "scenes": [
+  {
+   "setting": "modern bright office with empty desks",
+   "expression": "happy",
+   "action": "talk",
+   "other": "friend",
+   "other_expression": "sad",
+   "fx": "none",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Worst mistake of your life",
+   "say": "I saw my coworker struggling and decided to be a nice guy."
+  },
+  {
+   "setting": "modern bright office with empty desks",
+   "expression": "shock",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "DO MY ENTIRE JOB",
+   "caption": "It was a giant trap",
+   "say": "I asked if he needed help with one quick thing."
+  },
+  {
+   "setting": "modern bright office with empty desks",
+   "expression": "panic",
+   "action": "sit",
+   "other": "boss",
+   "other_expression": "angry",
+   "fx": "fire",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Now you own his work",
+   "say": "Suddenly his entire workload became my personal responsibility."
+  },
+  {
+   "setting": "dark office room at midnight",
+   "expression": "sleepy",
+   "action": "type",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "rain",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "Working overtime for free",
+   "say": "It is 2 AM and I am still typing files for a project I do not even understand."
+  },
+  {
+   "setting": "dark office room at midnight",
+   "expression": "angry",
+   "action": "point",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Look who is posted online",
+   "say": "Then I check social media and see him relaxed on a sunny beach vacation."
+  },
+  {
+   "setting": "dark office room at midnight",
+   "expression": "happy",
+   "action": "fall",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "PROMOTED TO SLAVE",
+   "caption": "Never offer help again",
+   "say": "My boss walked in and gave me his promotion instead of a thank you."
+  }
+ ],
+ "voice": "am_puck"
+}
