@@ -1680,5 +1680,10 @@
  "min_seconds": 0,
  "look": "pov",
  "yt_id": "_bX31isav60",
- "publish_at": "2026-12-28T19:00"
+ "publish_at": "2026-12-28T19:00",
+ "stats": {
+  "views": 47,
+  "published": "2026-12-28T12:00:38",
+  "checked": "2026-12-29T02:00"
+ }
 }

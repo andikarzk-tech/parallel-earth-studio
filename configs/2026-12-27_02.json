@@ -1490,5 +1490,10 @@
   "place": "backyard"
  },
  "yt_id": "9Ca3m02Gg1A",
- "publish_at": "2026-12-28T07:00"
+ "publish_at": "2026-12-28T07:00",
+ "stats": {
+  "views": 82,
+  "published": "2026-12-28T00:00:10",
+  "checked": "2026-12-29T02:00"
+ }
 }
