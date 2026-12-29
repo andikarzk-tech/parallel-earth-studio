@@ -103,18 +103,40 @@ def ig_antre(video,ep,no):
         if s.get('status_code')=='FINISHED': break
         if s.get('status_code') in('ERROR','EXPIRED'): raise RuntimeError('Instagram memproses: '+str(s.get('status'))[:200])
     else: raise RuntimeError('Instagram terlalu lama memproses')
-    t=tayang(0);json.dump(dict(id=ep['id'],akun=i,wadah=j['id'],dibuat=time.time(),tayang=t.isoformat()),open(ANTRE,'w'));return t
-def terbitkan(paksa=False):
-    if not os.path.exists(ANTRE): print('tidak ada Reels yang antre');return
-    q=json.load(open(ANTRE));t=datetime.datetime.fromisoformat(q['tayang'])
-    if kini()<t-datetime.timedelta(minutes=5) and not paksa: print('belum waktunya');return
-    if time.time()-q['dibuat']>23*3600: os.remove(ANTRE);kabari('⚠️ Reels Deutscheasy tidak jadi tayang: antreannya kedaluwarsa. Unggah manual dari Telegram.');return
+    t=tayang(0)
+    if t-kini()>datetime.timedelta(hours=22.5): t=kini()  # wadah Instagram hangus setelah 24 jam, jadi tayangkan sekarang saja
+    q=dict(id=ep['id'],akun=i,wadah=j['id'],dibuat=time.time(),tayang=t.isoformat())
+    if ENV('SEKARANG')=='1' or t<=kini():
+        if terbit_satu(q): return kini()
+        raise RuntimeError('Instagram menolak menerbitkan')
+    simpan([x for x in antrean() if x['id']!=ep['id']]+[q]);return t
+def antrean():
+    if not os.path.exists(ANTRE): return []
+    q=json.load(open(ANTRE));return q if isinstance(q,list) else [q]
+def simpan(Q):
+    if Q: json.dump(sorted(Q,key=lambda q:q['tayang']),open(ANTRE,'w'),indent=1)
+    elif os.path.exists(ANTRE): os.remove(ANTRE)
+sisa=lambda q:(datetime.datetime.fromisoformat(q['tayang'])-kini()).total_seconds()
+def terbit_satu(q):
+    """-> True kalau selesai diurus (tayang atau tidak bisa ditolong), False kalau perlu dicoba lagi"""
+    if time.time()-q['dibuat']>23.8*3600: kabari(f"⚠️ Reels Deutscheasy ({q['id']}) tidak jadi tayang: antreannya kedaluwarsa. Unggah manual dari Telegram.");log('kedaluwarsa',q['id']);return True
     r=requests.post(f"{G}/{q['akun']}/media_publish",timeout=90,data=dict(creation_id=q['wadah'],access_token=IG))
-    if not r.ok: log('gagal terbit',r.text[:300]);kabari('⚠️ Reels Deutscheasy gagal tayang: '+bersih(r.json().get('error',{}).get('message',''))[:200]);sys.exit(1)
-    os.remove(ANTRE);l=''
+    if not r.ok: log('gagal terbit',q['id'],r.text[:300]);q['coba']=q.get('coba',0)+1;q['coba']==1 and kabari(f"⚠️ Reels Deutscheasy ({q['id']}) gagal tayang, akan dicoba lagi: "+bersih(r.json().get('error',{}).get('message',''))[:200]);return False
+    l=''
     try: l=_get(r.json()['id'],fields='permalink').get('permalink','')
     except Exception as x: log('tautan',type(x).__name__)
-    print('Reels tayang',l);kabari('📸 Reels Deutscheasy sudah tayang\n'+l)
+    print('Reels tayang',q['id'],l);kabari('📸 Reels Deutscheasy sudah tayang\n'+l);return True
+def terbitkan(paksa=False):
+    """terbitkan semua yang sudah waktunya. Jadwal GitHub sering telat 5-10 jam, jadi proses yang datang lebih awal menunggu sampai jamnya (TUNGGU = menit maksimal)"""
+    Q=antrean();batas=float(ENV('TUNGGU') or 0)*60
+    if not Q: print('tidak ada Reels yang antre');return
+    dekat=min(map(sisa,Q))
+    if 0<dekat<=batas and not paksa:
+        print(f'menunggu {dekat/60:.0f} menit sampai jam tayang',flush=True);time.sleep(dekat+5);subprocess.run(['git','pull','-q','--rebase','origin','main'],cwd=HERE);Q=antrean()
+    siap=[q for q in Q if paksa or sisa(q)<=0]
+    if not siap: print('belum waktunya');return
+    gagal=[q for q in siap if not terbit_satu(q)];simpan([q for q in Q if q not in siap]+gagal)
+    if gagal: sys.exit(1)
 def unggah(video,ep,no):
     """-> catatan untuk Telegram, jumlah yang berhasil"""
     C=[];n=0;H=ENV('HANYA')

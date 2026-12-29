@@ -2,10 +2,10 @@ name: Deutscheasy Sosmed
 
 on:
   schedule:
-    # terbitkan Reels yang antre (dibuat saat video selesai). Jadwal cadangan tidak berbuat apa-apa kalau sudah tayang.
-    - cron: '1 12 * * *'    # 19:01 WIB
-    - cron: '23 12 * * *'   # 19:23 WIB (cadangan)
-    - cron: '7 14 * * *'    # 21:07 WIB (cadangan)
+    # Jadwal GitHub di repo ini biasa telat 5-10 jam. Karena itu dijalankan sering: yang datang kurang dari 150 menit
+    # sebelum jam tayang menunggu sampai pukul 19:00 WIB, yang lain langsung selesai (sekitar 20 detik).
+    - cron: '11,41 21-23 * * *'   # 04:11-06:41 WIB
+    - cron: '11,41 0-14 * * *'    # 07:11-21:41 WIB
   workflow_dispatch:
     inputs:
       aksi:
@@ -20,19 +20,22 @@ on:
       hanya:
         description: 'untuk aksi unggah: kosong = semua, yt = YouTube saja, ig = Instagram saja'
         default: ''
+      sekarang:
+        description: 'untuk aksi unggah: isi 1 supaya Reels langsung tayang'
+        default: ''
 
 permissions:
   contents: write
   actions: read
 
 concurrency:
-  group: deutscheasy-sosmed
+  group: deutscheasy-sosmed-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
   jalan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -45,6 +48,8 @@ jobs:
           CODE: ${{ inputs.code }}
           RUN: ${{ inputs.run }}
           HANYA: ${{ inputs.hanya }}
+          SEKARANG: ${{ inputs.sekarang }}
+          TUNGGU: ${{ github.event_name == 'schedule' && '150' || '0' }}
           GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

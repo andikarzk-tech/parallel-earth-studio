@@ -2,10 +2,12 @@ name: Deutscheasy Harian
 
 on:
   schedule:
-    # 1 video Doni 3D per hari ke Telegram (render sekitar 20 menit). Dua jadwal cadangan dilewati kalau video hari ini sudah terkirim.
-    - cron: '13 8 * * *'    # 15:13 WIB
-    - cron: '21 9 * * *'    # 16:21 WIB (cadangan)
-    - cron: '29 10 * * *'   # 17:29 WIB (cadangan)
+    # 1 video Doni 3D per hari (render sekitar 20 menit). Jadwal GitHub di sini biasa telat 5-10 jam, jadi dimulai dini hari
+    # supaya video siap jauh sebelum 19:00 WIB. Jadwal berikutnya dilewati kalau video hari ini sudah terkirim.
+    - cron: '13 17 * * *'   # 00:13 WIB
+    - cron: '21 20 * * *'   # 03:21 WIB (cadangan)
+    - cron: '29 23 * * *'   # 06:29 WIB (cadangan)
+    - cron: '37 2 * * *'    # 09:37 WIB (cadangan)
   workflow_dispatch:
     inputs:
       mode:
