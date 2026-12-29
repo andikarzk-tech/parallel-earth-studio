@@ -117,5 +117,12 @@
   "fitur": null,
   "hook": "POV: Sahabatmu kirim link undangan nikah",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-30",
+  "format": "fitur",
+  "fitur": "amplop",
+  "hook": "Terima kado pernikahan jadi lebih praktis",
+  "writer": "gemini"
  }
 ]
