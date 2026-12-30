@@ -164,12 +164,16 @@ def jalan():
                 if s>0: print('menunggu',round(s/60),'menit',flush=True);time.sleep(s+3)
             elif not _segar(): print('youtube: izin belum ada');continue
             v=video(e);catat(ide,k,'sedang diproses')
-            l=yt_unggah(v,e,t) if k=='youtube' else fb_unggah(v,e,H) if k=='facebook' else ig_unggah(v,e,I);catat(ide,k,l);print(ide,k,l);kabari(f"✅ Ibel & Abel · {e['judul']}\n{k.capitalize()}: {l}")
+            l=yt_unggah(v,e,t) if k=='youtube' else fb_unggah(v,e,H) if k=='facebook' else ig_unggah(v,e,I);catat(ide,k,l);print(ide,k,l);kabari(f"{'🗓️ Terjadwal' if k=='youtube' and t>kini()+datetime.timedelta(minutes=20) else '✅ Tayang'} · {e['judul']}\n{k.capitalize()}: {l}"+(f"\nTayang otomatis {t:%d/%m %H:%M} WIB" if k=='youtube' and t>kini()+datetime.timedelta(minutes=20) else ''))
         except Exception as x: gagal+=1;log(ide,k,x);kabari(f"⚠️ Ibel & Abel · {k} gagal: {bersih(x)[:200]}\nCek dulu apakah sudah tayang sebelum mengulang.")
     if gagal: sys.exit(1)
 def cek():
     try: print('YouTube:',yt_channel(yt_token())[1] if _segar() else 'izin belum ada')
     except Exception as x: log('YouTube:',x)
+    V=[e['hasil']['youtube'].split('/')[-1] for e in baca() if str(e.get('hasil',{}).get('youtube','')).startswith('http')]
+    if V and _segar():
+        for v in requests.get('https://www.googleapis.com/youtube/v3/videos',params=dict(part='snippet,status,contentDetails,processingDetails',id=','.join(V[-20:])),headers={'Authorization':'Bearer '+yt_token()},timeout=30).json().get('items',[]):
+            t=v['status'];print('Video YT:',v['snippet']['title'],'|',t.get('uploadStatus'),'|',t.get('privacyStatus'),'| tayang',t.get('publishAt','-'),'| anak',t.get('madeForKids'),'| AI',t.get('containsSyntheticMedia'),'|',v['contentDetails'].get('duration'),v['contentDetails'].get('definition'),'| proses',v.get('processingDetails',{}).get('processingStatus'),'| ditolak',t.get('rejectionReason') or t.get('failureReason') or '-')
     for n,t in(('Facebook',FB),('Instagram',META)): print(f'Izin token {n}:',', '.join(sorted(p['permission'] for p in _get('me/permissions',t).get('data',[]) if p.get('status')=='granted')) if t else 'token belum ada')
     H,I,C=meta();print('Halaman Facebook:','TERHUBUNG' if H else 'belum terjangkau');print('Instagram @'+NAMA+':','TERHUBUNG' if I else 'belum terjangkau')
     for x in C: log(' -',x)
