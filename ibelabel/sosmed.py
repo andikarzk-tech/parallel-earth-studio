@@ -48,7 +48,7 @@ def izin():
     if kode: print('::add-mask::'+kode,flush=True)
     if not kode:
         u='https://accounts.google.com/o/oauth2/v2/auth?'+urllib.parse.urlencode(dict(client_id=YT_ID,redirect_uri=PENGALIH,response_type='code',scope=IZIN,access_type='offline',prompt='consent select_account'))
-        kabari('🔑 Izin upload YouTube untuk IBEL & ABEL\n\n1) Buka link di bawah, pilih akun Google, lalu pilih channel IBEL & ABEL, klik Izinkan.\n2) Setelah pindah halaman, salin seluruh alamat halamannya.\n3) Buka https://github.com/andikarzk-tech/parallel-earth-studio/actions/workflows/ibelabel-sosmed.yml , tekan Run workflow, isi aksi: izin, tempel alamat tadi di kolom code, lalu Run. Kodenya hanya berlaku beberapa menit. Jangan kirim alamat itu ke chat mana pun.\n\n'+u);print('link izin dikirim ke Telegram');return
+        kabari('🔑 Izin upload YouTube untuk IBEL & ABEL\n\n1) Buka link di bawah, pilih akun Google, lalu pilih channel IBEL & ABEL, klik Izinkan.\n2) Setelah pindah halaman, salin seluruh alamat halamannya.\n3) Buka https://github.com/andikarzk-tech/parallel-earth-studio/actions/workflows/ibelabel-sosmed.yml , tekan Run workflow, pilih izin, tempel alamat tadi di kolom code, lalu Run. Kodenya hanya berlaku beberapa menit. Jangan kirim alamat itu ke chat mana pun.\n\n'+u);print('link izin dikirim ke Telegram');return
     kode=urllib.parse.unquote(kode.split('code=')[-1].split('&')[0]);print('::add-mask::'+kode,flush=True);r=requests.post('https://oauth2.googleapis.com/token',timeout=30,data=dict(code=kode,client_id=YT_ID,client_secret=YT_RAHASIA,redirect_uri=PENGALIH,grant_type='authorization_code'))
     if not r.ok or not r.json().get('refresh_token'): log('kode ditolak',r.json().get('error_description') or r.json().get('error') or 'tanpa refresh token');sys.exit(1)
     RAHASIA.update((r.json()['access_token'],r.json()['refresh_token']));c,n=yt_channel(r.json()['access_token'])
@@ -152,4 +152,4 @@ def cek():
     if not META: print('Meta: token belum ada');return
     print('Izin token Meta:',', '.join(sorted(p['permission'] for p in _get('me/permissions').get('data',[]) if p.get('status')=='granted')));H,I,C=meta();print('Halaman Facebook:','TERHUBUNG' if H else 'belum terjangkau');print('Instagram @'+NAMA+':','TERHUBUNG' if I else 'belum terjangkau')
     for x in C: log(' -',x)
-if __name__=='__main__': dict(cek=cek,izin=izin,jalan=jalan)[sys.argv[1]]()
+if __name__=='__main__': dict(cek=cek,izin=izin,jalan=jalan)[sys.argv[1].strip().lower()]()

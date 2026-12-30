@@ -8,8 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       aksi:
-        description: 'cek, izin, atau jalan'
-        default: 'cek'
+        description: 'yang dikerjakan'
+        type: choice
+        options: [izin, cek, jalan]
+        default: 'izin'
       code:
         description: 'untuk aksi izin: kode dari Google (kosong = minta link)'
         default: ''
