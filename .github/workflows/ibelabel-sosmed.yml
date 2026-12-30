@@ -1,0 +1,55 @@
+name: Ibel & Abel Sosmed
+
+on:
+  schedule:
+    # tayang Rabu dan Sabtu 16:00 WIB; jadwal GitHub sering telat, jadi dicek berkali-kali
+    - cron: '17,47 22-23 * * 2,5'
+    - cron: '17,47 0-14 * * 3,6'
+  workflow_dispatch:
+    inputs:
+      aksi:
+        description: 'cek, izin, atau jalan'
+        default: 'cek'
+      code:
+        description: 'untuk aksi izin: kode dari Google (kosong = minta link)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ibelabel-sosmed
+  cancel-in-progress: false
+
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Jalankan
+        working-directory: ibelabel
+        env:
+          AKSI: ${{ inputs.aksi || 'jalan' }}
+          CODE: ${{ inputs.code }}
+          TUNGGU: ${{ github.event_name == 'schedule' && '150' || '0' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install -q requests cryptography
+          python sosmed.py "$AKSI"
+      - name: Simpan izin
+        if: always() && inputs.aksi == 'izin'
+        run: |
+          git config user.name "ibelabel-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f ibelabel/yt_izin.enc ] && git add ibelabel/yt_izin.enc
+          git diff --cached --quiet && exit 0
+          git commit -qm "ibel abel: izin youtube"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1
