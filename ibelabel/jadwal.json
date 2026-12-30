@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "id": "ibel-abel-ep01",
+  "judul": "Ibel & Abel, Episode 1: Pintu di Balik Pohon",
+  "deskripsi": "Pohon tua di halaman rumah tiba-tiba menyala. Di baliknya ada pintu kecil dengan kunci emas. Ke mana pintu itu membawa Ibel dan Abel?\n\nIkuti petualangan kakak beradik Ibel dan Abel di negeri dongeng. Episode baru setiap Rabu dan Sabtu pukul 16.00 WIB.\n\nAnimasi dan suara dibuat dengan bantuan AI.\n\n#IbelDanAbel #DongengAnak #AnimasiAnak",
+  "caption": "Pohon tua di halaman rumah tiba-tiba menyala. Di baliknya ada pintu kecil dengan kunci emas. Ke mana pintu itu membawa Ibel dan Abel?\n\nIkuti petualangan kakak beradik Ibel dan Abel di negeri dongeng. Episode baru setiap Rabu dan Sabtu pukul 16.00 WIB.\n\nAnimasi dan suara dibuat dengan bantuan AI.\n\n#IbelDanAbel #DongengAnak #AnimasiAnak",
+  "tag": [
+   "Ibel dan Abel",
+   "dongeng anak",
+   "animasi anak"
+  ],
+  "video": "https://raw.githubusercontent.com/andikarzk-tech/kit-3d-nusantara/ffa49d127c20278a49f00e8906704adb5d7e9083/ibel-abel-ep01.mp4",
+  "sha256": "8d20e33ed3608e1366bb171459bc5993e7fadf842fb14e785ee2aa6468af90e7",
+  "tayang": "2027-01-02T16:00:00+07:00",
+  "kanal": [
+   "youtube",
+   "facebook"
+  ],
+  "disetujui": true
+ }
+]
