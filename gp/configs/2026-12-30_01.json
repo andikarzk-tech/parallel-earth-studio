@@ -1,0 +1,44 @@
+{
+ "title": "Bearish CHoCH and FVG Gold Entry Model",
+ "topic": "Bearish CHoCH + FVG short",
+ "yt_title": "CHoCH + FVG | Gold Entry Model 📉 #shorts",
+ "description": "Learn the two-step bearish CHoCH and FVG entry model on gold. Here is how it forms on the chart and what backtests show.",
+ "hashtags": "#xauusd #goldtrading #priceaction #smartmoneyconcepts #forextrading #backtesting",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "choch_bear",
+   "direction": "bear",
+   "head": [
+    "STEP 1",
+    "*CHoCH*"
+   ],
+   "say": "Bearish gold entry model in two steps. Price makes a high, higher low, higher high, then closes below that low for a CHoCH.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg_bear",
+   "direction": "bear",
+   "head": [
+    "STEP 2",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "A three-candle drop leaves a Fair Value Gap. Price retests the box and continues down.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*GOLD RESEARCH*"
+   ],
+   "say": "FVG limit entries failed our backtest, PF 0.92. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "5YJFrbzTbQY"
+}
