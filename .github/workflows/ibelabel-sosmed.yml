@@ -12,9 +12,6 @@ on:
         type: choice
         options: [izin, cek, jalan]
         default: 'izin'
-      code:
-        description: 'untuk aksi izin: kode dari Google (kosong = minta link)'
-        default: ''
 
 permissions:
   contents: write

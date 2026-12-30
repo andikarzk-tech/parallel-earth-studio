@@ -1,6 +1,6 @@
 """Posting otomatis Ibel & Abel: YouTube (@ibeldanabel), Facebook (halaman Ibel & Abel), Instagram (@ibeldanabel).
 python sosmed.py cek     -> periksa izin ketiga akun, tidak memposting apa pun
-python sosmed.py izin    -> tanpa kode: kirim link izin Google ke Telegram; dengan kode di formulir GitHub: simpan izin (terenkripsi)
+python sosmed.py izin    -> kirim link izin Google ke Telegram, tunggu balasannya di sana, simpan izin (terenkripsi)
 python sosmed.py jalan   -> posting episode di jadwal.json yang "disetujui": true dan sudah waktunya
 Aturan: episode tanpa "disetujui": true TIDAK PERNAH diposting. Token tidak pernah dicetak (repo ini publik)."""
 import base64,datetime,hashlib,json,os,re,subprocess,sys,time,urllib.parse
@@ -42,18 +42,40 @@ def yt_token():
 def yt_channel(tok):
     d=requests.get('https://www.googleapis.com/youtube/v3/channels',params=dict(part='snippet',mine='true'),headers={'Authorization':'Bearer '+tok},timeout=30).json()
     return next(((c['id'],c['snippet']['title']) for c in d.get('items',[])),('','(tidak ada)'))
-def izin():
-    kode=''  # dibaca dari berkas acara, bukan env, supaya tidak tercetak di log publik
-    if os.path.exists(ENV('GITHUB_EVENT_PATH')): kode=((json.load(open(ENV('GITHUB_EVENT_PATH'))).get('inputs') or {}).get('code') or '').strip()
-    if kode: print('::add-mask::'+kode,flush=True)
-    if not kode:
-        u='https://accounts.google.com/o/oauth2/v2/auth?'+urllib.parse.urlencode(dict(client_id=YT_ID,redirect_uri=PENGALIH,response_type='code',scope=IZIN,access_type='offline',prompt='consent select_account'))
-        kabari('🔑 Izin upload YouTube untuk IBEL & ABEL\n\n1) Buka link di bawah, pilih akun Google, lalu pilih channel IBEL & ABEL, klik Izinkan.\n2) Setelah pindah halaman, salin seluruh alamat halamannya.\n3) Buka https://github.com/andikarzk-tech/parallel-earth-studio/actions/workflows/ibelabel-sosmed.yml , tekan Run workflow, pilih izin, tempel alamat tadi di kolom code, lalu Run. Kodenya hanya berlaku beberapa menit. Jangan kirim alamat itu ke chat mana pun.\n\n'+u);print('link izin dikirim ke Telegram');return
-    kode=urllib.parse.unquote(kode.split('code=')[-1].split('&')[0]);print('::add-mask::'+kode,flush=True);r=requests.post('https://oauth2.googleapis.com/token',timeout=30,data=dict(code=kode,client_id=YT_ID,client_secret=YT_RAHASIA,redirect_uri=PENGALIH,grant_type='authorization_code'))
-    if not r.ok or not r.json().get('refresh_token'): log('kode ditolak',r.json().get('error_description') or r.json().get('error') or 'tanpa refresh token');sys.exit(1)
+def _tukar(kode):
+    """tukar kode Google jadi izin tersimpan -> '' kalau berhasil, atau alasan gagal"""
+    kode=urllib.parse.unquote(kode.split('code=')[-1].split('&')[0]).strip();print('::add-mask::'+kode,flush=True)
+    r=requests.post('https://oauth2.googleapis.com/token',timeout=30,data=dict(code=kode,client_id=YT_ID,client_secret=YT_RAHASIA,redirect_uri=PENGALIH,grant_type='authorization_code'))
+    if not r.ok or not r.json().get('refresh_token'): return 'kode ditolak Google: '+str(r.json().get('error_description') or r.json().get('error') or 'tanpa refresh token')
     RAHASIA.update((r.json()['access_token'],r.json()['refresh_token']));c,n=yt_channel(r.json()['access_token'])
-    if c!=CHANNEL: log('SALAH CHANNEL:',n,'- ulangi dan pilih Ibel & Abel');sys.exit(1)
-    open(KUNCI,'wb').write(_f().encrypt(r.json()['refresh_token'].encode()));kabari('✅ Izin YouTube Ibel & Abel sudah tersimpan.');print('izin tersimpan untuk',n)
+    if c!=CHANNEL: return 'salah channel ('+n+'), harus Ibel & Abel'
+    open(KUNCI,'wb').write(_f().encrypt(r.json()['refresh_token'].encode()));kabari('✅ Izin YouTube Ibel & Abel sudah tersimpan.');print('izin tersimpan untuk',n);return ''
+def _cid():
+    f=os.path.join(HERE,'..','telegram_chat_id.txt');return ENV('TELEGRAM_CHAT_ID') or (open(f).read().strip() if os.path.exists(f) else '')
+def izin():
+    """kirim link Google ke Telegram, lalu tunggu balasan berisi alamat hasil izin di chat bot yang sama (hanya dari pemilik)"""
+    B=f'https://api.telegram.org/bot{TG}/';mulai=time.time();batas=mulai+float(ENV('IZIN_MENIT') or 25)*60;lihat=set();cid=_cid()
+    try: d=requests.get(B+'getUpdates',params=dict(timeout=0),timeout=30).json()
+    except requests.RequestException as x: log('telegram',type(x).__name__);sys.exit(1)
+    if not d.get('ok'): log('bot tidak bisa membaca pesan:',d.get('description'));sys.exit(1)
+    lihat|={u['update_id'] for u in d['result']}
+    u='https://accounts.google.com/o/oauth2/v2/auth?'+urllib.parse.urlencode(dict(client_id=YT_ID,redirect_uri=PENGALIH,response_type='code',scope=IZIN,access_type='offline',prompt='consent select_account'))
+    kabari('🔑 Izin upload YouTube untuk IBEL & ABEL\n\n1) Buka link di bawah, pilih akun Google, lalu pilih channel IBEL & ABEL, klik Izinkan.\n2) Setelah pindah halaman, salin seluruh alamat halamannya.\n3) Tempel dan kirim alamat itu DI SINI, sebagai balasan ke bot ini. Saya menunggu 25 menit, dan pesannya langsung saya hapus setelah dibaca.\n\n'+u);print('link izin dikirim, menunggu balasan di Telegram',flush=True)
+    while time.time()<batas:
+        try: d=requests.get(B+'getUpdates',params=dict(timeout=20,offset=max(lihat)+1 if lihat else None),timeout=40).json()
+        except requests.RequestException as x: log('telegram',type(x).__name__);time.sleep(5);continue
+        if not d.get('ok'): log('telegram:',d.get('description'));time.sleep(8);continue
+        for q in d['result']:
+            if q['update_id'] in lihat: continue
+            lihat.add(q['update_id']);m=q.get('message') or {};t=m.get('text') or ''
+            if str((m.get('chat') or {}).get('id'))!=cid or 'code=' not in t: continue
+            print('::add-mask::'+t.replace('\n',' '),flush=True)
+            try: requests.post(B+'deleteMessage',timeout=30,data=dict(chat_id=cid,message_id=m['message_id']))
+            except requests.RequestException: pass
+            g=_tukar(t)
+            if not g: return
+            log(g);kabari('⚠️ Belum berhasil: '+g+'.\nBuka lagi link izin di atas, lalu kirim alamat barunya di sini.')
+    print('waktu tunggu habis');kabari('⌛ Waktu tunggu izin YouTube Ibel & Abel habis. Minta Claude mengirim link lagi.');sys.exit(1)
 def yt_unggah(video,e,t):
     tok=yt_token();c,n=yt_channel(tok)
     if c!=CHANNEL: raise RuntimeError('izin ini untuk channel lain: '+n)
