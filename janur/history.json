@@ -124,5 +124,12 @@
   "fitur": "amplop",
   "hook": "Terima kado pernikahan jadi lebih praktis",
   "writer": "gemini"
+ },
+ {
+  "date": "2026-12-31",
+  "format": "pilih_tema",
+  "fitur": null,
+  "hook": "Bingung pilih desain undangan untuk hari bahagiamu?",
+  "writer": "gemini"
  }
 ]
