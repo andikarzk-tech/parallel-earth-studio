@@ -6,14 +6,15 @@ Aturan: episode tanpa "disetujui": true TIDAK PERNAH diposting. Token tidak pern
 import base64,datetime,hashlib,json,os,re,subprocess,sys,time,urllib.parse
 import requests
 HERE=os.path.dirname(os.path.abspath(__file__));ENV=lambda k:os.environ.get(k,'').strip()
-YT_ID,YT_RAHASIA,META,TG=ENV('YT_CLIENT_ID'),ENV('YT_CLIENT_SECRET'),ENV('IBEL_META_TOKEN') or ENV('IG_ACCESS_TOKEN'),ENV('TELEGRAM_BOT_TOKEN')
-CHANNEL='UCAUhhqfet8qo3fzWxIgxwrg';NAMA='ibeldanabel';BISNIS='1352143347985363';G='https://graph.facebook.com/v23.0'
+YT_ID,YT_RAHASIA,META,TG=ENV('YT_CLIENT_ID'),ENV('YT_CLIENT_SECRET'),ENV('IG_ACCESS_TOKEN'),ENV('TELEGRAM_BOT_TOKEN')
+FB=ENV('IBEL_META_TOKEN')  # token khusus halaman Facebook (aplikasi Deutscheasy Bot, sudah Live); Instagram tetap memakai META
+CHANNEL='UCAUhhqfet8qo3fzWxIgxwrg';NAMA='ibeldanabel';HALAMAN='1566037036596712';BISNIS='1352143347985363';G='https://graph.facebook.com/v23.0'
 KUNCI=os.path.join(HERE,'yt_izin.enc');JADWAL=os.path.join(HERE,'jadwal.json');PENGALIH='https://developers.google.com/oauthplayground'
 IZIN='https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly'
 WIB=datetime.timezone(datetime.timedelta(hours=7));kini=lambda:datetime.datetime.now(WIB);RAHASIA=set()
 def bersih(s):
     s=str(s)
-    for r in(YT_RAHASIA,META,TG,_segar(),*RAHASIA):
+    for r in(YT_RAHASIA,META,FB,TG,_segar(),*RAHASIA):
         if r: s=s.replace(r,'***')
     return re.sub(r'(access_token|refresh_token|code)=[^&\s"]+',r'\1=***',s)
 log=lambda *a:print(*[bersih(x) for x in a],flush=True)
@@ -92,16 +93,14 @@ def _get(p,tok=None,**k): return requests.get(f'{G}/{p}',params=dict(k,access_to
 def meta():
     """-> (halaman {id,token}, id Instagram, catatan)"""
     H=None;I=None;C=[]
-    for p in('me/accounts','me/assigned_pages',BISNIS+'/owned_pages'):
-        d=_get(p,fields='id,name,username,access_token,tasks,instagram_business_account{id,username}',limit=100)
+    for p in('me/accounts','me/assigned_pages') if FB else ():
+        d=_get(p,FB,fields='id,name,username,access_token,tasks',limit=100)
         if 'error' in d: C.append(f"{p.split('/')[-1]}: {d['error'].get('message','')[:110]}");continue
         for x in d.get('data',[]):
             if x.get('access_token'): RAHASIA.add(x['access_token'])
-            a=x.get('instagram_business_account') or {};C.append(f"{p.split('/')[-1]}: {x.get('name')} tugas={','.join(x.get('tasks',[])) or '-'} ig=@{a.get('username','-')}")
-            if x.get('username','').lower()==NAMA or x.get('name','').strip().lower()=='ibel & abel':
-                if x.get('access_token'): H=dict(id=x['id'],token=x['access_token'])
-                if a.get('username','').lower()==NAMA: I=a['id']
-    for p in(BISNIS+'/owned_instagram_accounts',BISNIS+'/instagram_accounts','me/assigned_instagram_accounts'):
+            C.append(f"{p.split('/')[-1]}: {x.get('name')} tugas={','.join(x.get('tasks',[])) or '-'}")
+            if x['id']==HALAMAN and x.get('access_token'): H=dict(id=x['id'],token=x['access_token'])
+    for p in('me/assigned_instagram_accounts',BISNIS+'/owned_instagram_accounts',BISNIS+'/instagram_accounts') if META else ():
         for x in _get(p,fields='id,username',limit=100).get('data',[]):
             if x.get('username','').lower()==NAMA: I=I or x['id']
     return H,I,C
@@ -171,7 +170,7 @@ def jalan():
 def cek():
     try: print('YouTube:',yt_channel(yt_token())[1] if _segar() else 'izin belum ada')
     except Exception as x: log('YouTube:',x)
-    if not META: print('Meta: token belum ada');return
-    print('Izin token Meta:',', '.join(sorted(p['permission'] for p in _get('me/permissions').get('data',[]) if p.get('status')=='granted')));H,I,C=meta();print('Halaman Facebook:','TERHUBUNG' if H else 'belum terjangkau');print('Instagram @'+NAMA+':','TERHUBUNG' if I else 'belum terjangkau')
+    for n,t in(('Facebook',FB),('Instagram',META)): print(f'Izin token {n}:',', '.join(sorted(p['permission'] for p in _get('me/permissions',t).get('data',[]) if p.get('status')=='granted')) if t else 'token belum ada')
+    H,I,C=meta();print('Halaman Facebook:','TERHUBUNG' if H else 'belum terjangkau');print('Instagram @'+NAMA+':','TERHUBUNG' if I else 'belum terjangkau')
     for x in C: log(' -',x)
 if __name__=='__main__': dict(cek=cek,izin=izin,jalan=jalan)[sys.argv[1].strip().lower()]()
