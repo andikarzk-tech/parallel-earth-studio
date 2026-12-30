@@ -16,6 +16,9 @@
    "youtube",
    "facebook"
   ],
-  "disetujui": true
+  "disetujui": true,
+  "hasil": {
+   "youtube": "sedang diproses"
+  }
  }
 ]
