@@ -1,0 +1,80 @@
+{
+ "title": "When Someone Asks For Just One Bite",
+ "description": "Sharing food sounds great until you see the size of their bite. Do you share your food or protect it at all costs?",
+ "hashtags": "#shorts #relatable #funny #foodmemes #bigheadlife #comedy #animation",
+ "scenes": [
+  {
+   "setting": "bright cozy dining room",
+   "expression": "happy",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "Best moment of the day",
+   "say": "Finally my favorite meal is ready. I have been waiting six hours for this exact moment."
+  },
+  {
+   "setting": "bright cozy dining room",
+   "expression": "confused",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "Danger approaches",
+   "say": "Suddenly my friend sits down next to me and asks for just one tiny bite."
+  },
+  {
+   "setting": "bright cozy dining room",
+   "expression": "smug",
+   "action": "shrug",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "Mistakes were made",
+   "say": "I say sure go ahead and take a little taste. What could possibly go wrong?"
+  },
+  {
+   "setting": "bright cozy dining room",
+   "expression": "shock",
+   "action": "fall",
+   "other": "friend",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "food",
+   "sign": "",
+   "caption": "That is not one bite",
+   "say": "Bro opens his mouth like an alligator and unhinges his entire jaw!"
+  },
+  {
+   "setting": "bright cozy dining room",
+   "expression": "cry",
+   "action": "idle",
+   "other": "friend",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "food",
+   "sign": "",
+   "caption": "Half the plate vanished",
+   "say": "Three quarters of my burger disappeared in one second. He did not even chew."
+  },
+  {
+   "setting": "bright cozy dining room",
+   "expression": "angry",
+   "action": "point",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "FOOD INVOICE: $20",
+   "caption": "Sending the bill",
+   "say": "I am charging you fifty percent on payment apps right now. Tag a friend who eats like this!"
+  }
+ ],
+ "voice": "am_puck"
+}

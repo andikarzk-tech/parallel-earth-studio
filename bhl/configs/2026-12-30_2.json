@@ -1,0 +1,80 @@
+{
+ "title": "Sneaking a Snack at 3 AM",
+ "description": "Why is every snack wrapper louder than a jet engine in the middle of the night? What is your go-to midnight snack?",
+ "hashtags": "#shorts #relatable #funny #midnightmemes #bigheadlife #animation #comedy",
+ "scenes": [
+  {
+   "setting": "dark kitchen at night",
+   "expression": "sleepy",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Mission impossible begins",
+   "say": "It is three in the morning and my stomach is screaming for food."
+  },
+  {
+   "setting": "dark kitchen at night",
+   "expression": "panic",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "food",
+   "sign": "",
+   "caption": "Loudest bag in history",
+   "say": "I barely touch a chip bag and it sounds like a thunderstorm inside the house."
+  },
+  {
+   "setting": "dark kitchen at night",
+   "expression": "shock",
+   "action": "jump",
+   "other": "cat",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "The auditor arrives",
+   "say": "I drop one tiny spoon. The shockwave wakes up the entire neighborhood."
+  },
+  {
+   "setting": "dark kitchen at night",
+   "expression": "panic",
+   "action": "run",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "food",
+   "sign": "",
+   "caption": "The final countdown",
+   "say": "I put the plate in the microwave. One second left. Gotta stop it fast!"
+  },
+  {
+   "setting": "dark kitchen at night",
+   "expression": "cry",
+   "action": "facepalm",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "Caught in 4K",
+   "say": "BEEP BEEP BEEP! The kitchen lights flash on instantly."
+  },
+  {
+   "setting": "dark kitchen at night",
+   "expression": "smug",
+   "action": "talk",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "idea",
+   "prop": "food",
+   "sign": "",
+   "caption": "Smooth recovery",
+   "say": "I look mom dead in the eye and offer her half. Tag someone who gets hungry at night!"
+  }
+ ],
+ "voice": "am_puck"
+}
