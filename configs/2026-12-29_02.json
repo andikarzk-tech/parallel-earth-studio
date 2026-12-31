@@ -1717,5 +1717,10 @@
  "min_seconds": 0,
  "look": "pov",
  "yt_id": "xKg-QYdP334",
- "publish_at": "2026-12-30T07:00"
+ "publish_at": "2026-12-30T07:00",
+ "stats": {
+  "views": 29,
+  "published": "2026-12-30T00:00:04",
+  "checked": "2026-12-30T23:49"
+ }
 }
