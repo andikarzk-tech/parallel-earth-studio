@@ -131,5 +131,12 @@
   "fitur": null,
   "hook": "Bingung pilih desain undangan untuk hari bahagiamu?",
   "writer": "gemini"
+ },
+ {
+  "date": "2027-01-01",
+  "format": "tips",
+  "fitur": null,
+  "hook": "Rahasia sebar undangan nikah tanpa drama",
+  "writer": "gemini"
  }
 ]
