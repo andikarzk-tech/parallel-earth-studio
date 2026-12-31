@@ -1,0 +1,44 @@
+{
+ "title": "Order Block Mitigation Strategy",
+ "topic": "Order block mitigation entry",
+ "yt_title": "Order Block Mitigation | Gold Entry Model 📈 #shorts",
+ "description": "A look at the Order Block mitigation entry model on XAUUSD. Testing shows why this structure often fails when traded alone.",
+ "hashtags": "#goldtrading #xauusd #backtesting #smartmoney #forex #tradingstrategy #goldenpips",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*ORDER BLOCK*"
+   ],
+   "say": "Gold entry model in one step. Identify the last down candle before a strong bullish move. This is your order block.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "ob",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*MITIGATION*"
+   ],
+   "say": "Wait for price to return and touch the order block box. Backtest shows FVG and order block entries alone lost money, with a profit factor of zero point seven eight. Not financial advice.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Golden Pips tests ideas on 9.7 years of data. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "cf0RCzdD2Is"
+}

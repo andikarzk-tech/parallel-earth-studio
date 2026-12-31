@@ -60,3 +60,4 @@ Seasonality: is there a best hour to trade gold?
 BOS + order block entry
 Sell-side sweep into fair value gap
 Bearish CHoCH + FVG short
+Order block mitigation entry
