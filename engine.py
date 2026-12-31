@@ -2301,6 +2301,35 @@ def sfx_track(n, starts, kinds, scenes=None):
     return out
 
 
+GENERIC = {'slow', 'motion', 'animation', 'animated', 'video', 'footage', 'background', 'timelapse', 'time', 'lapse', 'cinematic',
+           'close', 'closeup', 'view', 'aerial', 'drone', 'shot', 'scene', 'loop', 'abstract', 'beautiful', 'real', 'realistic', 'huge',
+           'giant', 'massive', 'big', 'small', 'tiny', 'many', 'flying', 'falling', 'moving', 'glowing', 'burning', 'night', 'day',
+           'dark', 'bright', 'from', 'with', 'into', 'over', 'under', 'the', 'and', 'for', 'of', 'in', 'on', 'a', 'an'}
+
+
+def _stem(w):
+    w = w.lower().strip(" .,'\"")
+    for suf in ('ies', 'es', 's'):
+        if len(w) > 4 and w.endswith(suf):
+            return w[:-len(suf)] + ('y' if suf == 'ies' else '')
+    return w
+
+
+def relevant(hits, q):
+    """Keep stock hits whose tags name the SUBJECT of the query (its first specific word), best matches first."""
+    words = [_stem(w) for w in re.findall(r"[A-Za-z]+", q) if w.lower() not in GENERIC and len(w) > 2]
+    if not words:
+        return hits
+    subject = words[0]
+    scored = []
+    for h in hits:
+        tags = {_stem(t) for t in re.split(r'[,\s]+', str(h.get('tags', ''))) if t}
+        if subject in tags:
+            scored.append((sum(w in tags for w in words), h))
+    scored.sort(key=lambda x: -x[0])
+    return [h for _, h in scored]
+
+
 def pixabay_pick(key, q, used, vtype='film'):
     import requests
     r = requests.get('https://pixabay.com/api/videos/', timeout=30,
@@ -2309,9 +2338,10 @@ def pixabay_pick(key, q, used, vtype='film'):
     if not hits:
         r = requests.get('https://pixabay.com/api/videos/', timeout=30, params={'key': key, 'q': ' '.join(q.split()[:2]), 'per_page': 20, 'safesearch': 'true'})
         hits = [h for h in r.json().get('hits', []) if h['id'] not in used and h.get('duration', 0) >= 4]
+    hits = relevant(hits, q)   # tags must contain the subject of the query ("birds flying" never returns an aeroplane)
     if not hits:
         return None, None
-    h = random.Random(q).choice(hits[:6])
+    h = random.Random(q).choice(hits[:4])
     vids = h.get('videos', {})
     for size in ('medium', 'large', 'small', 'tiny'):
         v = vids.get(size) or {}
@@ -2330,7 +2360,7 @@ def pixabay_image(key, q, used):
         for qq in (q, ' '.join(q.split()[:2])):
             r = requests.get('https://pixabay.com/api/', timeout=30,
                              params={'key': key, 'q': qq[:100], 'image_type': 'photo', 'per_page': 20, 'safesearch': 'true', **params})
-            hits = [h for h in r.json().get('hits', []) if h['id'] not in used and h.get('largeImageURL')]
+            hits = relevant([h for h in r.json().get('hits', []) if h['id'] not in used and h.get('largeImageURL')], q)
             if hits:
                 h = random.Random(q).choice(hits[:6])
                 return h['id'], h['largeImageURL']

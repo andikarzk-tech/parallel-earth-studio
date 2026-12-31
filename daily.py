@@ -785,9 +785,14 @@ def route_scenes(scenes, event, max_3d=4):
         say = str(sc.get('say', ''))
         src = str(sc.get('src', '')).lower()
         if src not in ('3d', 'footage', 'art'):
-            src = '3d' if (shows.search(say) and not NOT_3D.search(say)) else 'footage'
-        if src == '3d' and (NOT_3D.search(say) or n3 >= max_3d):
             src = 'footage'
+        # 3D only when the line literally describes what the kit animates for this event (Gemini's choice is not enough:
+        # "birds fall" became a backyard with a tree because the kit has no falling birds)
+        ok3d = bool(shows.search(say)) and not NOT_3D.search(say) and n3 < max_3d
+        if src == '3d' and not ok3d:
+            src = 'footage'
+        elif src != '3d' and ok3d and not sc.get('bg') and not sc.get('art'):
+            src = '3d'
         sc['src'] = src
         n3 += src == '3d'
     return scenes
