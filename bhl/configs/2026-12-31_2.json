@@ -1,0 +1,56 @@
+{
+ "title": "When You Try to Open the USB Drive the Right Way",
+ "description": "It always takes at least three tries. Tag someone who flips it forever!",
+ "hashtags": "#shorts #relatable #funny #tech #animation #humor #bigheadlife",
+ "scenes": [
+  {
+   "setting": "desk with a computer tower in a messy room",
+   "expression": "confused",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "laptop",
+   "sign": "",
+   "caption": "NEVER FITS FIRST TRY",
+   "say": "Plugging in a USB should not be a puzzle."
+  },
+  {
+   "setting": "desk with a computer tower in a messy room",
+   "expression": "angry",
+   "action": "type",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "FLIPPED IT TWICE",
+   "say": "I tried side A, it didn't fit."
+  },
+  {
+   "setting": "desk with a computer tower in a messy room",
+   "expression": "shock",
+   "action": "shrug",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "sparkle",
+   "prop": "none",
+   "sign": "",
+   "caption": "QUANTUM MECHANICS",
+   "say": "I tried side B, it still didn't fit."
+  },
+  {
+   "setting": "desk with a computer tower in a messy room",
+   "expression": "happy",
+   "action": "celebrate",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "stars",
+   "prop": "none",
+   "sign": "",
+   "caption": "FOURTH DIMENSION",
+   "say": "I flipped it back and finally it worked."
+  }
+ ],
+ "voice": "am_puck"
+}

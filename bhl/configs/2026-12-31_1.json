@@ -1,0 +1,56 @@
+{
+ "title": "When You Hear the Delivery Guy Walking Past",
+ "description": "Waiting for a package is an extreme sport. Tag someone who stalks their tracking map!",
+ "hashtags": "#shorts #relatable #funny #delivery #animation #humor #bigheadlife",
+ "scenes": [
+  {
+   "setting": "living room couch near a front window during daytime",
+   "expression": "shock",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "HE STOPPED AT MY DOOR",
+   "say": "My package said out for delivery."
+  },
+  {
+   "setting": "living room couch near a front window during daytime",
+   "expression": "panic",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "LISTENING FOR FOOTSTEPS",
+   "say": "Then I heard heavy footsteps right outside."
+  },
+  {
+   "setting": "living room couch near a front window during daytime",
+   "expression": "smug",
+   "action": "point",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "READY TO POUNCE",
+   "say": "I got up instantly to open the door."
+  },
+  {
+   "setting": "living room hallway near the front door",
+   "expression": "sad",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "confused",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "THEY WALKED AWAY",
+   "say": "They walked to the neighbor's house instead."
+  }
+ ],
+ "voice": "am_puck"
+}
