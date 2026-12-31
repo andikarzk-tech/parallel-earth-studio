@@ -2436,8 +2436,8 @@ def sim3d_backgrounds(cfg, scenes, frames, starts, work, log=print):
                 _SIM_SERVER[0] = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=SIM_DIR,
                                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 time.sleep(1.5)
-    body = [j for j, sc in enumerate(scenes) if str(sc.get('type', '')).lower() not in ('brand', 'cta')]
-    if not body:
+    body = [j for j, sc in enumerate(scenes) if str(sc.get('type', '')).lower() not in ('brand', 'cta') and sc.get('src') == '3d']
+    if not body:   # every scene shows something the 3D street kit cannot show (space, the Sun, oceans...): footage/art only
         return []
     t_start, t_end = float(starts[body[0]]), float(starts[body[-1]] + frames[body[-1]])
     seed = int(hashlib.md5(str(cfg.get('title', '')).encode()).hexdigest()[:6], 16) % 997 + 1
@@ -2486,9 +2486,9 @@ def fetch_backgrounds(scenes, work, log=print, title='', motion=False):
         src = ai_art(prompt, pth, seed, log)
         return (pth, f'AI art ({src})') if src else (None, None)
 
-    def grab(q, base, prompt=''):
+    def grab(q, base, prompt='', prefer_art=False):
         vid = url = None
-        if motion and pkey and q:   # winner look: real moving footage first (films and CGI animation), stills only as fallback
+        if motion and pkey and q and not prefer_art:   # winner look: real moving footage first (films and CGI animation), stills only as fallback
             try:
                 vid, url = pixabay_pick(pkey, q, used, 'all')
             except Exception as e:
@@ -2532,7 +2532,7 @@ def fetch_backgrounds(scenes, work, log=print, title='', motion=False):
         if not q and not sc.get('art'):
             continue
         try:
-            pth, info = grab(q, os.path.join(work, f'bg_{i+1:02d}'), str(sc.get('art', '') or ''))
+            pth, info = grab(q, os.path.join(work, f'bg_{i+1:02d}'), str(sc.get('art', '') or ''), sc.get('src') == 'art')
             if pth:
                 sc['_bg'] = pth; log(f'  bg "{q}": {info}')
             else:

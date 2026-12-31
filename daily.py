@@ -758,6 +758,41 @@ SIM_KEYWORDS = [('moon', ['moon']), ('meteor', ['asteroid', 'meteor', 'comet', '
                 ('gravity', ['gravity', 'float', 'spinning', 'weightless'])]
 
 
+# The 3D kit only shows ONE event happening in a backyard / street / beach. Lines about these subjects need real footage
+# or a photoreal illustration instead, or the picture contradicts the words (e.g. "the Sun turns blue" over an empty road).
+NOT_3D = re.compile(r"\b(sun|suns|star|stars|stellar|supernova|neutron|black hole|galax\w*|planet\w*|orbit\w*|space|solar system|"
+                    r"universe|cosmic|nebula|jupiter|mars|venus|mercury|saturn|pluto|uranus|neptune|moon'?s? (?:surface|crater)|"
+                    r"atmospher\w*|ozone|magnetic|core|mantle|crust|continent\w*|ocean\w*|seas?\b|globe|global|worldwide|"
+                    r"planet-wide|earth's|the earth|whole earth|entire earth|satellite\w*|radiation|ultraviolet|uv\b|nitrogen|oxygen|"
+                    r"carbon|molecule\w*|atom\w*|cell\w*|dna|brain|blood|body|lungs?|bones?|history|ancient|dinosaur\w*|"
+                    r"million|billion|trillion|percent|degrees?)\b", re.I)
+SIM_SHOWS = {   # words that mean the line describes exactly what the 3D event animates
+    'gravity': r'float|drift|weightless|fly away|lift off|rise into', 'vanish': r'vanish|disappear|gone|pop',
+    'flood': r'flood|water rises|rising water|waves?|tide|under water|submerge', 'quake': r'shake|crack|quake|collapse|tremble|split',
+    'meteor': r'meteor|fireball|asteroid|crash|impact|explode', 'darkness': r'dark|black sky|night|stars come out|pitch',
+    'freeze': r'freez|frozen|ice|snow|frost', 'heat': r'melt|fire|burn|heat|scorch|smoke|sweat', 'storm': r'wind|storm|lightning|blow|gust|rain',
+    'moon': r'moon|tide', 'giant': r'giant|huge|grows?|towering|enormous', 'shrink': r'shrink|tiny|small'}
+
+
+def route_scenes(scenes, event, max_3d=4):
+    """Decide per scene where its picture comes from: '3d' (kit), 'footage' (moving stock video) or 'art'.
+    Gemini's own choice ('src') wins when it is valid; it is overruled to footage when the line is about a subject the kit cannot show."""
+    shows = re.compile(SIM_SHOWS.get(event, r'$^'), re.I)
+    n3 = 0
+    for sc in scenes:
+        if str(sc.get('type', '')).lower() in ('brand', 'cta'):
+            continue
+        say = str(sc.get('say', ''))
+        src = str(sc.get('src', '')).lower()
+        if src not in ('3d', 'footage', 'art'):
+            src = '3d' if (shows.search(say) and not NOT_3D.search(say)) else 'footage'
+        if src == '3d' and (NOT_3D.search(say) or n3 >= max_3d):
+            src = 'footage'
+        sc['src'] = src
+        n3 += src == '3d'
+    return scenes
+
+
 def apply_look(cfg):
     """Winner layout: full-screen realistic scene, question on top, timer, no HUD/mascots until the end, no CTA card."""
     cfg['look'] = 'pov'
@@ -771,6 +806,7 @@ def apply_look(cfg):
     if sim.get('event') not in SIM_EVENTS:   # Gemini forgot or invented an event: map from the title
         title_l = (cfg.get('title', '') + ' ' + cfg.get('yt_title', '')).lower()
         sim['event'] = next((ev for ev, words in SIM_KEYWORDS if any(w in title_l for w in words)), 'gravity')
+    route_scenes(cfg['scenes'], sim['event'])
     if sim.get('place') not in ('backyard', 'street', 'beach'):
         sim['place'] = 'beach' if sim['event'] in ('moon', 'flood') else 'street' if sim['event'] in ('quake', 'darkness', 'storm') else 'backyard'
     cfg['sim3d'] = sim
