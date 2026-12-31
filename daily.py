@@ -793,6 +793,10 @@ def route_scenes(scenes, event, max_3d=4):
             src = 'footage'
         elif src != '3d' and ok3d and not sc.get('bg') and not sc.get('art'):
             src = '3d'
+        # generic space wallpaper ("deep space nebula") shows nothing of the moment described: use the scene's own illustration
+        bg_words = set(re.findall(r'[a-z]+', str(sc.get('bg', '')).lower())) - {'deep', 'outer', 'dark', 'animation', 'background', 'view', 'in', 'the', 'of'}
+        if src == 'footage' and sc.get('art') and bg_words and bg_words <= {'space', 'nebula', 'galaxy', 'galaxies', 'star', 'stars', 'universe', 'cosmos', 'cosmic', 'starfield', 'sky', 'night'}:
+            src = 'art'
         sc['src'] = src
         n3 += src == '3d'
     return scenes
