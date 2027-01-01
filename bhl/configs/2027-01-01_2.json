@@ -1,0 +1,56 @@
+{
+ "title": "When You Hear Someone Knocking While Wearing Headphones",
+ "description": "Total panic in three seconds flat. Who else hates unexpected visitors?",
+ "hashtags": "#shorts #relatable #funny #animation #jumpscare #socialanxiety #comedy",
+ "scenes": [
+  {
+   "setting": "cozy living room with a sofa and TV",
+   "expression": "happy",
+   "action": "dance",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "sparkle",
+   "prop": "phone",
+   "sign": "",
+   "caption": "vibe check passed",
+   "say": "I was having a great solo concert in my living room."
+  },
+  {
+   "setting": "cozy living room with a sofa and TV",
+   "expression": "shock",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "intruder alert",
+   "say": "Then a loud knock echoes through my front door."
+  },
+  {
+   "setting": "cozy living room with a sofa and TV",
+   "expression": "panic",
+   "action": "run",
+   "other": "mom",
+   "other_expression": "angry",
+   "fx": "speed",
+   "prop": "none",
+   "sign": "",
+   "caption": "hide immediately",
+   "say": "Do I pretend I moved to another country?"
+  },
+  {
+   "setting": "cozy living room with a sofa and TV",
+   "expression": "cry",
+   "action": "facepalm",
+   "other": "mom",
+   "other_expression": "smug",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "",
+   "caption": "they saw me",
+   "say": "Too late. They made eye contact through the window."
+  }
+ ],
+ "voice": "am_puck"
+}

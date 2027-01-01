@@ -1,0 +1,56 @@
+{
+ "title": "When You Try To Clean Your Room Just A Little Bit",
+ "description": "It always turns into a total disaster zone. Tag someone who leaves clothes on the chair forever!",
+ "hashtags": "#shorts #relatable #funny #animation #cleaning #messy #comedy",
+ "scenes": [
+  {
+   "setting": "messy bedroom with clothes piled everywhere",
+   "expression": "shock",
+   "action": "point",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "impact",
+   "prop": "none",
+   "sign": "",
+   "caption": "pure chaos starts",
+   "say": "I just wanted to hang one single jacket up."
+  },
+  {
+   "setting": "messy bedroom with clothes piled everywhere",
+   "expression": "panic",
+   "action": "fall",
+   "other": "none",
+   "other_expression": "happy",
+   "fx": "fire",
+   "prop": "none",
+   "sign": "",
+   "caption": "avalanche mode",
+   "say": "Suddenly an entire mountain of laundry buries my soul."
+  },
+  {
+   "setting": "messy bedroom with clothes piled everywhere",
+   "expression": "confused",
+   "action": "sit",
+   "other": "cat",
+   "other_expression": "smug",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "defeated again",
+   "say": "My cat sits on the peak judging my life choices."
+  },
+  {
+   "setting": "messy bedroom with clothes piled everywhere",
+   "expression": "sleepy",
+   "action": "sleep",
+   "other": "cat",
+   "other_expression": "sleepy",
+   "fx": "none",
+   "prop": "bed",
+   "sign": "",
+   "caption": "new bed unlocked",
+   "say": "Guess I live here now."
+  }
+ ],
+ "voice": "am_puck"
+}
