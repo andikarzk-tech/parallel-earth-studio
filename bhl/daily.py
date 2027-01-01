@@ -126,27 +126,39 @@ Rules for every video:
 - "say": first-person narration, casual, short sentences, funny. No profanity, no real people, brands or copyrighted characters.
 - "caption": 2-6 word meme caption shown on screen (ALL different from the narration wording).
 - "expression": one of happy, shock, panic, sleepy, angry, sad, smug, cry, love, confused.
-- "action": what "me" physically does (ACT it out, vary it every scene): one of idle, talk, sit, walk, run, jump, fall,
-  facepalm, shrug, point, dance, sleep, shiver, type, celebrate. "sit" = sitting on an office chair (work, class, cafe,
-  waiting) — use it in 1-2 scenes.
+- "action": what "me" physically does (ACT it out, vary it every scene, it must match what the narration says he does):
+  one of idle, talk, sit, sofa_sit, walk, run, jump, fall, facepalm, shrug, point, dance, sleep, shiver, type, celebrate,
+  phone_look, phone_call, knock, peek, hide.
+  sit = on a chair at a desk/table (office, class, meeting, cafe, kitchen table); sofa_sit = on the sofa at home;
+  phone_look = reading/scrolling his phone; phone_call = phone at his ear talking; knock = knocking on a door;
+  peek = peeking in through a window; hide = crouching behind the sofa; walk/run = he really moves through the place
+  (run AWAY from the other character, walk UP TO them).
 - "other": second character in the scene or none: one of none, boss, friend, mom, cat. Use it in 2-3 scenes for
   conflict/reaction (the boss staring, mom judging, the cat unimpressed). "other_expression": their face (same list).
+- "event": none or drop. drop = an OBJECT in the scene falls / slips / spills (the food, the phone, the coffee, the money):
+  the object falls to the floor on screen and "action" is HIS reaction (never "fall" — "fall" is only when HE falls).
+  "event_obj": the object that drops: food, phone, coffee or money (else none).
+  The picture must show exactly what the narration describes: whoever or whatever does the thing in the sentence is
+  what moves on screen.
 - "fx": visual effect or none: one of none, impact (big shock moment), speed, sparkle, rain (sad), idea, hearts, stars, fire (stress).
-- "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed.
+- "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed, door, window, sofa.
+  door = he stands by the room's door (someone arrives, leaving, delivery); window = the window scene; sofa = the sofa.
   phone/coffee/wallet/money are held in his hand; laptop sits on a desk (pair with action "type"); food is a plate on a
   table; alarm stands on a nightstand; clock hangs on the wall; bed + action "sleep" (or expression "sleepy") = he is
   lying in bed under a blanket, bed with another action = he stands in front of his bed.
 - "sign": OPTIONAL, 1-4 words printed on a paper/note/letter he holds up, used in 1-2 key scenes where a document
   tells the joke (e.g. "RESIGNATION LETTER", "BILL: $900", "EXAM: 12/100"); only with prop none. Otherwise "".
 - Keep the same "setting" text for consecutive scenes in the same place (only change it when the location changes).
-- "setting": short description of an EMPTY cartoon background place (no people), e.g. "messy bedroom at night with window".
+- "setting": the place + time of day, using one of these places (the sets are drawn for them): living room, bedroom,
+  kitchen, office, meeting room, classroom, cafe, restaurant, store, bus, bathroom, gym, street, park.
+  e.g. "living room at night", "office in the morning", "street outside my house during the day".
 - "title": under 60 chars, curiosity + relatable (e.g. "When the alarm rings for the 5th time").
 - "description": 1-2 sentences + a question for the comments.
 - "hashtags": 6-8 hashtags incl. #shorts #relatable #funny.
 
 Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags": "...",
 "scenes": [{{"setting": "...", "expression": "...", "action": "...", "other": "...", "other_expression": "...",
-"fx": "...", "prop": "...", "sign": "", "caption": "...", "say": "..."}}]}}]}}"""
+"event": "none", "event_obj": "none", "fx": "...", "prop": "...", "sign": "", "caption": "...", "say": "..."}}]}}]}}"""
 
 
 def ask_gemini(report, n, avoid):
@@ -332,10 +344,17 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(CONF_DIR, exist_ok=True)
     n = 1 if MODE == 'preview' else N
-    vids = ask_gemini(winning_report(), n, done_titles())
+    fixed = os.environ.get('BHL_CONFIG', '').strip()      # preview an existing script (no Gemini call)
+    if fixed and MODE == 'preview':
+        vids = [json.load(open(os.path.join(HERE, fixed) if not os.path.isabs(fixed) else fixed))]
+    else:
+        vids = ask_gemini(winning_report(), n, done_titles())
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
     if IG_TOKEN and IG_USER and MODE != 'preview' and 'instagram' in IG_HOST:
         ig_refresh()
+    if MODE == 'preview' and not fixed:
+        os.makedirs(os.path.join(HERE, 'previews'), exist_ok=True)
+        json.dump(vids[0], open(os.path.join(HERE, 'previews', 'latest.json'), 'w'), indent=1)
     for i, v in enumerate(vids, 1):
         v['voice'] = VOICE  # one fixed narrator for the whole channel
         log(f'--- Video {i}/{len(vids)}: {v["title"]}')

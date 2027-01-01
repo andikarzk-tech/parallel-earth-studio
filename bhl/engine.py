@@ -36,7 +36,7 @@ SKY = (0x6C / 255, 0xC7 / 255, 1.0)
 RED = (0.93, 0.25, 0.25)
 
 EXPRESSIONS = ('happy', 'shock', 'panic', 'sleepy', 'angry', 'sad', 'smug', 'cry', 'love', 'confused')
-PROPS = ('none', 'alarm', 'phone', 'wallet', 'coffee', 'laptop', 'food', 'money', 'clock', 'bed')
+PROPS = ('none', 'alarm', 'phone', 'wallet', 'coffee', 'laptop', 'food', 'money', 'clock', 'bed', 'door', 'window', 'sofa')
 ART_STYLE = ('flat 2D cartoon background illustration, bright cheerful colors, simple shapes, thick clean outlines, '
              'empty scene with no people and no characters, no text, no letters, vertical composition, '
              'wide space in the lower half, children cartoon style')
@@ -100,7 +100,7 @@ def slug(s):
 
 # ---------------------------------------------------------------- mascot
 def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0, vis=None, gaze=0.0,
-         brow_up=0.0, blink_now=False, side=False, back=False):
+         brow_up=0.0, blink_now=False, side=False, back=False, gaze_y=0.0):
     """Head of a character. side=True: profile facing right (the viewer sees his left side). r = head radius. mouth 0..1 = how open (talking). hair_lag = spring offset (-1..1)."""
     lw = r * 0.07
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -210,10 +210,11 @@ def face(ctx, cx, cy, r, expr='happy', mouth=0.0, t=0.0, who='me', hair_lag=0.0,
         if side:
             look = 0.09  # looking where he is going
         ctx.set_source_rgb(*NAVY)
-        ellipse(ctx, ex + r * look + jitter, ey + r * 0.02, r * pr, r * (pr + 0.02))
+        gyo = gaze_y * r * 0.10                      # looking down at a phone / up at the sky
+        ellipse(ctx, ex + r * look + jitter, ey + r * 0.02 + gyo, r * pr, r * (pr + 0.02))
         ctx.fill()
         ctx.set_source_rgb(*WHITE)
-        ctx.arc(ex + r * (look + 0.03) + jitter, ey - r * 0.03, r * 0.03, 0, 2 * math.pi)
+        ctx.arc(ex + r * (look + 0.03) + jitter, ey - r * 0.03 + gyo, r * 0.03, 0, 2 * math.pi)
         ctx.fill()
 
     # cheeks
@@ -467,18 +468,19 @@ CAST = {
     'friend': {'skin': (0.82, 0.60, 0.42), 'shirt': (1.0, 0.55, 0.30), 'pants': (0.30, 0.45, 0.70), 'shoes': (0.95, 0.95, 0.95)},
     'mom': {'skin': (1.0, 0.84, 0.72), 'shirt': (0.85, 0.40, 0.60), 'pants': (0.55, 0.30, 0.50), 'shoes': (0.40, 0.20, 0.30)},
 }
-ACTIONS = ('sit', 'idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate')
+ACTIONS = ('sit', 'idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate',
+           'phone_look', 'phone_call', 'knock', 'peek', 'hide', 'sofa_sit', 'reach')
 OTHERS = ('none', 'boss', 'friend', 'mom', 'cat')
 FXS = ('none', 'impact', 'speed', 'sparkle', 'rain', 'idea', 'hearts', 'stars', 'fire')
 
 
 LEG = 1.12    # hip height when standing (long stick legs), in head radii
-SEAT = 0.66   # hip height when sitting on an office chair
+SEAT = 0.58   # hip height when sitting (shin length + a little)
 
 
 def head_height(action):
     """Head centre above the floor, in head radii."""
-    return (SEAT if action == 'sit' else LEG) + 0.62 + 0.85
+    return (SEAT if action in ('sit', 'sofa_sit') else LEG) + 0.62 + 0.85
 
 
 def office_chair(ctx, x, hip_y, r, lw):
@@ -587,20 +589,52 @@ def hair(ctx, cx, cy, r, who, expr, lag, lw):
         fill_stroke(ctx, (0.35, 0.22, 0.15), lw)
 
 
-def limb(ctx, x0, y0, x1, y1, bend, col, width, end_col=None, end_r=0):
-    """Noodle limb with a soft elbow/knee. bend = sideways offset of the middle."""
-    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+def ik(ax, ay, bx, by, l1, l2, prefer):
+    """Two-bone inverse kinematics: joint between root (ax, ay) and target (bx, by) with bone lengths l1, l2.
+    prefer = (px, py) direction the joint should bulge towards (elbows out/down, knees forward).
+    Returns (jx, jy, ex, ey): joint and the reachable end point (target clamped to full reach)."""
+    dx, dy = bx - ax, by - ay
+    d = math.hypot(dx, dy) or 1e-6
+    reach = (l1 + l2) * 0.999
+    if d > reach:
+        bx, by, d = ax + dx / d * reach, ay + dy / d * reach, reach
+        dx, dy = bx - ax, by - ay
+    d = max(d, abs(l1 - l2) + 1e-3)
+    a_ = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, l1 * l1 - a_ * a_))
+    mx, my = ax + dx / d * a_, ay + dy / d * a_
+    nx, ny = -dy / d, dx / d
+    if nx * prefer[0] + ny * prefer[1] < 0:
+        nx, ny = -nx, -ny
+    return mx + nx * h, my + ny * h, bx, by
+
+
+def limb(ctx, x0, y0, x1, y1, bend, col, width, end_col=None, end_r=0, reach=None, prefer=None, joint=None):
+    """Jointed limb (upper + lower bone) with a real elbow/knee found by IK. reach = total bone length;
+    without it the limb is a little longer than the gap so it always bends softly. bend's sign picks the
+    bulge side when prefer is not given. Returns the end point actually reached (hand / foot position)."""
     dx, dy = x1 - x0, y1 - y0
     ln = math.hypot(dx, dy) or 1
-    cx_, cy_ = mx - dy / ln * bend, my + dx / ln * bend
+    if reach is None:
+        reach = ln * 1.06 + abs(bend) * 0.6
+    if prefer is None:
+        s_ = 1 if bend >= 0 else -1
+        prefer = (-dy / ln * s_, dx / ln * s_)
+    if joint is not None:
+        jx, jy = joint
+    else:
+        jx, jy, x1, y1 = ik(x0, y0, x1, y1, reach * 0.5, reach * 0.5, prefer)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for w, c, off in ((width * 1.45, NAVY, 0), (width, shade(col), 0), (width * 0.55, col, -width * 0.18)):
         ctx.move_to(x0 + off, y0 + off)
-        ctx.curve_to(cx_ + off, cy_ + off, cx_ + off, cy_ + off, x1 + off, y1 + off)
+        ctx.line_to(jx + off, jy + off)
+        ctx.line_to(x1 + off, y1 + off)
         ctx.set_source_rgb(*c)
         ctx.set_line_width(w)
         ctx.stroke()
     if end_r:
-        ang = math.atan2(dy, dx)
+        ang = math.atan2(y1 - jy, x1 - jx)
         hc = end_col or col
         # cuff
         ctx.move_to(x1 - math.cos(ang) * end_r * 0.9 - math.sin(ang) * width * 0.62,
@@ -616,6 +650,35 @@ def limb(ctx, x0, y0, x1, y1, bend, col, width, end_col=None, end_r=0):
         fill_stroke(ctx, hc, width * 0.26)
         ellipse(ctx, x1 + math.cos(ang) * end_r * 0.2, y1 + math.sin(ang) * end_r * 0.2, end_r * 1.05, end_r * 0.95)
         shaded_fill(ctx, hc, width * 0.3, x1, y1, end_r, end_r)
+    return x1, y1
+
+
+def shoe(ctx, x, y, r, col, lw, facing=1.0, heel=0.0):
+    """Cartoon shoe whose sole rests at y; heel > 0 lifts the heel (toe stays down) during push-off."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(-heel * 0.5 * facing)
+    ellipse(ctx, facing * r * 0.06, -r * 0.055, r * 0.17, r * 0.075)
+    shaded_fill(ctx, col, lw * 0.6, facing * r * 0.06, -r * 0.055, r * 0.17, r * 0.075)
+    ctx.move_to(facing * r * 0.06 - r * 0.15, -r * 0.004)
+    ctx.line_to(facing * r * 0.06 + r * 0.15, -r * 0.004)
+    ctx.set_source_rgb(*shade(col, 0.55))
+    ctx.set_line_width(lw * 0.45)
+    ctx.stroke()
+    ctx.restore()
+
+
+def gait(u, stride, lift, duty):
+    """Foot path over one gait cycle u in [0, 1): stance (planted, slides back at ground speed) then an arched swing
+    forward. Returns (x, y, heel) relative to the hip, y <= 0 is up."""
+    u %= 1.0
+    if u < duty:
+        k = u / duty
+        heel = max(0.0, (k - 0.75) / 0.25)            # heel peels off at the end of stance
+        return stride - 2 * stride * k, 0.0, heel
+    k = (u - duty) / (1 - duty)
+    e = k * k * (3 - 2 * k)
+    return -stride + 2 * stride * e, -lift * math.sin(math.pi * k), 0.0
 
 
 def smooth(x):
@@ -638,7 +701,7 @@ def kf(t, keys, overshoot=0.0):
 
 
 GESTURES = {  # hand_l, hand_r, tilt, lean
-    'rest': ((-0.95, -0.05), (0.95, -0.05), 0.0, 0.0),
+    'rest': ((-0.78, 0.40), (0.78, 0.40), 0.0, 0.0),   # arms hang relaxed
     'open': ((-1.25, -0.55), (1.25, -0.55), 0.03, 0.0),
     'point_up': ((-0.95, -0.05), (0.85, -1.40), -0.06, 0.02),
     'chest': ((-0.95, -0.05), (0.18, -0.55), 0.07, -0.02),
@@ -647,7 +710,8 @@ GESTURES = {  # hand_l, hand_r, tilt, lean
     'count': ((-0.55, -0.70), (0.55, -0.75), -0.04, 0.0),
     'hips': ((-0.62, 0.02), (0.62, 0.02), 0.08, 0.0),
 }
-HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.42, -1.05), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62)}
+HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.30, -0.30), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62),
+             'food': (0.80, -0.50)}
 
 
 def plan_gestures(sc):
@@ -684,13 +748,15 @@ def pose(action, t, mouth, expr, sc=None, held=None):
     """Pose params (units of head radius). Talking uses phrase-timed key gestures; actions use key poses with
     anticipation and overshoot instead of plain sine waves."""
     p = {'bob': 0.0, 'lean': 0.0, 'tilt': 0.0, 'sq': 1.0, 'jump': 0.0, 'lying': 0.0,
-         'hand_l': (-0.95, -0.05), 'hand_r': (0.95, -0.05), 'foot_l': (-0.28, 0.0), 'foot_r': (0.28, 0.0),
-         'scroll': 0.0, 'shake': 0.0, 'hair_v': 0.0, 'dx': 0.0, 'look': 0.0, 'breath': 0.0, 'brow': 0.0}
-    # life: breathing, weight shift, eye darts
-    p['breath'] = math.sin(t * 2.1) * 0.012
-    p['lean'] = math.sin(t * 0.9) * 0.012
+         'hand_l': (-0.78, 0.40), 'hand_r': (0.78, 0.40), 'foot_l': (-0.22, 0.0), 'foot_r': (0.22, 0.0),
+         'scroll': 0.0, 'shake': 0.0, 'hair_v': 0.0, 'dx': 0.0, 'look': 0.0, 'breath': 0.0, 'brow': 0.0, 'hipx': 0.0}
+    # life: breathing, weight shift from foot to foot (hips sway, feet stay planted), eye darts
+    p['breath'] = math.sin(t * 2.1) * 0.018
+    p['lean'] = math.sin(t * 0.9) * 0.010
+    p['hipx'] = math.sin(t * 0.9 + 0.6) * 0.045
+    p['bob'] = -abs(p['hipx']) * 0.35               # the standing knee bends a little as the weight moves over it
     p['look'] = kf((t * 0.77) % 3.0, [(0, 0.0), (0.9, 0.0), (1.0, -0.6), (1.7, -0.6), (1.8, 0.4), (2.6, 0.4), (2.7, 0.0)])
-    if sc is not None and action in ('idle', 'talk', 'sit'):
+    if sc is not None and action in ('idle', 'talk', 'sit', 'sofa_sit'):
         hl, hr, tilt, lean, emph = gesture_at(sc, t)
         p['brow'] = emph
         drift = math.sin(t * 1.7) * 0.03
@@ -699,29 +765,22 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['tilt'] += tilt
         p['lean'] += lean
         p['hair_v'] = math.sin(t * 3.0) * 0.12 + tilt * 2
-    if action == 'walk':
-        ph = t * 7.0
-        s_ = math.sin(ph)
-        p['foot_l'] = (-0.2 + s_ * 0.32, -max(0, -math.cos(ph)) * 0.12)
-        p['foot_r'] = (0.2 - s_ * 0.32, -max(0, math.cos(ph)) * 0.12)
-        p['hand_l'] = (-0.85 - s_ * 0.3, 0.0)
-        p['hand_r'] = (0.85 + s_ * 0.3, 0.0)
-        p['bob'] = abs(math.cos(ph)) * 0.05
-        p['scroll'] = t * 0.9
-        p['ph'] = ph
-        p['hair_v'] = math.sin(ph * 2) * 0.35
-    elif action == 'run':
-        ph = t * 13.0
-        s_ = math.sin(ph)
-        p['foot_l'] = (-0.1 + s_ * 0.5, -max(0, -math.cos(ph)) * 0.28)
-        p['foot_r'] = (0.1 - s_ * 0.5, -max(0, math.cos(ph)) * 0.28)
-        p['hand_l'] = (-0.55 - s_ * 0.55, -0.35 + abs(s_) * 0.2)
-        p['hand_r'] = (0.55 + s_ * 0.55, -0.35 + abs(s_) * 0.2)
-        p['bob'] = abs(math.cos(ph)) * 0.09
-        p['lean'] = 0.16
-        p['scroll'] = t * 2.8
-        p['ph'] = ph
-        p['hair_v'] = -0.9
+    if action in ('walk', 'run', 'sit', 'sofa_sit', 'type', 'sleep', 'jump', 'fall', 'dance', 'celebrate', 'phone_look', 'knock'):
+        p['hipx'], p['bob'] = 0.0, 0.0
+    if action in ('walk', 'run'):
+        run = action == 'run'
+        period, speed, duty = (0.62, 2.8, 0.38) if run else (1.0, 1.15, 0.6)
+        u = t / period
+        p['gait'] = (u, speed * period * duty / 2, 0.30 if run else 0.16, duty)   # stride = half the stance travel
+        p['scroll'] = t * speed
+        p['ph'] = u * 2 * math.pi
+        p['lean'] = 0.14 if run else 0.045
+        p['hair_v'] = -0.9 if run else math.sin(u * 4 * math.pi) * 0.3
+        fl, fr = gait(u, *p['gait'][1:]), gait(u + 0.5, *p['gait'][1:])
+        reach = LEG * 1.02
+        planted = [math.sqrt(max(0.0, reach * reach - f[0] * f[0])) for f in (fl, fr) if f[1] == 0.0]
+        # the hip can only be as high as the planted leg allows: lowest at heel strike, highest when passing
+        p['bob'] = (min(planted) - LEG) if planted else 0.10
     elif action == 'jump':  # crouch (anticipation) -> launch -> air -> squash landing -> recover
         u = t % 1.15
         p['jump'] = kf(u, [(0, 0), (0.22, 0), (0.42, 0.95), (0.62, 0.95), (0.80, 0), (1.15, 0)])
@@ -799,11 +858,49 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['hand_l'] = (-0.95, -1.15 + math.sin(t * 8) * 0.12)
         p['hand_r'] = (0.95, -1.15 - math.sin(t * 8) * 0.12)
         p['bob'] = abs(math.sin(t * 8)) * 0.05
+    if action == 'phone_look':      # phone in front of the chest, head down, thumb scrolling
+        p['hand_r'] = (0.30, -0.15 + math.sin(t * 5.5) * 0.02)
+        p['hand_l'] = (-0.05, -0.22)
+        p['gaze_y'], p['look'] = 1.0, 0.25
+        p['tilt'] = 0.04
+    elif action == 'phone_call':    # phone held to the cheek, head tilted into it
+        p['hand_r'] = (1.25, -0.92)
+        p['hand_l'] = (-0.78, 0.40)
+        p['tilt'] = 0.10 + math.sin(t * 1.2) * 0.02
+        p['look'] = -0.4
+    elif action == 'knock':         # knuckles hit the door to his right, three quick knocks then a pause
+        u = t % 1.3
+        k = kf(u, [(0, 0), (0.12, 1), (0.22, 0), (0.34, 1), (0.44, 0), (0.56, 1), (0.66, 0), (1.3, 0)])
+        p['hand_r'] = (1.25 + 0.12 * k, -0.70)
+        p['lean'] = 0.05 + 0.02 * k
+        p['knock'] = k
+        p['look'] = 0.8                 # eyes on the door
+    elif action == 'peek':          # hands on the sill, head bobbing up to look in
+        p['hand_l'], p['hand_r'] = (-0.62, -0.62), (0.62, -0.62)
+        p['bob'] = kf(t % 3.0, [(0, -0.75), (0.5, 0.0), (2.2, 0.0), (2.7, -0.75), (3.0, -0.75)])
+        p['look'] = kf(t % 3.0, [(0, 0), (0.8, -0.6), (1.6, 0.6), (2.2, 0.0)])
+    elif action == 'reach':         # something he had slips away: startle, then lunge after it with both hands
+        td = (sc or {}).get('_td', 0.6)
+        k = kf(t - td, [(-0.12, 0.0), (0.05, 0.35), (0.35, 1.0), (9.0, 1.0)])
+        jolt = kf(t - td, [(-0.1, 0.0), (0.0, 0.12), (0.18, 0.0), (9.0, 0.0)])
+        p['hand_r'] = (0.78 + 0.55 * k, 0.40 - 0.05 * k - jolt * 2)
+        p['hand_l'] = (-0.78 + 1.30 * k, 0.40 - 0.35 * k - jolt * 2)
+        p['lean'] = 0.11 * k
+        p['bob'] = jolt - 0.12 * k
+        p['look'], p['gaze_y'] = 0.8 * k, 1.0 * k
+        p['tilt'] = 0.05 * k
+        p['hipx'] = 0.0
+    elif action == 'hide':          # crouched behind furniture, pops up to peek
+        p['bob'] = kf(t % 2.6, [(0, -0.85), (0.7, -0.85), (1.0, -0.55), (1.9, -0.55), (2.2, -0.85), (2.6, -0.85)])
+        p['hand_l'], p['hand_r'] = (-0.55, -0.95), (0.55, -0.95)
+        p['look'] = kf(t % 2.6, [(0, 0), (1.1, -0.7), (1.6, 0.7), (2.0, 0)])
+        p['foot_l'], p['foot_r'] = (-0.40, 0.0), (0.40, 0.0)
+        p['hipx'] = 0.0
     if expr == 'panic' and action in ('idle', 'talk'):
         p['hand_l'] = (-0.95, -1.15 + math.sin(t * 14) * 0.15)
         p['hand_r'] = (0.95, -1.15 - math.sin(t * 14) * 0.15)
         p['shake'] = max(p['shake'], 0.25)
-    if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm'):
+    if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm', 'phone_look', 'phone_call'):
         hx, hy = HOLD_POSE[held]
         p['hand_r'] = (hx, hy + math.sin(t * 2.3) * 0.03)
         if held == 'phone':
@@ -813,38 +910,53 @@ def pose(action, t, mouth, expr, sc=None, held=None):
 
 
 def side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who):
-    """Body in profile, facing right (his left side towards the camera): legs and arms swing front/back.
-    Far limbs are drawn first and darker. Returns the near hand position."""
-    ph = p.get('ph', 0.0)
-    s_ = math.sin(ph)
+    """Body in profile, facing right. Feet follow a real gait cycle (planted during stance, arched swing), knees bend
+    forward by IK, arms swing opposite to the legs with bent elbows. Far limbs are drawn first and darker.
+    Returns the near hand position."""
     run = action == 'run'
-    stride, lift = (0.62, 0.30) if run else (0.40, 0.13)
+    u, stride, lift, duty = p.get('gait', (0.0, 0.3, 0.16, 0.6))
     sh_x, sh_y = r * 0.04, neck_y + r * 0.17
     hip_x = 0.0
+    leg_l = LEG * r * 0.51
 
-    def leg(sgn, dark):
-        fx = sgn * s_ * stride * r
-        fy = -max(0.0, sgn * math.cos(ph)) * lift * r      # foot lifts while it swings forward
+    def leg(off, dark):
+        fx, fy, heel = gait(u + off, stride, lift, duty)
         col = shade(c['pants'], 0.8) if dark else c['pants']
-        limb(ctx, hip_x, hip_y, fx, fy - r * 0.04, -r * (0.10 if run else 0.04), col, r * 0.085)
-        ellipse(ctx, fx + r * 0.07, fy - r * 0.035, r * 0.15, r * 0.065)
-        shaded_fill(ctx, shade(c['shoes'], 0.8) if dark else c['shoes'], lw * 0.6, fx + r * 0.07, fy - r * 0.035,
-                    r * 0.15, r * 0.065)
+        ex, ey = limb(ctx, hip_x, hip_y, fx * r, fy * r - r * 0.02, 0, col, r * 0.105, reach=leg_l * 2, prefer=(1.0, 0.15))
+        shoe(ctx, ex + r * 0.02, ey + r * 0.02, r * 1.05, shade(c['shoes'], 0.8) if dark else c['shoes'], lw, 1.0, heel)
+        return fx
 
-    def arm(sgn, dark):
-        sw = -sgn * s_                                       # arms swing opposite to the leg on the same side
+    def arm(off, dark):
+        fx, _, _ = gait(u + off, stride, lift, duty)
+        sw = -fx / max(stride, 1e-6)                       # opposite to the leg on the same side
         if run:
-            hx, hy, bend = sh_x + sw * 0.45 * r, sh_y + r * (0.40 - 0.12 * abs(sw)), r * 0.22
+            hx, hy, reach = sh_x + sw * 0.42 * r, sh_y + r * (0.36 - 0.10 * abs(sw)), r * 0.64
         else:
-            hx, hy, bend = sh_x + sw * 0.38 * r, sh_y + r * (0.66 - 0.06 * abs(sw)), r * 0.06
+            hx, hy, reach = sh_x + sw * 0.30 * r, sh_y + r * (0.60 - 0.05 * abs(sw)), r * 0.70
         col = shade(c['shirt'], 0.8) if dark else c['shirt']
         skin = shade(c['skin'], 0.88) if dark else c['skin']
-        limb(ctx, sh_x, sh_y, hx, hy, bend, col, r * 0.075, skin, r * 0.068)
-        return hx, hy
+        return limb(ctx, sh_x, sh_y, hx, hy, 0, col, r * 0.092, skin, r * 0.082, reach=reach, prefer=(-1.0, 0.35))
 
-    arm(-1, True)
-    leg(-1, True)
-    leg(1, False)
+    if action == 'sofa_sit':        # sitting in profile: thigh along the seat, 90-degree knee, shin to the floor
+        def seat_leg(dk, dark):
+            col = shade(c['pants'], 0.8) if dark else c['pants']
+            kx, ky = r * (0.62 + dk), hip_y - r * 0.03
+            ex, ey = limb(ctx, hip_x - r * 0.05, hip_y, kx + r * 0.04, -r * 0.02, 0, col, r * 0.118, joint=(kx, ky))
+            shoe(ctx, ex + r * 0.04, ey + r * 0.02, r * 1.05, shade(c['shoes'], 0.8) if dark else c['shoes'], lw, 1.0, 0.0)
+
+        def seat_arm(dk, dark):
+            col = shade(c['shirt'], 0.8) if dark else c['shirt']
+            skin = shade(c['skin'], 0.88) if dark else c['skin']
+            hx = r * (0.46 + dk) + math.sin(p.get('ph', 0.0)) * 0.0
+            return limb(ctx, sh_x, sh_y, hx, hip_y - r * 0.10, 0, col, r * 0.092, skin, r * 0.082,
+                        reach=r * 0.70, prefer=(-1.0, 0.35))
+        seat_arm(-0.06, True)
+        seat_leg(-0.07, True)
+        seat_leg(0.0, False)
+    else:
+        arm(0.5, True)
+        leg(0.5, True)
+        leg(0.0, False)
     # torso in profile: narrower, a little belly in front
     bw = r * 0.27
     ctx.move_to(-bw, hip_y + r * 0.05)
@@ -868,7 +980,7 @@ def side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who):
         ctx.line_to(bw * 0.85, neck_y + r * 0.45)
         ctx.close_path()
         fill_stroke(ctx, RED, lw * 0.6)
-    return arm(1, False)
+    return seat_arm(0.0, False) if action == 'sofa_sit' else arm(0.0, False)
 
 
 def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='idle', flip=False, appear=1.0,
@@ -886,23 +998,31 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
         ctx.scale(-1, 1)
     ctx.rotate(p['lean'])
     ctx.scale(1 / p['sq'], p['sq'])
-    sitting = action == 'sit'
+    sitting = action in ('sit', 'sofa_sit')
     hip_y = -r * (SEAT if sitting else LEG) - p['bob'] * r
     neck_y = hip_y - r * (0.62 + p['breath'])
-    if sitting:
+    if action == 'sit':
         office_chair(ctx, 0, hip_y, r, lw)
-    side = action in ('walk', 'run')
+    side = action in ('walk', 'run', 'sofa_sit')
     if side:
         hand_r_pos = side_body(ctx, p, c, r, lw, hip_y, neck_y, action, who)
     else:
-        # legs (thin stick legs, small shoes)
-        for fx_, fy_ in (p['foot_l'], p['foot_r']):
+        # legs: planted feet, hips sway over them (weight shift), knees found by IK
+        hipx = p['hipx'] * r
+        for sx, (fx_, fy_) in ((-1, p['foot_l']), (1, p['foot_r'])):
             fx, fy = fx_ * r, fy_ * r
-            if sitting:
-                fx *= 0.8
-            limb(ctx, fx * 0.55, hip_y, fx, fy - r * 0.04, r * 0.03 * (1 if fx > 0 else -1), c['pants'], r * 0.085)
-            ellipse(ctx, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
-            shaded_fill(ctx, c['shoes'], lw * 0.6, fx + r * 0.05, fy - r * 0.035, r * 0.13, r * 0.065)
+            if sitting:   # thigh lies along the seat out to a bent knee, shin drops straight down to the floor
+                kx, ky = sx * r * 0.40, hip_y + r * 0.07
+                ex, ey = limb(ctx, hipx + sx * r * 0.15, hip_y, kx, -r * 0.02, 0, c['pants'], r * 0.115,
+                              joint=(kx, ky))
+                ellipse(ctx, kx, ky - r * 0.01, r * 0.075, r * 0.06)          # knee cap catches the light
+                ctx.set_source_rgba(1, 1, 1, 0.18)
+                ctx.fill()
+            else:
+                ex, ey = limb(ctx, hipx + sx * r * 0.17, hip_y, fx, fy - r * 0.02, 0, c['pants'], r * 0.105,
+                              reach=LEG * r * 1.006, prefer=(sx * 0.4, -1.0))
+            shoe(ctx, ex + sx * r * 0.03, ey + r * 0.02, r * 0.95, c['shoes'], lw, sx)
+        ctx.translate(hipx, 0)                       # torso, arms and head ride on the swaying hips
         # torso
         bw = r * 0.40
         ctx.move_to(-bw, hip_y + r * 0.05)
@@ -942,9 +1062,10 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
         for sx, (hx, hy) in ((-1, p['hand_l']), (1, p['hand_r'])):
             sx0, sy0 = sx * bw * 0.8, neck_y + r * 0.14
             hx_, hy_ = hx * r * 0.72, neck_y + r * 0.14 + (hy + 0.45) * r * 0.72
-            limb(ctx, sx0, sy0, hx_, hy_, -sx * r * 0.06, c['shirt'], r * 0.075, c['skin'], r * 0.068)
+            ex, ey = limb(ctx, sx0, sy0, hx_, hy_, 0, c['shirt'], r * 0.092, c['skin'], r * 0.082,
+                          reach=r * 0.70, prefer=(sx * 0.35, 0.2))
             if sx > 0:
-                hand_r_pos = (hx_, hy_)
+                hand_r_pos = (ex, ey)
     # head on neck, tilted, spring hair
     hy = neck_y - r * 0.85
     p0 = pose(action, t - 0.07, mouth, expr, sc, held)
@@ -958,8 +1079,10 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
     ctx.translate(0, neck_y + lag_y)
     ctx.rotate(p['tilt'] + lag_rot)
     face(ctx, 0, hy - neck_y, r, expr, mouth, t, who, p['hair_v'] + lag_y / r * 3 - lag_rot * 2, vis=vis,
-         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now, side=side, back=back)
+         gaze=p['look'], brow_up=p['brow'], blink_now=blink_now, side=side, back=back, gaze_y=p.get('gaze_y', 0.0))
     ctx.restore()
+    if action in ('phone_look', 'phone_call'):
+        held = 'phone'
     if held in HOLD_POSE and action not in ('run', 'jump', 'fall', 'facepalm'):
         hx_, hy_ = hand_r_pos
         if flip:
@@ -970,7 +1093,12 @@ def character(ctx, gx, gy, r, who='me', expr='happy', mouth=0.0, t=0.0, action='
         if held == 'paper':
             paper_sign(ctx, hx_ + r * 0.22, hy_ - r * 0.42, r * 0.95, (sc or {}).get('sign', ''), -0.06)
         else:
-            prop(ctx, held, hx_ + r * 0.05, hy_ - r * (0.28 if held == 'phone' else 0.18), r * (0.40 if held == 'phone' else 0.46), t)
+            if action == 'phone_call':
+                prop(ctx, 'phone', hx_ - r * 0.02, hy_ - r * 0.22, r * 0.30, t)
+            elif held == 'phone':      # held low in front of the chest, screen towards him
+                prop(ctx, 'phone', hx_ - r * 0.10, hy_ - r * 0.16, r * 0.26, t)
+            else:
+                prop(ctx, held, hx_ + r * 0.05, hy_ - r * 0.18, r * 0.46, t)
         if flip:
             ctx.restore()
         # fingers wrapped over the prop
@@ -1741,6 +1869,8 @@ LIB_STYLE = ('3D animated movie set, stylized semi-realistic cartoon environment
 
 def location_of(setting):
     st = str(setting).lower()
+    if any(w in st for w in ('bus stop', 'sidewalk', 'outside my', 'outside the house', 'front yard', 'driveway', 'crosswalk')):
+        return 'street', any(w in st for w in NIGHT_WORDS)
     for slug, (keys, _) in LOCATIONS.items():
         if any(k in st for k in keys):
             return slug, any(w in st for w in NIGHT_WORDS)
@@ -1753,7 +1883,7 @@ def library_bg(setting, path, log=print):
     for name in ([f'{slug}_night', f'{slug}_day'] if night else [f'{slug}_day', f'{slug}_night']):
         src = os.path.join(LIB_DIR, name + '.jpg')
         if os.path.exists(src):
-            vf = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=1.6'
+            vf = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=2.6,eq=saturation=0.88:brightness=0.015'
             if night and name.endswith('_day'):
                 vf += ',eq=brightness=-0.18:saturation=0.8,colorbalance=bs=0.15'
             r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', vf, path])
@@ -1970,7 +2100,14 @@ def build(cfg, out_dir='out', log=print, tts=None):
     log(f'Duration {total:.1f} s')
 
     # 2) backgrounds
+    import sets
     for i, sc in enumerate(scenes):
+        loc, night = location_of(str(sc.get('setting') or 'cozy living room'))
+        built = sets.build(loc, night, W, H, 1720, 185)
+        if built:
+            sc['_set'] = built
+            log(f'Scene {i}: hand-drawn set {loc}{" night" if night else ""}')
+            continue
         p = os.path.join(work, f'bg{i}.png')
         if not os.path.exists(p):
             setting = str(sc.get('setting') or 'cozy living room')
@@ -2060,6 +2197,67 @@ def furniture(ctx, kind, x, gy, r, t, night=False):
         rr(ctx, x - r * 1.6, top - r * 0.12, r * 3.2, r * 0.18, r * 0.05)
         shaded_fill(ctx, col, lw, x, top, r * 1.6, r * 0.1)
         return {'top': top - r * 0.12}
+    if kind == 'door':               # x = hinge-side centre of the door, gy = floor; knock makes it shudder
+        dw, dh = r * 2.1, r * 4.7
+        wob = math.sin(t * 60) * r * 0.012 * night          # `night` doubles as the knock strength here
+        rr(ctx, x - dw / 2 - r * 0.12, gy - dh - r * 0.12, dw + r * 0.24, dh + r * 0.12, r * 0.05)   # frame
+        fill_stroke(ctx, (0.93, 0.90, 0.84), lw)
+        rr(ctx, x - dw / 2 + wob, gy - dh, dw, dh, r * 0.04)
+        shaded_fill(ctx, (0.62, 0.40, 0.26), lw, x, gy - dh / 2, dw / 2, dh / 2)
+        for py in (0.12, 0.55):                                          # panels
+            rr(ctx, x - dw / 2 + r * 0.2 + wob, gy - dh + dh * py, dw - r * 0.4, dh * 0.33, r * 0.04)
+            ctx.set_source_rgb(*shade((0.62, 0.40, 0.26), 0.78))
+            ctx.set_line_width(lw * 0.6)
+            ctx.stroke()
+        kx = x + dw / 2 - r * 0.25 + wob
+        ellipse(ctx, kx, gy - r * 1.55, r * 0.11, r * 0.11)
+        fill_stroke(ctx, (0.95, 0.78, 0.30), lw * 0.6)
+        return {'left': x - dw / 2, 'right': x + dw / 2, 'knock_y': gy - dh * 0.55}
+    if kind == 'sofa':               # drawn behind a sitting character; seat top sits at hip height
+        sw = r * 3.4
+        seat = gy - r * SEAT
+        rr(ctx, x - sw / 2, seat - r * 1.25, sw, r * 1.0, r * 0.25)               # back cushion
+        shaded_fill(ctx, (0.36, 0.55, 0.70), lw, x, seat - r * 0.75, sw / 2, r * 0.5)
+        rr(ctx, x - sw / 2, seat - r * 0.05, sw, gy - seat - r * 0.12, r * 0.15)  # seat base
+        shaded_fill(ctx, (0.30, 0.48, 0.62), lw, x, (seat + gy) / 2, sw / 2, (gy - seat) / 2)
+        for sx in (-1, 1):                                                          # arms
+            rr(ctx, x + sx * sw / 2 - r * 0.35, seat - r * 0.55, r * 0.7, gy - seat + r * 0.43, r * 0.22)
+            shaded_fill(ctx, (0.33, 0.51, 0.66), lw, x + sx * sw / 2, seat, r * 0.35, r * 0.5)
+            rr(ctx, x + sx * (sw / 2 - r * 0.15) - r * 0.06, gy - r * 0.14, r * 0.12, r * 0.14, r * 0.02)
+            fill_stroke(ctx, (0.35, 0.25, 0.18), lw * 0.5)
+        return {'seat': seat}
+    if kind == 'sofa_side':          # x = where the sitter's hips go; a plush sofa seen from its end
+        col = (0.36, 0.55, 0.70)
+        seat = gy - r * SEAT
+        ctx.move_to(x - r * 0.28, seat)                                               # thick, slightly raked back
+        ctx.line_to(x - r * 0.52, seat - r * 1.55)
+        ctx.curve_to(x - r * 0.60, seat - r * 1.85, x - r * 1.25, seat - r * 1.85, x - r * 1.30, seat - r * 1.50)
+        ctx.line_to(x - r * 1.30, gy - r * 0.12)
+        ctx.line_to(x - r * 0.28, gy - r * 0.12)
+        ctx.close_path()
+        shaded_fill(ctx, col, lw, x - r * 0.8, seat - r * 0.8, r * 0.5, r * 1.0)
+        rr(ctx, x - r * 1.30, seat - r * 0.02, r * 2.35, gy - seat - r * 0.10, r * 0.16)   # seat base
+        shaded_fill(ctx, shade(col, 0.9), lw, x - r * 0.12, (seat + gy) / 2, r * 1.17, (gy - seat) / 2)
+        rr(ctx, x - r * 0.40, seat - r * 0.14, r * 1.42, r * 0.18, r * 0.09)          # seat cushion under the thighs
+        shaded_fill(ctx, col, lw * 0.8, x + r * 0.31, seat - r * 0.05, r * 0.71, r * 0.09)
+        ellipse(ctx, x - r * 0.58, seat - r * 0.95, r * 0.22, r * 0.38)               # throw pillow
+        shaded_fill(ctx, (0.95, 0.75, 0.40), lw * 0.8, x - r * 0.58, seat - r * 0.95, r * 0.22, r * 0.38)
+        for lx in (x - r * 1.18, x + r * 0.92):
+            rr(ctx, lx - r * 0.05, gy - r * 0.14, r * 0.10, r * 0.14, r * 0.02)
+            fill_stroke(ctx, (0.35, 0.25, 0.18), lw * 0.5)
+        return {'seat': seat}
+    if kind == 'sofa_front':         # the low front of a sofa seen from behind it, for hiding
+        sw = r * 3.6
+        top = gy - r * 1.35
+        rr(ctx, x - sw / 2, top, sw, gy - top + r * 0.02, r * 0.3)
+        shaded_fill(ctx, (0.36, 0.55, 0.70), lw, x, (top + gy) / 2, sw / 2, (gy - top) / 2)
+        for k in (-1, 1):
+            ctx.move_to(x + k * sw / 6, top + r * 0.2)
+            ctx.line_to(x + k * sw / 6, gy - r * 0.2)
+        ctx.set_source_rgb(*shade((0.36, 0.55, 0.70), 0.75))
+        ctx.set_line_width(lw * 0.6)
+        ctx.stroke()
+        return {'top': top}
     if kind == 'wallclock':
         s = r * 0.6
         ellipse(ctx, x, gy, s, s)
@@ -2078,6 +2276,44 @@ def furniture(ctx, kind, x, gy, r, t, night=False):
         ctx.line_to(x + math.cos(t * 6 - 1.5) * s * 0.7, gy + math.sin(t * 6 - 1.5) * s * 0.7)
         ctx.stroke()
         return {}
+
+
+def window_peek(ctx, draw_char, x, sill_y, r, t, night=False):
+    """A wall window seen from inside. draw_char(ctx) draws the person outside; it is clipped to the glass so only
+    what shows above the sill is visible, then the frame is drawn over it."""
+    lw = r * 0.06
+    ww, wh = r * 3.8, r * 2.5
+    x0, y0 = x - ww / 2, sill_y - wh
+    ctx.save()
+    rr(ctx, x0, y0, ww, wh, r * 0.05)
+    ctx.clip()
+    g = cairo.LinearGradient(0, y0, 0, sill_y)
+    g.add_color_stop_rgb(0, *((0.15, 0.18, 0.35) if night else (0.55, 0.78, 0.95)))
+    g.add_color_stop_rgb(1, *((0.25, 0.25, 0.42) if night else (0.82, 0.92, 0.98)))
+    ctx.set_source(g)
+    ctx.paint()
+    ctx.set_source_rgb(*((0.18, 0.30, 0.22) if night else (0.55, 0.75, 0.45)))   # hedge far behind
+    for k in range(7):
+        ellipse(ctx, x0 + ww * k / 6, sill_y - r * 0.2, r * 0.5, r * 0.45)
+        ctx.fill()
+    draw_char(ctx)
+    ctx.set_source_rgba(1, 1, 1, 0.18)                                            # glass glint
+    ctx.move_to(x0 + ww * 0.62, y0)
+    ctx.line_to(x0 + ww * 0.78, y0)
+    ctx.line_to(x0 + ww * 0.45, sill_y)
+    ctx.line_to(x0 + ww * 0.29, sill_y)
+    ctx.close_path()
+    ctx.fill()
+    ctx.restore()
+    wood = (0.96, 0.96, 0.94)
+    for (a, b, c_, d) in ((x0 - r * 0.12, y0 - r * 0.12, ww + r * 0.24, r * 0.16),     # top
+                          (x0 - r * 0.12, y0 - r * 0.12, r * 0.16, wh + r * 0.12),     # left
+                          (x0 + ww - r * 0.04, y0 - r * 0.12, r * 0.16, wh + r * 0.12),  # right
+                          (x0, y0 + wh * 0.30, ww, r * 0.10)):                            # transom bar, above the head
+        rr(ctx, a, b, c_, d, r * 0.03)
+        fill_stroke(ctx, wood, lw * 0.6)
+    rr(ctx, x0 - r * 0.3, sill_y - r * 0.02, ww + r * 0.6, r * 0.22, r * 0.05)           # sill
+    shaded_fill(ctx, wood, lw * 0.7, x, sill_y + r * 0.1, ww / 2 + r * 0.3, r * 0.11)
 
 
 def side_laptop(ctx, x, top, r, t):
@@ -2111,44 +2347,178 @@ def plate(ctx, x, top, r, t):
         ctx.stroke()
 
 
+_FG = {}
+
+
+def _fg_surface(outdoor, night):
+    """A soft, out-of-focus foreground object (leaves of a pot plant / bush) that sits between camera and set."""
+    key = (outdoor, night)
+    if key in _FG:
+        return _FG[key]
+    from PIL import Image, ImageDraw, ImageFilter
+    S = 520
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    base = (40, 70, 45) if night else ((70, 120, 60) if outdoor else (60, 105, 70))
+    rnd = np.random.RandomState(7 if outdoor else 3)
+    for i in range(38):
+        a = rnd.uniform(-2.6, -0.5)
+        L = rnd.uniform(150, 330)
+        x0, y0 = S * 0.5 + rnd.uniform(-60, 60), S + 20
+        x1, y1 = x0 + math.cos(a) * L, y0 + math.sin(a) * L
+        w = rnd.uniform(34, 60)
+        sh = rnd.uniform(0.75, 1.15)
+        col = tuple(int(c * sh) for c in base) + (255,)
+        nx, ny = -(y1 - y0) / L * w, (x1 - x0) / L * w
+        d.polygon([(x0, y0), ((x0 + x1) / 2 + nx, (y0 + y1) / 2 + ny), (x1, y1), ((x0 + x1) / 2 - nx, (y0 + y1) / 2 - ny)], fill=col)
+    im = im.filter(ImageFilter.GaussianBlur(9))
+    arr = np.array(im)
+    arr[..., 3] = (arr[..., 3] * 0.92).astype(np.uint8)
+    bgra = arr[..., [2, 1, 0, 3]].astype(np.float32)
+    bgra[..., :3] *= bgra[..., 3:4] / 255.0                                 # cairo wants premultiplied alpha
+    buf = np.ascontiguousarray(bgra.astype(np.uint8))
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+    np.frombuffer(surf.get_data(), np.uint8)[:] = buf.reshape(-1)
+    surf.mark_dirty()
+    _FG[key] = surf
+    return surf
+
+
+def foreground(ctx, sc, si, gt, z, sx_, sy_):
+    """Depth: an out-of-focus plant in a bottom corner, moving more than the set (it is nearer the camera)."""
+    if sc.get('action') in ('peek',) or sc.get('prop') == 'window':
+        return
+    setting = str(sc.get('setting', '')).lower()
+    outdoor = any(w in setting for w in ('street', 'road', 'park', 'outside', 'city', 'bus', 'garden', 'yard'))
+    surf = _fg_surface(outdoor, 'night' in setting)
+    side = -1 if (si + len(setting)) % 2 else 1
+    if sc.get('event') == 'drop':
+        side = -1          # keep the corner where the object lands clear
+    k = 1.0 + (z - 1.0) * 1.6                                             # grows faster than the set when zooming
+    x = (W + 40 if side > 0 else -40) - sx_ * 1.8 + math.sin(gt * 0.5) * 6
+    y = H + 150 - sy_ * 1.8
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(k * -side * 0.9, k * 0.9)
+    ctx.set_source_surface(surf, -surf.get_width() * 0.5, -surf.get_height())
+    ctx.paint()
+    ctx.restore()
+
+
 def frame(ctx, sc, si, t, gt, total, nsc):
     r = 185
     gy = 1720
+    ctx.set_source_rgb(0.93, 0.90, 0.84)       # never leave the previous frame showing through
+    ctx.paint()
     two = sc.get('other', 'none') in OTHERS and sc.get('other', 'none') != 'none'
     action = sc.get('action', 'idle')
     expr = sc.get('expression', 'happy')
     kind = sc.get('prop', 'none')
-    held = kind if kind in HOLD_POSE else ('paper' if sc.get('sign') and kind == 'none' else None)
+    held = kind if kind in HOLD_POSE and kind != 'food' else ('paper' if sc.get('sign') and kind == 'none' else None)
     lying = kind == 'bed' and (action == 'sleep' or expr == 'sleepy')
-    mx = W * 0.64 if two else W / 2
-    ox = W * 0.27
+    drop = sc.get('event') == 'drop'
+    du = t - drop_time(sc) if drop else -1.0          # time since the object started to fall
+    drop_hand = drop and sc.get('_drop_from') == 'hand'
+    if drop_hand:
+        held = sc.get('event_obj') if du < 0 else None
+        kind = 'none' if kind == 'food' else kind      # a plate in his hand, not on a table
+    # staging: main and co-star at least 2.5 head radii apart (no overlapping heads, both fully in frame);
+    # a door goes on the main character's right, so the pair shifts left to make room for it
+    door = kind == 'door' or action == 'knock'
+    sofa = kind == 'sofa' or action == 'sofa_sit'
+    peek = kind == 'window' or action == 'peek'
+    if two:   # fixed 2.45-radius gap between the pair; the camera then frames the group (see below)
+        mx = W / 2 + r * 1.3
+        ox = mx - r * (3.0 if action in ('walk', 'run', 'jump', 'dance', 'celebrate', 'fall') else 2.45)   # big moves need room
+    else:
+        mx, ox = (W * 0.40 if door else W / 2), W * 0.28
     # walking/running direction: towards the other character, else alternate per scene (+1 right, -1 left)
-    wdir = -1 if two else (1 if si % 2 == 0 else -1)
-    face_left = (two and action == 'point') or (action in ('walk', 'run') and wdir < 0)
+    # with a co-star: run away from them (they are on the left), walk up to them; alone: alternate per scene
+    wdir = (1 if action == 'run' else -1) if two else (1 if si % 2 == 0 else -1)
+    face_left = (two and action in ('point', 'sofa_sit')) or (action in ('walk', 'run') and wdir < 0)
+    # hand-drawn set: actors stand at the set's own door / sofa / window, the camera pans to them
+    st = sc.get('_set')
+    A = st[1] if st else {}
+    if st:
+        if door and 'door' in A:
+            mx = A['door'] - r * 1.65
+        elif (sofa or action == 'hide') and 'sofa' in A:
+            mx = A['sofa']
+        elif peek and 'window' in A:
+            mx = A['window']
+        else:
+            mx = A.get('stand', W / 2) + (r * 1.3 if two else 0)
+        if two:
+            ox = mx - r * (3.0 if action in ('walk', 'run', 'jump', 'dance', 'celebrate', 'fall') else 2.45)
+            if action == 'walk':
+                ox = mx - r * 6.0      # far enough to actually walk up to them
+        if sofa and 'sofa' in A:
+            face_left = True          # the set's sofa faces the TV on the left
+    moving = action in ('walk', 'run')
+    travel = pose(action, t, 0.0, expr)['scroll'] * r * wdir if moving else 0.0
+    if two and action == 'walk' and st:          # stop one step short of the person he walks up to
+        room = (mx - ox) - r * 2.6
+        if -travel >= room:
+            travel = -room
+            action, moving = 'talk', False
+            face_left = True
+    if st:
+        mx += travel      # the hero really travels through the set; people and furniture stay where they are
+    elif two:
+        ox -= travel      # old picture background scrolls past: whoever stands still goes with it
     env = sc['_env']
     fi = min(len(env) - 1, int(t * FPS))
     mouth = float(env[fi])
     vt = sc.get('_vis')
     vis = vt[min(len(vt) - 1, fi)] if vt else None
     appear = ease_back(clamp(t / 0.32)) if sc.get('_enter') else 1.0
-    bed_x = W * 0.62
+    bed_x = A.get('bed', W * 0.62)
     feet_x = bed_x + r * 1.6
     line_y = gy - r * 0.95 - r * 0.30
     head = (feet_x - r * head_height('sleep'), line_y) if lying else (mx, gy - r * head_height(action))
+    if peek:   # seen from inside: the window is on the back wall, he is outside looking in
+        sill_y = gy - r * 1.75
+        head = (mx, sill_y - r * 0.55)
 
     # camera
     z, focus, shake = camera(sc, t)
     if focus == 'other' and two:
         fx_, fy_ = ox, gy - r * 0.95 * head_height('idle')
-    elif focus == 'face':
+    elif focus == 'face' and not (door or sofa or peek or action == 'hide' or drop):
         fx_, fy_ = head
     elif lying:
         fx_, fy_ = W / 2, gy - r * 1.3
-    else:
-        fx_, fy_ = ((mx + ox) / 2 if two and z < 1.2 else mx, gy - r * 1.85)
+    elif st and moving:   # follow the traveller; whoever stands still is left behind
+        fx_, fy_ = mx, gy - r * 1.85
+    else:   # frame everything that tells the story (both people, the door, the sofa, the window), never cut it
+        ext = [(mx - r * 3.0, mx + r * 1.4) if action == 'fall' else
+               (mx - r * (1.6 if action == 'run' else 1.15), mx + r * (1.6 if action == 'run' else 1.15))]
+        if two:
+            ext.append((ox - r * 1.1, ox + r * 1.1))
+        if door:
+            ext.append((mx + r * 0.4, mx + r * 2.85))
+        if sofa:
+            ext.append((mx - r * 1.05, mx + r * 1.4) if face_left else (mx - r * 1.4, mx + r * 1.05))
+        if action == 'hide' or kind == 'sofa_front':
+            ext.append((mx - r * 1.9, mx + r * 1.9))
+        if peek:
+            ext.append((mx - r * 2.15, mx + r * 2.15))
+            z = min(z, 1.08)
+        if drop:   # keep the floor where it lands in the picture
+            sgn_ = -1 if face_left else 1
+            ext.append((mx, mx + sgn_ * r * 3.4) if sgn_ > 0 else (mx - r * 3.4, mx))
+            z = min(z, 1.15)
+        lo, hi = min(e[0] for e in ext), max(e[1] for e in ext)
+        z = min(z, W * 0.97 / (hi - lo))
+        fx_, fy_ = (lo + hi) / 2, gy - r * 1.85
     k = clamp((z - 1.0) / 0.6)
     ay = fy_ + (1000 - fy_) * k
     ax = fx_ + (W / 2 - fx_) * k
+    staged = door or sofa or peek or action == 'hide' or drop
+    if focus != 'other' and (two or staged) and not (focus == 'face' and not staged):
+        ax = W / 2                                  # the framed group sits in the middle of the picture
+    if st:
+        ax = W / 2                                  # sets are wider than the screen: always aim the camera at the action
     sx_ = math.sin(gt * 57) * 22 * shake + math.sin(gt * 0.71) * 7 + math.sin(gt * 1.37) * 4   # + handheld sway
     sy_ = math.cos(gt * 49) * 22 * shake + math.sin(gt * 0.53 + 1) * 6 + math.sin(gt * 1.91) * 3
     ctx.save()
@@ -2158,29 +2528,39 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     ctx.translate(-fx_, -fy_)
 
     # background (parallax: it zooms less than the characters; scrolls when walking/running)
+    if st:
+        pat = cairo.SurfacePattern(st[0])
+        pat.set_extend(cairo.EXTEND_REFLECT)
+        pat.set_matrix(cairo.Matrix(x0=W, y0=0))
+        ctx.rectangle(fx_ - W * 2, -H, W * 4, H * 3)
+        ctx.set_source(pat)
+        ctx.fill()
     ctx.save()
     pz = (1 + (z - 1) * 0.5) / z
     ctx.translate(fx_, fy_)
     ctx.scale(pz, pz)
     ctx.translate(-fx_ - sx_ * 0.4, -fy_ - sy_ * 0.4)
-    bg = sc['_bg']
-    scroll = pose(action, t, mouth, expr)['scroll'] * r * wdir
-    pat = cairo.SurfacePattern(bg)
-    pat.set_extend(cairo.EXTEND_REFLECT)
+    bg = sc.get('_bg')
+    scroll = travel
+    pat = cairo.SurfacePattern(bg) if bg is not None else None
+    if pat is not None:
+        pat.set_extend(cairo.EXTEND_REFLECT)
     m = cairo.Matrix()
-    m.scale(bg.get_width() / (W * 1.02), bg.get_height() / (H * 1.02))
+    if bg is not None:
+        m.scale(bg.get_width() / (W * 1.02), bg.get_height() / (H * 1.02))
     btx, bty = scroll + W * 0.01 + math.sin(gt * 0.3) * 8, H * 0.01
     m.translate(btx, bty)
-    pat.set_matrix(m)
-    ctx.rectangle(-W, -H, W * 3, H * 3)
-    ctx.set_source(pat)
-    ctx.fill()
-    mains = [(mx, r)] + ([(ox, r * 0.95)] if two else [])
-    draw_extras(ctx, sc, gt, btx, bty, mains, action in ('walk', 'run'))
+    if pat is not None and not st:
+        pat.set_matrix(m)
+        ctx.rectangle(-W, -H, W * 3, H * 3)
+        ctx.set_source(pat)
+        ctx.fill()
+        mains = [(mx, r)] + ([(ox, r * 0.95)] if two else [])
+        draw_extras(ctx, sc, gt, btx, bty, mains, action in ('walk', 'run'))
     ctx.restore()
     if not any(w in str(sc.get('setting', '')).lower() for w in ('street', 'road', 'park', 'outside', 'city', 'bus')):
         for i in range(26):  # dust motes floating in the room light
-            px = (i * 263 + gt * (12 + i % 5 * 4)) % (W + 200) - 100
+            px = (i * 263 + gt * (12 + i % 5 * 4)) % (W + 200) - 100 + (fx_ - W / 2 if st else 0)
             py = (i * 151 + math.sin(gt * 0.6 + i) * 40 - gt * 8) % (H * 0.75)
             ctx.arc(px, py, 2.5 + i % 4, 0, 2 * math.pi)
             ctx.set_source_rgba(1, 0.98, 0.9, 0.28 + 0.15 * math.sin(gt * 2 + i))
@@ -2197,8 +2577,27 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         nx = W * 0.12 if lying else (mx + r * 1.45 if not two else mx + r * 1.4)
         top = furniture(ctx, 'nightstand', nx, gy, r, gt)['top']
         prop(ctx, 'alarm', nx, top - r * 0.42, r * 0.42, gt)
-    if kind == 'bed':
+    if kind == 'bed' or A.get('slug') == 'bedroom':
         furniture(ctx, 'bed', bed_x, gy, r, gt)
+    knock_k = pose('knock', t, 0, expr)['knock'] if action == 'knock' else 0.0
+    if st:   # the set's live furniture: its door (shudders when knocked) and its sofa (faces the TV)
+        if 'door' in A and (A.get('slug') != 'street' or door):
+            furniture(ctx, 'door', A['door'], A.get('door_y', gy), r, gt, night=knock_k)
+        if 'sofa' in A and action != 'hide':
+            ctx.save()
+            ctx.translate(A['sofa'] * 2, 0)
+            ctx.scale(-1, 1)
+            furniture(ctx, 'sofa_side', A['sofa'], gy, r, gt)
+            ctx.restore()
+    elif door:
+        furniture(ctx, 'door', mx + r * 1.65, gy, r, gt, night=knock_k)
+    if sofa and not st:
+        ctx.save()
+        if face_left:
+            ctx.translate(mx * 2, 0)
+            ctx.scale(-1, 1)
+        furniture(ctx, 'sofa_side', mx, gy, r, gt)
+        ctx.restore()
 
     # ground shadows
     shadows = [] if lying else [(mx, True), (ox, two)]
@@ -2253,16 +2652,47 @@ def frame(ctx, sc, si, t, gt, total, nsc):
                           flip=face_left, appear=appear, sc=sc, held=held, vis=vis)
                 ctx.pop_group_to_source()
                 ctx.paint_with_alpha(a_)
-        character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=face_left, appear=appear,
-                  sc=sc, held=held, vis=vis)
+        if peek:
+            r2 = r * 0.9
+            window_peek(ctx, lambda c: character(c, mx, sill_y + r2 * 1.66, r2, 'me', expr, mouth, t, 'peek', vis=vis, sc=sc),
+                        mx, sill_y, r, gt, night='night' in str(sc.get('setting', '')).lower())
+        else:
+            character(ctx, mx, gy, r, 'me', expr, mouth, t, action, flip=face_left, appear=appear,
+                      sc=sc, held=held, vis=vis)
+        if action == 'knock' and knock_k > 0.8:            # impact marks where the knuckles hit
+            ctx.set_source_rgb(*NAVY)
+            ctx.set_line_width(r * 0.045)
+            x0, y0 = mx + r * 1.05, gy - r * 1.95
+            for a_ in (-0.5, 0.0, 0.5):
+                ctx.move_to(x0 + math.cos(a_) * r * 0.16, y0 + math.sin(a_) * r * 0.16)
+                ctx.line_to(x0 + math.cos(a_) * r * 0.34, y0 + math.sin(a_) * r * 0.34)
+            ctx.stroke()
+        if action == 'hide' or kind == 'sofa_front':
+            furniture(ctx, 'sofa_front', mx, gy, r, gt)
 
     # furniture in front
     if kind == 'laptop':
         top = furniture(ctx, 'desk', mx, gy, r, gt)['top']
         side_laptop(ctx, mx + r * 0.95 * (-1 if two else 1), top, r, gt)
-    elif kind == 'food':
-        top = furniture(ctx, 'table', mx, gy, r, gt)['top']
-        plate(ctx, mx + r * 0.75 * (-1 if two else 1), top, r, gt)
+    elif kind == 'food' and action == 'sofa_sit':
+        sx = mx + r * (-1.35 if face_left else 1.35)
+        top = furniture(ctx, 'nightstand', sx, gy, r, gt)['top']
+        plate(ctx, sx, top, r * 0.8, gt)
+    elif kind == 'food':   # big moves (falling, jumping, running) happen beside the table, not through it
+        tx = mx + (r * 2.1 if action in BIG else 0.0)
+        top = furniture(ctx, 'table', tx, gy, r, gt)['top']
+        side = -1 if two else 1
+        if drop and du >= 0:   # the plate slides off the table edge and falls to the floor
+            drop_anim(ctx, 'food', tx + r * 0.75 * side, top, gy, r, du, side, gt, table=True)
+        else:
+            plate(ctx, tx + r * 0.75 * side, top, r, gt)
+    if drop_hand and du >= 0:  # it slips out of his hand
+        obj = sc.get('event_obj', 'phone')
+        hx, hy = HOLD_POSE.get(obj, (0.7, -0.5))
+        sgn = -1 if face_left else 1
+        neck = -r * (LEG + 0.62)
+        drop_anim(ctx, obj, mx + sgn * (hx * r * 0.72 + r * 0.05), gy + neck + r * 0.14 + (hy + 0.45) * r * 0.72 - r * 0.18,
+                  gy, r, du, sgn, gt)
 
     fx_layer(ctx, fx, head[0], head[1], r, t, True)
     if action == 'fall' and t > 0.62:
@@ -2270,6 +2700,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
             ang = gt * 3 + i * 1.25
             star(ctx, mx + math.cos(ang) * r * 0.9, head[1] + r * 1.2 + math.sin(ang) * r * 0.3, r * 0.12, YELLOW)
     ctx.restore()
+    foreground(ctx, sc, si, gt, z, sx_, sy_)
 
     # colour grade: warm wash + vignette
     ctx.set_source_rgba(1.0, 0.86, 0.62, 0.06)
@@ -2287,7 +2718,15 @@ def frame(ctx, sc, si, t, gt, total, nsc):
 
     # UI (not affected by camera)
     caption_block(ctx, sc.get('caption', ''), 330, 100, W - 120, clamp(t / 0.3))  # hook text, every scene
-    word_caption(ctx, t, sc, H * 0.78)
+    # word captions never sit on a face: above the head when there is room under the hook text, else on the chest
+    def to_screen(y_):
+        return ay + sy_ + (y_ - fy_) * z
+    top = to_screen(head[1] - r * 1.15)
+    if two:
+        top = min(top, to_screen(gy - r * 0.95 * (head_height('idle') + 1.15)))
+    chin = to_screen(head[1] + r * 1.0)
+    cap_y = top - 70 if top - 70 > 530 else min(max(chin + 110, 530), H * 0.80)
+    word_caption(ctx, t, sc, cap_y)
     text_outline(ctx, 'BIG HEAD LIFE', W / 2, 110, 34, YELLOW, NAVY)
     p = clamp(gt / max(total, 0.1))
     ctx.rectangle(0, 0, W, 10)
@@ -2326,6 +2765,192 @@ def prepare(scenes):
         setting = str(sc.get('setting', '')).lower().strip()
         sc['_enter'] = si == 0 or setting != prev
         prev = setting
+        direct(sc)
+
+
+DROP_OBJ = {
+    'food': ('food', 'pizza', 'plate', 'sandwich', 'toast', 'burger', 'fries', 'snack', 'cookie', 'cake', 'ice cream',
+             'noodles', 'dinner', 'lunch', 'breakfast', 'meal', 'donut', 'taco', 'chips', 'slice', 'bread', 'egg'),
+    'phone': ('phone', 'smartphone', 'iphone'),
+    'coffee': ('coffee', 'cup', 'mug', 'drink', 'tea', 'latte', 'juice', 'soda'),
+    'money': ('money', 'cash', 'coins?', 'wallet', 'bills?'),
+}
+FALL_VERBS = ('fell', 'falls', 'fall', 'falling', 'dropped', 'drops', 'drop', 'dropping', 'slipped', 'slips', 'slip',
+              'spilled', 'spills', 'spill', 'landed', 'lands', 'hit the floor', 'hits the floor', 'tumbled', 'splat',
+              'flipped', 'face down', 'on the floor', 'on the ground')
+SELF_FALL = ('i fell', 'i fall', 'i slipped', 'i slip', 'i tripped', 'i trip', 'fell on my', 'i hit the floor', 'i crashed',
+             'i tumbled', 'landed on my (face|back|butt)', 'i went down', 'i faceplanted')
+
+
+def drop_time(sc):
+    """When the object starts to fall: just before the word that says so is spoken."""
+    if '_td' in sc:
+        return sc['_td']
+    for w, a, b in sc.get('_wt') or []:
+        if re.sub(r'[^a-z]', '', w.lower()) in ('fell', 'falls', 'fall', 'dropped', 'drops', 'drop', 'slipped', 'slips',
+                                                  'slip', 'spilled', 'spills', 'spill', 'landed', 'lands', 'tumbled', 'flipped'):
+            sc['_td'] = max(0.25, a - 0.15)
+            return sc['_td']
+    return max(0.4, sc.get('_dur', 3.0) * 0.35)
+
+
+def drop_anim(ctx, obj, x0, y0, floor_y, r, u, dirx, gt, table=False):
+    """The object slides/slips, falls with gravity and spin, and lands: food splats, a phone bounces face down
+    and cracks, coffee spills into a puddle, money flutters down."""
+    lw = r * 0.06
+    slide = 0.22 if table else 0.0
+    if u < slide:
+        x = x0 + dirx * r * 1.0 * (u / slide) ** 2 if slide else x0
+        ang = dirx * 0.2 * (u / slide) if slide else 0
+        y = y0
+    else:
+        tau = u - slide
+        g = r * (5.0 if obj == 'money' else 17.0)
+        x = x0 + dirx * (r * 1.0 if table else 0) + dirx * r * 0.9 * tau + (math.sin(tau * 9) * r * 0.35 if obj == 'money' else 0)
+        y = y0 + 0.5 * g * tau * tau
+        ang = dirx * tau * (3.0 if obj == 'money' else 8.0)
+    land = floor_y - r * 0.08
+    if y < land:
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(ang)
+        if obj == 'food':
+            plate(ctx, 0, r * 0.12, r * 0.8, gt)
+        else:
+            prop(ctx, obj, 0, 0, r * (0.32 if obj == 'phone' else 0.42), gt)
+        ctx.restore()
+        return
+    # landed: how long ago, and where
+    tau_land = math.sqrt(2 * max(land - y0, 1) / (r * (5.0 if obj == 'money' else 17.0)))
+    since = u - slide - tau_land
+    lx = x0 + dirx * (r * 1.0 if table else 0) + dirx * r * 0.9 * tau_land
+    k = clamp(since / 0.18)
+    if obj == 'food':
+        ctx.save()
+        ctx.translate(lx, land)
+        ctx.scale(1.0 + 0.5 * k, 1.0)
+        ellipse(ctx, 0, r * 0.02, r * 0.55, r * 0.12)                       # the splat
+        fill_stroke(ctx, (0.95, 0.62, 0.25), lw)
+        ctx.restore()
+        for i in range(6):                                                   # bits flying out
+            a_ = -math.pi * (0.1 + 0.8 * i / 5)
+            d = r * (0.5 + 0.5 * k) * (0.7 + 0.3 * (i % 2))
+            ellipse(ctx, lx + math.cos(a_) * d, land + math.sin(a_) * d * 0.35, r * 0.08, r * 0.06)
+            fill_stroke(ctx, (0.92, 0.55, 0.22), lw * 0.5)
+        ctx.save()                                                           # plate upside down beside it
+        ctx.translate(lx + dirx * r * 0.7, land - r * 0.05)
+        ctx.rotate(dirx * 0.15)
+        ellipse(ctx, 0, 0, r * 0.5, r * 0.1)
+        fill_stroke(ctx, (1, 1, 1), lw)
+        ctx.restore()
+    elif obj == 'phone':
+        hop = max(0.0, math.sin(clamp(since / 0.25) * math.pi)) * r * 0.25 * (since < 0.25)
+        rr(ctx, lx - r * 0.35, land - r * 0.08 - hop, r * 0.7, r * 0.1, r * 0.03)
+        fill_stroke(ctx, NAVY, lw * 0.6)
+        if since > 0.25:
+            ctx.set_source_rgb(*NAVY)
+            ctx.set_line_width(lw * 0.5)
+            for a_ in (-2.6, -2.0, -1.2, -0.6):
+                ctx.move_to(lx, land - r * 0.12)
+                ctx.line_to(lx + math.cos(a_) * r * 0.3, land - r * 0.12 + math.sin(a_) * r * 0.3)
+            ctx.stroke()
+    elif obj == 'coffee':
+        ctx.save()
+        ctx.translate(lx + dirx * r * 0.5 * k, land)
+        ctx.scale(0.3 + 1.2 * k, 1.0)
+        ellipse(ctx, 0, r * 0.03, r * 0.6, r * 0.1)                         # puddle grows
+        fill_stroke(ctx, (0.45, 0.28, 0.18), lw * 0.6)
+        ctx.restore()
+        ctx.save()
+        ctx.translate(lx, land - r * 0.18)
+        ctx.rotate(dirx * math.pi / 2)
+        prop(ctx, 'coffee', 0, 0, r * 0.42, gt)
+        ctx.restore()
+    else:
+        for i in range(3):
+            rr(ctx, lx - r * 0.5 + i * r * 0.4, land - r * 0.05 - i * r * 0.02, r * 0.45, r * 0.08, r * 0.02)
+            fill_stroke(ctx, (0.55, 0.80, 0.50), lw * 0.5)
+    if 0 < since < 0.3:                                                      # impact lines
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw * 0.7)
+        for a_ in (-2.5, -1.57, -0.64):
+            ctx.move_to(lx + math.cos(a_) * r * 0.55, land + math.sin(a_) * r * 0.45)
+            ctx.line_to(lx + math.cos(a_) * r * 0.85, land + math.sin(a_) * r * 0.7)
+        ctx.stroke()
+
+
+SEATS = {'office', 'meeting', 'class', 'cafe'}          # places with a chair to sit on (office-style chair)
+TABLES = {'kitchen', 'restaurant', 'cafe'}             # places where sitting means sitting at a table with food
+DOORS = {'living', 'bedroom', 'kitchen', 'street', 'cafe', 'restaurant', 'bath', 'office'}
+BIG = ('jump', 'fall', 'run', 'facepalm', 'celebrate', 'dance', 'shiver', 'sleep')
+
+
+def _has(text, words):
+    return any(re.search(r'\b' + w + r'\b', text) for w in words)
+
+
+def direct(sc):
+    """Stage director: turn what the narration says into an action the set can actually show, so the picture
+    matches the words (sitting on the sofa at home, knocking on the real door, peeking through the window...).
+    Big reactions written by the script (jump, fall, run...) are never overridden."""
+    if sc.get('_directed'):
+        return
+    sc['_directed'] = True
+    text = (str(sc.get('say', '')) + ' ' + str(sc.get('caption', ''))).lower()
+    slug, _ = location_of(str(sc.get('setting', '')))
+    act, prop_ = sc.get('action', 'idle'), sc.get('prop', 'none')
+    # an OBJECT falls (the food, the phone, the coffee): the object drops, he only reacts - he does not fall himself
+    obj = next((o for o, words in DROP_OBJ.items() if _has(text, words)), None)
+    if sc.get('event') == 'drop' or (obj and _has(text, FALL_VERBS) and not _has(text, SELF_FALL)):
+        obj = sc.get('event_obj') if sc.get('event_obj') in DROP_OBJ else (obj or (prop_ if prop_ in DROP_OBJ else 'food'))
+        sc['event'], sc['event_obj'] = 'drop', obj
+        from_hand = obj in ('phone', 'coffee', 'money') or _has(text, ('hand', 'hands', 'holding', 'carrying', 'carried', 'grip', 'fingers'))
+        sc['_drop_from'] = 'hand' if from_hand else 'table'
+        if sc.get('fx') == 'impact':
+            sc['fx'] = 'none'      # the splat on the floor is the impact; a burst would hide it
+        sc['prop'] = obj if from_hand else 'food'
+        if act not in ('facepalm', 'shrug', 'point') or act == 'fall':
+            sc['action'] = 'reach'
+        return
+    if act in BIG:
+        return
+    if _has(text, ('hide', 'hid', 'hiding', 'duck', 'ducked', 'pretend(ed)? i was(n.t)? home')) and slug in ('living', 'bedroom', 'office', 'kitchen'):
+        sc['action'], sc['prop'] = 'hide', 'none'
+        return
+    if _has(text, ('knock', 'knocked', 'knocking', 'doorbell', 'rang the bell', 'ring the bell')) and slug in DOORS:
+        sc['action'], sc['prop'] = 'knock', 'door'
+        return
+    if _has(text, ('peek', 'peeked', 'peeking', 'window', 'look(ed)? outside', 'stared outside', 'spy', 'spied')) \
+            and slug in ('living', 'bedroom', 'kitchen', 'office', 'cafe') and act in ('idle', 'talk', 'point', 'shrug', 'sit'):
+        sc['action'], sc['prop'] = 'peek', 'window'
+        return
+    looking = ('text(ed)?', 'texts', 'message[sd]?', 'notification', 'app', 'scroll(ed|ing)?', 'tracking', 'group chat',
+               'checked', 'check', 'refresh(ed)?', 'screen', 'social media', 'posted', 'online', 'feed', 'email',
+               'delivery', 'order(ed)?', 'package', 'said', 'says', 'read', 'reads', 'photo', 'video')
+    calling = ('call', 'called', 'calling', 'rang', 'ringing', 'answer(ed)?', 'voicemail', 'on the phone', 'hung up')
+    if act in ('idle', 'talk', 'sit', 'point', 'shrug') and (prop_ == 'phone' or _has(text, ('phone',))):
+        new = 'phone_call' if _has(text, calling) else ('phone_look' if _has(text, looking) else None)
+        if new:
+            if slug == 'living' and act == 'sit' and new == 'phone_look':
+                sc['action'], sc['prop'] = 'sofa_sit', 'phone'      # on the sofa, scrolling
+            else:
+                sc['action'], sc['prop'] = new, 'none'
+            return
+    if _has(text, ('door', 'front door', 'doorstep', 'delivery (guy|man|driver)', 'at the door')) and slug in DOORS \
+            and act in ('idle', 'talk', 'point', 'shrug', 'sit'):
+        sc['prop'] = 'door'
+        if act == 'sit':
+            sc['action'] = 'idle'
+        return
+    if act == 'sit':
+        if slug == 'living' or _has(text, ('sofa', 'couch')):
+            sc['action'] = 'sofa_sit'
+        elif slug in TABLES and prop_ in ('none', 'food', 'coffee'):
+            sc['prop'] = 'food' if prop_ == 'none' else prop_
+        elif slug not in SEATS and prop_ not in ('laptop', 'food'):
+            sc['action'] = 'talk'           # no chair here (street, park, bedroom, store...): stand instead
+    if act == 'type' and prop_ != 'laptop':
+        sc['prop'] = 'laptop'
 
 
 # ---------------------------------------------------------------- sound effects
@@ -2376,6 +3001,10 @@ def sfx_events(sc):
         ev.append((0.05, 'sting'))
     if sc['action'] == 'fall':
         ev.append((0.55, 'thud'))
+    if sc.get('event') == 'drop':                      # the gasp as it slips, the splat when it lands
+        td = drop_time(sc)
+        ev.append((td, 'sting'))
+        ev.append((td + (0.55 if sc.get('_drop_from') == 'table' else 0.35), 'thud'))
     if sc['action'] == 'jump':
         t = 0.0
         while t < sc['_dur'] - 0.3:
@@ -2397,7 +3026,13 @@ def still(cfg, scene_index, t, path, tts=None):
     sc.setdefault('_groups', word_groups(sc['_wt']))
     sc.setdefault('_vis', viseme_track(sc['_wt'], sc['_env'], len(sc['_env'])))
     plan_gestures(sc)
-    if '_bg' not in sc:
+    if '_set' not in sc and '_bg' not in sc:
+        import sets
+        slug, night = location_of(str(sc.get('setting', 'room')))
+        built = sets.build(slug, night, W, H, 1720, 185)
+        if built:
+            sc['_set'] = built
+    if '_set' not in sc and '_bg' not in sc:
         p = path + '.bg.png'
         name = library_bg(str(sc.get('setting', 'room')), p)
         if name:
