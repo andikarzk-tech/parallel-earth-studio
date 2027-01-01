@@ -958,10 +958,19 @@ def build(slug, night, W, H, gy, r, t=0.0):
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     anchors = fn(ctx, W, H, gy, r, night, t)
-    if night:   # evening light: cooler, darker room, warm lamps keep their glow
+    if night:   # evening light: cooler, darker room; indoors the ceiling lights pool warm light down the walls
         ctx.identity_matrix()
-        ctx.set_source_rgba(0.10, 0.10, 0.30, 0.22)
+        ctx.set_source_rgba(0.10, 0.10, 0.30, 0.18 if slug not in OUTDOOR + ('park',) else 0.24)
         ctx.paint()
+        if slug not in OUTDOOR + ('park',):
+            for k in range(7):
+                x = W * 0.5 + W + (k - 3) * r * 5.0
+                g = cairo.RadialGradient(x, 0, 0, x, 0, r * 6.5)
+                g.add_color_stop_rgba(0, 1.0, 0.85, 0.55, 0.22)
+                g.add_color_stop_rgba(1, 1.0, 0.85, 0.55, 0)
+                ctx.arc(x, 0, r * 6.5, 0, 6.3)
+                ctx.set_source(g)
+                ctx.fill()
     surf.flush()
     anchors['slug'] = slug
     anchors['night'] = night

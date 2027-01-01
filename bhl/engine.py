@@ -2650,9 +2650,10 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         sx = mx + r * (-1.35 if face_left else 1.35)
         top = furniture(ctx, 'nightstand', sx, gy, r, gt)['top']
         plate(ctx, sx, top, r * 0.8, gt)
-    elif kind == 'food':
-        top = furniture(ctx, 'table', mx, gy, r, gt)['top']
-        plate(ctx, mx + r * 0.75 * (-1 if two else 1), top, r, gt)
+    elif kind == 'food':   # big moves (falling, jumping, running) happen beside the table, not through it
+        tx = mx + (r * 2.1 if action in BIG else 0.0)
+        top = furniture(ctx, 'table', tx, gy, r, gt)['top']
+        plate(ctx, tx + r * 0.75 * (-1 if two else 1), top, r, gt)
 
     fx_layer(ctx, fx, head[0], head[1], r, t, True)
     if action == 'fall' and t > 0.62:
