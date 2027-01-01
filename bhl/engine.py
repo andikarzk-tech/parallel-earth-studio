@@ -2088,11 +2088,11 @@ def build(cfg, out_dir='out', log=print, tts=None):
     # 2) backgrounds
     import sets
     for i, sc in enumerate(scenes):
-        slug, night = location_of(str(sc.get('setting') or 'cozy living room'))
-        built = sets.build(slug, night, W, H, 1720, 185)
+        loc, night = location_of(str(sc.get('setting') or 'cozy living room'))
+        built = sets.build(loc, night, W, H, 1720, 185)
         if built:
             sc['_set'] = built
-            log(f'Scene {i}: hand-drawn set {slug}{" night" if night else ""}')
+            log(f'Scene {i}: hand-drawn set {loc}{" night" if night else ""}')
             continue
         p = os.path.join(work, f'bg{i}.png')
         if not os.path.exists(p):

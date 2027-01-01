@@ -339,7 +339,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(CONF_DIR, exist_ok=True)
     n = 1 if MODE == 'preview' else N
-    vids = ask_gemini(winning_report(), n, done_titles())
+    fixed = os.environ.get('BHL_CONFIG', '').strip()      # preview an existing script (no Gemini call)
+    if fixed and MODE == 'preview':
+        vids = [json.load(open(os.path.join(HERE, fixed) if not os.path.isabs(fixed) else fixed))]
+    else:
+        vids = ask_gemini(winning_report(), n, done_titles())
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
     if IG_TOKEN and IG_USER and MODE != 'preview' and 'instagram' in IG_HOST:
         ig_refresh()

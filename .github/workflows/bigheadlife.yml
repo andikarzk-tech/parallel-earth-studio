@@ -11,6 +11,9 @@ on:
       videos:
         description: 'Jumlah video (mode daily)'
         default: '2'
+      config:
+        description: 'Preview naskah lama (mis. configs/2026-12-31_1.json), kosong = naskah baru'
+        default: ''
 
 permissions:
   contents: write
@@ -60,6 +63,7 @@ jobs:
           BHL_MODEL_DIR: ${{ github.workspace }}/models
           MODE: ${{ github.event.inputs.mode || 'daily' }}
           BHL_VIDEOS: ${{ github.event.inputs.videos || '2' }}
+          BHL_CONFIG: ${{ github.event.inputs.config || '' }}
         run: |
           git fetch -q origin ${{ github.ref_name }} && git reset -q --hard origin/${{ github.ref_name }}
           python bhl/daily.py
