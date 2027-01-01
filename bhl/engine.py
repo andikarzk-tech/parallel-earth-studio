@@ -36,7 +36,7 @@ SKY = (0x6C / 255, 0xC7 / 255, 1.0)
 RED = (0.93, 0.25, 0.25)
 
 EXPRESSIONS = ('happy', 'shock', 'panic', 'sleepy', 'angry', 'sad', 'smug', 'cry', 'love', 'confused')
-PROPS = ('none', 'alarm', 'phone', 'wallet', 'coffee', 'laptop', 'food', 'money', 'clock', 'bed', 'door', 'window', 'sofa')
+PROPS = ('none', 'alarm', 'phone', 'wallet', 'coffee', 'laptop', 'food', 'money', 'clock', 'bed', 'door', 'window', 'sofa', 'bag')
 ART_STYLE = ('flat 2D cartoon background illustration, bright cheerful colors, simple shapes, thick clean outlines, '
              'empty scene with no people and no characters, no text, no letters, vertical composition, '
              'wide space in the lower half, children cartoon style')
@@ -711,7 +711,7 @@ GESTURES = {  # hand_l, hand_r, tilt, lean
     'hips': ((-0.62, 0.02), (0.62, 0.02), 0.08, 0.0),
 }
 HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.30, -0.30), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62),
-             'food': (0.80, -0.50)}
+             'food': (0.80, -0.50), 'bag': (0.80, 0.30)}
 
 
 def plan_gestures(sc):
@@ -1384,6 +1384,25 @@ def prop(ctx, kind, x, y, s, t):
             ctx.set_source_rgba(*NAVY, 0.5 * (1 - ph))
             ctx.set_line_width(lw)
             ctx.stroke()
+    elif kind == 'bag':
+        line_w = lw
+        ctx.save()
+        ctx.translate(x, y + s * 0.9)
+        rr(ctx, -s * 0.5, -s * 0.15, s * 0.22, s * 1.0, s * 0.08)                      # baguette
+        ctx.rotate(0)
+        fill_stroke(ctx, (0.92, 0.72, 0.42), line_w)
+        for k, dx in enumerate((0.05, 0.3)):                                            # greens
+            ellipse(ctx, s * dx, -s * 0.05, s * 0.22, s * 0.3)
+            fill_stroke(ctx, (0.40, 0.72, 0.38), line_w)
+        rr(ctx, -s * 0.15, s * 0.05, s * 0.6, s * 0.2, s * 0.05)                        # egg carton
+        fill_stroke(ctx, (0.85, 0.80, 0.70), line_w * 0.7)
+        ctx.move_to(-s * 0.7, s * 0.25)                                                 # the paper bag
+        ctx.line_to(s * 0.7, s * 0.25)
+        ctx.line_to(s * 0.6, s * 1.5)
+        ctx.line_to(-s * 0.6, s * 1.5)
+        ctx.close_path()
+        shaded_fill(ctx, (0.80, 0.62, 0.42), line_w, 0, s * 0.9, s * 0.65, s * 0.62)
+        ctx.restore()
     elif kind == 'bed':
         rr(ctx, x - s * 1.3, y - s * 0.2, s * 2.6, s * 0.6, s * 0.1)
         fill_stroke(ctx, SKY, lw)
@@ -2064,7 +2083,7 @@ def build(cfg, out_dir='out', log=print, tts=None):
     scenes = [s for s in cfg.get('scenes', []) if isinstance(s, dict) and str(s.get('say', '')).strip()]
     if not scenes:
         raise ValueError('config has no scenes')
-    prepare(scenes)
+    prepare(scenes, str(cfg.get('title', '')))
 
     if tts is None:
         from kokoro_onnx import Kokoro
@@ -2753,7 +2772,7 @@ def frame(ctx, sc, si, t, gt, total, nsc):
             ctx.paint_with_alpha(a_)
 
 
-def prepare(scenes):
+def prepare(scenes, topic=''):
     """Normalise fields and mark scene entrances (camera shots are made once durations are known)."""
     prev = None
     for si, sc in enumerate(scenes):
@@ -2764,11 +2783,14 @@ def prepare(scenes):
             sc[key] = v if v in allowed else default
         setting = str(sc.get('setting', '')).lower().strip()
         sc['_enter'] = si == 0 or setting != prev
+        if topic:
+            sc.setdefault('_topic', topic)
         prev = setting
         direct(sc)
 
 
 DROP_OBJ = {
+    'bag': ('groceries', 'grocery', 'shopping bags?', 'bags?', 'eggs?', 'carton'),
     'food': ('food', 'pizza', 'plate', 'sandwich', 'toast', 'burger', 'fries', 'snack', 'cookie', 'cake', 'ice cream',
              'noodles', 'dinner', 'lunch', 'breakfast', 'meal', 'donut', 'taco', 'chips', 'slice', 'bread', 'egg'),
     'phone': ('phone', 'smartphone', 'iphone'),
@@ -2816,6 +2838,8 @@ def drop_anim(ctx, obj, x0, y0, floor_y, r, u, dirx, gt, table=False):
         ctx.rotate(ang)
         if obj == 'food':
             plate(ctx, 0, r * 0.12, r * 0.8, gt)
+        elif obj == 'bag':
+            prop(ctx, 'bag', 0, -r * 0.55, r * 0.42, gt)
         else:
             prop(ctx, obj, 0, 0, r * (0.32 if obj == 'phone' else 0.42), gt)
         ctx.restore()
@@ -2866,6 +2890,18 @@ def drop_anim(ctx, obj, x0, y0, floor_y, r, u, dirx, gt, table=False):
         ctx.rotate(dirx * math.pi / 2)
         prop(ctx, 'coffee', 0, 0, r * 0.42, gt)
         ctx.restore()
+    elif obj == 'bag':
+        ctx.save()
+        ctx.translate(lx, land - r * 0.25)
+        ctx.rotate(dirx * 1.35)
+        prop(ctx, 'bag', 0, -r * 0.55, r * 0.42, gt)
+        ctx.restore()
+        for i in range(4):                                                   # cracked eggs rolling out
+            ex = lx + dirx * r * (0.6 + 0.35 * i) * (0.4 + 0.6 * k)
+            ellipse(ctx, ex, land - r * 0.02, r * 0.2, r * 0.06)
+            fill_stroke(ctx, (1.0, 1.0, 0.96), lw * 0.5)
+            ellipse(ctx, ex, land - r * 0.04, r * 0.08, r * 0.05)
+            fill_stroke(ctx, (1.0, 0.80, 0.15), lw * 0.4)
     else:
         for i in range(3):
             rr(ctx, lx - r * 0.5 + i * r * 0.4, land - r * 0.05 - i * r * 0.02, r * 0.45, r * 0.08, r * 0.02)
@@ -2902,9 +2938,9 @@ def direct(sc):
     # an OBJECT falls (the food, the phone, the coffee): the object drops, he only reacts - he does not fall himself
     obj = next((o for o, words in DROP_OBJ.items() if _has(text, words)), None)
     if sc.get('event') == 'drop' or (obj and _has(text, FALL_VERBS) and not _has(text, SELF_FALL)):
-        obj = sc.get('event_obj') if sc.get('event_obj') in DROP_OBJ else (obj or (prop_ if prop_ in DROP_OBJ else 'food'))
+        obj = obj or (sc.get('event_obj') if sc.get('event_obj') in DROP_OBJ else (prop_ if prop_ in DROP_OBJ else 'food'))
         sc['event'], sc['event_obj'] = 'drop', obj
-        from_hand = obj in ('phone', 'coffee', 'money') or _has(text, ('hand', 'hands', 'holding', 'carrying', 'carried', 'grip', 'fingers'))
+        from_hand = obj in ('phone', 'coffee', 'money', 'bag') or _has(text, ('hand', 'hands', 'holding', 'carrying', 'carried', 'grip', 'fingers'))
         sc['_drop_from'] = 'hand' if from_hand else 'table'
         if sc.get('fx') == 'impact':
             sc['fx'] = 'none'      # the splat on the floor is the impact; a burst would hide it
@@ -2912,6 +2948,10 @@ def direct(sc):
         if act not in ('facepalm', 'shrug', 'point') or act == 'fall':
             sc['action'] = 'reach'
         return
+    topic = str(sc.get('_topic', '')).lower()
+    carrying = act in ('walk', 'run', 'shiver', 'jump') and _has(topic, DROP_OBJ['bag'])
+    if (obj == 'bag' or carrying) and prop_ in ('none', 'door') and act not in ('sleep', 'type', 'sit', 'sofa_sit'):
+        sc['prop'] = 'bag'          # carrying the shopping: show the bag in his hand
     if act in BIG:
         return
     if _has(text, ('hide', 'hid', 'hiding', 'duck', 'ducked', 'pretend(ed)? i was(n.t)? home')) and slug in ('living', 'bedroom', 'office', 'kitchen'):
@@ -3017,7 +3057,7 @@ def sfx_events(sc):
 
 def still(cfg, scene_index, t, path, tts=None):
     """Render one frame for previews/tests (no Kokoro needed when tts is given)."""
-    prepare(cfg['scenes'])
+    prepare(cfg['scenes'], str(cfg.get('title', '')))
     sc = cfg['scenes'][scene_index]
     sc.setdefault('_dur', 3.0)
     sc['_shots'] = shots(sc, scene_index)
