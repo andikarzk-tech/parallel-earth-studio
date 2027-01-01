@@ -469,7 +469,7 @@ CAST = {
     'mom': {'skin': (1.0, 0.84, 0.72), 'shirt': (0.85, 0.40, 0.60), 'pants': (0.55, 0.30, 0.50), 'shoes': (0.40, 0.20, 0.30)},
 }
 ACTIONS = ('sit', 'idle', 'talk', 'walk', 'run', 'jump', 'fall', 'facepalm', 'shrug', 'point', 'dance', 'sleep', 'shiver', 'type', 'celebrate',
-           'phone_look', 'phone_call', 'knock', 'peek', 'hide', 'sofa_sit')
+           'phone_look', 'phone_call', 'knock', 'peek', 'hide', 'sofa_sit', 'reach')
 OTHERS = ('none', 'boss', 'friend', 'mom', 'cat')
 FXS = ('none', 'impact', 'speed', 'sparkle', 'rain', 'idea', 'hearts', 'stars', 'fire')
 
@@ -710,7 +710,8 @@ GESTURES = {  # hand_l, hand_r, tilt, lean
     'count': ((-0.55, -0.70), (0.55, -0.75), -0.04, 0.0),
     'hips': ((-0.62, 0.02), (0.62, 0.02), 0.08, 0.0),
 }
-HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.30, -0.30), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62)}
+HOLD_POSE = {'paper': (0.55, -0.95), 'phone': (0.30, -0.30), 'coffee': (0.70, -0.55), 'wallet': (0.78, -0.62), 'money': (0.78, -0.62),
+             'food': (0.80, -0.50)}
 
 
 def plan_gestures(sc):
@@ -878,6 +879,17 @@ def pose(action, t, mouth, expr, sc=None, held=None):
         p['hand_l'], p['hand_r'] = (-0.62, -0.62), (0.62, -0.62)
         p['bob'] = kf(t % 3.0, [(0, -0.75), (0.5, 0.0), (2.2, 0.0), (2.7, -0.75), (3.0, -0.75)])
         p['look'] = kf(t % 3.0, [(0, 0), (0.8, -0.6), (1.6, 0.6), (2.2, 0.0)])
+    elif action == 'reach':         # something he had slips away: startle, then lunge after it with both hands
+        td = (sc or {}).get('_td', 0.6)
+        k = kf(t - td, [(-0.12, 0.0), (0.05, 0.35), (0.35, 1.0), (9.0, 1.0)])
+        jolt = kf(t - td, [(-0.1, 0.0), (0.0, 0.12), (0.18, 0.0), (9.0, 0.0)])
+        p['hand_r'] = (0.78 + 0.55 * k, 0.40 - 0.05 * k - jolt * 2)
+        p['hand_l'] = (-0.78 + 1.30 * k, 0.40 - 0.35 * k - jolt * 2)
+        p['lean'] = 0.11 * k
+        p['bob'] = jolt - 0.12 * k
+        p['look'], p['gaze_y'] = 0.8 * k, 1.0 * k
+        p['tilt'] = 0.05 * k
+        p['hipx'] = 0.0
     elif action == 'hide':          # crouched behind furniture, pops up to peek
         p['bob'] = kf(t % 2.6, [(0, -0.85), (0.7, -0.85), (1.0, -0.55), (1.9, -0.55), (2.2, -0.85), (2.6, -0.85)])
         p['hand_l'], p['hand_r'] = (-0.55, -0.95), (0.55, -0.95)
@@ -2378,6 +2390,8 @@ def foreground(ctx, sc, si, gt, z, sx_, sy_):
     outdoor = any(w in setting for w in ('street', 'road', 'park', 'outside', 'city', 'bus', 'garden', 'yard'))
     surf = _fg_surface(outdoor, 'night' in setting)
     side = -1 if (si + len(setting)) % 2 else 1
+    if sc.get('event') == 'drop':
+        side = -1          # keep the corner where the object lands clear
     k = 1.0 + (z - 1.0) * 1.6                                             # grows faster than the set when zooming
     x = (W + 40 if side > 0 else -40) - sx_ * 1.8 + math.sin(gt * 0.5) * 6
     y = H + 150 - sy_ * 1.8
@@ -2398,8 +2412,14 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     action = sc.get('action', 'idle')
     expr = sc.get('expression', 'happy')
     kind = sc.get('prop', 'none')
-    held = kind if kind in HOLD_POSE else ('paper' if sc.get('sign') and kind == 'none' else None)
+    held = kind if kind in HOLD_POSE and kind != 'food' else ('paper' if sc.get('sign') and kind == 'none' else None)
     lying = kind == 'bed' and (action == 'sleep' or expr == 'sleepy')
+    drop = sc.get('event') == 'drop'
+    du = t - drop_time(sc) if drop else -1.0          # time since the object started to fall
+    drop_hand = drop and sc.get('_drop_from') == 'hand'
+    if drop_hand:
+        held = sc.get('event_obj') if du < 0 else None
+        kind = 'none' if kind == 'food' else kind      # a plate in his hand, not on a table
     # staging: main and co-star at least 2.5 head radii apart (no overlapping heads, both fully in frame);
     # a door goes on the main character's right, so the pair shifts left to make room for it
     door = kind == 'door' or action == 'knock'
@@ -2462,14 +2482,15 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     z, focus, shake = camera(sc, t)
     if focus == 'other' and two:
         fx_, fy_ = ox, gy - r * 0.95 * head_height('idle')
-    elif focus == 'face' and not (door or sofa or peek or action == 'hide'):
+    elif focus == 'face' and not (door or sofa or peek or action == 'hide' or drop):
         fx_, fy_ = head
     elif lying:
         fx_, fy_ = W / 2, gy - r * 1.3
     elif st and moving:   # follow the traveller; whoever stands still is left behind
         fx_, fy_ = mx, gy - r * 1.85
     else:   # frame everything that tells the story (both people, the door, the sofa, the window), never cut it
-        ext = [(mx - r * (1.6 if action in ('run', 'fall') else 1.15), mx + r * (1.6 if action in ('run', 'fall') else 1.15))]
+        ext = [(mx - r * 3.0, mx + r * 1.4) if action == 'fall' else
+               (mx - r * (1.6 if action == 'run' else 1.15), mx + r * (1.6 if action == 'run' else 1.15))]
         if two:
             ext.append((ox - r * 1.1, ox + r * 1.1))
         if door:
@@ -2481,13 +2502,18 @@ def frame(ctx, sc, si, t, gt, total, nsc):
         if peek:
             ext.append((mx - r * 2.15, mx + r * 2.15))
             z = min(z, 1.08)
+        if drop:   # keep the floor where it lands in the picture
+            sgn_ = -1 if face_left else 1
+            ext.append((mx, mx + sgn_ * r * 3.4) if sgn_ > 0 else (mx - r * 3.4, mx))
+            z = min(z, 1.15)
         lo, hi = min(e[0] for e in ext), max(e[1] for e in ext)
         z = min(z, W * 0.97 / (hi - lo))
         fx_, fy_ = (lo + hi) / 2, gy - r * 1.85
     k = clamp((z - 1.0) / 0.6)
     ay = fy_ + (1000 - fy_) * k
     ax = fx_ + (W / 2 - fx_) * k
-    if focus != 'other' and (two or door or sofa or peek or action == 'hide') and not (focus == 'face' and not (door or sofa or peek or action == 'hide')):
+    staged = door or sofa or peek or action == 'hide' or drop
+    if focus != 'other' and (two or staged) and not (focus == 'face' and not staged):
         ax = W / 2                                  # the framed group sits in the middle of the picture
     if st:
         ax = W / 2                                  # sets are wider than the screen: always aim the camera at the action
@@ -2653,7 +2679,18 @@ def frame(ctx, sc, si, t, gt, total, nsc):
     elif kind == 'food':   # big moves (falling, jumping, running) happen beside the table, not through it
         tx = mx + (r * 2.1 if action in BIG else 0.0)
         top = furniture(ctx, 'table', tx, gy, r, gt)['top']
-        plate(ctx, tx + r * 0.75 * (-1 if two else 1), top, r, gt)
+        side = -1 if two else 1
+        if drop and du >= 0:   # the plate slides off the table edge and falls to the floor
+            drop_anim(ctx, 'food', tx + r * 0.75 * side, top, gy, r, du, side, gt, table=True)
+        else:
+            plate(ctx, tx + r * 0.75 * side, top, r, gt)
+    if drop_hand and du >= 0:  # it slips out of his hand
+        obj = sc.get('event_obj', 'phone')
+        hx, hy = HOLD_POSE.get(obj, (0.7, -0.5))
+        sgn = -1 if face_left else 1
+        neck = -r * (LEG + 0.62)
+        drop_anim(ctx, obj, mx + sgn * (hx * r * 0.72 + r * 0.05), gy + neck + r * 0.14 + (hy + 0.45) * r * 0.72 - r * 0.18,
+                  gy, r, du, sgn, gt)
 
     fx_layer(ctx, fx, head[0], head[1], r, t, True)
     if action == 'fall' and t > 0.62:
@@ -2729,6 +2766,117 @@ def prepare(scenes):
         direct(sc)
 
 
+DROP_OBJ = {
+    'food': ('food', 'pizza', 'plate', 'sandwich', 'toast', 'burger', 'fries', 'snack', 'cookie', 'cake', 'ice cream',
+             'noodles', 'dinner', 'lunch', 'breakfast', 'meal', 'donut', 'taco', 'chips', 'slice', 'bread', 'egg'),
+    'phone': ('phone', 'smartphone', 'iphone'),
+    'coffee': ('coffee', 'cup', 'mug', 'drink', 'tea', 'latte', 'juice', 'soda'),
+    'money': ('money', 'cash', 'coins?', 'wallet', 'bills?'),
+}
+FALL_VERBS = ('fell', 'falls', 'fall', 'falling', 'dropped', 'drops', 'drop', 'dropping', 'slipped', 'slips', 'slip',
+              'spilled', 'spills', 'spill', 'landed', 'lands', 'hit the floor', 'hits the floor', 'tumbled', 'splat',
+              'flipped', 'face down', 'on the floor', 'on the ground')
+SELF_FALL = ('i fell', 'i fall', 'i slipped', 'i slip', 'i tripped', 'i trip', 'fell on my', 'i hit the floor', 'i crashed',
+             'i tumbled', 'landed on my (face|back|butt)', 'i went down', 'i faceplanted')
+
+
+def drop_time(sc):
+    """When the object starts to fall: just before the word that says so is spoken."""
+    if '_td' in sc:
+        return sc['_td']
+    for w, a, b in sc.get('_wt') or []:
+        if re.sub(r'[^a-z]', '', w.lower()) in ('fell', 'falls', 'fall', 'dropped', 'drops', 'drop', 'slipped', 'slips',
+                                                  'slip', 'spilled', 'spills', 'spill', 'landed', 'lands', 'tumbled', 'flipped'):
+            sc['_td'] = max(0.25, a - 0.15)
+            return sc['_td']
+    return max(0.4, sc.get('_dur', 3.0) * 0.35)
+
+
+def drop_anim(ctx, obj, x0, y0, floor_y, r, u, dirx, gt, table=False):
+    """The object slides/slips, falls with gravity and spin, and lands: food splats, a phone bounces face down
+    and cracks, coffee spills into a puddle, money flutters down."""
+    lw = r * 0.06
+    slide = 0.22 if table else 0.0
+    if u < slide:
+        x = x0 + dirx * r * 1.0 * (u / slide) ** 2 if slide else x0
+        ang = dirx * 0.2 * (u / slide) if slide else 0
+        y = y0
+    else:
+        tau = u - slide
+        g = r * (5.0 if obj == 'money' else 17.0)
+        x = x0 + dirx * (r * 1.0 if table else 0) + dirx * r * 0.9 * tau + (math.sin(tau * 9) * r * 0.35 if obj == 'money' else 0)
+        y = y0 + 0.5 * g * tau * tau
+        ang = dirx * tau * (3.0 if obj == 'money' else 8.0)
+    land = floor_y - r * 0.08
+    if y < land:
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(ang)
+        if obj == 'food':
+            plate(ctx, 0, r * 0.12, r * 0.8, gt)
+        else:
+            prop(ctx, obj, 0, 0, r * (0.32 if obj == 'phone' else 0.42), gt)
+        ctx.restore()
+        return
+    # landed: how long ago, and where
+    tau_land = math.sqrt(2 * max(land - y0, 1) / (r * (5.0 if obj == 'money' else 17.0)))
+    since = u - slide - tau_land
+    lx = x0 + dirx * (r * 1.0 if table else 0) + dirx * r * 0.9 * tau_land
+    k = clamp(since / 0.18)
+    if obj == 'food':
+        ctx.save()
+        ctx.translate(lx, land)
+        ctx.scale(1.0 + 0.5 * k, 1.0)
+        ellipse(ctx, 0, r * 0.02, r * 0.55, r * 0.12)                       # the splat
+        fill_stroke(ctx, (0.95, 0.62, 0.25), lw)
+        ctx.restore()
+        for i in range(6):                                                   # bits flying out
+            a_ = -math.pi * (0.1 + 0.8 * i / 5)
+            d = r * (0.5 + 0.5 * k) * (0.7 + 0.3 * (i % 2))
+            ellipse(ctx, lx + math.cos(a_) * d, land + math.sin(a_) * d * 0.35, r * 0.08, r * 0.06)
+            fill_stroke(ctx, (0.92, 0.55, 0.22), lw * 0.5)
+        ctx.save()                                                           # plate upside down beside it
+        ctx.translate(lx + dirx * r * 0.7, land - r * 0.05)
+        ctx.rotate(dirx * 0.15)
+        ellipse(ctx, 0, 0, r * 0.5, r * 0.1)
+        fill_stroke(ctx, (1, 1, 1), lw)
+        ctx.restore()
+    elif obj == 'phone':
+        hop = max(0.0, math.sin(clamp(since / 0.25) * math.pi)) * r * 0.25 * (since < 0.25)
+        rr(ctx, lx - r * 0.35, land - r * 0.08 - hop, r * 0.7, r * 0.1, r * 0.03)
+        fill_stroke(ctx, NAVY, lw * 0.6)
+        if since > 0.25:
+            ctx.set_source_rgb(*NAVY)
+            ctx.set_line_width(lw * 0.5)
+            for a_ in (-2.6, -2.0, -1.2, -0.6):
+                ctx.move_to(lx, land - r * 0.12)
+                ctx.line_to(lx + math.cos(a_) * r * 0.3, land - r * 0.12 + math.sin(a_) * r * 0.3)
+            ctx.stroke()
+    elif obj == 'coffee':
+        ctx.save()
+        ctx.translate(lx + dirx * r * 0.5 * k, land)
+        ctx.scale(0.3 + 1.2 * k, 1.0)
+        ellipse(ctx, 0, r * 0.03, r * 0.6, r * 0.1)                         # puddle grows
+        fill_stroke(ctx, (0.45, 0.28, 0.18), lw * 0.6)
+        ctx.restore()
+        ctx.save()
+        ctx.translate(lx, land - r * 0.18)
+        ctx.rotate(dirx * math.pi / 2)
+        prop(ctx, 'coffee', 0, 0, r * 0.42, gt)
+        ctx.restore()
+    else:
+        for i in range(3):
+            rr(ctx, lx - r * 0.5 + i * r * 0.4, land - r * 0.05 - i * r * 0.02, r * 0.45, r * 0.08, r * 0.02)
+            fill_stroke(ctx, (0.55, 0.80, 0.50), lw * 0.5)
+    if 0 < since < 0.3:                                                      # impact lines
+        ctx.set_source_rgb(*NAVY)
+        ctx.set_line_width(lw * 0.7)
+        for a_ in (-2.5, -1.57, -0.64):
+            ctx.move_to(lx + math.cos(a_) * r * 0.55, land + math.sin(a_) * r * 0.45)
+            ctx.line_to(lx + math.cos(a_) * r * 0.85, land + math.sin(a_) * r * 0.7)
+        ctx.stroke()
+
+
 SEATS = {'office', 'meeting', 'class', 'cafe'}          # places with a chair to sit on (office-style chair)
 TABLES = {'kitchen', 'restaurant', 'cafe'}             # places where sitting means sitting at a table with food
 DOORS = {'living', 'bedroom', 'kitchen', 'street', 'cafe', 'restaurant', 'bath', 'office'}
@@ -2749,6 +2897,19 @@ def direct(sc):
     text = (str(sc.get('say', '')) + ' ' + str(sc.get('caption', ''))).lower()
     slug, _ = location_of(str(sc.get('setting', '')))
     act, prop_ = sc.get('action', 'idle'), sc.get('prop', 'none')
+    # an OBJECT falls (the food, the phone, the coffee): the object drops, he only reacts - he does not fall himself
+    obj = next((o for o, words in DROP_OBJ.items() if _has(text, words)), None)
+    if sc.get('event') == 'drop' or (obj and _has(text, FALL_VERBS) and not _has(text, SELF_FALL)):
+        obj = sc.get('event_obj') if sc.get('event_obj') in DROP_OBJ else (obj or (prop_ if prop_ in DROP_OBJ else 'food'))
+        sc['event'], sc['event_obj'] = 'drop', obj
+        from_hand = obj in ('phone', 'coffee', 'money') or _has(text, ('hand', 'hands', 'holding', 'carrying', 'carried', 'grip', 'fingers'))
+        sc['_drop_from'] = 'hand' if from_hand else 'table'
+        if sc.get('fx') == 'impact':
+            sc['fx'] = 'none'      # the splat on the floor is the impact; a burst would hide it
+        sc['prop'] = obj if from_hand else 'food'
+        if act not in ('facepalm', 'shrug', 'point') or act == 'fall':
+            sc['action'] = 'reach'
+        return
     if act in BIG:
         return
     if _has(text, ('hide', 'hid', 'hiding', 'duck', 'ducked', 'pretend(ed)? i was(n.t)? home')) and slug in ('living', 'bedroom', 'office', 'kitchen'):
@@ -2838,6 +2999,10 @@ def sfx_events(sc):
         ev.append((0.05, 'sting'))
     if sc['action'] == 'fall':
         ev.append((0.55, 'thud'))
+    if sc.get('event') == 'drop':                      # the gasp as it slips, the splat when it lands
+        td = drop_time(sc)
+        ev.append((td, 'sting'))
+        ev.append((td + (0.55 if sc.get('_drop_from') == 'table' else 0.35), 'thud'))
     if sc['action'] == 'jump':
         t = 0.0
         while t < sc['_dur'] - 0.3:

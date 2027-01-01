@@ -135,6 +135,11 @@ Rules for every video:
   (run AWAY from the other character, walk UP TO them).
 - "other": second character in the scene or none: one of none, boss, friend, mom, cat. Use it in 2-3 scenes for
   conflict/reaction (the boss staring, mom judging, the cat unimpressed). "other_expression": their face (same list).
+- "event": none or drop. drop = an OBJECT in the scene falls / slips / spills (the food, the phone, the coffee, the money):
+  the object falls to the floor on screen and "action" is HIS reaction (never "fall" — "fall" is only when HE falls).
+  "event_obj": the object that drops: food, phone, coffee or money (else none).
+  The picture must show exactly what the narration describes: whoever or whatever does the thing in the sentence is
+  what moves on screen.
 - "fx": visual effect or none: one of none, impact (big shock moment), speed, sparkle, rain (sad), idea, hearts, stars, fire (stress).
 - "prop": one of none, alarm, phone, wallet, coffee, laptop, food, money, clock, bed, door, window, sofa.
   door = he stands by the room's door (someone arrives, leaving, delivery); window = the window scene; sofa = the sofa.
@@ -153,7 +158,7 @@ Rules for every video:
 
 Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags": "...",
 "scenes": [{{"setting": "...", "expression": "...", "action": "...", "other": "...", "other_expression": "...",
-"fx": "...", "prop": "...", "sign": "", "caption": "...", "say": "..."}}]}}]}}"""
+"event": "none", "event_obj": "none", "fx": "...", "prop": "...", "sign": "", "caption": "...", "say": "..."}}]}}]}}"""
 
 
 def ask_gemini(report, n, avoid):
@@ -347,6 +352,9 @@ def main():
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
     if IG_TOKEN and IG_USER and MODE != 'preview' and 'instagram' in IG_HOST:
         ig_refresh()
+    if MODE == 'preview' and not fixed:
+        os.makedirs(os.path.join(HERE, 'previews'), exist_ok=True)
+        json.dump(vids[0], open(os.path.join(HERE, 'previews', 'latest.json'), 'w'), indent=1)
     for i, v in enumerate(vids, 1):
         v['voice'] = VOICE  # one fixed narrator for the whole channel
         log(f'--- Video {i}/{len(vids)}: {v["title"]}')
