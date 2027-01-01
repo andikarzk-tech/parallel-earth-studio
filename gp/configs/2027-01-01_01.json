@@ -1,0 +1,44 @@
+{
+ "title": "BOS Plus FVG Gold Entry Model",
+ "topic": "BOS + FVG continuation",
+ "yt_title": "BOS + FVG | Gold Entry Model 📈 #shorts",
+ "description": "See the classic BOS and FVG continuation model on gold. We backtest trading concepts across 9.7 years of data.",
+ "hashtags": "#xauusd #goldtrading #smctrading #priceaction #tradingstrategy #forextrading #backtesting",
+ "scenes": [
+  {
+   "type": "chart",
+   "pattern": "bos",
+   "direction": "bull",
+   "head": [
+    "STEP 1",
+    "*BOS*"
+   ],
+   "say": "Gold entry model in two steps. Price creates a high, holds a higher low, then breaks structure upward.",
+   "tag": "ENTRY MODEL",
+   "big": true
+  },
+  {
+   "type": "chart",
+   "pattern": "fvg",
+   "direction": "bull",
+   "head": [
+    "STEP 2",
+    "*FAIR VALUE GAP*"
+   ],
+   "say": "A three-candle impulse leaves a fair value gap. Price retests the gap and continues higher.",
+   "big": true
+  },
+  {
+   "type": "cta",
+   "head": [
+    "FOLLOW FOR",
+    "*DAILY GOLD*"
+   ],
+   "say": "Backtested: FVG alone had 0.92 profit factor. Golden Pips. Not financial advice."
+  }
+ ],
+ "format": "setup",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "yt_id": "u0WgB1o7e44"
+}
