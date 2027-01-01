@@ -1,0 +1,91 @@
+{
+ "title": "When You Sprint to Catch the Morning Bus",
+ "description": "That feeling when you risk your life running for public transit. Has this ever happened to you?",
+ "hashtags": "#shorts #relatable #funny #commute #animation #humor #fail",
+ "scenes": [
+  {
+   "setting": "street outside my house in the morning",
+   "expression": "panic",
+   "action": "walk",
+   "other": "none",
+   "other_expression": "none",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "speed",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Danger level maximum",
+   "say": "I see my morning bus pulling up down the street. If I miss this, my entire day is ruined."
+  },
+  {
+   "setting": "street outside my house in the morning",
+   "expression": "panic",
+   "action": "run",
+   "other": "none",
+   "other_expression": "none",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "fire",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "Speed of light engaged",
+   "say": "I activate full Olympic sprint mode, burning five hundred calories in three seconds."
+  },
+  {
+   "setting": "street outside my house in the morning",
+   "expression": "shock",
+   "action": "jump",
+   "other": "none",
+   "other_expression": "none",
+   "event": "drop",
+   "event_obj": "coffee",
+   "fx": "impact",
+   "prop": "coffee",
+   "sign": "",
+   "caption": "A tragic loss",
+   "say": "My iced coffee makes the ultimate sacrifice on the sidewalk, but nothing will stop me."
+  },
+  {
+   "setting": "bus in the morning",
+   "expression": "smug",
+   "action": "celebrate",
+   "other": "none",
+   "other_expression": "none",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "sparkle",
+   "prop": "none",
+   "sign": "",
+   "caption": "Mission accomplished",
+   "say": "I dive through the closing doors just in time. Victory is mine, champions never give up."
+  },
+  {
+   "setting": "bus in the morning",
+   "expression": "happy",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "confused",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "none",
+   "prop": "none",
+   "sign": "",
+   "caption": "Awaiting applause",
+   "say": "I sit down catching my breath, waiting for my friend to praise my heroic speed."
+  },
+  {
+   "setting": "bus in the morning",
+   "expression": "shock",
+   "action": "facepalm",
+   "other": "friend",
+   "other_expression": "confused",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "rain",
+   "prop": "none",
+   "sign": "WRONG BUS",
+   "caption": "Wrong route entirely",
+   "say": "He whispers that this bus is going directly to the airport. Tag a friend who never checks."
+  }
+ ]
+}
