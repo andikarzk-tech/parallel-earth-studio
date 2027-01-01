@@ -68,12 +68,18 @@ jobs:
           git fetch -q origin ${{ github.ref_name }} && git reset -q --hard origin/${{ github.ref_name }}
           python bhl/daily.py
 
+      - name: Preview contact sheet
+        if: ${{ github.event.inputs.mode == 'preview' }}
+        run: |
+          mkdir -p bhl/previews
+          for f in out/*.mp4; do [ -e "$f" ] && ffmpeg -v error -y -i "$f" -vf "fps=1/2,scale=216:384,tile=7x3" -frames:v 1 bhl/previews/latest.jpg; done || true
+
       - name: Remember titles
         if: always()
         run: |
           git config user.name "big-head-life-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in bhl/done.txt bhl/configs; do [ -e "$f" ] && git add "$f"; done
+          for f in bhl/done.txt bhl/configs bhl/previews; do [ -e "$f" ] && git add "$f"; done
           git commit -m "big head life: update titles" || echo "nothing to commit"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done || true
 
