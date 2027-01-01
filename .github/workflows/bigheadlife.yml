@@ -61,7 +61,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'daily' }}
           BHL_VIDEOS: ${{ github.event.inputs.videos || '2' }}
         run: |
-          git fetch -q origin main && git reset -q --hard origin/main
+          git fetch -q origin ${{ github.ref_name }} && git reset -q --hard origin/${{ github.ref_name }}
           python bhl/daily.py
 
       - name: Remember titles
