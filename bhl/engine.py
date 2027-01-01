@@ -1869,6 +1869,8 @@ LIB_STYLE = ('3D animated movie set, stylized semi-realistic cartoon environment
 
 def location_of(setting):
     st = str(setting).lower()
+    if any(w in st for w in ('bus stop', 'sidewalk', 'outside my', 'outside the house', 'front yard', 'driveway', 'crosswalk')):
+        return 'street', any(w in st for w in NIGHT_WORDS)
     for slug, (keys, _) in LOCATIONS.items():
         if any(k in st for k in keys):
             return slug, any(w in st for w in NIGHT_WORDS)
