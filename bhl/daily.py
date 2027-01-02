@@ -162,6 +162,14 @@ Return ONLY JSON: {{"videos": [{{"title": "...", "description": "...", "hashtags
 
 
 def ask_gemini(report, n, avoid):
+    try:
+        sys.path.insert(0, os.path.join(HERE, '..', 'lab'))
+        from own import own_brief
+        mine = own_brief('bhl')
+    except Exception as e:
+        log('own results unavailable:', e)
+        mine = ''
+    report = (mine + '\n\n' + (report or '')).strip()
     prompt = PROMPT.format(report=report or '(no report today — use evergreen relatable topics)', n=n,
                            avoid='; '.join(avoid[-60:]) or 'none')
     last = None
