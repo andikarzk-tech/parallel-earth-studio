@@ -401,7 +401,13 @@ def plan():
     return order[:N]
 
 
+PAUSE_UNTIL = '2027-01-16'   # 2 Jan 2027: Shorts otomatis dijeda 2 minggu (median view 1/video, sinyal konten massal)
+
+
 def main():
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and DAY < PAUSE_UNTIL:
+        log(f'Shorts otomatis Golden Pips dijeda sampai {PAUSE_UNTIL}. Tidak ada video dibuat.')
+        return
     cid = chat_id()
     if MODE == 'reupload':   # GP_VIDEOS = "2026-11-29_01@20:00,new:Break of Structure@11:00" (slot = WIB time)
         models = None
