@@ -1,0 +1,92 @@
+{
+ "title": "When You Drop Your Phone on Your Face",
+ "description": "The absolute worst bed hazard in human history. Has this ever happened to you in the dark? Tell us in the comments!",
+ "hashtags": "#shorts #relatable #funny #animation #bedtime #scrolling #bigheadlife #oops",
+ "scenes": [
+  {
+   "setting": "bedroom at night",
+   "expression": "happy",
+   "action": "phone_look",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Late night doom scroll",
+   "say": "Just five more minutes of scrolling before I go to sleep."
+  },
+  {
+   "setting": "bedroom at night",
+   "expression": "confused",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Losing grip strength",
+   "say": "My hand gets a little weak, but I keep holding it over my eyes."
+  },
+  {
+   "setting": "bedroom at night",
+   "expression": "shock",
+   "action": "facepalm",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "impact",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Direct hit to face",
+   "say": "SLAP! Two hundred grams of metal smashes directly into my nose bridge!"
+  },
+  {
+   "setting": "bedroom at night",
+   "expression": "cry",
+   "action": "talk",
+   "other": "cat",
+   "other_expression": "shock",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "stars",
+   "prop": "bed",
+   "sign": "",
+   "caption": "Unintended facial surgery",
+   "say": "My eyes are watering. I think my nose just reshaped itself!"
+  },
+  {
+   "setting": "bedroom at night",
+   "expression": "panic",
+   "action": "phone_look",
+   "other": "cat",
+   "other_expression": "confused",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Checking for damages",
+   "say": "I look in the reflection to check if my teeth are still in place."
+  },
+  {
+   "setting": "bedroom at night",
+   "expression": "angry",
+   "action": "reach",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "drop",
+   "event_obj": "phone",
+   "fx": "none",
+   "prop": "phone",
+   "sign": "",
+   "caption": "Round two fight",
+   "say": "I pick it back up to resume scrolling... and drop it on my lip!"
+  }
+ ],
+ "voice": "am_puck"
+}

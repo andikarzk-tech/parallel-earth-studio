@@ -1,0 +1,92 @@
+{
+ "title": "When You Bite Your Cheek While Eating",
+ "description": "That moment when your own mouth turns against you during a great meal. Who else has suffered this ultimate betrayal? Tag someone who always does this!",
+ "hashtags": "#shorts #relatable #funny #animation #everydaylife #pain #bigheadlife",
+ "scenes": [
+  {
+   "setting": "kitchen in the evening",
+   "expression": "happy",
+   "action": "sit",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "sparkle",
+   "prop": "food",
+   "sign": "",
+   "caption": "Living the dream",
+   "say": "I spent an hour cooking this. First bite is going to be amazing."
+  },
+  {
+   "setting": "kitchen in the evening",
+   "expression": "shock",
+   "action": "shiver",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "impact",
+   "prop": "food",
+   "sign": "",
+   "caption": "Betrayed by my mouth",
+   "say": "CHOMP! My own teeth bite my inner cheek at maximum velocity."
+  },
+  {
+   "setting": "kitchen in the evening",
+   "expression": "angry",
+   "action": "talk",
+   "other": "friend",
+   "other_expression": "shock",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "fire",
+   "prop": "food",
+   "sign": "",
+   "caption": "Pure physical rage",
+   "say": "The pain is personal. My mouth literally declared war on itself!"
+  },
+  {
+   "setting": "kitchen in the evening",
+   "expression": "confused",
+   "action": "sit",
+   "other": "friend",
+   "other_expression": "confused",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "Proceeding with caution",
+   "say": "It's fine. I'll chew on the right side with extreme caution."
+  },
+  {
+   "setting": "kitchen in the evening",
+   "expression": "panic",
+   "action": "reach",
+   "other": "none",
+   "other_expression": "happy",
+   "event": "drop",
+   "event_obj": "food",
+   "fx": "none",
+   "prop": "food",
+   "sign": "",
+   "caption": "Target acquired again",
+   "say": "BAM! Right on the exact same swollen spot two seconds later!"
+  },
+  {
+   "setting": "kitchen in the evening",
+   "expression": "sad",
+   "action": "sit",
+   "other": "mom",
+   "other_expression": "confused",
+   "event": "none",
+   "event_obj": "none",
+   "fx": "rain",
+   "prop": "food",
+   "sign": "SOUP DIET ONLY",
+   "caption": "Soups only from now on",
+   "say": "Now I have to chew liquid soups for the next three business days."
+  }
+ ],
+ "voice": "am_puck"
+}
