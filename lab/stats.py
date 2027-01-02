@@ -4,9 +4,12 @@ import json, os, time, requests
 CHANNELS = {'pe': '@whatifparallelearth', 'gp': '@goldenpipsid', 'bhl': '@BigHeadLife', 'tn': '@tinynewslive',
             'htl': '@howtheylived1800s'}
 API = 'https://www.googleapis.com/youtube/v3/'
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bhl'))
+from auth import load_refresh_token          # Big Head Life's token carries youtube.readonly
 tok = requests.post('https://oauth2.googleapis.com/token', timeout=30, data={
     'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-    'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).json()['access_token']
+    'refresh_token': load_refresh_token(os.environ['YT_CLIENT_SECRET'].strip()), 'grant_type': 'refresh_token'}).json()['access_token']
 H = {'Authorization': f'Bearer {tok}'}
 
 
